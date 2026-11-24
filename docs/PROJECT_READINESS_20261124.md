@@ -8,7 +8,7 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 |---|---|---|---|
 | WP0 physics baseline / 物理基线 | Evidence complete, deployment open / 证据完成，部署开放 | Frozen implementation and request hashes | Future data must bind physical version, output contract and environment |
 | WP1 data and splits / 数据与切分 | Curated historical corpus complete / 历史归档完成 | 63-case corpus, 54 matched conditions, 200 loading cases, 12 multi-cycle cases | More independent long-cycle, material and geometry coverage |
-| WP2 scalar reliability / 标量可靠性 | Physical-design archive linkage and arithmetic audits complete / 物理设计归档关联与算术审计完成 | Static scalar audit, 256-row physical-design join, separate 14-row solver-validation inventory and 63-case full-cycle contract audit | Full-cycle failure labels remain unbound, energy terms are incomplete, new-design confirmation absent |
+| WP2 scalar reliability / 标量可靠性 | Physical-design archive linkage and arithmetic audits complete / 物理设计归档关联与算术审计完成 | Static scalar audit, 256-row physical-design join, separate 14-row solver-validation inventory and 63-case full-cycle contract audit | Full-cycle failure labels remain unbound, archived energy semantics remain open, new-design confirmation absent |
 | WP3 hybrid state / 混合状态 | Research checkpoint verified / 研究检查点已验证 | 515-state HRO, memory, restart and state–field audits | Independent long-cycle coverage, hidden storage ownership and restart contract |
 | WP4 operators / 时空算子 | Existing-data benchmark and protected research checkpoint complete / 现有数据基准与状态保护检查点完成 | POD/Ridge, MLP, DeepONet, Fourier, HRO, temporal-profile confirmation | HTF trade-off, independent grid/material evidence and energy closure |
 | WP5 inverse problems / 参数反演 | Controlled demonstrations and fair unseen-interior audit complete / 受控演示与未观测内部公平审计完成 | Manufactured diffusion PINN, common-coefficient residual audit and local ODE identification | Noise/observation sensitivity, identifiability intervals and full SMA parameter calibration |
@@ -31,7 +31,7 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 ## Priority order / 优先级
 
 1. Close the HTF state-to-field propagation diagnosis and preserve the SMA-late specialization boundary.
-2. Add the missing energy-contract fields or obtain an approved physical-data increment.
+2. Bind the archived energy channels to explicit flow, port, storage and closure semantics without changing the temperature-only HRO input contract.
 3. Add independent material and grid coverage.
 4. Bind failure events to scalar cases and evaluate failure-label reliability.
 5. Extend WP5 and WP6 only after their independent validation boundaries are declared.

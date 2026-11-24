@@ -1,36 +1,50 @@
 # HRO energy boundary audit / HRO 能量边界审计
 
-The current HRO state and field snapshots contain 515-dimensional states, nine controls and two-channel temperature fields on the archived exchange stages. A machine-readable audit confirms the information available to the predictor and the terms still absent from the field-to-energy contract.
+The project has two related data contracts. The archived 63-case HDF5 contains exchange trajectories and stored performance terms. The compact HRO snapshots contain 515-dimensional states, nine controls and two-channel temperature fields. The predictor was trained and evaluated from the compact snapshots, so the archived energy channels are audit evidence rather than model inputs.
 
-当前 HRO 状态和场快照包含 515 维状态、9 个控制量以及归档换热阶段上的双通道温度场。机器可读审计确认了预测器可用的信息和场到能量契约仍缺失的项。
+项目包含两个相关的数据契约。63 工况归档 HDF5 包含换热轨迹和已存储的性能项，紧凑 HRO 快照包含 515 维状态、9 个控制量和双通道温度场。预测器使用紧凑快照训练和评估，因此归档能量通道属于审计证据，尚未成为模型输入。
 
-## Available evidence / 已有证据
+## Archived evidence / 归档证据
 
-- State snapshot `data/historical12_state.npz` contains initial states, controls, state transitions, stage labels and field truth references.
-- Training field snapshot `data/historical12_training_fields.npz` contains 32 two-channel exchange fields with shape `32 × 2 × 50 × 101`.
-- The archived 63-case field-energy audit has exact export identities for stored `Qcool`, `Wpump` and COP labels.
-- The maximum internal endpoint-to-port temperature gap remains about 13 K, so endpoint ownership cannot be inferred from a temperature field alone.
+- `v12-learning-existing63-20260910` contains 63 cases and 63 first cycles. Every cycle has stage-2 and stage-4 exchange records.
+- Each exchange stage contains 50-point local time, realized mass-flow and pressure-command trajectories, inlet and outlet HTF temperatures, and a `50 × 101` internal HTF temperature field.
+- Stored performance terms include `Qcool_J`, `W1_J`, `Wunload_recovered_J`, stage pump work, total work and COP. The identity `Wtotal_for_COP = W1 + Wunload_recovered + Wpump` holds with a maximum residual of `0 J` across the archive. The pump stage-sum identity has a maximum residual of `2.17 × 10⁻¹⁹ J`.
+- The archive contains aggregate SMA-state and internal-fluid energy terms and several residual fields. The three system-residual fields are numerically identical in this export, so their independence has not been established.
+- The largest internal-endpoint to named-port temperature gap is about `13 K`. A field endpoint therefore cannot define port ownership by itself.
 
-- 状态快照 `data/historical12_state.npz` 包含初始状态、控制量、状态转移、阶段标签和场真值索引。
-- 训练场快照 `data/historical12_training_fields.npz` 包含 32 段双通道换热场，形状为 `32 × 2 × 50 × 101`。
-- 归档 63 工况场—能量审计已核验存储 `Qcool`、`Wpump` 和 COP 标签的导出恒等关系。
-- 内部端点到端口温差最大约 13 K，因此不能仅从温度场推断端口归属。
+- `v12-learning-existing63-20260910` 包含 63 个工况和 63 个第一循环，每个循环均有第 2 阶段和第 4 阶段换热记录。
+- 每个换热阶段包含 50 点局部时间、实际质量流量和压力指令轨迹、HTF 进出口温度，以及 `50 × 101` 的内部 HTF 温度场。
+- 已存储性能项包括 `Qcool_J`、`W1_J`、`Wunload_recovered_J`、分阶段泵功、总功和 COP。归档中恒等关系 `Wtotal_for_COP = W1 + Wunload_recovered + Wpump` 的最大残差为 `0 J`，泵功分阶段求和最大残差为 `2.17 × 10⁻¹⁹ J`。
+- 归档包含 SMA 状态能量和内部流体能量的聚合项，以及多个残差字段。三个系统残差字段在该导出中数值完全相同，因此尚未证明它们来自独立来源。
+- 内部端点与命名端口温度的最大差约为 `13 K`，因此不能仅凭场端点确定端口归属。
 
-## Missing contract terms / 缺失契约项
+The machine-readable re-audit is stored in [audit.json](../evidence/local_studies/hro_energy_boundary_20261124/audit.json), with per-stage records in [stage_records.json](../evidence/local_studies/hro_energy_boundary_20261124/stage_records.json). It records the dataset file hashes and makes no solver calls.
 
-The machine-readable audit records the following missing terms.
+机器可读复审结果保存在 [audit.json](../evidence/local_studies/hro_energy_boundary_20261124/audit.json)，分阶段记录见 [stage_records.json](../evidence/local_studies/hro_energy_boundary_20261124/stage_records.json)。记录包含数据集文件哈希，未调用物理求解器。
 
-机器可读审计记录以下缺失项。
+## Contract boundary / 契约边界
 
-1. Realized signed mass flow and pressure-command trajectories.
-2. Port-temperature ownership and internal pipe-fluid treatment.
-3. Mechanical work convention and capacity/latent-energy/restart convention.
-4. Independent environment heat and an independent closure residual.
+| Contract item / 契约项 | Archived signal / 归档信号 | Boundary status / 边界状态 |
+|---|---|---|
+| Realized signed mass flow / 实际有符号质量流量 | `mass_flow_t_kgps` is finite for all 126 exchange stages | Values are present, while the sign convention is undocumented / 数值存在，符号约定未记录 |
+| Pressure command / 压力指令 | `pressure_pi_command_MPa_t` is finite for all 126 exchange stages | The MPa unit is encoded in the field name, while command semantics and sign convention remain open / 字段名含 MPa 单位，指令语义和符号约定仍开放 |
+| Port temperature / 端口温度 | `htf_T_in_t_K`, `htf_T_out_t_K` | Values are present, while physical owner and orientation metadata are absent / 数值存在，物理归属和方向元数据缺失 |
+| Mechanical and pump work / 机械功与泵功 | Stored performance terms and arithmetic identities | Archive convention is recoverable, while motor or electrical boundaries are absent / 归档口径可恢复，电机和电功边界缺失 |
+| Storage / 储能 | `Q_sma_state_J`, `Q_internal_pipe_fluid_J`, `Q_sma_htf_J` | Aggregate terms are present, while sensible, latent and restart ownership are not separated / 聚合项存在，显热、潜热和重启归属未拆分 |
+| Environment heat / 环境热 | No `Q_environment_J` export | Missing / 缺失 |
+| Internal-fluid method / 内部流体方法 | Internal temperature field is present | Method and temperature-estimation provenance are absent / 方法和温度估计来源缺失 |
+| Independent closure / 独立闭合 | Residual fields are present and numerically aliased | Independent source and sign convention are unproven / 独立来源和符号约定未证明 |
 
-The audit therefore keeps the energy gate open and keeps the HRO checkpoint as a temperature state–field research result. It does not convert field RMSE into autonomous COP evidence.
+The compact HRO snapshots contain no mass-flow, pressure, port, work or storage keys. The HRO checkpoint remains a temperature state–field research result. Field RMSE is not converted into an autonomous COP or performance claim.
 
-因此审计保持能量门未闭合，并将 HRO 检查点定位为温度状态—场研究结果。场 RMSE 不转换为自主 COP 证据。
+紧凑 HRO 快照不包含质量流量、压力、端口、功或储能字段。HRO 检查点继续定位为温度状态—场研究结果。场 RMSE 不转换为自主 COP 或性能结论。
 
-The record is stored in [audit.json](../evidence/local_studies/hro_energy_boundary_20261123/audit.json).
+## Adapter and remaining evidence / 适配器与剩余证据
 
-The required field-level contract is defined in [HRO energy contract schema](HRO_ENERGY_CONTRACT_SCHEMA.md) and [contract_schema.json](../evidence/local_studies/hro_energy_boundary_20261123/contract_schema.json). The schema validator intentionally returns an open-boundary status until the missing channels are exported.
+The channel-aware adapter in [`SciML/evaluation/archived_energy_readout.py`](../SciML/evaluation/archived_energy_readout.py) loads an observed exchange stage, validates its arrays and computes port-heat and hydraulic-work diagnostics. It marks those values as audit-only and raises `EnergyContractIncomplete` when an autonomous energy claim is requested. The current HRO input contract remains unchanged.
+
+带通道语义的适配器位于 [`SciML/evaluation/archived_energy_readout.py`](../SciML/evaluation/archived_energy_readout.py)。它读取观测换热阶段，验证数组并计算端口热量和液压功诊断值。适配器将这些数值标记为仅供审计，并在请求自主能量结论时抛出 `EnergyContractIncomplete`。当前 HRO 输入契约保持不变。
+
+A field-to-energy model still requires explicit flow and port sign conventions, storage ownership across restarts, environment heat, internal-fluid method metadata and a residual assembled from independently exported terms. The energy gate remains open until those invariants are verified.
+
+场到能量模型仍需明确流量与端口符号约定、跨重启储能归属、环境热、内部流体方法元数据，以及由独立导出项组装的残差。在这些不变量得到验证前，能量门保持开放。

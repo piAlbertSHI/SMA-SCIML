@@ -1,0 +1,610 @@
+{
+  "status": "completed_archived_energy_contract_reaudit",
+  "dataset": {
+    "root_name": "v12-learning-existing63-20260910",
+    "case_count": 63,
+    "cycle_count": 63,
+    "case_index_sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+    "cycle_index_sha256": "b1b5e8101538eb771bfc4dbc531778fa74fcf9add347d649c3c939cd9cd3a433",
+    "fields_h5_sha256": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28",
+    "provenance_sha256": "71eadc7eec4b3f42fcbbb31c1e2b9f34cb1d413131dcb20be83f13a28623f127",
+    "artifact_manifest_sha256": "368d0c2cbb3345debad966a164a9f0ec00da574b683e6cb9f599b9b9d5593447"
+  },
+  "stage_presence": {
+    "stage2_hold_exchange": 63,
+    "stage4_cooldown_exchange": 63
+  },
+  "trajectory_summary": {
+    "stage2_hold_exchange/htf_T_in_t_K": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/htf_T_out_t_K": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/htf_internal_T_K_t": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/mass_flow_t_kgps": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/pressure_pi_command_MPa_t": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/time_local_s": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/htf_T_in_t_K": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/htf_T_out_t_K": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/htf_internal_T_K_t": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/mass_flow_t_kgps": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/pressure_pi_command_MPa_t": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/time_local_s": {
+      "present": 63,
+      "finite": 63
+    }
+  },
+  "trajectory_value_ranges": {
+    "stage2_hold_exchange/htf_T_in_t_K": {
+      "min": 293.0001075311999,
+      "max": 293.0181687434399,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage2_hold_exchange/htf_T_out_t_K": {
+      "min": 293.0,
+      "max": 306.00314247477496,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage2_hold_exchange/htf_internal_T_K_t": {
+      "min": 293.0,
+      "max": 307.47654552704046,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 318150
+    },
+    "stage2_hold_exchange/mass_flow_t_kgps": {
+      "min": 0.00011299395422119707,
+      "max": 0.0007709652455431084,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage2_hold_exchange/pressure_pi_command_MPa_t": {
+      "min": -0.0034378608631076054,
+      "max": -0.0019878551578265905,
+      "negative_count": 3150,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage2_hold_exchange/time_local_s": {
+      "min": 0.0,
+      "max": 2.8,
+      "negative_count": 0,
+      "zero_count": 63,
+      "finite_value_count": 3150
+    },
+    "stage4_cooldown_exchange/htf_T_in_t_K": {
+      "min": 292.9895659712601,
+      "max": 293.0172654462414,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage4_cooldown_exchange/htf_T_out_t_K": {
+      "min": 280.0813663331501,
+      "max": 293.01657722841554,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage4_cooldown_exchange/htf_internal_T_K_t": {
+      "min": 279.46898931593256,
+      "max": 293.0175330771594,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 318150
+    },
+    "stage4_cooldown_exchange/mass_flow_t_kgps": {
+      "min": 0.00012396614817236312,
+      "max": 0.0010198524434271352,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage4_cooldown_exchange/pressure_pi_command_MPa_t": {
+      "min": -0.0014045846402607489,
+      "max": -3.041109887041678e-05,
+      "negative_count": 3150,
+      "zero_count": 0,
+      "finite_value_count": 3150
+    },
+    "stage4_cooldown_exchange/time_local_s": {
+      "min": 0.0,
+      "max": 2.8,
+      "negative_count": 0,
+      "zero_count": 63,
+      "finite_value_count": 3150
+    }
+  },
+  "energy_summary": {
+    "stage2_hold_exchange/energy/Q_cold_end_official_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/Q_hot_end_official_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/Q_internal_pipe_fluid_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/Q_sma_htf_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/Q_sma_state_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/Q_stage4_CHEX_energy_residual_J": {
+      "present": 63,
+      "finite": 0
+    },
+    "stage2_hold_exchange/energy/energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/official_system_energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage2_hold_exchange/energy/simscape_cold_sink_pipe_first_law_residual_J": {
+      "present": 63,
+      "finite": 0
+    },
+    "stage2_hold_exchange/energy/system_energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_cold_end_official_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_hot_end_official_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_internal_pipe_fluid_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_sma_htf_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_sma_state_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_stage4_CHEX_energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/official_system_energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/simscape_cold_sink_pipe_first_law_residual_J": {
+      "present": 63,
+      "finite": 63
+    },
+    "stage4_cooldown_exchange/energy/system_energy_residual_J": {
+      "present": 63,
+      "finite": 63
+    }
+  },
+  "energy_value_ranges": {
+    "stage2_hold_exchange/energy/Q_cold_end_official_J": {
+      "min": 0.0,
+      "max": 0.0,
+      "negative_count": 0,
+      "zero_count": 63,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/Q_hot_end_official_J": {
+      "min": 7.839855663638746,
+      "max": 26.57326492849656,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/Q_internal_pipe_fluid_J": {
+      "min": -1.561132287466045,
+      "max": -0.6399047936550196,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/Q_sma_htf_J": {
+      "min": -26.57326492849656,
+      "max": -7.839855663638746,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/Q_sma_state_J": {
+      "min": -30.399116906123595,
+      "max": -9.863866141271899,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/Q_stage4_CHEX_energy_residual_J": {
+      "min": null,
+      "max": null,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 0
+    },
+    "stage2_hold_exchange/energy/energy_residual_J": {
+      "min": -3.232590722250716,
+      "max": -1.04337997378539,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/official_system_energy_residual_J": {
+      "min": -3.232590722250716,
+      "max": -1.04337997378539,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage2_hold_exchange/energy/simscape_cold_sink_pipe_first_law_residual_J": {
+      "min": null,
+      "max": null,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 0
+    },
+    "stage2_hold_exchange/energy/system_energy_residual_J": {
+      "min": -3.232590722250716,
+      "max": -1.04337997378539,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_cold_end_official_J": {
+      "min": -22.268049834864584,
+      "max": -7.556341298312336,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_hot_end_official_J": {
+      "min": -12.623026556318134,
+      "max": -4.455662541390841,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_internal_pipe_fluid_J": {
+      "min": 0.5623376026457351,
+      "max": 1.345810034978479,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_sma_htf_J": {
+      "min": 7.8011736613936495,
+      "max": 25.260631298304766,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_sma_state_J": {
+      "min": 9.53801738557894,
+      "max": 30.015623827263198,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/Q_stage4_CHEX_energy_residual_J": {
+      "min": -0.16714033560660724,
+      "max": 0.0035611448008054936,
+      "negative_count": 51,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/energy_residual_J": {
+      "min": 0.6576232655896561,
+      "max": 3.588302978111294,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/official_system_energy_residual_J": {
+      "min": 0.6576232655896561,
+      "max": 3.588302978111294,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/simscape_cold_sink_pipe_first_law_residual_J": {
+      "min": -0.02007091068248812,
+      "max": -0.005868427611626537,
+      "negative_count": 63,
+      "zero_count": 0,
+      "finite_value_count": 63
+    },
+    "stage4_cooldown_exchange/energy/system_energy_residual_J": {
+      "min": 0.6576232655896561,
+      "max": 3.588302978111294,
+      "negative_count": 0,
+      "zero_count": 0,
+      "finite_value_count": 63
+    }
+  },
+  "work_identity": {
+    "max_plus_identity_residual_J": 0.0,
+    "max_minus_identity_residual_J": 9.480913124003553,
+    "max_pump_stage_identity_residual_J": 2.168404344971009e-19,
+    "max_COP_identity_residual": 0.0,
+    "plus_work_convention_verified": true
+  },
+  "residual_alias_audit": {
+    "max_pairwise_alias_difference_J": {
+      "official_minus_energy_J": 0.0,
+      "system_minus_energy_J": 0.0
+    },
+    "independent_source_provenance_verified": false
+  },
+  "endpoint_port_gap_max_K": {
+    "first_vs_inlet": 12.999177231152316,
+    "first_vs_outlet": 12.898859531672542,
+    "last_vs_inlet": 12.928231328733432,
+    "last_vs_outlet": 12.93937223351088
+  },
+  "semantic_metadata": {
+    "dataset_count": 15309,
+    "semantic_dataset_candidates": [],
+    "attribute_count": 315,
+    "semantic_attributes": []
+  },
+  "contract_fields": {
+    "realized_signed_mass_flow": {
+      "archive_paths": [
+        "stage2_hold_exchange/mass_flow_t_kgps",
+        "stage4_cooldown_exchange/mass_flow_t_kgps"
+      ],
+      "status": "trajectory_available_sign_convention_unrecorded",
+      "all_values_finite": true
+    },
+    "pressure_command_trajectory": {
+      "archive_paths": [
+        "stage2_hold_exchange/pressure_pi_command_MPa_t",
+        "stage4_cooldown_exchange/pressure_pi_command_MPa_t"
+      ],
+      "status": "trajectory_available_unit_encoded_in_field_name_sign_convention_unrecorded",
+      "all_values_finite": true
+    },
+    "port_temperature_value": {
+      "archive_paths": [
+        "stage2_hold_exchange/htf_T_in_t_K",
+        "stage2_hold_exchange/htf_T_out_t_K",
+        "stage4_cooldown_exchange/htf_T_in_t_K",
+        "stage4_cooldown_exchange/htf_T_out_t_K"
+      ],
+      "status": "trajectory_available"
+    },
+    "port_temperature_owner": {
+      "archive_paths": [],
+      "status": "not_exported_as_owner_metadata"
+    },
+    "mechanical_work": {
+      "archive_paths": [
+        "performance/W1_J",
+        "performance/Wunload_recovered_J",
+        "performance/Wpump_J",
+        "performance/Wtotal_for_COP_J"
+      ],
+      "status": "stored_terms_available_plus_identity_verified",
+      "max_plus_identity_residual_J": 0.0,
+      "max_minus_identity_residual_J": 9.480913124003553,
+      "motor_or_electrical_boundary_defined": false
+    },
+    "pump_work_convention": {
+      "archive_paths": [
+        "performance/Wpump_stage2_J",
+        "performance/Wpump_stage4_J"
+      ],
+      "status": "stage_sum_identity_verified_archive_convention_only",
+      "max_stage_sum_identity_residual_J": 2.168404344971009e-19
+    },
+    "sensible_storage": {
+      "archive_paths": [
+        "stage2_hold_exchange/energy/Q_sma_state_J",
+        "stage4_cooldown_exchange/energy/Q_sma_state_J"
+      ],
+      "status": "aggregate_state_term_present_storage_decomposition_unrecorded"
+    },
+    "latent_storage": {
+      "archive_paths": [],
+      "status": "not_exported_as_separate_term"
+    },
+    "restart_storage_ownership": {
+      "archive_paths": [],
+      "status": "not_exported"
+    },
+    "environment_heat": {
+      "archive_paths": [],
+      "status": "not_exported"
+    },
+    "internal_pipe_fluid_method": {
+      "archive_paths": [
+        "stage2_hold_exchange/htf_internal_T_K_t",
+        "stage4_cooldown_exchange/htf_internal_T_K_t"
+      ],
+      "status": "temperature_field_available_method_metadata_unrecorded"
+    },
+    "internal_pipe_fluid_temperature": {
+      "archive_paths": [
+        "stage2_hold_exchange/htf_internal_T_K_t",
+        "stage4_cooldown_exchange/htf_internal_T_K_t"
+      ],
+      "status": "field_available"
+    },
+    "independent_signed_energy_residual": {
+      "archive_paths": [
+        "stage2_hold_exchange/energy/official_system_energy_residual_J",
+        "stage4_cooldown_exchange/energy/official_system_energy_residual_J"
+      ],
+      "status": "residual_fields_present_independence_unproven",
+      "max_alias_difference_J": {
+        "official_minus_energy_J": 0.0,
+        "system_minus_energy_J": 0.0
+      }
+    }
+  },
+  "operator_training_snapshots": {
+    "data/historical12_state.npz": {
+      "present": true,
+      "sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+      "keys": [
+        "after",
+        "before",
+        "case_ids",
+        "case_index",
+        "control",
+        "cycle",
+        "cycles",
+        "field_case_index",
+        "field_cycle",
+        "field_stage",
+        "field_truth",
+        "initial",
+        "sample_ids",
+        "split",
+        "stage"
+      ],
+      "shapes": {
+        "case_ids": [
+          12
+        ],
+        "initial": [
+          12,
+          515
+        ],
+        "control": [
+          12,
+          9
+        ],
+        "cycles": [
+          12
+        ],
+        "split": [
+          12
+        ],
+        "sample_ids": [
+          118
+        ],
+        "case_index": [
+          118
+        ],
+        "cycle": [
+          118
+        ],
+        "stage": [
+          118
+        ],
+        "before": [
+          118,
+          515
+        ],
+        "after": [
+          118,
+          515
+        ],
+        "field_case_index": [
+          20
+        ],
+        "field_cycle": [
+          20
+        ],
+        "field_stage": [
+          20
+        ],
+        "field_truth": [
+          20,
+          2,
+          50,
+          101
+        ]
+      }
+    },
+    "data/historical12_training_fields.npz": {
+      "present": true,
+      "sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+      "keys": [
+        "case_ids",
+        "cycle",
+        "stage",
+        "truth"
+      ],
+      "shapes": {
+        "case_ids": [
+          32
+        ],
+        "cycle": [
+          32
+        ],
+        "stage": [
+          32
+        ],
+        "truth": [
+          32,
+          2,
+          50,
+          101
+        ]
+      }
+    }
+  },
+  "autonomous_field_to_COP_claim": false,
+  "energy_gate_passed": false,
+  "fresh_solver_calls": 0,
+  "interpretation": "The archived 63-case HDF5 contains realized exchange trajectories, stored work terms and residual fields. The compact HRO training snapshots do not contain those channels. The archived signals still lack explicit flow and port ownership conventions, separate latent and restart storage ownership, environment heat, internal-fluid method metadata and an independently sourced closure residual.",
+  "artifacts_sha256": {
+    "stage_records.json": "be8945449adc79a6ff56ed83780a4104f4524f33bef24aaac0d6e0213d4b1d0f",
+    "work_records.json": "cfa8ab5fb366418ada81d9005de3031b6b628c90ac35b090effa7d4f5d4ea166"
+  }
+}
