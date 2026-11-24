@@ -29,6 +29,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | Error-scaled thermal response / 误差收缩热响应 | [Current local model, segment results and extension interface / 当前本地模型、逐段结果与扩充接口](HRO_ERROR_SCALED_RESPONSE.md) |
 | Operator research and compatible physics / 算子研究与兼容物理模型 | [Design and data expansion / 设计与数据扩充](HRO_RESEARCH_DESIGN.md) |
 | Model families and settings / 模型家族与设置 | [Model catalogue / 模型目录](MODELS.md) |
+| Two-dimensional space-time FNO branch / 二维时空 FNO 分支 | [Architecture and contract verification / 架构与契约验证](FNO2D_RESEARCH_BRANCH.md) |
 | Autonomous multi-cycle prediction / 自主多循环预测 | [Operator benchmark / 算子基准](MULTICYCLE_BENCHMARK.md) |
 | Residual-cascade training comparison / 残差级联训练对照 | [One-step and multi-step fine-tuning / 单步与多步微调](MULTICYCLE_MULTISTEP.md) |
 | Acquisition strategies / 选样策略 | [Diversity-aware acquisition / 多样性选样](ACQUISITION_DIVERSITY.md) |

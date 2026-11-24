@@ -4,6 +4,7 @@ from .data import OperatorBatch, load_protocol_holdout, manifest_coverage
 from .deeponet import DeepONetStyleRandomFeatureRegressor
 from .metrics import operator_metrics, training_temperature_range
 from .spectral import SpectralResidualBaseline
+from .fno2d import FNO2DConfig, SpaceTimeFNO2d, SpectralConv2d
 
 __all__ = [
     "OperatorBatch",
@@ -13,4 +14,7 @@ __all__ = [
     "manifest_coverage",
     "operator_metrics",
     "training_temperature_range",
+    "FNO2DConfig",
+    "SpaceTimeFNO2d",
+    "SpectralConv2d",
 ]

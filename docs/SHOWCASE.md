@@ -39,6 +39,10 @@ The project studies pressure-driven NiTi elastocaloric cooling through a connect
 The Fourier model transforms the spatial axis and is conditioned on time; it is not a two-dimensional space–time FNO. The scalar/design and state/field paths are trained separately. Full settings and source modules are indexed in [model details](MODELS.md).  
 Fourier 模型仅沿空间轴变换，以时间为条件；标量/设计路径与状态/场路径分别训练。完整设置与源码索引见[模型说明](MODELS.md)。
 
+The research branch now includes a regular-grid `SpaceTimeFNO2d` prototype with three 2-D spectral residual blocks, condition modulation and an exact stage-entry gate. Its architecture check reports **93,618 trainable parameters** and zero entry error. Training and transfer evaluation remain open. See the [FNO2D branch record](FNO2D_RESEARCH_BRANCH.md).
+
+研究分支新增规则网格 `SpaceTimeFNO2d` 原型，包含 3 个二维频谱残差块、条件调制和精确阶段入口门控。架构检查报告 **93,618 个可训练参数**，入口误差为 0。训练和迁移评价仍待完成。详见 [FNO2D 分支记录](FNO2D_RESEARCH_BRANCH.md)。
+
 <a id="results"></a>
 
 ## 2. Performance prediction / 循环性能预测

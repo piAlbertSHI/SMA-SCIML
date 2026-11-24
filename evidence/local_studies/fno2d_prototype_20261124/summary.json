@@ -1,0 +1,33 @@
+{
+  "status": "verified_fno2d_architecture_and_entry_contract",
+  "model": "SpaceTimeFNO2d",
+  "config": {
+    "width": 16,
+    "modes_time": 6,
+    "modes_space": 10,
+    "layers": 3,
+    "condition_dim": 9,
+    "output_channels": 2
+  },
+  "parameter_report": {
+    "trainable": 93618
+  },
+  "input_shape": [
+    2,
+    2,
+    33
+  ],
+  "output_shape": [
+    2,
+    2,
+    25,
+    33
+  ],
+  "entry_max_abs_error": 0.0,
+  "regular_time_grid": true,
+  "regular_space_grid": true,
+  "training_calls": 0,
+  "fresh_solver_calls": 0,
+  "accuracy_claim": false,
+  "scope": "Architecture and interface verification only. No material, grid-transfer or deployment claim."
+}
