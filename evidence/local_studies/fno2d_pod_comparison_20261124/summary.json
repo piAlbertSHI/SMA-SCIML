@@ -19,6 +19,14 @@
     "test_sma_rmse_K": 3.7814613966411232,
     "test_htf_rmse_K": 2.471272512822335
   },
+  "fno2d_extended_300_update_reference": {
+    "metrics_path": "evidence/local_studies/fno2d_training_20261124_r3/metrics.json",
+    "metrics_sha256": "f2ef9be9b9ff5981db6ba0c9b7075411c572f626673f3544111c6cd2db033c4b",
+    "test_field_rmse_K": 2.490191682470454,
+    "test_sma_rmse_K": 2.8169527521711166,
+    "test_htf_rmse_K": 2.113500987207159,
+    "checkpoint_replay_max_abs_difference": 0.0
+  },
   "selection": "POD/Ridge remains the lower-error same-split reference. FNO2D is retained as an architecture branch and is not promoted.",
   "fresh_solver_calls": 0,
   "scope": "Observed-entry held-out field comparison. No autonomous rollout or transfer claim."
