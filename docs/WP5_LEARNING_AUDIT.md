@@ -1,0 +1,15 @@
+# WP5 learning audit / WP5 学习审计
+
+The completed WP5 audit uses the full archived manufactured-heat-equation artifacts from the adjacent solver workspace. It evaluates the PINN and data-only checkpoints on 2,438 interior points that are excluded from the sparse observations. The audit makes no new physical simulation call and does not infer SMA material properties.
+
+已完成的 WP5 审计使用相邻求解器工作区中的完整制造热方程归档产物。在 2,438 个未出现在稀疏观测中的内部点上评价 PINN 和 data-only 检查点。审计没有调用新的物理仿真，也不推断 SMA 材料性质。
+
+The three PINN runs have unseen-interior RMSE **0.000128–0.000668** and common-coefficient PDE residual RMS **0.00344–0.01044**. The data-only controls have unseen-interior RMSE **0.0133–0.0176** and common-coefficient residual RMS **0.354–0.512**.
+
+三个 PINN 运行的未观测内部 RMSE 为 **0.000128–0.000668**，统一系数下的 PDE 残差 RMS 为 **0.00344–0.01044**。data-only 对照的未观测内部 RMSE 为 **0.0133–0.0176**，统一系数下的残差 RMS 为 **0.354–0.512**。
+
+The result validates the manufactured inverse-PDE learning procedure. It does not validate SMA material calibration. Noise sensitivity, observation-position sensitivity, identifiability intervals, full SMA parameter calibration and held-tail stability remain open.
+
+该结果验证了制造逆 PDE 学习流程，但不验证 SMA 材料标定。噪声敏感性、观测位置敏感性、可辨识性区间、完整 SMA 参数标定和尾段稳定性仍未完成。
+
+Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp5_learning_audit_20261124/audit.json).
