@@ -114,7 +114,7 @@ def _gate(aggregate):
     return {'candidates': gates, 'selected_candidate': selected}
 
 
-def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candidate_settings=None, experiment_name='hro_temporal_profile_ablation_20261123'):
+def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candidate_settings=None, experiment_name='hro_temporal_profile_ablation_20261123', source_hashes=None):
     if output.exists():
         raise FileExistsError('Use a new temporal-profile experiment directory')
     arrays, all_ids, hashes = training_data()
@@ -142,6 +142,8 @@ def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candida
         },
         'environment': {'python': platform.python_version(), 'torch': torch.__version__, 'numpy': np.__version__},
     }
+    if source_hashes:
+        protocol['source_sha256'].update(source_hashes)
     write(output / 'protocol.json', protocol)
     rows = {candidate: [] for candidate in candidate_settings}
     fit_seconds = {}

@@ -1,0 +1,171 @@
+{
+  "status": "written_before_fitting",
+  "experiment": "hro_temporal_htf_stage_profile_20261124",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "updates_per_seed": 120,
+  "batch_cases": 2,
+  "learning_rate": 0.0003,
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "candidates": {
+    "protected_state_control": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.0
+    },
+    "protected_state_htf_stage4_micro": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.1,
+      "late_time_channel_weights": [
+        0.0,
+        1.0
+      ],
+      "field_stage_weights": [
+        1.0,
+        1.25,
+        1.0,
+        1.5
+      ]
+    },
+    "protected_state_htf_stage4_balanced": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.15,
+      "late_time_channel_weights": [
+        0.0,
+        1.0
+      ],
+      "field_stage_weights": [
+        1.0,
+        1.15,
+        1.0,
+        1.35
+      ]
+    }
+  },
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "source_sha256": {
+    "examples/hro_temporal_profile_ablation.py": "37458a3dd284b25b4ac98fe0f1192bff6f7d9988c40f3032561224b65b88e02a",
+    "examples/hro_spatial_ablation.py": "ef8ea16fdb3b80bda9e7fa673787373e54ba059cef28c4532af8762b1185f3ec",
+    "SciML/models/v13/hierarchical_operator.py": "a319a5b81b0e8644d8c89a839e67095dbd6fee787d01be2c01f599d84aaf0b06",
+    "examples/hro_temporal_htf_stage_profile.py": "18c45a23ddab46db3d194d853f54b18c19582fc785b9e337dfc87c472076edb2"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}

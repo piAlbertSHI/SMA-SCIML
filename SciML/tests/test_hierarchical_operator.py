@@ -131,6 +131,27 @@ class HierarchicalTests(unittest.TestCase):
         self.assertTrue(torch.isfinite(weighted['state']))
         self.assertGreater(float((weighted['state']-base['state']).abs().detach()),0.)
 
+    def test_field_stage_weights_are_optional_and_normalized(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        stage_offset=torch.tensor([.1,.2,.3,.4],dtype=torch.float64).view(1,4,1,1,1)
+        truth=out['fields'].detach()+stage_offset
+        base=joint_loss(out,self.truth,self.model.feature_scale,field_truth=truth,
+                        field_scale=torch.ones(2),positions=self.positions)
+        weighted=joint_loss(out,self.truth,self.model.feature_scale,field_truth=truth,
+                            field_scale=torch.ones(2),positions=self.positions,
+                            field_stage_weights=[1.,1.5,1.,1.5])
+        self.assertTrue(torch.isfinite(weighted['field']))
+        self.assertGreater(float((weighted['field']-base['field']).abs().detach()),0.)
+
+    def test_per_sample_field_stage_weights_are_optional(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        offsets=torch.tensor([.1,.2,.3,.4],dtype=torch.float64).view(1,4,1,1,1)
+        truth=out['fields'].detach()+offsets
+        weighted=joint_loss(out,self.truth,self.model.feature_scale,field_truth=truth,
+                            field_scale=torch.ones(2),positions=self.positions,
+                            field_sample_stage_weights=[[1.,1.,1.,2.]])
+        self.assertTrue(torch.isfinite(weighted['field']))
+
     def test_sample_material_field_weights_are_optional(self):
         out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
         truth=out['fields'].detach()+.25

@@ -51,6 +51,9 @@ def run(output):
         "hro_memory": ROOT / "evidence/local_studies/hro_memory_sensitivity_20261123/summary.json",
         "hro_material": ROOT / "evidence/local_studies/hro_material_split_20261123/summary.json",
         "hro_entry": ROOT / "evidence/local_studies/hro_field_entry_consistency_20261123_r2/summary.json",
+        "wp4_htf_stage_profile": ROOT / "evidence/experiments/hro_temporal_htf_stage_profile_20261124/summary.json",
+        "wp4_htf_material_stage_profile": ROOT / "evidence/experiments/hro_temporal_htf_material_stage_profile_20261124/summary.json",
+        "wp4_htf_material_stage_micro": ROOT / "evidence/experiments/hro_temporal_htf_material_stage_micro_20261124/summary.json",
     }
     records = {name: read_json(path) for name, path in evidence.items()}
     expected_status = {
@@ -67,6 +70,9 @@ def run(output):
         "hro_memory": "verified_hro_memory_sensitivity",
         "hro_material": "verified_hro_material_split_audit",
         "hro_entry": "verified_hro_field_entry_consistency",
+        "wp4_htf_stage_profile": "completed_hro_temporal_profile_screening",
+        "wp4_htf_material_stage_profile": "completed_hro_temporal_profile_screening",
+        "wp4_htf_material_stage_micro": "completed_hro_temporal_profile_screening",
     }
     for name, status in expected_status.items():
         if records[name].get("status") != status:
@@ -89,6 +95,7 @@ def run(output):
         "docs/HRO_MEMORY_SENSITIVITY.md",
         "docs/HRO_MATERIAL_SPLIT.md",
         "docs/HRO_FIELD_ENTRY_CONSISTENCY.md",
+        "docs/HRO_HTF_STAGE_PROFILE.md",
     ]
     missing_bound = [name for name in required_bound if name not in bundle_manifest["files"]]
     if missing_bound:
@@ -110,7 +117,7 @@ def run(output):
         "curated_documentation_bound": required_bound,
         "fresh_solver_calls_by_record": no_solver,
         "verified_open_boundaries": [
-            "The three-seed 200-update query-jitter confirmation is complete. Its HTF field RMSE remains modestly above the coordinate-HRO reference, so the recipe is retained as a state-priority candidate.",
+            "The three-seed 200-update query-jitter confirmation and three HTF stage-profile screens are complete. The HTF candidates improve selected late metrics but fail joint material or late-SMA gates, so the protected-state recipe remains the default.",
             "Independent failure-label reliability and new-design confirmation remain unavailable in the archived scalar contract.",
             "Port-level energy closure, physical storage ownership and explicit restart maps remain open; learned HRO runtime continuity is verified separately and does not close the physical contract.",
             "Unseen-material and independent-grid generalization remain unverified.",
