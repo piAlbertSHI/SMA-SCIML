@@ -46,6 +46,12 @@ The HTF propagation diagnostic finds strong descriptive co-variation between c3s
 
 HTF 传播诊断显示，在 6 个种子—材料行上，c3s4 HTF 场误差与 HTF2/HTF4 状态误差存在较强描述性共变。合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性随材料改变符号，因此记忆只作为诊断变量保留，不能作为因果解释。
 
+## HTF-only late profile follow-up / HTF 专项后段复试
+
+A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.
+
+一次低成本复试将 `late_time_weight = 0.10` 只作用于 HTF 通道，同时使用流体权重 `[1, 2]`、入口权重和空间抖动。复试使用相同的 6 工况拟合划分、3 个种子和每种子 120 次更新。候选检查点精确回放，但 c3s4 SMA 场 RMSE 从 **1.600 K** 增至 **1.841 K**，HTF 从 **0.775 K** 增至 **0.928 K**。HTF c3s4 状态块也退步 **12.7%**。该候选被拒绝，公共全通道默认继续使用状态保护参考。
+
 ## Evidence / 证据
 
 - [Temporal-channel readiness](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/readiness.json)
@@ -53,4 +59,5 @@ HTF 传播诊断显示，在 6 个种子—材料行上，c3s4 HTF 场误差与 
 - [Confirmation summary](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/confirmation_summary.json)
 - [Third-cycle audit](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/test_audit.json)
 - [HTF propagation diagnostic](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json)
+- [HTF late-light negative result](../evidence/local_studies/hro_temporal_htf_late_light_20261124/summary.json)
 - [HTF propagation report](HRO_HTF_PROPAGATION_DIAGNOSTIC.md)

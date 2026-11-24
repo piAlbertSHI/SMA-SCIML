@@ -1,0 +1,35 @@
+{
+  "status": "rejected_htf_late_light_candidate",
+  "candidate": "jitter_fluid2_htf_late_light",
+  "protocol_sha256": "1d5359bb7e099965911154a2a9ec3d16fd8cc4ffe1c9090719b597f640b85321",
+  "summary_sha256": "94f3635c502b0c39c3470c40107f5ff017dd58f90b21f9eb8abbced81f8c457a",
+  "verification": {
+    "checkpoint_replays": 3,
+    "max_replay_absolute_difference": 0.0,
+    "fresh_solver_calls": 0
+  },
+  "candidate_c3s4_mean": {
+    "state_sma_K": 1.1494131444308031,
+    "state_htf2_K": 0.23378125552233867,
+    "state_htf4_K": 0.3762985477172251,
+    "field_sma_K": 1.8410880615012193,
+    "field_htf_K": 0.927963803685552
+  },
+  "formal_reference_c3s4_mean": {
+    "state_sma_K": 1.1200462778744624,
+    "state_htf2_K": 0.2420368071170167,
+    "state_htf4_K": 0.33399195436597134,
+    "field_sma_K": 1.5998873948885823,
+    "field_htf_K": 0.7749564524299996
+  },
+  "relative_change_percent": {
+    "state_sma": 2.62193331976166,
+    "state_htf2": -3.4108661789967964,
+    "state_htf4": 12.666949846611075,
+    "field_sma": 15.076102692179427,
+    "field_htf": 19.74399345611917
+  },
+  "decision": "reject_and_do_not_promote",
+  "reason": "A light HTF-only late profile failed the c3s4 field non-regression gate and increased the HTF field error by 19.7 percent. The protected-state reference remains the public all-channel default.",
+  "fresh_training_calls": 3
+}
