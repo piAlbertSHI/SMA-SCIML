@@ -22,6 +22,10 @@ The machine-readable re-audit is stored in [audit.json](../evidence/local_studie
 
 机器可读复审结果保存在 [audit.json](../evidence/local_studies/hro_energy_boundary_20261124/audit.json)，分阶段记录见 [stage_records.json](../evidence/local_studies/hro_energy_boundary_20261124/stage_records.json)。记录包含数据集文件哈希，未调用物理求解器。
 
+The source-to-export gap is recorded in [HRO energy export patch plan](HRO_ENERGY_EXPORT_PATCH_PLAN.md). The hook source contains environment, pipe-method, flow-direction and topology fields, while the current exporter omits them from the HDF5 whitelist. This narrows the next physical-data increment without changing the current HRO model input contract.
+
+源代码到导出缺口记录在[能量导出契约补丁计划](HRO_ENERGY_EXPORT_PATCH_PLAN.md)。hook 源代码包含环境热、管路方法、流量方向和拓扑字段，但当前导出器没有将其加入 HDF5 白名单。这使下一次物理数据增量可以精确实施，同时保持当前 HRO 输入契约不变。
+
 ## Contract boundary / 契约边界
 
 | Contract item / 契约项 | Archived signal / 归档信号 | Boundary status / 边界状态 |
