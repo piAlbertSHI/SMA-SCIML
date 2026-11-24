@@ -1,0 +1,255 @@
+{
+  "status": "verified_wp3_explicit_transition_semantics",
+  "snapshot": "data/historical12_state.npz",
+  "snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "transition_count": 118,
+  "stage_counts": {
+    "1": 26,
+    "2": 26,
+    "3": 26,
+    "4": 26,
+    "5": 14
+  },
+  "inactive_placeholder_max_abs_by_stage": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+  },
+  "changed_blocks_by_stage": {
+    "1": {
+      "sma_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 23.723488196399842
+      },
+      "htf2_K": {
+        "changed_row_count": 14,
+        "row_count": 26,
+        "maximum_abs_change": 4.457691507115669
+      },
+      "htf4_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "side_K": {
+        "changed_row_count": 8,
+        "row_count": 26,
+        "maximum_abs_change": 0.017635024048274772
+      },
+      "xi": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 1.0
+      },
+      "u_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.0005575546864240329
+      },
+      "w_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.008442825813069434
+      },
+      "memory_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 2.842170943040401e-14
+      }
+    },
+    "2": {
+      "sma_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 24.075548827340242
+      },
+      "htf2_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 5.702525459578283
+      },
+      "htf4_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "side_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 4.479526223612879
+      },
+      "xi": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.19113132409063827
+      },
+      "u_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 1.9868859815251095e-05
+      },
+      "w_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.0001137408246336723
+      },
+      "memory_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 4.030904002384943
+      }
+    },
+    "3": {
+      "sma_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 22.203209232149675
+      },
+      "htf2_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "htf4_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 4.07081490689211
+      },
+      "side_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.018170978657622072
+      },
+      "xi": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 1.0
+      },
+      "u_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.0005641019730745789
+      },
+      "w_m": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.008365666949601296
+      },
+      "memory_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 2.842170943040401e-14
+      }
+    },
+    "4": {
+      "sma_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 21.73685919378522
+      },
+      "htf2_K": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "htf4_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 7.311390373877316
+      },
+      "side_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 4.07629152414853
+      },
+      "xi": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "u_m": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "w_m": {
+        "changed_row_count": 0,
+        "row_count": 26,
+        "maximum_abs_change": 0.0
+      },
+      "memory_K": {
+        "changed_row_count": 26,
+        "row_count": 26,
+        "maximum_abs_change": 0.43555049537241075
+      }
+    },
+    "5": {
+      "sma_K": {
+        "changed_row_count": 0,
+        "row_count": 14,
+        "maximum_abs_change": 0.0
+      },
+      "htf2_K": {
+        "changed_row_count": 0,
+        "row_count": 14,
+        "maximum_abs_change": 0.0
+      },
+      "htf4_K": {
+        "changed_row_count": 0,
+        "row_count": 14,
+        "maximum_abs_change": 0.0
+      },
+      "side_K": {
+        "changed_row_count": 0,
+        "row_count": 14,
+        "maximum_abs_change": 0.0
+      },
+      "xi": {
+        "changed_row_count": 8,
+        "row_count": 14,
+        "maximum_abs_change": 0.3620309771395802
+      },
+      "u_m": {
+        "changed_row_count": 14,
+        "row_count": 14,
+        "maximum_abs_change": 7.64903126250985e-05
+      },
+      "w_m": {
+        "changed_row_count": 14,
+        "row_count": 14,
+        "maximum_abs_change": 0.002896301228009822
+      },
+      "memory_K": {
+        "changed_row_count": 0,
+        "row_count": 14,
+        "maximum_abs_change": 0.0
+      }
+    }
+  },
+  "transition_checks": {
+    "stage2_to_stage3": {
+      "pair_count": 26,
+      "maximum_abs_difference": 0.0,
+      "exact": true
+    },
+    "stage4_to_stage5": {
+      "pair_count": 14,
+      "maximum_abs_difference": 0.0,
+      "exact": true
+    },
+    "stage4_to_next_cycle_stage1": {
+      "pair_count": 14,
+      "maximum_abs_difference": 0.0,
+      "exact": true
+    }
+  },
+  "explicit_state_owner": "historical 515-dimensional state row and declared stage mask",
+  "learned_hidden_owner": "HRO runtime payload, absent from the historical snapshot",
+  "physical_restart_manifest_complete": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The historical archive provides exact explicit-state continuity for the observed transition pairs and preserves inactive placeholders. This verifies array ownership and stage alignment, while physical storage semantics and the separate learned hidden-state policy remain open."
+}

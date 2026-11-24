@@ -4,16 +4,16 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 
 本矩阵是当前对 WP0–WP6 的严格审查。只有证据和范围同时满足时，工作包才标记为完成。开放边界继续显式保留。
 
-The latest machine-readable WP2–WP4 reconciliation is [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r7/readiness.json). It includes the explicit WP2 label-join, WP3 runtime-restart and HTF stage-profile audits and records zero fresh solver calls.
+The latest machine-readable WP2–WP4 reconciliation is [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r8/readiness.json). It includes the explicit WP2 label-join, WP3 transition and runtime-restart, and HTF stage-profile audits and records zero fresh solver calls.
 
-最新的 WP2–WP4 机器可读汇总见 [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r7/readiness.json)。该汇总包含 WP2 标签关联、WP3 运行时重启和 HTF 阶段权重审计，且记录新的物理求解器调用为零。
+最新的 WP2–WP4 机器可读汇总见 [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r8/readiness.json)。该汇总包含 WP2 标签关联、WP3 转移和运行时重启、HTF 阶段权重审计，且记录新的物理求解器调用为零。
 
 | Work package / 工作包 | Status / 状态 | Evidence / 证据 | Blocking open items / 阻塞性未完成项 |
 |---|---|---|---|
 | WP0 physics baseline / 物理基线 | Evidence complete, deployment open / 证据完成，部署开放 | Frozen implementation and request hashes | Future data must bind physical version, output contract and environment |
 | WP1 data and splits / 数据与切分 | Curated historical corpus and coverage audit complete / 历史归档与覆盖审计完成 | 63-case corpus, 54 matched conditions, 200 loading cases, 12 multi-cycle cases and coverage audit | Independent long-cycle, material, grid and geometry coverage |
 | WP2 scalar reliability / 标量可靠性 | Physical-design archive linkage and arithmetic audits complete / 物理设计归档关联与算术审计完成 | Static scalar audit, 256-row physical-design join, separate 14-row solver-validation inventory and 63-case full-cycle contract audit | Full-cycle failure labels remain unbound, archived energy semantics remain open, new-design confirmation absent |
-| WP3 hybrid state / 混合状态 | Research checkpoint and runtime restart audit complete, physical contract open / 研究检查点与运行时重启审计完成，物理契约开放 | 515-state HRO, explicit restart-manifest audit, persisted 256-dimensional hidden-state replay and state–field audits | Independent long-cycle coverage, physical storage ownership, stage transition semantics and completed physical restart manifest |
+| WP3 hybrid state / 混合状态 | Research checkpoint, explicit transition and runtime restart audits complete, physical contract open / 研究检查点、显式转移和运行时重启审计完成，物理契约开放 | 515-state HRO, 118 explicit transitions, exact stage-pair checks, persisted 256-dimensional hidden-state replay and state–field audits | Independent long-cycle coverage, physical storage ownership, physical stage semantics and completed physical restart manifest |
 | WP4 operators / 时空算子 | Existing-data benchmark, protected research checkpoint, FNO2D/POD same-split audit and HTF stage-profile negative branch complete / 现有数据基准、状态保护研究检查点、FNO2D/POD 同划分审计和 HTF 阶段权重负面分支完成 | POD/Ridge, MLP, DeepONet, spatial Fourier, HRO, temporal-profile confirmation, stage-weight loss contract, three HTF screens and regular-grid FNO2D comparison | Frozen selection protocol, FNO2D material/grid transfer, DeepONet/spatial-Fourier parity on this corpus, HTF trade-off, independent grid/material evidence and energy closure |
 | WP5 inverse problems / 参数反演 | Controlled demonstrations and manufactured sensitivity audit complete / 受控演示与制造方程敏感性审计完成 | Manufactured diffusion PINN, common-coefficient residual audit, local ODE identification and fixed-seed noise/position study | SMA-specific noise/observation validation, identifiability intervals and full SMA parameter calibration |
 | WP6 UQ and acquisition / 不确定性与选样 | Offline studies audited, deployment open / 离线研究已审计，部署开放 | Ensemble uncertainty and acquisition comparisons | Independent calibration, risk acceptance, unseen-material/geometric uncertainty and new-design solver confirmation |
