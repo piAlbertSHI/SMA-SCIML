@@ -1,0 +1,22 @@
+{
+  "status": "verified_wp6_risk_gate_reject",
+  "required_evidence": [
+    "independent_calibration",
+    "unseen_domain_validation",
+    "new_design_solver_confirmation",
+    "energy_contract_complete",
+    "engineering_limits_declared"
+  ],
+  "current_evidence": {
+    "independent_calibration": false,
+    "unseen_domain_validation": false,
+    "new_design_solver_confirmation": false,
+    "energy_contract_complete": false,
+    "engineering_limits_declared": false
+  },
+  "current_verdict": "reject",
+  "reasons": ["required_evidence_missing"],
+  "ensemble_spread_is_safety_probability": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
