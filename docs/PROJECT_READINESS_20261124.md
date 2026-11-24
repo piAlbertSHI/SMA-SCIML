@@ -12,7 +12,7 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 | WP3 hybrid state / 混合状态 | Research checkpoint verified / 研究检查点已验证 | 515-state HRO, memory, restart and state–field audits | Independent long-cycle coverage, hidden storage ownership and restart contract |
 | WP4 operators / 时空算子 | Existing-data benchmark and protected research checkpoint complete / 现有数据基准与状态保护检查点完成 | POD/Ridge, MLP, DeepONet, Fourier, HRO, temporal-profile confirmation | HTF trade-off, independent grid/material evidence and energy closure |
 | WP5 inverse problems / 参数反演 | Controlled demonstrations and fair unseen-interior audit complete / 受控演示与未观测内部公平审计完成 | Manufactured diffusion PINN, common-coefficient residual audit and local ODE identification | Noise/observation sensitivity, identifiability intervals and full SMA parameter calibration |
-| WP6 UQ and acquisition / 不确定性与选样 | Offline studies complete / 离线研究完成 | Ensemble calibration and acquisition comparisons | Independent calibration, risk acceptance, new-design solver confirmation |
+| WP6 UQ and acquisition / 不确定性与选样 | Offline studies audited, deployment open / 离线研究已审计，部署开放 | Ensemble uncertainty and acquisition comparisons | Independent calibration, risk acceptance, unseen-material/geometric uncertainty and new-design solver confirmation |
 
 ## Current default decisions / 当前默认决策
 

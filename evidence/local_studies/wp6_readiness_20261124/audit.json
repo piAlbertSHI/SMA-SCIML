@@ -1,0 +1,35 @@
+{
+  "status": "verified_wp6_offline_readiness_boundary",
+  "uq": {
+    "archive": "evidence/archive/wp6-uq-r1/uq_report.json",
+    "targets": 6,
+    "ensemble_test_rmse": {
+      "Qcool_J": 0.23257043917805295,
+      "Wpump_J": 0.00003548701902892531,
+      "COP": 0.02615855987378327,
+      "SCP_W_per_kg": 11.479942192121817,
+      "deltaT_hot_cold_max_K": 0.033093153963395405,
+      "Wtotal_for_COP_J": 0.1325682518173669
+    },
+    "error_uncertainty_spearman_range": [0.19780219780219782, 0.48901098901098894],
+    "independent_calibration": false,
+    "finite_interval_claim": false
+  },
+  "active_learning": {
+    "archive": "evidence/archive/wp6-active-r1/summary.json",
+    "budgets": [12, 17, 22],
+    "strategies": ["random", "uncertainty", "composite"],
+    "composite_final_seed_mean_rmse": [0.27804144212832776, 0.00005851167906169213, 0.037511993403123174, 8.045123984882924, 0.034799602145812535, 0.19224276320880476],
+    "new_design_solver_confirmation": false,
+    "engineering_acceptance_rule": false
+  },
+  "open_items": [
+    "independent calibration cohort",
+    "accepted-prediction risk",
+    "unseen-material and geometry uncertainty",
+    "new-design solver confirmation",
+    "engineering rejection rule"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
