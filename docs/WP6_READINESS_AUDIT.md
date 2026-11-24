@@ -16,6 +16,8 @@ Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp
 
 The current gate result is recorded in [wp6_risk_gate_20261124/audit.json](../evidence/local_studies/wp6_risk_gate_20261124/audit.json).
 
+The saved ensemble was further audited under a recA-to-recAs conformal transfer in [WP6 cross-material calibration](WP6_CROSS_MATERIAL_CALIBRATION.md). The result remains descriptive because the recAs calibration cohort contains one case and no independent accepted-prediction cohort exists.
+
 ## Explicit risk gate / 显式风险门
 
 The repository now provides [`SciML/evaluation/wp6_risk_gate.py`](../SciML/evaluation/wp6_risk_gate.py). It returns `accept` only when the declared uncertainty limit is satisfied and all five evidence flags are true. The required evidence covers independent calibration, unseen-domain validation, new-design solver confirmation, a complete energy contract and declared engineering limits. Missing evidence produces `reject` with named reasons. The utility does not assign an engineering limit or convert ensemble spread into a safety probability.

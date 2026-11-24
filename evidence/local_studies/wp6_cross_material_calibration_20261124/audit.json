@@ -1,0 +1,133 @@
+{
+  "status": "completed_wp6_cross_material_conformal_audit",
+  "nominal_coverage": 0.9,
+  "source_snapshots": {
+    "data/uq_predictions.npz": "existing_saved_ensemble_predictions",
+    "data/scalar63.npz": "existing_scalar_targets_and_split"
+  },
+  "target_scale_fit_role": "scalar63 train split only",
+  "records": {
+    "all_calibration_to_id_test": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 13,
+      "order_statistic_rank": 13,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        1.678703111524628,
+        0.0003199944980642353,
+        0.2029732779520272,
+        66.76544342432916,
+        0.1632207958806547,
+        1.101675552789248
+      ],
+      "calibration_material_counts": {
+        "recA": 12,
+        "recAs": 1
+      },
+      "evaluation_material_counts": {
+        "recA": 13,
+        "recAs": 0
+      }
+    },
+    "recA_calibration_to_recA_test": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 12,
+      "order_statistic_rank": 12,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        1.678703111524628,
+        0.0003199944980642353,
+        0.2029732779520272,
+        66.76544342432916,
+        0.1632207958806547,
+        1.101675552789248
+      ],
+      "calibration_material_counts": {
+        "recA": 12,
+        "recAs": 0
+      },
+      "evaluation_material_counts": {
+        "recA": 13,
+        "recAs": 0
+      }
+    },
+    "recA_calibration_to_all_recAs": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 12,
+      "order_statistic_rank": 12,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        2.0306624413482086,
+        0.00037107982659708024,
+        0.13812821137056913,
+        58.28434026844023,
+        0.2853181896862446,
+        0.8681731705256898
+      ],
+      "calibration_material_counts": {
+        "recA": 12,
+        "recAs": 0
+      },
+      "evaluation_material_counts": {
+        "recA": 0,
+        "recAs": 7
+      }
+    },
+    "recAs_calibration_to_all_recAs": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 1,
+      "order_statistic_rank": 2,
+      "status": "unbounded_interval_required",
+      "finite_interval_available": false,
+      "quantile": null,
+      "reason": "Finite-sample rank exceeds available calibration examples; do not replace with a smaller quantile",
+      "calibration_material_counts": {
+        "recA": 0,
+        "recAs": 1
+      },
+      "evaluation_material_counts": {
+        "recA": 0,
+        "recAs": 7
+      },
+      "mean_full_width": null
+    }
+  },
+  "interpretation": "Cross-material coverage is a descriptive transfer audit. The recA calibration to recAs evaluation is not an independent calibration guarantee, and the one-case recAs calibration is finite-sample limited.",
+  "independent_calibration_established": false,
+  "new_design_solver_confirmation": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
