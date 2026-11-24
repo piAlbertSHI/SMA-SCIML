@@ -19,3 +19,7 @@ SMA-SCIML 在发布准备期间保持私有。展示质量、科学证据、许�
 Current checks cover distribution hashes, known sensitive-text patterns, model contracts, checkpoint replay and presentation terminology. These checks do not replace ownership review, an exhaustive historical security audit or independent experimental validation.
 
 现有检查覆盖分发哈希、已知敏感文本模式、模型接口、权重回放及展示术语，不替代权属审查、完整历史安全审计或独立实验验证。
+
+The current static readiness result is recorded in [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) and its [audit.json](../evidence/local_studies/release_readiness_20261124/audit.json). The repository remains private while the unchecked items above remain open.
+
+当前静态准备结果记录在 [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) 及其 [audit.json](../evidence/local_studies/release_readiness_20261124/audit.json) 中。在上述未完成项关闭前，仓库继续保持私有。
