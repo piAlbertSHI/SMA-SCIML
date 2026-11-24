@@ -1,0 +1,118 @@
+"""Reconcile the latest WP0-WP6 and private-release evidence boundary."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261124_r10"
+
+
+def _read(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
+    if output.exists():
+        raise FileExistsError("use a new project-readiness audit directory")
+    evidence_paths = {
+        "wp2_scalar_export_join": ROOT / "evidence/local_studies/wp2_scalar_export_join_20261124/audit.json",
+        "wp2_failure_labels": ROOT / "evidence/local_studies/wp2_failure_label_contract_20261124_r4/audit.json",
+        "wp3_transition_semantics": ROOT / "evidence/local_studies/wp3_transition_semantics_20261124/audit.json",
+        "wp3_runtime_restart": ROOT / "evidence/local_studies/wp3_hro_restart_runtime_20261124/audit.json",
+        "wp3_long_horizon": ROOT / "evidence/local_studies/wp3_hro_long_horizon_stability_20261124/audit.json",
+        "wp4_operator_branches": ROOT / "evidence/local_studies/operator_branch_comparison_20261124/comparison.json",
+        "wp5_identifiability": ROOT / "evidence/local_studies/wp5_identifiability_interval_20261124/summary.json",
+        "wp6_acceptance": ROOT / "evidence/local_studies/wp6_acceptance_gate_20261124/audit.json",
+        "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261124_r5/audit.json",
+    }
+    records = {name: _read(path) for name, path in evidence_paths.items()}
+    expected_status = {
+        "wp2_scalar_export_join": "verified_wp2_scalar_export_join",
+        "wp2_failure_labels": "verified_scalar63_failure_labels_unbound",
+        "wp3_transition_semantics": "verified_wp3_explicit_transition_semantics",
+        "wp3_runtime_restart": "verified_hro_runtime_restart_exact",
+        "wp3_long_horizon": "verified_hro_model_only_six_cycle_stability",
+        "wp4_operator_branches": "verified_existing_data_operator_branch_comparison",
+        "wp5_identifiability": "completed_wp5_descriptive_identifiability_interval",
+        "wp6_acceptance": "verified_wp6_conservative_acceptance_gate",
+        "release_readiness": "completed_private_release_readiness_audit",
+    }
+    status_checks = {
+        name: records[name].get("status") == status
+        for name, status in expected_status.items()
+    }
+    solver_calls = {
+        name: int(records[name].get("fresh_solver_calls", 0))
+        for name in records
+    }
+    for name, passed in status_checks.items():
+        if not passed:
+            raise ValueError(f"unexpected evidence status for {name}: {records[name].get('status')}")
+        if solver_calls[name] != 0:
+            raise ValueError(f"fresh solver calls recorded in {name}")
+    readiness = {
+        "status": "verified_project_readiness_current",
+        "evidence_status_checks": status_checks,
+        "evidence_records": {
+            name: {"status": records[name]["status"], "sha256": _sha(path)}
+            for name, path in evidence_paths.items()
+        },
+        "fresh_solver_calls_by_record": solver_calls,
+        "fresh_training_calls_by_record": {
+            name: int(records[name].get("fresh_training_calls", 0))
+            for name in records
+        },
+        "closed_scopes": [
+            "63-case scalar feature, target and HDF5 export binding",
+            "explicit state transition and runtime restart replay",
+            "six-cycle model-only finite rollout and exact restart continuation",
+            "existing-data operator branch comparison",
+            "manufactured-equation descriptive WP5 interval audit",
+            "conservative WP6 prediction acceptance gate",
+            "clean Python environment installation and offline HRO replay",
+        ],
+        "open_boundaries": [
+            "full-cycle failure labels bound to scalar cases",
+            "physical energy semantics and independent closure residual",
+            "SMA-specific parameter calibration and engineering uncertainty",
+            "independent material, geometry and grid truth",
+            "new-design solver confirmation and engineering limits",
+            "real-browser rendering acceptance",
+            "code/data/weight licensing and ownership review",
+            "independent experimental or FE validation",
+        ],
+        "public_release_ready": False,
+        "github_visibility_change_requested": False,
+        "interpretation": "The repository has a reconciled private research and presentation package. Scientific and release boundaries remain explicit and prevent an automatic public-release decision.",
+    }
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "readiness.json").write_text(json.dumps(readiness, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    (output / "manifest.json").write_text(json.dumps({"sha256": {"readiness.json": _sha(output / "readiness.json")}}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return readiness
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    report = run(args.output)
+    print(json.dumps({
+        "status": report["status"],
+        "evidence_count": len(report["evidence_status_checks"]),
+        "open_boundary_count": len(report["open_boundaries"]),
+        "fresh_solver_calls": sum(report["fresh_solver_calls_by_record"].values()),
+        "public_release_ready": report["public_release_ready"],
+    }, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
