@@ -1,0 +1,29 @@
+{
+  "status": "verified_fno2d_observed_entry_exploratory_comparison",
+  "training_fields": 32,
+  "held_out_fields": 20,
+  "updates_per_run": 150,
+  "fresh_solver_calls": 0,
+  "runs": {
+    "raw_condition_scale": {
+      "metrics_sha256": "6475c7f7eaf23ef38d212d91f109118025ccb8dd3b77f1f3595ff71495666bfd",
+      "test_field_rmse_K": 5.197303823684756,
+      "test_persistence_rmse_K": 5.200047741164144,
+      "test_sma_rmse_K": 6.753766436420216,
+      "test_htf_rmse_K": 2.9000987903276947,
+      "checkpoint_replay_max_abs_difference": 0.0,
+      "decision": "retain_as_failed_diagnostic"
+    },
+    "training_condition_standardization": {
+      "metrics_sha256": "9f5abed2d4d2bd50438b9f9d94b3f3985631849e26c83e3be5223689e399d0fb",
+      "test_field_rmse_K": 3.194263461810739,
+      "test_persistence_rmse_K": 5.200047741164144,
+      "test_sma_rmse_K": 3.7814613966411232,
+      "test_htf_rmse_K": 2.471272512822335,
+      "checkpoint_replay_max_abs_difference": 0.0,
+      "decision": "retain_as_exploratory_checkpoint"
+    }
+  },
+  "relative_change_from_persistence_percent": -38.57208389149931,
+  "scope": "Observed-entry held-out field experiment. Results do not establish autonomous HRO rollout, unseen material transfer, independent-grid transfer or deployment readiness."
+}
