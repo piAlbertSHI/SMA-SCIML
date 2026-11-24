@@ -13,3 +13,7 @@ This closes the physical-design portion of the static v1.0 event-to-scalar join.
 该结果闭合了 v1.0 静态物理设计事件到标量工况的关联。14 条求解器验证事件继续作为独立验证语料。整理后的 63 例完整循环标量快照仍没有绑定失败标签列，因此完整循环的独立失败标签可靠性仍然开放。
 
 Machine-readable curated evidence is stored in [audit.json](../evidence/local_studies/wp2_failure_label_linkage_curated_20261124/audit.json). Earlier join attempts are retained locally under the excluded `wp2_failure_label_linkage_20261124` directory.
+
+The repository now exposes [`SciML/evaluation/failure_label_contract.py`](../SciML/evaluation/failure_label_contract.py). Its binding audit keeps an absent label unbound, filters event scopes explicitly and rejects conflicting duplicate labels. The current 63-case scalar result is recorded in [wp2_failure_label_contract_20261124/audit.json](../evidence/local_studies/wp2_failure_label_contract_20261124/audit.json).
+
+仓库新增 [`SciML/evaluation/failure_label_contract.py`](../SciML/evaluation/failure_label_contract.py)。该契约审计将缺失标签保持为未绑定，显式区分事件范围，并拒绝冲突的重复标签。当前 63 例标量结果记录在 [wp2_failure_label_contract_20261124/audit.json](../evidence/local_studies/wp2_failure_label_contract_20261124/audit.json)。

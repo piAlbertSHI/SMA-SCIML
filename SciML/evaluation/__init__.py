@@ -3,6 +3,7 @@
 from .readiness import audit_wp2_wp4_readiness
 from .archived_energy_readout import ArchivedStageReadout, EnergyContractIncomplete, load_archived_stage
 from .wp6_risk_gate import REQUIRED_EVIDENCE, assess_prediction
+from .failure_label_contract import FailureLabel, FailureLabelContractError, audit_binding, build_failure_index
 
 __all__ = [
     "ArchivedStageReadout",
@@ -11,4 +12,8 @@ __all__ = [
     "load_archived_stage",
     "REQUIRED_EVIDENCE",
     "assess_prediction",
+    "FailureLabel",
+    "FailureLabelContractError",
+    "audit_binding",
+    "build_failure_index",
 ]
