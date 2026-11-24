@@ -1,0 +1,21 @@
+{
+  "status": "passed_offline_explorer_logic_contracts",
+  "segments": 6,
+  "checks": [
+    "embedded_data",
+    "no_external_resources",
+    "statistics",
+    "segment_change",
+    "error_view",
+    "time_slider",
+    "play_pause",
+    "reset"
+  ],
+  "mock_dom_canvas_verified": true,
+  "real_browser_rendering_verified": false,
+  "headless_chrome_attempted": true,
+  "headless_chrome_output": "empty DOM and no screenshot under local browser policy",
+  "computer_use_outcome": "stopped because current browser URL could not be determined with enough confidence",
+  "fresh_solver_calls": 0,
+  "interpretation": "Offline explorer interaction logic is verified with a mock DOM/canvas contract. Real browser rendering remains pending and requires a browser session that passes local policy checks."
+}
