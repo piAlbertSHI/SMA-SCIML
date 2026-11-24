@@ -18,9 +18,13 @@ The sealed historical state snapshot preserves 118 stage transitions and explici
 - 记录阶段起点状态与请求默认值之间的优先级
 - 第 2→3、第 4→5 和第 4→下一循环第 1 阶段的转移归属
 
-The blank-manifest audit is [audit.json](../evidence/local_studies/wp3_restart_contract_20261124/audit.json). It reports the observed transition structure while keeping the autonomous restart claim closed.
+The blank-manifest audit is [audit.json](../evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json). It reports the observed transition structure while keeping the autonomous restart claim closed.
 
-空白 manifest 审计见 [audit.json](../evidence/local_studies/wp3_restart_contract_20261124/audit.json)。该审计记录现有转移结构，并保持自主重启结论关闭。
+空白 manifest 审计见 [audit.json](../evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json)。该审计记录现有转移结构，并保持自主重启结论关闭。
+
+The audit separates two different memory concepts. The 515-dimensional explicit state contains the 101-point physical `memory_K` block. HRO also carries a separate 256-dimensional learned GRU vector. The operator initializes that vector to zeros when no memory is supplied and carries the GRU output between stage calls. The sealed historical snapshot contains no serialized GRU vector, so explicit-state continuity does not verify hidden-storage ownership or a restart policy.
+
+审计区分两类不同的记忆。515 维显式状态包含 101 点物理 `memory_K` 块。HRO 还携带独立的 256 维学习型 GRU 向量。未提供 memory 时，算子将该向量初始化为零，并在阶段调用之间传递 GRU 输出。封存历史快照没有序列化 GRU 向量，因此显式状态连续性不能验证隐状态归属或重启策略。
 
 The template is [restart contract template](../docs/RESTART_CONTRACT_MANIFEST_TEMPLATE.json). The validator rejects incomplete ownership declarations and never infers hidden storage from array continuity.
 

@@ -1,5 +1,6 @@
 import unittest
 
+from examples.audit_wp3_restart_contract import _hidden_storage_audit
 from SciML.evaluation.restart_contract_manifest import RestartContractManifest
 
 
@@ -32,6 +33,13 @@ class RestartContractManifestTests(unittest.TestCase):
     def test_empty_manifest_is_not_inferred(self):
         manifest = RestartContractManifest.from_dict({"transition_owners": {}})
         self.assertFalse(manifest.complete)
+
+    def test_hidden_storage_audit_separates_explicit_state_from_gru(self):
+        audit = _hidden_storage_audit({"initial", "before", "after", "field_truth"}, 515)
+        self.assertEqual(audit["explicit_state_memory_block"], "state[414:515] (101-point memory_K)")
+        self.assertEqual(audit["learned_hro_hidden_width"], 256)
+        self.assertFalse(audit["learned_hro_hidden_storage_present_in_snapshot"])
+        self.assertFalse(audit["ownership_verified"])
 
 
 if __name__ == "__main__":
