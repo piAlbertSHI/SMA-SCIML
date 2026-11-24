@@ -1,0 +1,58 @@
+{
+  "status": "completed_graph_operator_three_seed_confirmation",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "updates_per_seed": 150,
+  "fresh_solver_calls": 0,
+  "aggregate": {
+    "test_field_rmse_K": {
+      "mean": 2.9576085331782997,
+      "sd": 0.17111256507696118,
+      "values": [
+        3.1475158992310632,
+        2.815422401915631,
+        2.909887298388205
+      ]
+    },
+    "test_persistence_rmse_K": {
+      "mean": 5.200047741164144,
+      "sd": 0.0,
+      "values": [
+        5.200047741164144,
+        5.200047741164144,
+        5.200047741164144
+      ]
+    },
+    "test_sma_rmse_K": {
+      "mean": 3.1404246451155746,
+      "sd": 0.320364322109454,
+      "values": [
+        3.4943502390919874,
+        2.870264185458273,
+        3.056659510796463
+      ]
+    },
+    "test_htf_rmse_K": {
+      "mean": 2.757398003598253,
+      "sd": 0.002091582102976209,
+      "values": [
+        2.7573953431422247,
+        2.759490914660223,
+        2.755307752992312
+      ]
+    },
+    "entry_max_abs_error_K": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope": "Observed-entry held-out field experiment. No autonomous rollout or transfer claim."
+}

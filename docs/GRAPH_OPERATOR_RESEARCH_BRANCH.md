@@ -9,3 +9,11 @@ The operator accepts nonuniform increasing grids and preserves the supplied entr
 该算子接受非均匀递增网格，并通过门控残差输出严格保留局部时间零点的入口场。当前仅完成架构契约，没有进行训练或精度声明，已验证 HRO 继续作为项目默认模型。
 
 The contract is covered by [test_graph_operator.py](../SciML/tests/test_graph_operator.py). This branch is retained for later same-split comparison with POD/Ridge, DeepONet and FNO2D.
+
+## Existing-data confirmation / 现有数据确认
+
+A three-seed, 150-update observed-entry experiment uses the same 32-field training and 20-field held-out split as the FNO2D branch. The graph operator reaches **2.958 ± 0.171 K** held-out field RMSE, compared with **5.200 K** persistence. SMA and HTF RMSE are **3.140 ± 0.320 K** and **2.757 ± 0.002 K**. The entry field is exact by construction. FNO2D and POD/Ridge use different architectures and training histories, so this is a branch-level comparison rather than a universal ranking.
+
+三种子、每种子 150 次更新的入口观测实验使用与 FNO2D 分支相同的 32 段训练场和 20 段留出场。图算子留出场 RMSE 为 **2.958 ± 0.171 K**，持久化入口基线为 **5.200 K**。SMA 和 HTF RMSE 分别为 **3.140 ± 0.320 K** 和 **2.757 ± 0.002 K**，入口场按结构严格保持。FNO2D 和 POD/Ridge 使用不同架构和训练历史，因此这里只做分支级对照，不给出普适排序。
+
+The aggregate evidence is [summary.json](../evidence/experiments/graph_operator_confirmation_20261124/summary.json). Checkpoints and predictions remain local research artifacts under the ignored experiment directory.
