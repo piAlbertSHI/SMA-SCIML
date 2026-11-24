@@ -27,6 +27,7 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 | DeepONet | 221 branch + (q,t) → SMA/HTF 温度 | branch 204/9/8 各经32→32→32，Tanh；拼接96→48；trunk2→32→32→48；每场latent24；20,898参数 | 400 AdamW更新，lr=.002，wd=1e-5；batch16阶段×6时刻×51位置 |
 | Fourier | 两入口场+位置+时间、221全局条件 → 两场 | lift4→12；两层spectral+local，8低频模式；GELU；投影12→16→2；7,886参数 | 与DeepONet同监督/预算；只沿空间FFT，不是二维时空FNO |
 | SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 11 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；93,618 参数（原型配置） | 32→20 入口观测场，3 seeds ×150 updates；FNO RMSE 3.892±0.414 K；同划分 POD/Ridge 1.091 K，暂不晋级 |
+| PathGraphSpaceTimeOperator | 入口 SMA/HTF 场 + 时间/径向坐标 + 条件 → 两场 | 路径图双向边；3 层度归一化消息传递；节点/邻居投影；时间门控残差；支持非均匀递增径向网格 | 架构契约与单元测试；未训练，未形成精度结论 |
 | POD/Ridge | 相同 branch → 粗网格场系数 | 每场4个SVD模态，Ridge alpha1 | 相同26×51监督；固定基底，非神经网络 |
 | PINN制造逆问题 | (x,t) → 温度，同时拟合a | 2→24 Tanh→24 Tanh→1 + log(a)，总698参数 | 12观测、128 Sobol配点；loss=10data+PDE；Adam1800 lr.003 + LBFGS≤150 |
 | 局部逆ODE | t和已知HTF forcing → SMA温度/有效k | 1→24 Tanh→24 Tanh→1 + log(k)，总674参数 | 8观测、128等距配点；Adam1200 lr.003 + LBFGS≤100；loss=10data+ODE |
