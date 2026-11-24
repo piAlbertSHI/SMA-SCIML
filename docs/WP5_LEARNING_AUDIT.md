@@ -13,3 +13,26 @@ The result validates the manufactured inverse-PDE learning procedure. It does no
 该结果验证了制造逆 PDE 学习流程，但不验证 SMA 材料标定。噪声敏感性、观测位置敏感性、可辨识性区间、完整 SMA 参数标定和尾段稳定性仍未完成。
 
 Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp5_learning_audit_20261124/audit.json).
+
+## Controlled sensitivity follow-up / 受控敏感性复试
+
+A fixed-seed follow-up separates observation noise from observation geometry on the same manufactured equation. It uses one initialization, one normalized noise direction, four noise levels and three position schemes. Twelve fits complete in 23.4 seconds with no solver calls.
+
+一次固定种子的复试在同一制造方程上分离观测噪声和观测几何。实验固定一个初始化、一个归一化噪声方向、4 个噪声水平和 3 种位置方案。12 次拟合用时 23.4 秒，没有调用求解器。
+
+| Observation scheme / 观测方案 | Sensitivity norm / 敏感度范数 | Dense RMSE at noise 0.03 / 噪声 0.03 场 RMSE | Relative parameter error / 参数相对误差 |
+|---|---:|---:|---:|
+| Interior grid / 内部网格 | 7.149 | 0.0023 K | 0.10% |
+| Central band / 中心带 | 7.168 | 0.0077 K | 3.57% |
+| Near boundary / 近边界 | 3.267 | 0.0082 K | 3.78% |
+
+The manufactured study shows that position geometry changes parameter sensitivity under matched optimization. It supplies a reproducible method audit. It does not close the SMA-specific noise, sensor-placement or material-identifiability boundary.
+
+制造方程结果表明，在优化条件一致时，观测位置会改变参数敏感度。该结果补齐了可复现的方法审计，但仍未闭合 SMA 专属噪声、传感器布置和材料可辨识性边界。
+
+The controlled records are stored in [summary.json](../evidence/local_studies/wp5_inverse_sensitivity_20261124/summary.json), and the protocol is executable with:
+
+```bash
+python -m examples.wp5_inverse_sensitivity \
+  --output evidence/local_studies/wp5_inverse_sensitivity_20261124
+```
