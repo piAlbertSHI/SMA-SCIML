@@ -1,0 +1,47 @@
+{
+  "status": "verified_archived_failure_label_partition",
+  "events_path": "SciML/datasets/v1.0/failure_events.csv",
+  "scalar_path": "SciML/datasets/v1.0/scalar_cases.csv",
+  "events_sha256": "0727d513c50320b8b3ec74da5031e7b396953e62470c09d404f7882578fd5694",
+  "scalar_sha256": "fb160cd8a4684690381df85b856156db354c6a2c91ed4789967e0f3044cba9e1",
+  "event_rows": 270,
+  "unique_event_case_ids": 270,
+  "physical_design_event_rows": 256,
+  "solver_validation_event_rows": 14,
+  "scalar_rows": 3840,
+  "matched_event_rows": 256,
+  "unmatched_design_event_rows": 0,
+  "event_status_counts": {
+    "failed": 267,
+    "inconclusive": 3
+  },
+  "failure_stage_counts": {
+    "axisymmetric_design_quality_gate": 256,
+    "contract_evaluation": 9,
+    "stage4_cooldown_exchange": 2,
+    "artifact_generation": 3
+  },
+  "failure_class_counts": {
+    "design_valid_false": 256,
+    "validation_contract_failure": 9,
+    "runtime_exception": 2,
+    "empty_output_directory": 3
+  },
+  "retry_used_counts": {
+    "False": 270
+  },
+  "compensation_used_counts": {
+    "False": 270
+  },
+  "result_reused_counts": {
+    "False": 270
+  },
+  "join_field_mismatch_count": 0,
+  "join_field_mismatches": [],
+  "archived_v1_design_failure_labels_linked": true,
+  "solver_validation_events_outside_scalar_cases": 14,
+  "current_scalar63_failure_labels_linked": false,
+  "interpretation": "All physical-design failure events are case-linked and metadata-consistent with scalar_cases.csv. Solver-validation events are a separate validation scope and have no scalar-case counterpart. The curated 63-case full-cycle scalar contract remains without a bound failure-label column.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

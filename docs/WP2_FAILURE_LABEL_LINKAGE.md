@@ -1,0 +1,15 @@
+# WP2 failure-label linkage audit / WP2 失败标签关联审计
+
+The original v1.0 static archive contains 270 failure-event rows and 3,840 scalar rows. A read-only join by `physical_case_id` matches all 256 `physical_design` events to scalar cases with consistent material, geometry, protocol and dataset metadata. The remaining 14 events belong to the separate `solver_validation` scope and have no scalar-case counterpart.
+
+原始 v1.0 静态归档包含 270 条失败事件和 3,840 条标量记录。通过 `physical_case_id` 只读关联后，256 条 `physical_design` 事件全部匹配到标量工况，材料、几何、协议和数据集元数据一致。其余 14 条属于独立的 `solver_validation` 范围，没有对应标量工况。
+
+The event archive records failed design status, failure stage and failure class. Its retained reason is still coarse for most rows. The common class is `design_valid_false`, with the historical source statement retained as the reason.
+
+事件归档记录了失败状态、失败阶段和失败类别，但多数行的失败原因仍然较粗。主要类别为 `design_valid_false`，原因保留为历史来源中的原始说明。
+
+This closes the physical-design portion of the static v1.0 event-to-scalar join. The 14 solver-validation events remain a separate validation corpus. The curated 63-case full-cycle scalar snapshot still has no bound failure-label column, so its independent failure-label reliability remains open.
+
+该结果闭合了 v1.0 静态物理设计事件到标量工况的关联。14 条求解器验证事件继续作为独立验证语料。整理后的 63 例完整循环标量快照仍没有绑定失败标签列，因此完整循环的独立失败标签可靠性仍然开放。
+
+Machine-readable curated evidence is stored in [audit.json](../evidence/local_studies/wp2_failure_label_linkage_curated_20261124/audit.json). Earlier join attempts are retained locally under the excluded `wp2_failure_label_linkage_20261124` directory.
