@@ -1,0 +1,78 @@
+{
+  "archived_63_case_corpus": {
+    "case_count": 63,
+    "material_counts": {
+      "recA": 56,
+      "recAs": 7
+    },
+    "radius_m": [
+      0.032,
+      0.035,
+      0.038,
+      0.04,
+      0.042
+    ],
+    "thickness_m": [
+      0.00016,
+      0.000175,
+      0.00019,
+      0.0002,
+      0.00021
+    ],
+    "geometry_pair_counts": {
+      "0.032x0.00016": 17,
+      "0.035x0.000175": 9,
+      "0.038x0.00019": 11,
+      "0.042x0.00021": 16,
+      "0.04x0.0002": 10
+    },
+    "material_geometry_pair_counts": {
+      "recA:0.032x0.00016": 13,
+      "recA:0.035x0.000175": 9,
+      "recA:0.038x0.00019": 10,
+      "recA:0.042x0.00021": 14,
+      "recA:0.04x0.0002": 10,
+      "recAs:0.032x0.00016": 4,
+      "recAs:0.038x0.00019": 1,
+      "recAs:0.042x0.00021": 2
+    },
+    "exchange_duration_s": {
+      "2.0": 7,
+      "2.4": 45,
+      "2.8": 11
+    },
+    "cycle_count": {
+      "1": 63
+    },
+    "physics_ok_count": 63,
+    "paper_grade_valid_count": 63,
+    "source_case_index_sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+    "source_cycle_index_sha256": "b1b5e8101538eb771bfc4dbc531778fa74fcf9add347d649c3c939cd9cd3a433"
+  },
+  "historical_12_case_multicycle_snapshot": {
+    "case_count": 12,
+    "material_counts": {
+      "recA": 6,
+      "recAs": 6
+    },
+    "cycle_count": {
+      "2": 10,
+      "3": 2
+    },
+    "split_counts": {
+      "test": 4,
+      "train": 8
+    },
+    "three_cycle_case_count": 2,
+    "state_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f"
+  },
+  "generalization_boundary": {
+    "material_holdout_verified": false,
+    "independent_grid_verified": false,
+    "independent_thickness_ratio_verified": false,
+    "longer_than_three_cycle_verified": false,
+    "experimental_or_FE_cross_validation": false,
+    "interpretation": "Coverage is descriptive for the archived cohorts. recA/recAs comparisons are material-conditioned diagnostics, not unseen-material validation."
+  },
+  "fresh_solver_calls": 0
+}

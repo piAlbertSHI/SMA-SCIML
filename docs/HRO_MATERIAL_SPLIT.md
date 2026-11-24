@@ -27,6 +27,10 @@ The split is a case-level analysis inside a historical test cohort that has alre
 
 该分组属于已经参与开发的历史测试队列内的工况级分析，展示两种已记录材料配置的条件性表现。它不能证明对未见材料的迁移、独立材料校准或通用材料描述符有效。
 
+The wider 63-case single-cycle archive contains 56 recA cases and 7 recAs cases, with recAs present in only three material–geometry combinations. The four-case HRO material split therefore describes a controlled diagnostic cohort rather than balanced material coverage.
+
+更大的 63 例单循环归档包含 56 个 recA 和 7 个 recAs，recAs 只出现在 3 个材料—几何组合中。因此，HRO 的四例材料分组属于受控诊断队列，不能代表平衡的材料覆盖。
+
 The full per-seed and per-material record is [summary.json](../evidence/local_studies/hro_material_split_20261123/summary.json). The archived HRO and residual checkpoint hashes are retained in the summary.
 
 完整逐种子、逐材料记录见 [summary.json](../evidence/local_studies/hro_material_split_20261123/summary.json)，归档 HRO 与残差检查点哈希保存在摘要中。
