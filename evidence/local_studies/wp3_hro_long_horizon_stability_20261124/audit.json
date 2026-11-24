@@ -1,0 +1,508 @@
+{
+  "status": "verified_hro_model_only_six_cycle_stability",
+  "checkpoint": "evidence/experiments/hro_protected_state_confirmation_20261123/s20261121/model.pt",
+  "checkpoint_sha256": "ee859fdeda024e89fd379154672af7e630686e13c61ef01542c8f683e77a3cec",
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "case_count": 8,
+  "cycles": 6,
+  "split_cycle": 3,
+  "rows": [
+    {
+      "case_id": "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.6827136040393235,
+      "final_hidden_l2": 5.567221211228492,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 282.20843543929806,
+          "maximum": 305.1587631507082,
+          "maximum_abs": 305.1587631507082
+        },
+        "htf2_K": {
+          "minimum": 292.8398412650916,
+          "maximum": 295.7939236452685,
+          "maximum_abs": 295.7939236452685
+        },
+        "htf4_K": {
+          "minimum": 289.45319816002194,
+          "maximum": 293.28523454113343,
+          "maximum_abs": 293.28523454113343
+        },
+        "side_K": {
+          "minimum": 289.7932841223991,
+          "maximum": 294.76056242064976,
+          "maximum_abs": 294.76056242064976
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.6827136040393235,
+          "maximum_abs": 0.6827136040393235
+        },
+        "u_m": {
+          "minimum": -9.307847527581818e-06,
+          "maximum": 0.0002303375761206485,
+          "maximum_abs": 0.0002303375761206485
+        },
+        "w_m": {
+          "minimum": -8.126431469691637e-06,
+          "maximum": 0.004872229575012596,
+          "maximum_abs": 0.004872229575012596
+        },
+        "memory_K": {
+          "minimum": -2.1521588318808482,
+          "maximum": 2.1521588318808482,
+          "maximum_abs": 2.1521588318808482
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.8203394866517033,
+      "final_hidden_l2": 5.759137061212029,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 281.2936392006215,
+          "maximum": 308.0476343441511,
+          "maximum_abs": 308.0476343441511
+        },
+        "htf2_K": {
+          "minimum": 292.89415306578763,
+          "maximum": 295.8684250706539,
+          "maximum_abs": 295.8684250706539
+        },
+        "htf4_K": {
+          "minimum": 289.47831299990423,
+          "maximum": 293.1366142966257,
+          "maximum_abs": 293.1366142966257
+        },
+        "side_K": {
+          "minimum": 288.0210982290522,
+          "maximum": 295.7125027920919,
+          "maximum_abs": 295.7125027920919
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.8203394866517033,
+          "maximum_abs": 0.8203394866517033
+        },
+        "u_m": {
+          "minimum": -9.585649561631802e-06,
+          "maximum": 0.000373115817420618,
+          "maximum_abs": 0.000373115817420618
+        },
+        "w_m": {
+          "minimum": -1.9681954205126036e-05,
+          "maximum": 0.006460675820367968,
+          "maximum_abs": 0.006460675820367968
+        },
+        "memory_K": {
+          "minimum": -1.889729105495167,
+          "maximum": 1.889729105495167,
+          "maximum_abs": 1.889729105495167
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.7913418568395307,
+      "final_hidden_l2": 5.957043637285779,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 281.2927335410893,
+          "maximum": 307.9916789443692,
+          "maximum_abs": 307.9916789443692
+        },
+        "htf2_K": {
+          "minimum": 292.8207980329609,
+          "maximum": 296.0663604320354,
+          "maximum_abs": 296.0663604320354
+        },
+        "htf4_K": {
+          "minimum": 288.9629521650276,
+          "maximum": 293.1569988340057,
+          "maximum_abs": 293.1569988340057
+        },
+        "side_K": {
+          "minimum": 286.6655207772996,
+          "maximum": 295.74071106750154,
+          "maximum_abs": 295.74071106750154
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.7913418568395307,
+          "maximum_abs": 0.7913418568395307
+        },
+        "u_m": {
+          "minimum": -1.5161084029473896e-05,
+          "maximum": 0.00039740404452703746,
+          "maximum_abs": 0.00039740404452703746
+        },
+        "w_m": {
+          "minimum": -3.241168875232771e-05,
+          "maximum": 0.006982279362766179,
+          "maximum_abs": 0.006982279362766179
+        },
+        "memory_K": {
+          "minimum": -2.06765805064817,
+          "maximum": 2.06765805064817,
+          "maximum_abs": 2.06765805064817
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.8557907764251811,
+      "final_hidden_l2": 5.967987601329585,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 281.39321222726255,
+          "maximum": 308.6441597728921,
+          "maximum_abs": 308.6441597728921
+        },
+        "htf2_K": {
+          "minimum": 292.93049526432213,
+          "maximum": 296.218536550138,
+          "maximum_abs": 296.218536550138
+        },
+        "htf4_K": {
+          "minimum": 289.4985532386209,
+          "maximum": 293.0530333687396,
+          "maximum_abs": 293.0530333687396
+        },
+        "side_K": {
+          "minimum": 287.14784391068633,
+          "maximum": 296.119017615025,
+          "maximum_abs": 296.119017615025
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.8557907764251811,
+          "maximum_abs": 0.8557907764251811
+        },
+        "u_m": {
+          "minimum": -1.2036468195236532e-05,
+          "maximum": 0.00042270525119492624,
+          "maximum_abs": 0.00042270525119492624
+        },
+        "w_m": {
+          "minimum": -2.741916273247805e-05,
+          "maximum": 0.007246715609066685,
+          "maximum_abs": 0.007246715609066685
+        },
+        "memory_K": {
+          "minimum": -1.646622469040302,
+          "maximum": 1.646622469040302,
+          "maximum_abs": 1.646622469040302
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 1.0,
+      "final_hidden_l2": 6.788107776873788,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 268.7999698517277,
+          "maximum": 314.99932190427984,
+          "maximum_abs": 314.99932190427984
+        },
+        "htf2_K": {
+          "minimum": 291.8213604383025,
+          "maximum": 298.89284093539874,
+          "maximum_abs": 298.89284093539874
+        },
+        "htf4_K": {
+          "minimum": 284.6747459622554,
+          "maximum": 294.0577404208396,
+          "maximum_abs": 294.0577404208396
+        },
+        "side_K": {
+          "minimum": 284.11048886151957,
+          "maximum": 296.5887719695102,
+          "maximum_abs": 296.5887719695102
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "maximum_abs": 1.0
+        },
+        "u_m": {
+          "minimum": -7.008420281349689e-05,
+          "maximum": 0.0005047600257109108,
+          "maximum_abs": 0.0005047600257109108
+        },
+        "w_m": {
+          "minimum": -0.0012518866101601956,
+          "maximum": 0.007336654490261233,
+          "maximum_abs": 0.007336654490261233
+        },
+        "memory_K": {
+          "minimum": -4.329453319681807,
+          "maximum": 4.329453319681807,
+          "maximum_abs": 4.329453319681807
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.8530796384967696,
+      "final_hidden_l2": 6.202606030910618,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 274.61791635916455,
+          "maximum": 309.55532818996306,
+          "maximum_abs": 309.55532818996306
+        },
+        "htf2_K": {
+          "minimum": 292.6846986964837,
+          "maximum": 296.6472041702843,
+          "maximum_abs": 296.6472041702843
+        },
+        "htf4_K": {
+          "minimum": 287.8355095664817,
+          "maximum": 293.4349150677838,
+          "maximum_abs": 293.4349150677838
+        },
+        "side_K": {
+          "minimum": 286.77053833810044,
+          "maximum": 295.899871161394,
+          "maximum_abs": 295.899871161394
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.8530796384967696,
+          "maximum_abs": 0.8530796384967696
+        },
+        "u_m": {
+          "minimum": -4.986841254927513e-05,
+          "maximum": 0.0003702577862804958,
+          "maximum_abs": 0.0003702577862804958
+        },
+        "w_m": {
+          "minimum": -0.0009818027042195953,
+          "maximum": 0.006181314162153544,
+          "maximum_abs": 0.006181314162153544
+        },
+        "memory_K": {
+          "minimum": -2.5074460263390073,
+          "maximum": 2.5074460263390073,
+          "maximum_abs": 2.5074460263390073
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 0.892477128453053,
+      "final_hidden_l2": 6.401659101196562,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 273.6863102058801,
+          "maximum": 310.3688234521067,
+          "maximum_abs": 310.3688234521067
+        },
+        "htf2_K": {
+          "minimum": 292.7786889644888,
+          "maximum": 296.76096700552284,
+          "maximum_abs": 296.76096700552284
+        },
+        "htf4_K": {
+          "minimum": 287.76280747768004,
+          "maximum": 293.29388682914066,
+          "maximum_abs": 293.29388682914066
+        },
+        "side_K": {
+          "minimum": 286.0037187350095,
+          "maximum": 296.3151488006221,
+          "maximum_abs": 296.3151488006221
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 0.892477128453053,
+          "maximum_abs": 0.892477128453053
+        },
+        "u_m": {
+          "minimum": -5.6447049196879694e-05,
+          "maximum": 0.0004140313730489518,
+          "maximum_abs": 0.0004140313730489518
+        },
+        "w_m": {
+          "minimum": -0.0011052778277305993,
+          "maximum": 0.006842847103698517,
+          "maximum_abs": 0.006842847103698517
+        },
+        "memory_K": {
+          "minimum": -2.482343800416526,
+          "maximum": 2.482343800416526,
+          "maximum_abs": 2.482343800416526
+        }
+      }
+    },
+    {
+      "case_id": "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c",
+      "state_shape": [
+        1,
+        29,
+        515
+      ],
+      "memory_shape": [
+        1,
+        29,
+        256
+      ],
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 1.0,
+      "final_hidden_l2": 6.984931884325483,
+      "block_extrema": {
+        "sma_K": {
+          "minimum": 271.422084132462,
+          "maximum": 315.44326523503946,
+          "maximum_abs": 315.44326523503946
+        },
+        "htf2_K": {
+          "minimum": 292.7067232276998,
+          "maximum": 297.7295522430642,
+          "maximum_abs": 297.7295522430642
+        },
+        "htf4_K": {
+          "minimum": 286.17073252078717,
+          "maximum": 293.3103947737707,
+          "maximum_abs": 293.3103947737707
+        },
+        "side_K": {
+          "minimum": 282.7279024061176,
+          "maximum": 297.3150988067598,
+          "maximum_abs": 297.3150988067598
+        },
+        "xi": {
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "maximum_abs": 1.0
+        },
+        "u_m": {
+          "minimum": -6.201478746071002e-05,
+          "maximum": 0.000600633912810734,
+          "maximum_abs": 0.000600633912810734
+        },
+        "w_m": {
+          "minimum": -0.0010469851368531975,
+          "maximum": 0.00897920434903501,
+          "maximum_abs": 0.00897920434903501
+        },
+        "memory_K": {
+          "minimum": -3.0346212455772745,
+          "maximum": 3.0346212455772745,
+          "maximum_abs": 3.0346212455772745
+        }
+      }
+    }
+  ],
+  "all_states_finite": true,
+  "all_memories_finite": true,
+  "phase_range_valid": true,
+  "restart_state_max_abs_difference": 0.0,
+  "restart_hidden_max_abs_difference": 0.0,
+  "restart_exact_for_all_cases": true,
+  "model_only": true,
+  "accuracy_claim": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "Six-cycle finite and exact-restart behavior is an execution-stability result only. No six-cycle physical truth is available, so it does not establish long-horizon accuracy or unseen-cycle generalization.",
+  "artifacts": {
+    "cycle3_restart_payload.npz": "85ceb7e621b587fb81cc94ffda1baa4bf79713dc9caf778958a5262d5f1ee4f2"
+  }
+}
