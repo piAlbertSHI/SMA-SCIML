@@ -4,6 +4,10 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 
 本矩阵是当前对 WP0–WP6 的严格审查。只有证据和范围同时满足时，工作包才标记为完成。开放边界继续显式保留。
 
+The latest machine-readable WP2–WP4 reconciliation is [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r3/readiness.json). It includes the explicit WP3 restart audit and records zero fresh solver calls.
+
+最新的 WP2–WP4 机器可读汇总见 [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r3/readiness.json)。该汇总包含 WP3 重启审计，且记录新的物理求解器调用为零。
+
 | Work package / 工作包 | Status / 状态 | Evidence / 证据 | Blocking open items / 阻塞性未完成项 |
 |---|---|---|---|
 | WP0 physics baseline / 物理基线 | Evidence complete, deployment open / 证据完成，部署开放 | Frozen implementation and request hashes | Future data must bind physical version, output contract and environment |

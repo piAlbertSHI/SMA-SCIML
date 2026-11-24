@@ -42,6 +42,7 @@ def run(output):
         "wp2_full_cycle": ROOT / "evidence/local_studies/wp2_full_cycle_scalar_20261123/audit.json",
         "wp3_contract": ROOT / "evidence/local_studies/wp3_state_field_contract_20261123/audit.json",
         "wp3_gaps": ROOT / "evidence/local_studies/wp3_interface_gaps_20261123/audit.json",
+        "wp3_restart": ROOT / "evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json",
         "wp4_energy": ROOT / "evidence/archive/field-energy-information-r1/summary.json",
         "hro_spatial": ROOT / "evidence/local_studies/hro_spatial_supervision_20261123/summary.json",
         "hro_spatial_confirm": ROOT / "evidence/experiments/hro_spatial_ablation_jitter_fluid2_confirm_20261123/summary.json",
@@ -55,6 +56,7 @@ def run(output):
         "wp2_full_cycle": "verified_wp2_full_cycle_scalar_contract",
         "wp3_contract": "verified_wp3_state_field_contract",
         "wp3_gaps": "verified_wp3_interface_gap_distribution",
+        "wp3_restart": "verified_wp3_restart_contract_open",
         "wp4_energy": "completed_field_energy_information_audit",
         "hro_spatial": "completed_hro_spatial_supervision_ablation",
         "hro_spatial_confirm": "completed_hro_spatial_ablation",
@@ -76,6 +78,7 @@ def run(output):
     required_bound = [
         "docs/WP2_SCALAR_RELIABILITY.md",
         "docs/WP3_STATE_FIELD_CONTRACT.md",
+        "docs/WP3_RESTART_CONTRACT.md",
         "docs/WP4_FIELD_ENERGY_CONTRACT.md",
         "docs/HRO_SPATIAL_SUPERVISION.md",
         "docs/HRO_MEMORY_SENSITIVITY.md",
@@ -104,7 +107,7 @@ def run(output):
         "verified_open_boundaries": [
             "The three-seed 200-update query-jitter confirmation is complete. Its HTF field RMSE remains modestly above the coordinate-HRO reference, so the recipe is retained as a state-priority candidate.",
             "Independent failure-label reliability and new-design confirmation remain unavailable in the archived scalar contract.",
-            "Port-level energy closure, hidden storage ownership and restart maps remain open.",
+            "Port-level energy closure, HRO hidden-storage ownership and explicit restart maps remain open; the WP3 audit records 118 transitions and 14 restart rows without promoting continuity to a closed contract.",
             "Unseen-material and independent-grid generalization remain unverified.",
         ],
         "interpretation": "The current WP2-WP4 archive and low-cost model-improvement evidence is internally reconciled. Open boundaries are explicit and are not promoted to completed claims.",
