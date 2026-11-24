@@ -1,0 +1,25 @@
+{
+  "status": "completed_fno2d_same_split_pod_ridge_comparison",
+  "training_field_count": 32,
+  "held_out_field_count": 20,
+  "pod_rank": 16,
+  "ridge_alpha": 1.0,
+  "input_standardization_fit_role": "training fields only",
+  "coefficient_standardization_fit_role": "training fields only",
+  "pod_ridge": {
+    "field_rmse_K": 1.0912786010164741,
+    "sma_rmse_K": 0.8829592040712713,
+    "htf_rmse_K": 1.265764991623158,
+    "persistence_field_rmse_K": 5.200047741164144,
+    "entry_max_abs_error_K": 0.0
+  },
+  "fno2d_reference": {
+    "metrics_path": "evidence/local_studies/fno2d_training_20261124_r2/metrics.json",
+    "test_field_rmse_K": 3.194263461810739,
+    "test_sma_rmse_K": 3.7814613966411232,
+    "test_htf_rmse_K": 2.471272512822335
+  },
+  "selection": "POD/Ridge remains the lower-error same-split reference. FNO2D is retained as an architecture branch and is not promoted.",
+  "fresh_solver_calls": 0,
+  "scope": "Observed-entry held-out field comparison. No autonomous rollout or transfer claim."
+}
