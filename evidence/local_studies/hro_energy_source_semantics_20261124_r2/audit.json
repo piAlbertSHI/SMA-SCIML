@@ -1,0 +1,96 @@
+{
+  "status": "completed_energy_source_semantics_audit",
+  "source_hashes": {
+    "Run_Simulink_Exchange_Hook.m": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+    "SciML/builders/Export_SCIML_V11_Case.m": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d"
+  },
+  "dataset_fields_h5_sha256": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28",
+  "source_semantics": {
+    "Q_environment_J": {
+      "description": "environment heat term",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "Q_internal_pipe_fluid_method": {
+      "description": "internal-fluid method",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "Q_internal_pipe_fluid_sign_convention": {
+      "description": "internal-fluid sign convention",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "sma_htf_mass_flow_direction": {
+      "description": "flow direction",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "stage2_sma_in_from_cold_T_K": {
+      "description": "stage-2 port owner",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "stage4_sma_in_from_hot_T_K": {
+      "description": "stage-4 port owner",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    },
+    "pipe_energy_carryover_model": {
+      "description": "restart pipe-energy ownership",
+      "hook_source_present": true,
+      "exporter_source_present": false,
+      "archive_field_present": false
+    }
+  },
+  "archived_energy_names": [
+    "Q_cold_end_official_J",
+    "Q_hot_end_official_J",
+    "Q_internal_pipe_fluid_J",
+    "Q_sma_htf_J",
+    "Q_sma_state_J",
+    "Q_stage4_CHEX_energy_residual_J",
+    "energy_residual_J",
+    "official_system_energy_residual_J",
+    "simscape_cold_sink_pipe_first_law_residual_J",
+    "system_energy_residual_J"
+  ],
+  "exporter_energy_names_in_audit": [
+    "Q_cold_end_official_J",
+    "Q_hot_end_official_J",
+    "Q_internal_pipe_fluid_J",
+    "Q_sma_htf_J",
+    "Q_sma_state_J",
+    "Q_stage4_CHEX_energy_residual_J",
+    "energy_residual_J",
+    "official_system_energy_residual_J",
+    "simscape_cold_sink_pipe_first_law_residual_J",
+    "system_energy_residual_J"
+  ],
+  "source_present_archive_missing": [
+    "Q_environment_J",
+    "Q_internal_pipe_fluid_method",
+    "Q_internal_pipe_fluid_sign_convention",
+    "sma_htf_mass_flow_direction",
+    "stage2_sma_in_from_cold_T_K",
+    "stage4_sma_in_from_hot_T_K",
+    "pipe_energy_carryover_model"
+  ],
+  "interpretation": "The physical hook records semantic terms and topology metadata, while the current exporter whitelist omits them from the archived HDF5. This is an export-contract gap and does not prove that the archived residuals are independently sourced.",
+  "future_export_fields": [
+    "Q_environment_J",
+    "Q_internal_pipe_fluid_method",
+    "Q_internal_pipe_fluid_sign_convention",
+    "pipe_energy_carryover_model",
+    "sma_htf_mass_flow_direction",
+    "stage2_sma_in_from_cold_T_K",
+    "stage4_sma_in_from_hot_T_K"
+  ],
+  "fresh_solver_calls": 0
+}
