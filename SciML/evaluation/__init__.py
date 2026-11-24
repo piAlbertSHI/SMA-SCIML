@@ -5,6 +5,7 @@ from .archived_energy_readout import ArchivedStageReadout, EnergyContractIncompl
 from .wp6_risk_gate import REQUIRED_EVIDENCE, assess_prediction
 from .failure_label_contract import FailureLabel, FailureLabelContractError, audit_binding, build_failure_index
 from .energy_contract_manifest import EnergyContractManifest
+from .restart_contract_manifest import RestartContractManifest
 
 __all__ = [
     "ArchivedStageReadout",
@@ -18,4 +19,5 @@ __all__ = [
     "audit_binding",
     "build_failure_index",
     "EnergyContractManifest",
+    "RestartContractManifest",
 ]

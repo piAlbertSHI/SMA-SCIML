@@ -1,0 +1,36 @@
+{
+  "status": "verified_wp3_restart_contract_open",
+  "snapshot": "data/historical12_state.npz",
+  "transition_count": 118,
+  "stage_counts": {
+    "1": 26,
+    "2": 26,
+    "3": 26,
+    "4": 26,
+    "5": 14
+  },
+  "cycle_counts": {
+    "1": 60,
+    "2": 50,
+    "3": 8
+  },
+  "restart_sample_count": 14,
+  "manifest_status": {
+    "manifest_complete": false,
+    "missing_fields": [
+      "restart_state_owner",
+      "hidden_storage_owner",
+      "inactive_placeholder_policy",
+      "restart_observation_authority",
+      "version",
+      "transition_owners.stage4_to_next_cycle_stage1",
+      "transition_owners.stage2_to_stage3",
+      "transition_owners.stage4_to_stage5"
+    ],
+    "autonomous_restart_claim_allowed": false
+  },
+  "hidden_storage_ownership_verified": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The sealed snapshot preserves stage and restart rows, while explicit ownership and inactive-placeholder semantics remain unresolved."
+}
