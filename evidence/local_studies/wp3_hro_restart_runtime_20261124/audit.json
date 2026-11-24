@@ -1,0 +1,38 @@
+{
+  "status": "verified_hro_runtime_restart_exact",
+  "schema": "hro_restart_runtime_v1",
+  "case_id": "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+  "checkpoint": "evidence/experiments/hro_protected_state_confirmation_20261123/s20261121/model.pt",
+  "checkpoint_sha256": "ee859fdeda024e89fd379154672af7e630686e13c61ef01542c8f683e77a3cec",
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "restart_cycle": 1,
+  "restart_next_stage": 5,
+  "explicit_state_shape": [
+    1,
+    515
+  ],
+  "learned_hidden_shape": [
+    1,
+    256
+  ],
+  "resumed_stage_sequence": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "state_max_abs_difference": 0.0,
+  "hidden_max_abs_difference": 0.0,
+  "checkpoint_replay_exact": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "physical_restart_semantics_closed": false,
+  "interpretation": "The HRO runtime can persist and exactly restore its explicit state and learned hidden vector. This verifies model-runtime continuity only and does not close the physical restart or energy ownership contract.",
+  "artifacts": {
+    "restart_payload.npz": "62fa6714e96c0d25d2c6bee6c94ea2d14f8822ca6eefe6db73d078b94f1d1b70"
+  }
+}
