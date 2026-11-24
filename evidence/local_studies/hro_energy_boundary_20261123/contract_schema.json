@@ -1,0 +1,35 @@
+{
+  "status": "energy_contract_defined_but_open",
+  "version": "temperature_state_field_contract_v1",
+  "required_fields": [
+    {"name": "realized_signed_mass_flow", "unit": "kg/s", "status": "missing"},
+    {"name": "pressure_command_trajectory", "unit": "declared_pressure_unit", "status": "missing"},
+    {"name": "port_temperature_value", "unit": "K", "status": "missing"},
+    {"name": "port_temperature_owner", "unit": "enum", "status": "missing"},
+    {"name": "mechanical_work", "unit": "J", "status": "missing"},
+    {"name": "pump_work_convention", "unit": "declared_convention", "status": "missing"},
+    {"name": "sensible_storage", "unit": "J", "status": "missing"},
+    {"name": "latent_storage", "unit": "J", "status": "missing"},
+    {"name": "restart_storage_ownership", "unit": "declared_convention", "status": "missing"},
+    {"name": "environment_heat", "unit": "J", "status": "missing"},
+    {"name": "internal_pipe_fluid_method", "unit": "declared_method", "status": "missing"},
+    {"name": "internal_pipe_fluid_temperature", "unit": "K", "status": "missing"},
+    {"name": "independent_signed_energy_residual", "unit": "J", "status": "missing"}
+  ],
+  "invariants": [
+    "case_cycle_stage_time_space_coordinates",
+    "port_owner_and_orientation",
+    "flow_pressure_work_sign_convention",
+    "restart_state_and_energy_ownership",
+    "independent_closure_residual",
+    "no_field_only_energy_gate_pass"
+  ],
+  "current_archived_identity_residuals": {
+    "Qcool_J": 0.0,
+    "Wpump_J": 2.168404344971009e-19,
+    "COP": 0.0
+  },
+  "independent_closure_established": false,
+  "autonomous_field_to_COP_claim": false,
+  "fresh_solver_calls": 0
+}

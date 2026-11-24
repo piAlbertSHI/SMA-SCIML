@@ -32,3 +32,5 @@ The audit therefore keeps the energy gate open and keeps the HRO checkpoint as a
 因此审计保持能量门未闭合，并将 HRO 检查点定位为温度状态—场研究结果。场 RMSE 不转换为自主 COP 证据。
 
 The record is stored in [audit.json](../evidence/local_studies/hro_energy_boundary_20261123/audit.json).
+
+The required field-level contract is defined in [HRO energy contract schema](HRO_ENERGY_CONTRACT_SCHEMA.md) and [contract_schema.json](../evidence/local_studies/hro_energy_boundary_20261123/contract_schema.json). The schema validator intentionally returns an open-boundary status until the missing channels are exported.
