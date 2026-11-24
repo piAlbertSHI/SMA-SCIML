@@ -40,6 +40,7 @@ def run(output):
     evidence = {
         "wp2_static": ROOT / "evidence/local_studies/wp2_scalar_reliability_20261123/audit.json",
         "wp2_full_cycle": ROOT / "evidence/local_studies/wp2_full_cycle_scalar_20261123/audit.json",
+        "wp2_failure_labels": ROOT / "evidence/local_studies/wp2_failure_label_contract_20261124_r4/audit.json",
         "wp3_contract": ROOT / "evidence/local_studies/wp3_state_field_contract_20261123/audit.json",
         "wp3_gaps": ROOT / "evidence/local_studies/wp3_interface_gaps_20261123/audit.json",
         "wp3_restart": ROOT / "evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json",
@@ -54,6 +55,7 @@ def run(output):
     expected_status = {
         "wp2_static": "verified_archived_wp2_scalar_reliability",
         "wp2_full_cycle": "verified_wp2_full_cycle_scalar_contract",
+        "wp2_failure_labels": "verified_scalar63_failure_labels_unbound",
         "wp3_contract": "verified_wp3_state_field_contract",
         "wp3_gaps": "verified_wp3_interface_gap_distribution",
         "wp3_restart": "verified_wp3_restart_contract_open",
