@@ -1,0 +1,38 @@
+{
+  "status": "passed_clean_environment_offline_replay",
+  "python": "Python 3.12.4",
+  "environment_path": ".batch_runtime/release_venv_20261124",
+  "requirements_install_exit": 0,
+  "bundle_validation_exit": 0,
+  "formal_hro_replay_exit": 0,
+  "bundle_validation": {
+    "status": "passed_distribution_integrity",
+    "bound_files": 1575,
+    "local_links_checked": 614
+  },
+  "formal_hro_replay": {
+    "status": "verified_v13_formal_comparison",
+    "checkpoints_replayed": 3,
+    "test_cases_per_checkpoint": 4,
+    "test_scores_recomputed": true,
+    "max_replay_absolute_difference": 0.0,
+    "fresh_solver_calls": 0
+  },
+  "logs": {
+    "install_and_verify.log": {
+      "path": ".batch_runtime/release_venv_20261124/install_and_verify.log",
+      "sha256": "92814362276640021b1f340c2d72448ba83f6ee9b8b47ec9cdf7cfc2ac886f30"
+    },
+    "validate_bundle.log": {
+      "path": ".batch_runtime/release_venv_20261124/validate_bundle.log",
+      "sha256": "bd29b6b1cb27bfe0b48b105acb39b1f474b1e3c1e972f368de9e9d10a48b1d30"
+    },
+    "formal_verify.log": {
+      "path": ".batch_runtime/release_venv_20261124/formal_verify.log",
+      "sha256": "dc8a14f91e29c1fda09f6062d2ff723b600afda7e2ec2a7d18fe3fd699be3836"
+    }
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The repository installs and replays its offline checks in a fresh Python 3.12.4 virtual environment. This does not complete ownership, licensing, real-browser or independent-scientific validation."
+}

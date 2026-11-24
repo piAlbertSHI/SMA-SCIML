@@ -7,3 +7,7 @@ The machine-readable [audit](../evidence/local_studies/release_readiness_2026112
 The audit deliberately leaves public release closed while clean-environment installation, real-browser rendering, ownership and redistribution permission, license selection and independent scientific validation remain pending. It does not change GitHub visibility.
 
 审计在干净环境安装、真实浏览器渲染、所有权与再分发许可、许可证选择以及独立科学验证完成前，明确保持公开发布关闭。审计不会改变 GitHub 可见性。
+
+The clean-environment installation and offline replay are now verified in [release_clean_environment_20261124/audit.json](../evidence/local_studies/release_clean_environment_20261124/audit.json). License selection, real-browser rendering, ownership review and independent scientific validation remain open.
+
+干净环境安装和离线回放现已在 [release_clean_environment_20261124/audit.json](../evidence/local_studies/release_clean_environment_20261124/audit.json) 中验证。许可证选择、真实浏览器渲染、权属审查和独立科学验证仍未完成。

@@ -73,6 +73,16 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         for path in ROOT.iterdir()
         if path.is_file() and path.name.lower().startswith("license")
     ]
+    clean_environment_evidence = ROOT / "evidence/local_studies/release_clean_environment_20261124/audit.json"
+    clean_environment_verified = False
+    if clean_environment_evidence.is_file():
+        clean_environment = json.loads(clean_environment_evidence.read_text(encoding="utf-8"))
+        clean_environment_verified = (
+            clean_environment.get("status") == "passed_clean_environment_offline_replay"
+            and clean_environment.get("requirements_install_exit") == 0
+            and clean_environment.get("bundle_validation_exit") == 0
+            and clean_environment.get("formal_hro_replay_exit") == 0
+        )
     report = {
         "status": "completed_private_release_readiness_audit",
         "repository": "SMA-SCIML",
@@ -87,7 +97,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "working_tree_clean": not git_status and git_status_error is None,
         "git_status_entries": git_status,
         "git_status_error": git_status_error,
-        "clean_environment_installation_verified": False,
+        "clean_environment_installation_verified": clean_environment_verified,
         "browser_rendering_acceptance": "pending_real_browser_review",
         "ownership_and_redistribution_review": "pending_owner_and_collaborator_review",
         "independent_scientific_validation": "pending",
