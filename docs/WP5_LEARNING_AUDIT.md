@@ -8,9 +8,9 @@ The three PINN runs have unseen-interior RMSE **0.000128–0.000668** and common
 
 三个 PINN 运行的未观测内部 RMSE 为 **0.000128–0.000668**，统一系数下的 PDE 残差 RMS 为 **0.00344–0.01044**。data-only 对照的未观测内部 RMSE 为 **0.0133–0.0176**，统一系数下的残差 RMS 为 **0.354–0.512**。
 
-The result validates the manufactured inverse-PDE learning procedure. It does not validate SMA material calibration. Noise sensitivity, observation-position sensitivity, identifiability intervals, full SMA parameter calibration and held-tail stability remain open.
+The result validates the manufactured inverse-PDE learning procedure. It does not validate SMA material calibration. The controlled study now includes a descriptive repeated-seed identifiability interval audit, while full SMA parameter calibration and held-tail stability remain open.
 
-该结果验证了制造逆 PDE 学习流程，但不验证 SMA 材料标定。噪声敏感性、观测位置敏感性、可辨识性区间、完整 SMA 参数标定和尾段稳定性仍未完成。
+该结果验证了制造逆 PDE 学习流程，但不验证 SMA 材料标定。受控研究现已包含重复种子的描述性可辨识区间审计，完整 SMA 参数标定和尾段稳定性仍未完成。
 
 Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp5_learning_audit_20261124/audit.json).
 
@@ -36,3 +36,11 @@ The controlled records are stored in [summary.json](../evidence/local_studies/wp
 python -m examples.wp5_inverse_sensitivity \
   --output evidence/local_studies/wp5_inverse_sensitivity_20261124
 ```
+
+## Repeated-seed descriptive intervals / 重复种子描述性区间
+
+The follow-up interval study repeats the manufactured fit for five fixed noise seeds at each of three observation geometries and four noise levels. It produces empirical q05/q50/q95 spreads for the fitted diffusivity, relative parameter error and dense-field RMSE. The interior grid has the narrowest parameter spread at low and moderate noise, while near-boundary observations show a wider spread. These are optimizer-and-noise envelopes, not statistical confidence intervals or SMA identifiability results.
+
+后续区间研究在 3 种观测几何和 4 个噪声水平下使用 5 个固定噪声种子重复制造方程拟合，输出拟合扩散率、参数相对误差和稠密场 RMSE 的 q05/q50/q95 范围。低到中等噪声下，内部网格的参数范围最窄，近边界观测的范围更宽。这些结果是优化器与噪声经验包络，不是统计置信区间，也不是 SMA 可辨识性结论。
+
+The 60-fit interval evidence is [summary.json](../evidence/local_studies/wp5_identifiability_interval_20261124/summary.json), with the method boundary documented in [WP5_IDENTIFIABILITY_INTERVAL.md](WP5_IDENTIFIABILITY_INTERVAL.md).

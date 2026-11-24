@@ -1,0 +1,3662 @@
+[
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.0,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10993192890736474,
+    "relative_parameter_error": 0.08390059243862716,
+    "dense_field_rmse": 0.010479050223682469,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 10.491391573505062,
+          "data": 0.21396440970353378,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387664175
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.799119273764613,
+          "data": 0.004342693927351856,
+          "pde": 0.7556923344910944,
+          "diffusivity": 0.20260557109760796
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5267886528679273,
+          "data": 0.003217942262712397,
+          "pde": 0.4946092302408034,
+          "diffusivity": 0.18149354441815035
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2975914484779738,
+          "data": 0.002269940414557037,
+          "pde": 0.27489204433240344,
+          "diffusivity": 0.1647888150669778
+        },
+        {
+          "phase": "final",
+          "total": 0.013198410598763735,
+          "data": 0.00016574493515582347,
+          "pde": 0.011540961247205501,
+          "diffusivity": 0.10993192890736474
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.0,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11213701621607096,
+    "relative_parameter_error": 0.06552486486607531,
+    "dense_field_rmse": 0.007974316332625136,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.898250076070703,
+          "data": 0.1627711777605004,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387662596
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.805350764743449,
+          "data": 0.0047042372900865026,
+          "pde": 0.758308391842584,
+          "diffusivity": 0.20181385783251027
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4530197306498311,
+          "data": 0.002534219129054441,
+          "pde": 0.42767753935928665,
+          "diffusivity": 0.1812013235358547
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.23776773727998524,
+          "data": 0.001646216966329138,
+          "pde": 0.22130556761669387,
+          "diffusivity": 0.16650593847874595
+        },
+        {
+          "phase": "final",
+          "total": 0.007579667829686612,
+          "data": 7.425287151636994e-05,
+          "pde": 0.006837139114522913,
+          "diffusivity": 0.11213701621607096
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.0,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11374329936561735,
+    "relative_parameter_error": 0.052139171953188734,
+    "dense_field_rmse": 0.0071681999657122325,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.501696142968566,
+          "data": 0.18986096148822462,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.249251123876629
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8092642875666678,
+          "data": 0.0052417062820717735,
+          "pde": 0.75684722474595,
+          "diffusivity": 0.2026229274217808
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.31256199517725075,
+          "data": 0.0026955115068387904,
+          "pde": 0.28560688010886287,
+          "diffusivity": 0.18320827637515688
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.15912953189174942,
+          "data": 0.001562979188851082,
+          "pde": 0.1434997400032386,
+          "diffusivity": 0.17143870895600802
+        },
+        {
+          "phase": "final",
+          "total": 0.006219637111056946,
+          "data": 7.542894450795501e-05,
+          "pde": 0.005465347665977395,
+          "diffusivity": 0.11374329936561735
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.0,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11254692454038501,
+    "relative_parameter_error": 0.06210896216345824,
+    "dense_field_rmse": 0.006170567602271647,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.98174803794769,
+          "data": 0.16519366727584833,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766309
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8573696545683663,
+          "data": 0.0048248179675538004,
+          "pde": 0.8091214748928284,
+          "diffusivity": 0.20229397360273377
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5372716306566294,
+          "data": 0.00303613676329316,
+          "pde": 0.5069102630236978,
+          "diffusivity": 0.18044994166807168
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3264912433672107,
+          "data": 0.0017436025926742338,
+          "pde": 0.3090552174404684,
+          "diffusivity": 0.1634741391825388
+        },
+        {
+          "phase": "final",
+          "total": 0.010854148684629215,
+          "data": 4.5228990484510757e-05,
+          "pde": 0.010401858779784107,
+          "diffusivity": 0.11254692454038501
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.0,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11552669723681087,
+    "relative_parameter_error": 0.03727752302657601,
+    "dense_field_rmse": 0.00485703190475299,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.41316491827735,
+          "data": 0.14813943303531027,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387663406
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8077876124618597,
+          "data": 0.005190684726380578,
+          "pde": 0.7558807651980539,
+          "diffusivity": 0.2028490084839022
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5029732729088645,
+          "data": 0.0029635997028010616,
+          "pde": 0.47333727588085395,
+          "diffusivity": 0.181693881427346
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.32989963434743885,
+          "data": 0.0019614009559128513,
+          "pde": 0.31028562478831034,
+          "diffusivity": 0.16484486830651887
+        },
+        {
+          "phase": "final",
+          "total": 0.007334713923730104,
+          "data": 3.254893987695308e-05,
+          "pde": 0.007009224524960574,
+          "diffusivity": 0.11552669723681087
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.003,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11007750672077232,
+    "relative_parameter_error": 0.08268744399356395,
+    "dense_field_rmse": 0.010008496431313353,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 10.494062008852048,
+          "data": 0.21423145323823242,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.2492511238766418
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7986584659021471,
+          "data": 0.0043007913587498675,
+          "pde": 0.7556505523146484,
+          "diffusivity": 0.20260602900895797
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5264266489524428,
+          "data": 0.003183508048980245,
+          "pde": 0.4945915684626404,
+          "diffusivity": 0.18149706141049546
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.29626174709006287,
+          "data": 0.002235170514616186,
+          "pde": 0.273910041943901,
+          "diffusivity": 0.16480571395313676
+        },
+        {
+          "phase": "final",
+          "total": 0.012615796863835847,
+          "data": 0.00014252878229516395,
+          "pde": 0.011190509040884207,
+          "diffusivity": 0.11007750672077232
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.003,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11191928651083434,
+    "relative_parameter_error": 0.06733927907638047,
+    "dense_field_rmse": 0.008189924814894322,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.89737762379558,
+          "data": 0.16268393253298805,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.2492511238766259
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8077380101528926,
+          "data": 0.00491744203324294,
+          "pde": 0.7585635898204632,
+          "diffusivity": 0.20181724159774223
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.45526170876123184,
+          "data": 0.002674222085600054,
+          "pde": 0.4285194879052313,
+          "diffusivity": 0.18118216199143838
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.23992359167152286,
+          "data": 0.0017171122703423674,
+          "pde": 0.2227524689680992,
+          "diffusivity": 0.16644854095808503
+        },
+        {
+          "phase": "final",
+          "total": 0.008235392695211338,
+          "data": 9.083726683977486e-05,
+          "pde": 0.007327020026813589,
+          "diffusivity": 0.11191928651083434
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.003,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.1141641265588951,
+    "relative_parameter_error": 0.04863227867587412,
+    "dense_field_rmse": 0.004889873937850113,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.512814577463411,
+          "data": 0.19097280493770916,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387662907
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8096035003382474,
+          "data": 0.005295919205907395,
+          "pde": 0.7566443082791734,
+          "diffusivity": 0.20262725795371714
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.3121876403020799,
+          "data": 0.0027180181555086277,
+          "pde": 0.2850074587469936,
+          "diffusivity": 0.18323629103948808
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.1586196671303014,
+          "data": 0.0015642392884510047,
+          "pde": 0.14297727424579135,
+          "diffusivity": 0.1715016948967077
+        },
+        {
+          "phase": "final",
+          "total": 0.006422967573673172,
+          "data": 6.061173442709943e-05,
+          "pde": 0.005816850229402178,
+          "diffusivity": 0.1141641265588951
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.003,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11212333845636444,
+    "relative_parameter_error": 0.065638846196963,
+    "dense_field_rmse": 0.006225285461372344,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.976514256432631,
+          "data": 0.1646702891243424,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766309
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8569053179481224,
+          "data": 0.004781727203989232,
+          "pde": 0.8090880459082301,
+          "diffusivity": 0.20229279244009157
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5371184402901389,
+          "data": 0.0030219633461829134,
+          "pde": 0.5068988068283098,
+          "diffusivity": 0.1804482739803428
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.32674710955193587,
+          "data": 0.001729140077294358,
+          "pde": 0.30945570877899226,
+          "diffusivity": 0.16346900372402726
+        },
+        {
+          "phase": "final",
+          "total": 0.01111563071098686,
+          "data": 3.836360415552963e-05,
+          "pde": 0.010731994669431562,
+          "diffusivity": 0.11212333845636444
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.003,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11516909254015895,
+    "relative_parameter_error": 0.040257562165342084,
+    "dense_field_rmse": 0.0051411886160419445,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.419956561500362,
+          "data": 0.1488185973576115,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387663412
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8088091830386734,
+          "data": 0.005306726921587154,
+          "pde": 0.7557419138228019,
+          "diffusivity": 0.2028493984909364
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5038154234277058,
+          "data": 0.0030579864178154567,
+          "pde": 0.47323555924955124,
+          "diffusivity": 0.18170662386584158
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3301147301062449,
+          "data": 0.0020307400674581325,
+          "pde": 0.3098073294316636,
+          "diffusivity": 0.16486602360475086
+        },
+        {
+          "phase": "final",
+          "total": 0.007968297097053741,
+          "data": 3.98052361307598e-05,
+          "pde": 0.007570244735746143,
+          "diffusivity": 0.11516909254015895
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.01,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11087047742401401,
+    "relative_parameter_error": 0.07607935479988319,
+    "dense_field_rmse": 0.010073375868323105,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 10.500525973553039,
+          "data": 0.2148778497083316,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387664186
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7978013440700702,
+          "data": 0.004224527868177761,
+          "pde": 0.7555560653882926,
+          "diffusivity": 0.20260706723803779
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5257945371869435,
+          "data": 0.0031241057847961316,
+          "pde": 0.49455347933898214,
+          "diffusivity": 0.18150518603336588
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.29338307794306423,
+          "data": 0.0021744511971897827,
+          "pde": 0.2716385659711664,
+          "diffusivity": 0.16484525808721134
+        },
+        {
+          "phase": "final",
+          "total": 0.013183272806802841,
+          "data": 0.00013825966139832663,
+          "pde": 0.011800676192819574,
+          "diffusivity": 0.11087047742401401
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.01,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11271238831942028,
+    "relative_parameter_error": 0.06073009733816431,
+    "dense_field_rmse": 0.008843402298340504,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.896066203952994,
+          "data": 0.16255279054872943,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387662574
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.813879011078942,
+          "data": 0.005469489393237247,
+          "pde": 0.7591841171465695,
+          "diffusivity": 0.2018246976982532
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4627099614673235,
+          "data": 0.0030672723387565157,
+          "pde": 0.43203723807975836,
+          "diffusivity": 0.18112280064942268
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.24663289985275788,
+          "data": 0.0019134377673053725,
+          "pde": 0.22749852217970415,
+          "diffusivity": 0.1662692131606621
+        },
+        {
+          "phase": "final",
+          "total": 0.008775947339676567,
+          "data": 0.000156991822352908,
+          "pde": 0.0072060291161474875,
+          "diffusivity": 0.11271238831942028
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.01,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11683772631305486,
+    "relative_parameter_error": 0.026352280724542775,
+    "dense_field_rmse": 0.0034016461757460465,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.539467484049336,
+          "data": 0.19363809559630163,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387662923
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.811044632254239,
+          "data": 0.005485152976718314,
+          "pde": 0.7561931024870558,
+          "diffusivity": 0.20263718977197825
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.3119579265761966,
+          "data": 0.002831438259550696,
+          "pde": 0.28364354398068964,
+          "diffusivity": 0.1833014008456075
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.1580452187238886,
+          "data": 0.0016254834522087267,
+          "pde": 0.14179038420180134,
+          "diffusivity": 0.1716480419867846
+        },
+        {
+          "phase": "final",
+          "total": 0.00724393631902362,
+          "data": 0.00012719984168434685,
+          "pde": 0.005971937902180152,
+          "diffusivity": 0.11683772631305486
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.01,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11197152769406223,
+    "relative_parameter_error": 0.06690393588281475,
+    "dense_field_rmse": 0.008172908038811115,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.964702195625444,
+          "data": 0.1634890830436236,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766309
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8561876900821179,
+          "data": 0.0047155661689000615,
+          "pde": 0.8090320283931173,
+          "diffusivity": 0.20228989233738018
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5370987974273244,
+          "data": 0.003021651893905608,
+          "pde": 0.5068822784882683,
+          "diffusivity": 0.18044395111898856
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3276504658597586,
+          "data": 0.0017274149654078492,
+          "pde": 0.3103763162056801,
+          "diffusivity": 0.16345723645181562
+        },
+        {
+          "phase": "final",
+          "total": 0.01089110592440056,
+          "data": 6.7696164957629e-05,
+          "pde": 0.010214144274824269,
+          "diffusivity": 0.11197152769406223
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.01,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11522260619618256,
+    "relative_parameter_error": 0.03981161503181195,
+    "dense_field_rmse": 0.0044908702466085245,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.436308001984688,
+          "data": 0.15045374140604414,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387663423
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.811668760155,
+          "data": 0.005623018967438216,
+          "pde": 0.7554385704806178,
+          "diffusivity": 0.20285021410258003
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5062401576108049,
+          "data": 0.003322797167616253,
+          "pde": 0.47301218593464234,
+          "diffusivity": 0.18173602400422095
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.33086433618330446,
+          "data": 0.0022355683430923625,
+          "pde": 0.3085086527523808,
+          "diffusivity": 0.16491554318079704
+        },
+        {
+          "phase": "final",
+          "total": 0.009311721883816518,
+          "data": 7.227392137456932e-05,
+          "pde": 0.008588982670070825,
+          "diffusivity": 0.11522260619618256
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.03,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11093089168807897,
+    "relative_parameter_error": 0.07557590259934187,
+    "dense_field_rmse": 0.010361063184069175,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 10.52079147843205,
+          "data": 0.21690440019623267,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387664203
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7970320189442455,
+          "data": 0.004172415247939231,
+          "pde": 0.7553078664648532,
+          "diffusivity": 0.20260981085201013
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5256169992140011,
+          "data": 0.0031158707094952934,
+          "pde": 0.4944582921190481,
+          "diffusivity": 0.18152781137739418
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2868895477438635,
+          "data": 0.002158988546308987,
+          "pde": 0.2652996622807736,
+          "diffusivity": 0.1649587468262348
+        },
+        {
+          "phase": "final",
+          "total": 0.014427860193497205,
+          "data": 0.0003024713925619419,
+          "pde": 0.011403146267877785,
+          "diffusivity": 0.11093089168807897
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.03,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10475693853592548,
+    "relative_parameter_error": 0.12702551220062097,
+    "dense_field_rmse": 0.018292654859579132,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.897906763712168,
+          "data": 0.1627368465246468,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.2492511238766254
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8353097508529724,
+          "data": 0.007452706259963251,
+          "pde": 0.76078268825334,
+          "diffusivity": 0.20184457773861658
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.49836704253478875,
+          "data": 0.004470523491608441,
+          "pde": 0.45366180761870434,
+          "diffusivity": 0.18090173748162655
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3129706195133993,
+          "data": 0.00280179641984272,
+          "pde": 0.28495265531497205,
+          "diffusivity": 0.1650258817065574
+        },
+        {
+          "phase": "final",
+          "total": 0.02461875554095949,
+          "data": 0.0009449141204729532,
+          "pde": 0.015169614336229958,
+          "diffusivity": 0.10475693853592548
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.03,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.12023619181021225,
+    "relative_parameter_error": 0.001968265085102126,
+    "dense_field_rmse": 0.00889120275409541,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.62109496133619,
+          "data": 0.20180084332498716,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387662968
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8201774844269705,
+          "data": 0.006509833092211702,
+          "pde": 0.7550791535048534,
+          "diffusivity": 0.2026642357133875
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.316263313702162,
+          "data": 0.0036254469796346243,
+          "pde": 0.28000884390581576,
+          "diffusivity": 0.18348555495215282
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.1611655345317719,
+          "data": 0.002250433259259688,
+          "pde": 0.13866120193917503,
+          "diffusivity": 0.17206117373066654
+        },
+        {
+          "phase": "final",
+          "total": 0.014112928990843846,
+          "data": 0.0006625119611886535,
+          "pde": 0.0074878093789573115,
+          "diffusivity": 0.12023619181021225
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.03,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.1079340768580672,
+    "relative_parameter_error": 0.10054935951610659,
+    "dense_field_rmse": 0.011402197526382385,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.934039905791956,
+          "data": 0.1604228540602749,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766309
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8569623369153836,
+          "data": 0.00479187734563024,
+          "pde": 0.8090435634590812,
+          "diffusivity": 0.20228045087849683
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5396825282162776,
+          "data": 0.0032737772882033226,
+          "pde": 0.5069447553342444,
+          "diffusivity": 0.18042803634848703
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3327645247582628,
+          "data": 0.001975233058622965,
+          "pde": 0.31301219417203313,
+          "diffusivity": 0.1634210482758963
+        },
+        {
+          "phase": "final",
+          "total": 0.014403141744171252,
+          "data": 0.00035353666400929525,
+          "pde": 0.0108677751040783,
+          "diffusivity": 0.1079340768580672
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "interior_grid",
+    "noise_sd": 0.03,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11893314882913962,
+    "relative_parameter_error": 0.008890426423836459,
+    "dense_field_rmse": 0.008325472482407571,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.486916509090488,
+          "data": 0.15551459211662408,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387663456
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8235118488681026,
+          "data": 0.00687821292939407,
+          "pde": 0.7547297195741619,
+          "diffusivity": 0.20285182551216363
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5167142821299182,
+          "data": 0.00442344035475635,
+          "pde": 0.4724798785823547,
+          "diffusivity": 0.18181748351187768
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3355646884026027,
+          "data": 0.003151945460551343,
+          "pde": 0.30404523379708925,
+          "diffusivity": 0.16505906616570112
+        },
+        {
+          "phase": "final",
+          "total": 0.014651991273410641,
+          "data": 0.0004160551541917468,
+          "pde": 0.010491439731493173,
+          "diffusivity": 0.11893314882913962
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.0,
+    "seed": 510,
+    "observation_count": 9,
+    "identified_diffusivity": 0.10942958880326009,
+    "relative_parameter_error": 0.08808675997283254,
+    "dense_field_rmse": 0.01098074125013084,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 11.011549931952265,
+          "data": 0.2659802455482541,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387665121
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7941667909465142,
+          "data": 0.003502531302092025,
+          "pde": 0.7591414779255939,
+          "diffusivity": 0.2020952509663733
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5159716347445189,
+          "data": 0.0024282547983410785,
+          "pde": 0.4916890867611081,
+          "diffusivity": 0.1808416012612602
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.25874822242468737,
+          "data": 0.001433701680671918,
+          "pde": 0.2444112056179682,
+          "diffusivity": 0.16452273586576333
+        },
+        {
+          "phase": "final",
+          "total": 0.013342882192367171,
+          "data": 9.817768632514776e-05,
+          "pde": 0.012361105329115694,
+          "diffusivity": 0.10942958880326009
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.0,
+    "seed": 511,
+    "observation_count": 9,
+    "identified_diffusivity": 0.1122651002295859,
+    "relative_parameter_error": 0.06445749808678415,
+    "dense_field_rmse": 0.008865756414008169,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.243966756775603,
+          "data": 0.19734284583099032,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387663234
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8076441489630279,
+          "data": 0.004033045407174342,
+          "pde": 0.7673136948912845,
+          "diffusivity": 0.20145601181547518
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4899781625488081,
+          "data": 0.0020872578623347565,
+          "pde": 0.46910558392546053,
+          "diffusivity": 0.18039080652481604
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2393759842571122,
+          "data": 0.0010878997787376762,
+          "pde": 0.22849698646973543,
+          "diffusivity": 0.16466800807079812
+        },
+        {
+          "phase": "final",
+          "total": 0.007458197076405463,
+          "data": 5.422811996616398e-05,
+          "pde": 0.006915915876743823,
+          "diffusivity": 0.1122651002295859
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.0,
+    "seed": 512,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11385346823680242,
+    "relative_parameter_error": 0.05122109802664643,
+    "dense_field_rmse": 0.006369379610970536,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.962077655908207,
+          "data": 0.23589911278218872,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387663598
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8004427473331179,
+          "data": 0.00437478731808201,
+          "pde": 0.7566948741522979,
+          "diffusivity": 0.20228456980303638
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.3170118680566887,
+          "data": 0.0021759399304134824,
+          "pde": 0.29525246875255384,
+          "diffusivity": 0.18262636188864723
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.17078386174766788,
+          "data": 0.001215848442254481,
+          "pde": 0.15862537732512308,
+          "diffusivity": 0.17031522192328644
+        },
+        {
+          "phase": "final",
+          "total": 0.0065424925810608665,
+          "data": 2.32166729108572e-05,
+          "pde": 0.006310325851952295,
+          "diffusivity": 0.11385346823680242
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.0,
+    "seed": 513,
+    "observation_count": 9,
+    "identified_diffusivity": 0.10864335806573809,
+    "relative_parameter_error": 0.09463868278551588,
+    "dense_field_rmse": 0.011315648548789898,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.340276363512388,
+          "data": 0.201046499832318,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766388
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8543922031027349,
+          "data": 0.004061322624173383,
+          "pde": 0.8137789768610011,
+          "diffusivity": 0.20172972244258114
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5312121331114495,
+          "data": 0.002258801234625995,
+          "pde": 0.5086241207651896,
+          "diffusivity": 0.17994308181917684
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.34394889839606624,
+          "data": 0.0013437530148325246,
+          "pde": 0.33051136824774097,
+          "diffusivity": 0.16283295514162807
+        },
+        {
+          "phase": "final",
+          "total": 0.014699066908328895,
+          "data": 8.314211039861863e-05,
+          "pde": 0.013867645804342708,
+          "diffusivity": 0.10864335806573809
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.0,
+    "seed": 514,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11256576258796719,
+    "relative_parameter_error": 0.061951978433606725,
+    "dense_field_rmse": 0.0076451425137559976,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.714608930861127,
+          "data": 0.17828383429368802,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387664142
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8075466279196346,
+          "data": 0.004410333341279356,
+          "pde": 0.763443294506841,
+          "diffusivity": 0.20220524858410652
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.48425795352662954,
+          "data": 0.002124730156861374,
+          "pde": 0.4630106519580158,
+          "diffusivity": 0.18100842682535562
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2784383132618426,
+          "data": 0.0012386670745408127,
+          "pde": 0.2660516425164345,
+          "diffusivity": 0.16497104412345676
+        },
+        {
+          "phase": "final",
+          "total": 0.007544830287634095,
+          "data": 5.208099641467883e-05,
+          "pde": 0.007024020323487307,
+          "diffusivity": 0.11256576258796719
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.003,
+    "seed": 510,
+    "observation_count": 9,
+    "identified_diffusivity": 0.110164976002443,
+    "relative_parameter_error": 0.08195853331297495,
+    "dense_field_rmse": 0.010895201351862456,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 11.012959136547206,
+          "data": 0.26612116600774816,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387665121
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7940139869031075,
+          "data": 0.0034872855699175412,
+          "pde": 0.7591411312039321,
+          "diffusivity": 0.20209435428040354
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5157632542596388,
+          "data": 0.002414410124371559,
+          "pde": 0.4916191530159231,
+          "diffusivity": 0.18084043824933516
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.257592865291037,
+          "data": 0.001414516916281234,
+          "pde": 0.24344769612822464,
+          "diffusivity": 0.1645355286472631
+        },
+        {
+          "phase": "final",
+          "total": 0.013607582473747337,
+          "data": 7.973678481996543e-05,
+          "pde": 0.012810214625547682,
+          "diffusivity": 0.110164976002443
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.003,
+    "seed": 511,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11148302397536443,
+    "relative_parameter_error": 0.0709748002052964,
+    "dense_field_rmse": 0.00865580747953989,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.238633495186583,
+          "data": 0.19680951967208848,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387663229
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8093454205404021,
+          "data": 0.004186806199721012,
+          "pde": 0.767477358543192,
+          "diffusivity": 0.20145386450136915
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.49062900168899903,
+          "data": 0.0021941705803342334,
+          "pde": 0.4686872958856567,
+          "diffusivity": 0.18037457005934213
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.23547528842642967,
+          "data": 0.001175745619273023,
+          "pde": 0.22371783223369945,
+          "diffusivity": 0.16474500951625543
+        },
+        {
+          "phase": "final",
+          "total": 0.007646474432054299,
+          "data": 5.062798705265304e-05,
+          "pde": 0.007140194561527769,
+          "diffusivity": 0.11148302397536443
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.003,
+    "seed": 512,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11410658848922922,
+    "relative_parameter_error": 0.049111762589756455,
+    "dense_field_rmse": 0.006373151995518507,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.966250676127947,
+          "data": 0.23631641480416268,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387663603
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7986102806326368,
+          "data": 0.00422628959069221,
+          "pde": 0.7563473847257147,
+          "diffusivity": 0.20228661546506826
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.31666890532201203,
+          "data": 0.0021297918581840666,
+          "pde": 0.29537098674017137,
+          "diffusivity": 0.18263976215909636
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.17063917628520517,
+          "data": 0.001199163857823462,
+          "pde": 0.15864753770697054,
+          "diffusivity": 0.1703328281535365
+        },
+        {
+          "phase": "final",
+          "total": 0.006603146006927031,
+          "data": 2.572465231798733e-05,
+          "pde": 0.006345899483747157,
+          "diffusivity": 0.11410658848922922
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.003,
+    "seed": 513,
+    "observation_count": 9,
+    "identified_diffusivity": 0.10906142426851473,
+    "relative_parameter_error": 0.09115479776237723,
+    "dense_field_rmse": 0.010251432748401675,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.342214383316758,
+          "data": 0.20124030181275515,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.24925112387663875
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.854848488188574,
+          "data": 0.0041087931172906315,
+          "pde": 0.8137605570156676,
+          "diffusivity": 0.20173284533225494
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5313539273767942,
+          "data": 0.0022716614873137405,
+          "pde": 0.5086373125036568,
+          "diffusivity": 0.17994597613164448
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3443779636509863,
+          "data": 0.0013604769352935286,
+          "pde": 0.33077319429805097,
+          "diffusivity": 0.16283373421313344
+        },
+        {
+          "phase": "final",
+          "total": 0.015033828914154064,
+          "data": 7.048210444184403e-05,
+          "pde": 0.014329007869735623,
+          "diffusivity": 0.10906142426851473
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.003,
+    "seed": 514,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11195392122962443,
+    "relative_parameter_error": 0.06705065641979639,
+    "dense_field_rmse": 0.008328160063308597,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.718475813434729,
+          "data": 0.17867052255104818,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387664147
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8077596914994803,
+          "data": 0.004426702229093705,
+          "pde": 0.7634926692085433,
+          "diffusivity": 0.20220250571399942
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4840794293207364,
+          "data": 0.002156434516722383,
+          "pde": 0.46251508415351256,
+          "diffusivity": 0.18100742178110682
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.27788523125237,
+          "data": 0.001271549241099453,
+          "pde": 0.2651697388413755,
+          "diffusivity": 0.16498839298023005
+        },
+        {
+          "phase": "final",
+          "total": 0.007548576262076128,
+          "data": 6.118434621686952e-05,
+          "pde": 0.006936732799907432,
+          "diffusivity": 0.11195392122962443
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.01,
+    "seed": 510,
+    "observation_count": 9,
+    "identified_diffusivity": 0.10965603639377024,
+    "relative_parameter_error": 0.08619969671858133,
+    "dense_field_rmse": 0.011138653326029624,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 11.016441109116776,
+          "data": 0.26646936326470516,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387665127
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7938339022950214,
+          "data": 0.003468830967139782,
+          "pde": 0.7591455926236236,
+          "diffusivity": 0.2020922423915215
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5154375540464943,
+          "data": 0.002398453299823275,
+          "pde": 0.4914530210482615,
+          "diffusivity": 0.18083773629515779
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2551978055368872,
+          "data": 0.0013877904046966142,
+          "pde": 0.24131990148992105,
+          "diffusivity": 0.16456535966122224
+        },
+        {
+          "phase": "final",
+          "total": 0.013435038628094184,
+          "data": 6.0418693434029276e-05,
+          "pde": 0.012830851693753892,
+          "diffusivity": 0.10965603639377024
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.01,
+    "seed": 511,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11169452276056599,
+    "relative_parameter_error": 0.06921231032861672,
+    "dense_field_rmse": 0.008939753531959622,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.226736819122317,
+          "data": 0.19561985206566174,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387663212
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8138005916582116,
+          "data": 0.004591105954006972,
+          "pde": 0.7678895321181419,
+          "diffusivity": 0.2014486354709423
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4919969573780436,
+          "data": 0.0024830342018127135,
+          "pde": 0.4671666153599165,
+          "diffusivity": 0.18033698760462583
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2280762817797783,
+          "data": 0.0013725178865072348,
+          "pde": 0.21435110291470594,
+          "diffusivity": 0.16492417495436296
+        },
+        {
+          "phase": "final",
+          "total": 0.007216670288725116,
+          "data": 0.00010697954180180226,
+          "pde": 0.006146874870707093,
+          "diffusivity": 0.11169452276056599
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.01,
+    "seed": 512,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11456639333148287,
+    "relative_parameter_error": 0.04528005557097604,
+    "dense_field_rmse": 0.006757161562745342,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.976866035298347,
+          "data": 0.2373779507212026,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.2492511238766362
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7951158487201607,
+          "data": 0.003953702355145119,
+          "pde": 0.7555788251687096,
+          "diffusivity": 0.20228802722283692
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.31654801981513625,
+          "data": 0.002095609761577622,
+          "pde": 0.29559192219936004,
+          "diffusivity": 0.1826713469365711
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.17115462144456775,
+          "data": 0.0012319194614113253,
+          "pde": 0.15883542683045448,
+          "diffusivity": 0.17037474257299967
+        },
+        {
+          "phase": "final",
+          "total": 0.0075928143656047815,
+          "data": 9.740373737345802e-05,
+          "pde": 0.006618776991870201,
+          "diffusivity": 0.11456639333148287
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.01,
+    "seed": 513,
+    "observation_count": 9,
+    "identified_diffusivity": 0.1085527984505095,
+    "relative_parameter_error": 0.09539334624575416,
+    "dense_field_rmse": 0.010932806674456863,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.347044150150225,
+          "data": 0.2017232784961018,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766387
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8561843729027935,
+          "data": 0.004243882904633355,
+          "pde": 0.8137455438564599,
+          "diffusivity": 0.20173987478349684
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5319424961601988,
+          "data": 0.002324891514269216,
+          "pde": 0.5086935810175067,
+          "diffusivity": 0.17995211845592568
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3456054129915542,
+          "data": 0.0014214929471505192,
+          "pde": 0.33139048352004896,
+          "diffusivity": 0.16283471904995606
+        },
+        {
+          "phase": "final",
+          "total": 0.015884982005082763,
+          "data": 0.00014379088025823694,
+          "pde": 0.014447073202500393,
+          "diffusivity": 0.1085527984505095
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.01,
+    "seed": 514,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11450310799899184,
+    "relative_parameter_error": 0.04580743334173463,
+    "dense_field_rmse": 0.006207916543053052,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.72815840621689,
+          "data": 0.1796387818292643,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387664164
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8088674641838557,
+          "data": 0.004524018387092849,
+          "pde": 0.7636272803129271,
+          "diffusivity": 0.20219601589630443
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4842367999753831,
+          "data": 0.0022881072789712833,
+          "pde": 0.46135572718567025,
+          "diffusivity": 0.1810046868803115
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2771908783365448,
+          "data": 0.001405995993282007,
+          "pde": 0.26313091840372477,
+          "diffusivity": 0.16502841600474585
+        },
+        {
+          "phase": "final",
+          "total": 0.00797747281813401,
+          "data": 6.940313851930316e-05,
+          "pde": 0.007283441432940978,
+          "diffusivity": 0.11450310799899184
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.03,
+    "seed": 510,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11066349977428513,
+    "relative_parameter_error": 0.07780416854762384,
+    "dense_field_rmse": 0.011297717087769586,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 11.027884850714749,
+          "data": 0.2676137374245025,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387665133
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7946815255076587,
+          "data": 0.003548204144355486,
+          "pde": 0.7591994840641039,
+          "diffusivity": 0.20208605730810017
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5157499901617666,
+          "data": 0.002478277661862191,
+          "pde": 0.49096721354314465,
+          "diffusivity": 0.18083005181140854
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2504394046689098,
+          "data": 0.0014458483631751581,
+          "pde": 0.23598092103715823,
+          "diffusivity": 0.16464927185396058
+        },
+        {
+          "phase": "final",
+          "total": 0.014164730118087185,
+          "data": 0.00012417538075655212,
+          "pde": 0.012922976310521663,
+          "diffusivity": 0.11066349977428513
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.03,
+    "seed": 511,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11302696909131682,
+    "relative_parameter_error": 0.05810859090569313,
+    "dense_field_rmse": 0.011798246410174207,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.196970666473819,
+          "data": 0.19264323680081197,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387663173
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8302344496162937,
+          "data": 0.006098013411532094,
+          "pde": 0.7692543155009728,
+          "diffusivity": 0.2014345765222456
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4786947295856787,
+          "data": 0.0034303210906285217,
+          "pde": 0.4443915186793935,
+          "diffusivity": 0.18024833040243546
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.21873554295519768,
+          "data": 0.0022171330746915455,
+          "pde": 0.1965642122082822,
+          "diffusivity": 0.16537499182606047
+        },
+        {
+          "phase": "final",
+          "total": 0.011442097196117957,
+          "data": 0.0004491916943962239,
+          "pde": 0.0069501802521557176,
+          "diffusivity": 0.11302696909131682
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.03,
+    "seed": 512,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11474885801952629,
+    "relative_parameter_error": 0.04375951650394753,
+    "dense_field_rmse": 0.00985955532544264,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 10.013971182572956,
+          "data": 0.24108846544866358,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387663664
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7916500003580977,
+          "data": 0.0037716958807730424,
+          "pde": 0.7539330415503673,
+          "diffusivity": 0.20229941065441082
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.3222238764282181,
+          "data": 0.002559107743815497,
+          "pde": 0.2966327989900631,
+          "diffusivity": 0.18274879529949228
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.17896981280742286,
+          "data": 0.0018854461283394392,
+          "pde": 0.16011535152402848,
+          "diffusivity": 0.1704792314179689
+        },
+        {
+          "phase": "final",
+          "total": 0.016053796562919793,
+          "data": 0.0007967270085897867,
+          "pde": 0.008086526477021926,
+          "diffusivity": 0.11474885801952629
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.03,
+    "seed": 513,
+    "observation_count": 9,
+    "identified_diffusivity": 0.10902432624002081,
+    "relative_parameter_error": 0.09146394799982652,
+    "dense_field_rmse": 0.009041114270712166,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 9.36321732876819,
+          "data": 0.2033405963578983,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766386
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8621097302113045,
+          "data": 0.00481767452139565,
+          "pde": 0.813932984997348,
+          "diffusivity": 0.20175854852010625
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5356443695861337,
+          "data": 0.0026563550135185565,
+          "pde": 0.5090808194509482,
+          "diffusivity": 0.1799649052447491
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.35117210417624345,
+          "data": 0.0017679084673257466,
+          "pde": 0.333493019502986,
+          "diffusivity": 0.16282849608359337
+        },
+        {
+          "phase": "final",
+          "total": 0.017880823123907316,
+          "data": 0.00036893360458920894,
+          "pde": 0.014191487078015225,
+          "diffusivity": 0.10902432624002081
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "central_band",
+    "noise_sd": 0.03,
+    "seed": 514,
+    "observation_count": 9,
+    "identified_diffusivity": 0.11372477634094749,
+    "relative_parameter_error": 0.052293530492104195,
+    "dense_field_rmse": 0.009010089314069096,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.760913357874912,
+          "data": 0.18291427699506657,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387664197
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8167394705422348,
+          "data": 0.005257854504838186,
+          "pde": 0.764160925493853,
+          "diffusivity": 0.20217679132132388
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.48954876694446864,
+          "data": 0.0031125501043417617,
+          "pde": 0.45842326590105104,
+          "diffusivity": 0.18099391328980652
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.27985294284941786,
+          "data": 0.0022342026844052493,
+          "pde": 0.25751091600536535,
+          "diffusivity": 0.16513883343765073
+        },
+        {
+          "phase": "final",
+          "total": 0.014605672823604787,
+          "data": 0.0006156946465527714,
+          "pde": 0.008448726358077073,
+          "diffusivity": 0.11372477634094749
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.0,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10438836593963838,
+    "relative_parameter_error": 0.13009695050301348,
+    "dense_field_rmse": 0.020906186253572715,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.92690796311017,
+          "data": 0.05751604866404449,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387662243
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7760662632756754,
+          "data": 0.0022840843913226327,
+          "pde": 0.7532254193624491,
+          "diffusivity": 0.20338033384863652
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5153030830673898,
+          "data": 0.001868509107651047,
+          "pde": 0.49661799199087936,
+          "diffusivity": 0.1827544553256811
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.36183336667766275,
+          "data": 0.0016311769513018732,
+          "pde": 0.34552159716464403,
+          "diffusivity": 0.16583047820478855
+        },
+        {
+          "phase": "final",
+          "total": 0.010596419011235389,
+          "data": 0.00010183362406904044,
+          "pde": 0.009578082770544984,
+          "diffusivity": 0.10438836593963838
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.0,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.09622681750347543,
+    "relative_parameter_error": 0.19810985413770468,
+    "dense_field_rmse": 0.03798510401258598,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.7369404685333425,
+          "data": 0.046640217006764274,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387661286
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7655487774870522,
+          "data": 0.0022626345031648586,
+          "pde": 0.7429224324554036,
+          "diffusivity": 0.20293588579823454
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.47867478144427145,
+          "data": 0.0016226142742980702,
+          "pde": 0.4624486387012907,
+          "diffusivity": 0.1825796634253269
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.30932734848607607,
+          "data": 0.0010351497497077795,
+          "pde": 0.29897585098899826,
+          "diffusivity": 0.16635359929103108
+        },
+        {
+          "phase": "final",
+          "total": 0.02233059580619401,
+          "data": 0.00027602414671420696,
+          "pde": 0.01957035433905194,
+          "diffusivity": 0.09622681750347543
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.0,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10910444584947482,
+    "relative_parameter_error": 0.09079628458770982,
+    "dense_field_rmse": 0.01431682646161708,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.111893652349139,
+          "data": 0.05088071242628181,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387661502
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.766336597784445,
+          "data": 0.0025337899458444577,
+          "pde": 0.7409986983260004,
+          "diffusivity": 0.20356539085993783
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.28043957542054965,
+          "data": 0.0014457704128144528,
+          "pde": 0.26598187129240514,
+          "diffusivity": 0.1853369354350138
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.1462244871934371,
+          "data": 0.0010917632904545993,
+          "pde": 0.1353068542888911,
+          "diffusivity": 0.17496975513037466
+        },
+        {
+          "phase": "final",
+          "total": 0.005405266962872314,
+          "data": 5.798411686808655e-05,
+          "pde": 0.004825425794191448,
+          "diffusivity": 0.10910444584947482
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.0,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.08794094769936994,
+    "relative_parameter_error": 0.2671587691719171,
+    "dense_field_rmse": 0.050852367043796864,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.798163861203644,
+          "data": 0.04683524960144373,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.24925112387661535
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8217323583684929,
+          "data": 0.002420050421928613,
+          "pde": 0.7975318541492068,
+          "diffusivity": 0.20320524201272927
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5218278041347487,
+          "data": 0.0018535164807938105,
+          "pde": 0.5032926393268106,
+          "diffusivity": 0.18189585316717927
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3377080094283996,
+          "data": 0.0011749475259333587,
+          "pde": 0.32595853416906606,
+          "diffusivity": 0.16487851940032544
+        },
+        {
+          "phase": "final",
+          "total": 0.021577610862616583,
+          "data": 0.0007245601096158823,
+          "pde": 0.01433200976645776,
+          "diffusivity": 0.08794094769936994
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.0,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11098672154338114,
+    "relative_parameter_error": 0.07511065380515712,
+    "dense_field_rmse": 0.011325593837256462,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.3633393226211625,
+          "data": 0.04315687346969149,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387661838
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7669434259407202,
+          "data": 0.0024932259940174057,
+          "pde": 0.7420111660005462,
+          "diffusivity": 0.20404323647410855
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.47941980556080144,
+          "data": 0.0017191560160905867,
+          "pde": 0.46222824539989554,
+          "diffusivity": 0.18334276879087807
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2592686811720269,
+          "data": 0.0010523511178642927,
+          "pde": 0.24874516999338397,
+          "diffusivity": 0.1674734899551157
+        },
+        {
+          "phase": "final",
+          "total": 0.0062910271628907125,
+          "data": 3.91872000049738e-05,
+          "pde": 0.005899155162840975,
+          "diffusivity": 0.11098672154338114
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.003,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10370888418907864,
+    "relative_parameter_error": 0.13575929842434462,
+    "dense_field_rmse": 0.023000028741709245,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.92930520505915,
+          "data": 0.057755772858942546,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.2492511238766225
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7761036142620658,
+          "data": 0.00228721235184731,
+          "pde": 0.7532314907435926,
+          "diffusivity": 0.2033814115082309
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5153916304712686,
+          "data": 0.0018741549645006981,
+          "pde": 0.49665008082626155,
+          "diffusivity": 0.18275842231608913
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.36128416713665157,
+          "data": 0.0016397283451395081,
+          "pde": 0.3448868836852565,
+          "diffusivity": 0.1658386947204219
+        },
+        {
+          "phase": "final",
+          "total": 0.010988107769992685,
+          "data": 0.0001272817878331376,
+          "pde": 0.00971528989166131,
+          "diffusivity": 0.10370888418907864
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.003,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.09628741027413353,
+    "relative_parameter_error": 0.19760491438222058,
+    "dense_field_rmse": 0.033770173258425865,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 28,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.7404216922716005,
+          "data": 0.04698833938059011,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387661286
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.766999479947537,
+          "data": 0.0023921172580592476,
+          "pde": 0.7430783073669446,
+          "diffusivity": 0.20293045794432427
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4795325118955077,
+          "data": 0.0017253035173191641,
+          "pde": 0.46227947672231606,
+          "diffusivity": 0.1825678063452193
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3097780094880353,
+          "data": 0.001114398223077779,
+          "pde": 0.2986340272572575,
+          "diffusivity": 0.16634108783832255
+        },
+        {
+          "phase": "final",
+          "total": 0.021845121729590012,
+          "data": 0.00017965864903662663,
+          "pde": 0.020048535239223744,
+          "diffusivity": 0.09628741027413353
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.003,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11014389320121445,
+    "relative_parameter_error": 0.08213422332321285,
+    "dense_field_rmse": 0.012641882360379792,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.116311417069287,
+          "data": 0.051322488898296666,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387661502
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7665145655705392,
+          "data": 0.002547641771787923,
+          "pde": 0.74103814785266,
+          "diffusivity": 0.20356912788436668
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.2802602398553886,
+          "data": 0.0014470345864956212,
+          "pde": 0.2657898939904324,
+          "diffusivity": 0.1853547476977028
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.14594427473912008,
+          "data": 0.0010843727271931133,
+          "pde": 0.13510054746718894,
+          "diffusivity": 0.17500972399921091
+        },
+        {
+          "phase": "final",
+          "total": 0.005628495200542261,
+          "data": 7.025896113458262e-05,
+          "pde": 0.004925905589196434,
+          "diffusivity": 0.11014389320121445
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.003,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.08850904471285964,
+    "relative_parameter_error": 0.2624246273928363,
+    "dense_field_rmse": 0.04853124777791365,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.792978188793373,
+          "data": 0.046316682360416576,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.24925112387661535
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8212465119690366,
+          "data": 0.0023774384256206355,
+          "pde": 0.7974721277128303,
+          "diffusivity": 0.2032057989435852
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.521580348180877,
+          "data": 0.0018245390757945618,
+          "pde": 0.5033349574229313,
+          "diffusivity": 0.1818956352722995
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3378980943711914,
+          "data": 0.0011576201890982445,
+          "pde": 0.32632189248020893,
+          "diffusivity": 0.1648710225919203
+        },
+        {
+          "phase": "final",
+          "total": 0.02102687259614903,
+          "data": 0.0005923725271735014,
+          "pde": 0.015103147324414017,
+          "diffusivity": 0.08850904471285964
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.003,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11047711009213534,
+    "relative_parameter_error": 0.0793574158988721,
+    "dense_field_rmse": 0.011549118725212814,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.369226014778133,
+          "data": 0.04374554268538857,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387661844
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7679940324503113,
+          "data": 0.002606010278361271,
+          "pde": 0.7419339296666986,
+          "diffusivity": 0.20404573258835876
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.48137504351265575,
+          "data": 0.00182655875507309,
+          "pde": 0.4631094559619249,
+          "diffusivity": 0.1833551110443231
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2602201315333022,
+          "data": 0.0011270995128984213,
+          "pde": 0.24894913640431798,
+          "diffusivity": 0.1674761275364161
+        },
+        {
+          "phase": "final",
+          "total": 0.006723143845721485,
+          "data": 5.695609523720821e-05,
+          "pde": 0.006153582893349403,
+          "diffusivity": 0.11047711009213534
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.01,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.10566502651459822,
+    "relative_parameter_error": 0.11945811237834814,
+    "dense_field_rmse": 0.01773745354669298,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 29,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.935131718498127,
+          "data": 0.058338424202840355,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.2492511238766225
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7764193917249538,
+          "data": 0.002317222357278475,
+          "pde": 0.7532471681521691,
+          "diffusivity": 0.20338392048256007
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5158211400115148,
+          "data": 0.0019094456736374193,
+          "pde": 0.4967266832751406,
+          "diffusivity": 0.18276765180596835
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.36012548580102216,
+          "data": 0.0016811902284174472,
+          "pde": 0.3433135835168477,
+          "diffusivity": 0.16585810718131302
+        },
+        {
+          "phase": "final",
+          "total": 0.010705906437804962,
+          "data": 0.00011952800260608845,
+          "pde": 0.009510626411744078,
+          "diffusivity": 0.10566502651459822
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.01,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.1000205997729038,
+    "relative_parameter_error": 0.16649500189246833,
+    "dense_field_rmse": 0.029120266852836356,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 30,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.749268849793573,
+          "data": 0.04787305513278733,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.24925112387661286
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7710564212409441,
+          "data": 0.00275784695770343,
+          "pde": 0.7434779516639098,
+          "diffusivity": 0.20291745652438067
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.4821802691157364,
+          "data": 0.002027163391714373,
+          "pde": 0.4619086351985927,
+          "diffusivity": 0.18253955232158423
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.31151391593932815,
+          "data": 0.001359801663119606,
+          "pde": 0.29791589930813206,
+          "diffusivity": 0.1663121437822637
+        },
+        {
+          "phase": "final",
+          "total": 0.019603376012781143,
+          "data": 0.00023842397589144172,
+          "pde": 0.017219136253866726,
+          "diffusivity": 0.1000205997729038
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.01,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.1124889610838272,
+    "relative_parameter_error": 0.06259199096810669,
+    "dense_field_rmse": 0.008703449698526346,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.127329427514253,
+          "data": 0.05242428994279338,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387661508
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7676249028761913,
+          "data": 0.002648385162143255,
+          "pde": 0.7411410512547588,
+          "diffusivity": 0.2035777540233614
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.28052809351426006,
+          "data": 0.001517472839240937,
+          "pde": 0.2653533651218507,
+          "diffusivity": 0.18539606948957246
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.14597397898823114,
+          "data": 0.0011339174757510515,
+          "pde": 0.13463480423072063,
+          "diffusivity": 0.17510261374292746
+        },
+        {
+          "phase": "final",
+          "total": 0.006821916372490799,
+          "data": 0.0001552833730677963,
+          "pde": 0.005269082641812837,
+          "diffusivity": 0.1124889610838272
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.01,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.08844318095293927,
+    "relative_parameter_error": 0.2629734920588394,
+    "dense_field_rmse": 0.048952647610865964,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.7812783825640235,
+          "data": 0.04514670173748167,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.24925112387661535
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8204741514773651,
+          "data": 0.0023135648451513458,
+          "pde": 0.7973385030258516,
+          "diffusivity": 0.2032077066864312
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5213649348042185,
+          "data": 0.0017914997027054615,
+          "pde": 0.503449937777164,
+          "diffusivity": 0.18189484132024164
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.3385716074993712,
+          "data": 0.0011497322137441939,
+          "pde": 0.3270742853619293,
+          "diffusivity": 0.16485293239871404
+        },
+        {
+          "phase": "final",
+          "total": 0.020493283049570335,
+          "data": 0.0006113490048602512,
+          "pde": 0.014379793000967821,
+          "diffusivity": 0.08844318095293927
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.01,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11526168541096361,
+    "relative_parameter_error": 0.039485954908636524,
+    "dense_field_rmse": 0.005566663076384843,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.383465902775029,
+          "data": 0.04516953148507819,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.2492511238766185
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7709337491274293,
+          "data": 0.0029171445281784177,
+          "pde": 0.7417623038456451,
+          "diffusivity": 0.20405151161901808
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.48621470630126307,
+          "data": 0.002120435476493146,
+          "pde": 0.46501035153633163,
+          "diffusivity": 0.18338380710451452
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.2632021018484333,
+          "data": 0.001352475362643926,
+          "pde": 0.24967734822199406,
+          "diffusivity": 0.16748089416243675
+        },
+        {
+          "phase": "final",
+          "total": 0.007622093129952112,
+          "data": 8.175218272115206e-05,
+          "pde": 0.006804571302740592,
+          "diffusivity": 0.11526168541096361
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.03,
+    "seed": 510,
+    "observation_count": 12,
+    "identified_diffusivity": 0.11104004082702114,
+    "relative_parameter_error": 0.07466632644149047,
+    "dense_field_rmse": 0.011462060502474575,
+    "training": {
+      "seed": 510,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.953575934057099,
+          "data": 0.06018284575873755,
+          "pde": 8.351747476469724,
+          "diffusivity": 0.24925112387662254
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7790853519995766,
+          "data": 0.002578177045135988,
+          "pde": 0.7533035815482167,
+          "diffusivity": 0.20339104620389659
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.518767634538934,
+          "data": 0.0021809448290741884,
+          "pde": 0.4969581862481922,
+          "diffusivity": 0.18279381633025446
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.35772399201906774,
+          "data": 0.0019661005435396357,
+          "pde": 0.3380629865836714,
+          "diffusivity": 0.16591564695349761
+        },
+        {
+          "phase": "final",
+          "total": 0.0134561830036934,
+          "data": 0.0003570472716026549,
+          "pde": 0.009885710287666851,
+          "diffusivity": 0.11104004082702114
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.03,
+    "seed": 511,
+    "observation_count": 12,
+    "identified_diffusivity": 0.094802933334666,
+    "relative_parameter_error": 0.20997555554445002,
+    "dense_field_rmse": 0.0417754555540312,
+    "training": {
+      "seed": 511,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 31,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.7801339163086265,
+          "data": 0.05095956178429272,
+          "pde": 7.270538298465699,
+          "diffusivity": 0.2492511238766128
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7878298437936323,
+          "data": 0.004293432336881554,
+          "pde": 0.7448955204248168,
+          "diffusivity": 0.2028777592068389
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.49487470330960703,
+          "data": 0.0033713976325991917,
+          "pde": 0.4611607269836151,
+          "diffusivity": 0.1824537765533168
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.321795095317628,
+          "data": 0.002524556883162377,
+          "pde": 0.29654952648600424,
+          "diffusivity": 0.16622098639572414
+        },
+        {
+          "phase": "final",
+          "total": 0.0307190727408275,
+          "data": 0.0008474052660237312,
+          "pde": 0.022245020080590188,
+          "diffusivity": 0.094802933334666
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.03,
+    "seed": 512,
+    "observation_count": 12,
+    "identified_diffusivity": 0.1214216131973875,
+    "relative_parameter_error": 0.011846776644895928,
+    "dense_field_rmse": 0.010541433738944643,
+    "training": {
+      "seed": 512,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 8.1642857729698,
+          "data": 0.056119924488348044,
+          "pde": 7.60308652808632,
+          "diffusivity": 0.24925112387661524
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7761596702058704,
+          "data": 0.003464077505143595,
+          "pde": 0.7415188951544345,
+          "diffusivity": 0.20360168295424744
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.2865914053812846,
+          "data": 0.002239475764550861,
+          "pde": 0.26419664773577595,
+          "diffusivity": 0.18551220700968166
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.15132818547855956,
+          "data": 0.001790907948616738,
+          "pde": 0.13341910599239218,
+          "diffusivity": 0.17536516961695006
+        },
+        {
+          "phase": "final",
+          "total": 0.01502615978137558,
+          "data": 0.0008385138194818616,
+          "pde": 0.006641021586556964,
+          "diffusivity": 0.1214216131973875
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.03,
+    "seed": 513,
+    "observation_count": 12,
+    "identified_diffusivity": 0.08586643095190075,
+    "relative_parameter_error": 0.28444640873416044,
+    "dense_field_rmse": 0.045305113242539115,
+    "training": {
+      "seed": 513,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 27,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.75093682009579,
+          "data": 0.04211254549065829,
+          "pde": 7.329811365189207,
+          "diffusivity": 0.2492511238766153
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.8211298471914646,
+          "data": 0.0024063733386966418,
+          "pde": 0.7970661138044982,
+          "diffusivity": 0.2032100960598177
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.523514905503612,
+          "data": 0.0019613934719678087,
+          "pde": 0.5039009707839339,
+          "diffusivity": 0.18188882479076385
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.34230207631757636,
+          "data": 0.0013655722379483026,
+          "pde": 0.3286463539380933,
+          "diffusivity": 0.1647990467341844
+        },
+        {
+          "phase": "final",
+          "total": 0.020836891084467665,
+          "data": 0.0006884585419397656,
+          "pde": 0.01395230566507001,
+          "diffusivity": 0.08586643095190075
+        }
+      ]
+    }
+  },
+  {
+    "scheme": "near_boundary",
+    "noise_sd": 0.03,
+    "seed": 514,
+    "observation_count": 12,
+    "identified_diffusivity": 0.12235597807699601,
+    "relative_parameter_error": 0.019633150641633464,
+    "dense_field_rmse": 0.012550630629210678,
+    "training": {
+      "seed": 514,
+      "physics_loss_enabled": true,
+      "adam_epochs": 300,
+      "lbfgs_max_iterations": 25,
+      "lbfgs_closure_evaluations": 26,
+      "collocation_count": 128,
+      "data_weight": 10.0,
+      "pde_weight": 1.0,
+      "architecture": "2-24-24-1 Tanh, hard IC/BC, positive exp(log_a)",
+      "loss_history": [
+        {
+          "phase": "adam",
+          "step": 1,
+          "total": 7.428041402773885,
+          "data": 0.049627081484963746,
+          "pde": 6.931770587924247,
+          "diffusivity": 0.24925112387661866
+        },
+        {
+          "phase": "adam",
+          "step": 101,
+          "total": 0.7831001300925693,
+          "data": 0.0041762449532022836,
+          "pde": 0.7413376805605465,
+          "diffusivity": 0.2040676763055984
+        },
+        {
+          "phase": "adam",
+          "step": 201,
+          "total": 0.5016626746172501,
+          "data": 0.0032986048497900683,
+          "pde": 0.4686766261193494,
+          "diffusivity": 0.18346489041127714
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "total": 0.27780882495522086,
+          "data": 0.0023791123278770984,
+          "pde": 0.2540177016764499,
+          "diffusivity": 0.16748371190775646
+        },
+        {
+          "phase": "final",
+          "total": 0.013078890156241639,
+          "data": 0.0004407286319014793,
+          "pde": 0.008671603837226845,
+          "diffusivity": 0.12235597807699601
+        }
+      ]
+    }
+  }
+]
