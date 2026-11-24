@@ -1,0 +1,23 @@
+{
+  "status": "verified_project_readiness_matrix",
+  "date": "2026-11-24",
+  "work_packages": {
+    "WP0": {"status": "evidence_complete_deployment_open", "open": ["physical_version_binding", "output_contract", "environment_compatibility"]},
+    "WP1": {"status": "curated_historical_corpus_complete", "open": ["independent_long_cycle", "independent_material", "independent_geometry"]},
+    "WP2": {"status": "static_and_arithmetic_audits_complete", "open": ["failure_label_link", "independent_energy_terms", "new_design_confirmation"]},
+    "WP3": {"status": "research_checkpoint_verified", "open": ["long_cycle_coverage", "hidden_storage_ownership", "restart_contract"]},
+    "WP4": {"status": "existing_data_benchmark_and_checkpoint_verified", "open": ["HTF_tradeoff", "independent_grid", "unseen_material", "energy_closure"]},
+    "WP5": {"status": "controlled_demonstrations_complete", "open": ["noise_sensitivity", "observation_sensitivity", "full_SMA_parameter_calibration"]},
+    "WP6": {"status": "offline_studies_complete", "open": ["independent_calibration", "risk_acceptance", "new_design_solver_confirmation"]}
+  },
+  "default_decisions": {
+    "public_all_channel_default": "protected_state_reference",
+    "specialized_research_checkpoint": "protected_state_sma_late_small",
+    "autonomous_field_to_COP_claim": false,
+    "unseen_material_claim": false,
+    "independent_grid_claim": false,
+    "experimental_validity_claim": false
+  },
+  "fresh_solver_calls": 0,
+  "github_push": false
+}

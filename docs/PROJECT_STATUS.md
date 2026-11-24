@@ -6,7 +6,11 @@ The WP2 static scalar reliability audit, the 54-condition solver-version audit a
 
 The current WP2-WP4 archive and low-cost model evidence has been reconciled in a [readiness audit](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json). The audit preserves four open boundaries, including unseen-material/generalization evidence, port-level energy closure, linked failure labels and the HTF-field trade-off in the confirmed state-priority spatial recipe.
 
+The strict WP0–WP6 review is maintained in the [project readiness matrix](PROJECT_READINESS_20261124.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
+
+WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
 ## 最早的方案与正式编号
 

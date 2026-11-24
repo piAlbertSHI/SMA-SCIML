@@ -1,0 +1,37 @@
+# Project readiness matrix / 项目就绪矩阵
+
+This matrix is the current strict review of WP0–WP6. A work package is marked complete only when its stated evidence and scope are both satisfied. Open boundaries remain explicit.
+
+本矩阵是当前对 WP0–WP6 的严格审查。只有证据和范围同时满足时，工作包才标记为完成。开放边界继续显式保留。
+
+| Work package / 工作包 | Status / 状态 | Evidence / 证据 | Blocking open items / 阻塞性未完成项 |
+|---|---|---|---|
+| WP0 physics baseline / 物理基线 | Evidence complete, deployment open / 证据完成，部署开放 | Frozen implementation and request hashes | Future data must bind physical version, output contract and environment |
+| WP1 data and splits / 数据与切分 | Curated historical corpus complete / 历史归档完成 | 63-case corpus, 54 matched conditions, 200 loading cases, 12 multi-cycle cases | More independent long-cycle, material and geometry coverage |
+| WP2 scalar reliability / 标量可靠性 | Static and arithmetic audits complete / 静态与算术审计完成 | Static scalar audit and 63-case full-cycle contract audit | Failure labels are not linked, energy terms are incomplete, new-design confirmation absent |
+| WP3 hybrid state / 混合状态 | Research checkpoint verified / 研究检查点已验证 | 515-state HRO, memory, restart and state–field audits | Independent long-cycle coverage, hidden storage ownership and restart contract |
+| WP4 operators / 时空算子 | Existing-data benchmark and protected research checkpoint complete / 现有数据基准与状态保护检查点完成 | POD/Ridge, MLP, DeepONet, Fourier, HRO, temporal-profile confirmation | HTF trade-off, independent grid/material evidence and energy closure |
+| WP5 inverse problems / 参数反演 | Controlled demonstrations complete / 受控演示完成 | Manufactured diffusion PINN and local ODE identification | Noise/observation sensitivity and full SMA parameter calibration |
+| WP6 UQ and acquisition / 不确定性与选样 | Offline studies complete / 离线研究完成 | Ensemble calibration and acquisition comparisons | Independent calibration, risk acceptance, new-design solver confirmation |
+
+## Current default decisions / 当前默认决策
+
+- Public all-channel benchmark default remains the protected-state reference.
+- `protected_state_sma_late_small` is retained as a specialized SMA-late research checkpoint.
+- No autonomous field-to-COP claim is allowed.
+- No unseen-material, independent-grid or experimental-validity claim is allowed.
+- No new physical simulation has been used in the current continuation.
+
+- 公共全通道基准默认继续使用状态保护参考。
+- `protected_state_sma_late_small` 保留为 SMA 后段专项研究检查点。
+- 不允许自主场到 COP 结论。
+- 不允许未见材料、独立网格或实验有效性结论。
+- 当前续作没有运行新的物理仿真。
+
+## Priority order / 优先级
+
+1. Close the HTF state-to-field propagation diagnosis and preserve the SMA-late specialization boundary.
+2. Add the missing energy-contract fields or obtain an approved physical-data increment.
+3. Add independent material and grid coverage.
+4. Bind failure events to scalar cases and evaluate failure-label reliability.
+5. Extend WP5 and WP6 only after their independent validation boundaries are declared.
