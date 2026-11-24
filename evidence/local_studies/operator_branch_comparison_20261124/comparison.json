@@ -1,0 +1,47 @@
+{
+  "status": "verified_existing_data_operator_branch_comparison",
+  "training_field_count": 32,
+  "held_out_field_count": 20,
+  "entry_observation_contract": "all learned branches receive observed stage-entry fields",
+  "rows": [
+    {
+      "model": "Persistence",
+      "field_rmse_K": 5.200047741164144,
+      "field_sd_K": 0.0,
+      "sma_rmse_K": null,
+      "htf_rmse_K": null,
+      "updates_per_seed": 0,
+      "selection_role": "reference"
+    },
+    {
+      "model": "POD/Ridge rank-16",
+      "field_rmse_K": 1.0912786010164741,
+      "field_sd_K": 0.0,
+      "sma_rmse_K": 0.8829592040712713,
+      "htf_rmse_K": 1.265764991623158,
+      "updates_per_seed": 0,
+      "selection_role": "same-split lower-error reference"
+    },
+    {
+      "model": "SpaceTimeFNO2d",
+      "field_rmse_K": 3.8919926017552995,
+      "field_sd_K": 0.41391449547813247,
+      "sma_rmse_K": 4.931830868168874,
+      "htf_rmse_K": 2.4396485427197,
+      "updates_per_seed": 150,
+      "selection_role": "architecture branch"
+    },
+    {
+      "model": "PathGraphSpaceTimeOperator",
+      "field_rmse_K": 2.9576085331782997,
+      "field_sd_K": 0.17111256507696118,
+      "sma_rmse_K": 3.1404246451155746,
+      "htf_rmse_K": 2.757398003598253,
+      "updates_per_seed": 150,
+      "selection_role": "architecture branch"
+    }
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "selection": "POD/Ridge remains the lower-error same-split reference. Graph and FNO2D remain architecture branches without transfer or autonomous claims."
+}

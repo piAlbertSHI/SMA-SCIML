@@ -17,3 +17,5 @@ A three-seed, 150-update observed-entry experiment uses the same 32-field traini
 三种子、每种子 150 次更新的入口观测实验使用与 FNO2D 分支相同的 32 段训练场和 20 段留出场。图算子留出场 RMSE 为 **2.958 ± 0.171 K**，持久化入口基线为 **5.200 K**。SMA 和 HTF RMSE 分别为 **3.140 ± 0.320 K** 和 **2.757 ± 0.002 K**，入口场按结构严格保持。FNO2D 和 POD/Ridge 使用不同架构和训练历史，因此这里只做分支级对照，不给出普适排序。
 
 The aggregate evidence is [summary.json](../evidence/experiments/graph_operator_confirmation_20261124/summary.json). Checkpoints and predictions remain local research artifacts under the ignored experiment directory.
+
+The reconciled branch table is [comparison.json](../evidence/local_studies/operator_branch_comparison_20261124/comparison.json). It places Persistence, POD/Ridge, FNO2D and the graph operator on the same 32/20 observed-entry split. POD/Ridge remains the lower-error reference, while the neural branches are retained for architectural development.
