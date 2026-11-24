@@ -31,10 +31,10 @@ python -m examples.verify_fno2d_prototype \
   --output evidence/local_studies/fno2d_prototype_20261124
 ```
 
-An observed-entry exploratory fit has now been run on 32 training fields and 20 held-out fields for 150 updates. Raw pressure-scale conditioning stalled at **5.197 K** held-out RMSE. Fitting the condition normalization on the training fields reduced the held-out RMSE to **3.194 K**, compared with **5.200 K** for persistence. SMA and HTF held-out RMSE were **3.781 K** and **2.471 K**. Both checkpoints replay exactly. The comparison is retained as an exploratory field result, with the raw-scale failure preserved.
+An observed-entry exploratory fit has now been run on 32 training fields and 20 held-out fields for 150 updates. Raw pressure-scale conditioning stalled at **5.197 K** held-out RMSE. Fitting the condition normalization on the training fields reduced the single-seed held-out RMSE to **3.194 K**, compared with **5.200 K** for persistence. A three-seed confirmation gives **3.892 ± 0.414 K**, with SMA and HTF RMSE of **4.932 ± 0.573 K** and **2.440 ± 0.213 K**. All checkpoints replay exactly. The comparison is retained as an exploratory field result, with the raw-scale failure preserved.
 
-基于 32 段训练场和 20 段留出场，已完成一次 150 次更新的入口观测条件探索训练。直接使用压力原始尺度时，留出场 RMSE 为 **5.197 K**。在训练场上拟合条件标准化后，留出 RMSE 降至 **3.194 K**，持久化入口基线为 **5.200 K**。SMA 和 HTF 留出 RMSE 分别为 **3.781 K** 和 **2.471 K**。两个检查点均精确回放，原始尺度失败结果继续保留。
+基于 32 段训练场和 20 段留出场，已完成 150 次更新的入口观测条件探索训练。直接使用压力原始尺度时，留出场 RMSE 为 **5.197 K**。在训练场上拟合条件标准化后，单种子留出 RMSE 降至 **3.194 K**，持久化入口基线为 **5.200 K**。三种子确认结果为 **3.892 ± 0.414 K**，SMA 和 HTF RMSE 分别为 **4.932 ± 0.573 K** 和 **2.440 ± 0.213 K**。所有检查点均精确回放，原始尺度失败结果继续保留。
 
-The branch still requires a larger case-level training protocol, held-out field evaluation under a frozen selection rule, material and grid transfer tests, and comparisons with POD/Ridge, DeepONet and the current spatial Fourier baseline before any accuracy claim.
+The branch still requires a larger case-level training protocol, held-out field evaluation under a frozen selection rule, material and grid transfer tests, and comparisons with POD/Ridge, DeepONet and the current spatial Fourier baseline before any deployment claim. The three-seed record is in [fno2d_confirmation_20261124/summary.json](../evidence/local_studies/fno2d_confirmation_20261124/summary.json).
 
 该分支仍需工况级训练协议、留出场评价、材料与网格迁移测试，以及与 POD/Ridge、DeepONet 和现有空间 Fourier 基线的对照，之后才可形成精度结论。

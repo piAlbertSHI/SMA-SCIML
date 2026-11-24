@@ -1,0 +1,57 @@
+{
+  "status": "prepared_fno2d_existing_data_training",
+  "model": "SpaceTimeFNO2d",
+  "seed": 20261123,
+  "updates": 150,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW",
+  "weight_decay": 1e-05,
+  "batching": "full-batch 32 training fields",
+  "training_field_count": 32,
+  "test_field_count": 20,
+  "input_privilege": "observed stage-entry field, controls and stage one-hot",
+  "evaluation": "held-out four-case field snapshot, observed entry conditions",
+  "fresh_solver_calls": 0,
+  "accuracy_claim": false,
+  "data_sha256": {
+    "data/historical12_training_fields.npz": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+    "data/historical12_state.npz": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f"
+  },
+  "condition_normalization": {
+    "fit_role": "32 training fields only",
+    "mean": [
+      0.03737500000000001,
+      0.00018687500000000003,
+      1161125.0,
+      1.0000000000000004,
+      2.3000000000000003,
+      0.5,
+      0.5,
+      0.10000000000000005,
+      0.10000000000000005,
+      0.5,
+      0.5
+    ],
+    "scale": [
+      0.0037728470681966425,
+      1.8864235340983213e-05,
+      334582.7392066124,
+      0.04397158173184128,
+      0.3316624790355399,
+      0.5,
+      0.5,
+      4.163336342344337e-17,
+      4.163336342344337e-17,
+      0.5,
+      0.5
+    ]
+  },
+  "model_config": {
+    "width": 16,
+    "modes_time": 6,
+    "modes_space": 10,
+    "layers": 3,
+    "condition_dim": 11,
+    "output_channels": 2
+  }
+}

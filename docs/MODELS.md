@@ -26,7 +26,7 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 | Stage-state residual model / 阶段残差状态模型 | 414 状态+12 控制 → 活动增量 | 每接口独立 Ridge(alpha=1)+426→32→32→d，SiLU；d=204/313/313/160 | 300 全批更新，AdamW .002/1e-4，clip10；残差 RMS≤1e-10 时取消该通道神经修正 |
 | DeepONet | 221 branch + (q,t) → SMA/HTF 温度 | branch 204/9/8 各经32→32→32，Tanh；拼接96→48；trunk2→32→32→48；每场latent24；20,898参数 | 400 AdamW更新，lr=.002，wd=1e-5；batch16阶段×6时刻×51位置 |
 | Fourier | 两入口场+位置+时间、221全局条件 → 两场 | lift4→12；两层spectral+local，8低频模式；GELU；投影12→16→2；7,886参数 | 与DeepONet同监督/预算；只沿空间FFT，不是二维时空FNO |
-| SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 11 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；93,618 参数（原型配置） | 32→20 入口观测场探索训练；标准化后留出 RMSE 3.194 K；需冻结选择与独立网格/材料验证 |
+| SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 11 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；93,618 参数（原型配置） | 32→20 入口观测场，3 seeds ×150 updates；留出 RMSE 3.892±0.414 K；需冻结选择与独立网格/材料验证 |
 | POD/Ridge | 相同 branch → 粗网格场系数 | 每场4个SVD模态，Ridge alpha1 | 相同26×51监督；固定基底，非神经网络 |
 | PINN制造逆问题 | (x,t) → 温度，同时拟合a | 2→24 Tanh→24 Tanh→1 + log(a)，总698参数 | 12观测、128 Sobol配点；loss=10data+PDE；Adam1800 lr.003 + LBFGS≤150 |
 | 局部逆ODE | t和已知HTF forcing → SMA温度/有效k | 1→24 Tanh→24 Tanh→1 + log(k)，总674参数 | 8观测、128等距配点；Adam1200 lr.003 + LBFGS≤100；loss=10data+ODE |

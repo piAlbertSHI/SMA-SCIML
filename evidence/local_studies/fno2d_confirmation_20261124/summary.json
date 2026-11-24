@@ -1,0 +1,58 @@
+{
+  "status": "completed_fno2d_three_seed_confirmation",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "updates_per_seed": 150,
+  "fresh_solver_calls": 0,
+  "aggregate": {
+    "test_field_rmse_K": {
+      "mean": 3.8919926017552995,
+      "sd": 0.41391449547813247,
+      "values": [
+        3.9248537819710148,
+        4.288497014635854,
+        3.4626270086590303
+      ]
+    },
+    "test_persistence_rmse_K": {
+      "mean": 5.200047741164144,
+      "sd": 0.0,
+      "values": [
+        5.200047741164144,
+        5.200047741164144,
+        5.200047741164144
+      ]
+    },
+    "test_sma_rmse_K": {
+      "mean": 4.931830868168874,
+      "sd": 0.5725955701346783,
+      "values": [
+        4.901205106997555,
+        5.519124722216384,
+        4.375162775292685
+      ]
+    },
+    "test_htf_rmse_K": {
+      "mean": 2.4396485427197,
+      "sd": 0.21293868183910056,
+      "values": [
+        2.6052145629190395,
+        2.5142942528075727,
+        2.1994368124324875
+      ]
+    },
+    "entry_max_abs_error_K": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope": "Observed-entry held-out field experiment. No autonomous HRO rollout or transfer claim."
+}
