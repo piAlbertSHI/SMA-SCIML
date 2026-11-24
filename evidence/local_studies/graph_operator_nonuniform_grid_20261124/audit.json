@@ -1,0 +1,17 @@
+{
+  "status": "verified_graph_operator_nonuniform_grid_diagnostic",
+  "checkpoint": "evidence/experiments/graph_operator_confirmation_20261124/s20261121/model.pt",
+  "test_field_count": 20,
+  "uniform_grid_rmse_K": 3.1475158992310632,
+  "nonuniform_grid_rmse_K": 3.112540428964066,
+  "relative_rmse_change": -0.011112086924022102,
+  "entry_max_abs_error_uniform_K": 0.0,
+  "entry_max_abs_error_nonuniform_K": 0.0,
+  "finite_uniform": true,
+  "finite_nonuniform": true,
+  "grid_definition": "positions = linspace(0,1,101)^1.35; fields and entry values linearly interpolated from existing uniform records",
+  "independent_grid_truth": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "This is a nonuniform-query robustness diagnostic using interpolation of existing truth fields. It does not establish independent-grid physical generalization."
+}
