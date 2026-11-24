@@ -1,0 +1,368 @@
+{
+  "status": "verified_wp6_conservative_acceptance_gate",
+  "calibration_rule": "95th percentile of maximum normalized ensemble spread on the calibration partition",
+  "calibration_case_count": 13,
+  "test_case_count": 13,
+  "uncertainty_limit": 0.27095704619756983,
+  "required_evidence": [
+    "independent_calibration",
+    "unseen_domain_validation",
+    "new_design_solver_confirmation",
+    "energy_contract_complete",
+    "engineering_limits_declared"
+  ],
+  "evidence_used": {
+    "independent_calibration": false,
+    "unseen_domain_validation": false,
+    "new_design_solver_confirmation": false,
+    "energy_contract_complete": false,
+    "engineering_limits_declared": false
+  },
+  "verdict_counts": {
+    "reject": 13
+  },
+  "decisions": [
+    {
+      "case_id": "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c",
+      "max_normalized_uncertainty": 0.10162740819067112,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.10162740819067112,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c",
+      "max_normalized_uncertainty": 0.03043949619274229,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.03043949619274229,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c",
+      "max_normalized_uncertainty": 0.03736108880008704,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.03736108880008704,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_015_r42_t210_p0941_v1014_t2p4_1c",
+      "max_normalized_uncertainty": 0.03959786681125948,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.03959786681125948,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_032_r42_t210_p0793_v0917_t2p4_1c",
+      "max_normalized_uncertainty": 0.0217821411930121,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.0217821411930121,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_035_r40_t200_p0837_v0993_t2p8_1c",
+      "max_normalized_uncertainty": 0.059556402703095375,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.059556402703095375,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_037_r38_t190_p1004_v0814_t2p8_1c",
+      "max_normalized_uncertainty": 0.04274944101487224,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.04274944101487224,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_038_r40_t200_p1049_v1071_t2p4_1c",
+      "max_normalized_uncertainty": 0.03187190564075685,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.03187190564075685,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_043_r32_t160_p1023_v0931_t2p4_1c",
+      "max_normalized_uncertainty": 0.040557313733847786,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.040557313733847786,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_044_r35_t175_p1029_v0984_t2p4_1c",
+      "max_normalized_uncertainty": 0.030121941440923006,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.030121941440923006,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_047_r40_t200_p0967_v1245_t2p8_1c",
+      "max_normalized_uncertainty": 0.12404125407144906,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.12404125407144906,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c",
+      "max_normalized_uncertainty": 0.15651980536911964,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.15651980536911964,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    },
+    {
+      "case_id": "paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c",
+      "max_normalized_uncertainty": 0.027999746459269097,
+      "decision": {
+        "verdict": "reject",
+        "reasons": [
+          "required_evidence_missing"
+        ],
+        "max_uncertainty": 0.027999746459269097,
+        "uncertainty_limit": 0.27095704619756983,
+        "missing_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ],
+        "required_evidence": [
+          "independent_calibration",
+          "unseen_domain_validation",
+          "new_design_solver_confirmation",
+          "energy_contract_complete",
+          "engineering_limits_declared"
+        ]
+      }
+    }
+  ],
+  "all_test_cases_rejected": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The gate rejects every test prediction because independent calibration, unseen-domain validation, new-design solver confirmation, the energy contract and engineering limits are not established. This is a safety acceptance audit, not a performance benchmark."
+}
