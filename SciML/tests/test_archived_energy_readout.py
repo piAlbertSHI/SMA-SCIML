@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from SciML.evaluation.archived_energy_readout import ArchivedStageReadout, EnergyContractIncomplete
+from SciML.evaluation.energy_contract_manifest import EnergyContractManifest
 
 
 class ArchivedEnergyReadoutTests(unittest.TestCase):
@@ -32,6 +33,23 @@ class ArchivedEnergyReadoutTests(unittest.TestCase):
     def test_autonomous_contract_refuses_unresolved_semantics(self):
         with self.assertRaises(EnergyContractIncomplete):
             self.make_readout().require_autonomous_energy_contract()
+
+    def test_autonomous_contract_accepts_complete_manifest(self):
+        manifest = EnergyContractManifest.from_dict({
+            "version": "v1",
+            "flow_sign_convention": "positive inlet to outlet",
+            "pressure_command_convention": "signed MPa controller command",
+            "restart_storage_ownership": "stage end belongs to next stage",
+            "environment_heat_method": "independent boundary integral",
+            "internal_pipe_fluid_method": "declared carryover method",
+            "independent_residual_source": "independent exported terms",
+            "independent_residual_formula": "external - storage",
+            "port_owners": {
+                "stage2_hold_exchange": {"inlet": "cold", "outlet": "hot"},
+                "stage4_cooldown_exchange": {"inlet": "hot", "outlet": "chip"},
+            },
+        })
+        self.make_readout().require_autonomous_energy_contract(manifest)
 
     def test_invalid_internal_field_is_rejected(self):
         readout = self.make_readout()

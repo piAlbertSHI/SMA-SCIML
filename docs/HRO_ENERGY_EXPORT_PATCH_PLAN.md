@@ -31,3 +31,7 @@ The next compatible exporter revision should carry the following fields per exch
 This increment should be accompanied by an independent residual assembled from the exported terms. Existing 63-case labels remain valid arithmetic records, while the energy gate stays open until a new manifest binds the semantic fields and residual provenance.
 
 该补充应同时提供由导出项独立组装的残差。现有 63 例标签继续作为算术记录保留，能量门保持开放，直到新 manifest 绑定语义字段和残差来源。
+
+The repository provides [`EnergyContractManifest`](../SciML/evaluation/energy_contract_manifest.py) and a blank [manifest template](ENERGY_CONTRACT_MANIFEST_TEMPLATE.json). Empty strings keep the gate closed. A manifest becomes complete only after all semantic declarations and four stage-port ownership entries are filled.
+
+仓库提供 [`EnergyContractManifest`](../SciML/evaluation/energy_contract_manifest.py) 以及空白[manifest 模板](ENERGY_CONTRACT_MANIFEST_TEMPLATE.json)。空字符串会保持能量门关闭。只有所有语义声明和 4 个阶段端口归属均填写后，manifest 才会 complete。

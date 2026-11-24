@@ -1,0 +1,22 @@
+{
+  "status": "verified_energy_contract_manifest_gate_closed",
+  "template": "docs/ENERGY_CONTRACT_MANIFEST_TEMPLATE.json",
+  "manifest_complete": false,
+  "autonomous_energy_claim_allowed": false,
+  "missing_field_count": 11,
+  "missing_fields": [
+    "flow_sign_convention",
+    "pressure_command_convention",
+    "restart_storage_ownership",
+    "environment_heat_method",
+    "internal_pipe_fluid_method",
+    "independent_residual_source",
+    "independent_residual_formula",
+    "port_owners.stage2_hold_exchange.inlet",
+    "port_owners.stage2_hold_exchange.outlet",
+    "port_owners.stage4_cooldown_exchange.inlet",
+    "port_owners.stage4_cooldown_exchange.outlet"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

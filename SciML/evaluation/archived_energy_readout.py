@@ -16,6 +16,8 @@ import h5py
 import numpy as np
 from scipy.integrate import trapezoid
 
+from .energy_contract_manifest import EnergyContractManifest
+
 
 class EnergyContractIncomplete(RuntimeError):
     """Raised when a caller asks for an autonomous energy claim too early."""
@@ -91,13 +93,15 @@ class ArchivedStageReadout:
             "diagnostic_only": True,
         }
 
-    def require_autonomous_energy_contract(self) -> None:
+    def require_autonomous_energy_contract(self, manifest: EnergyContractManifest | None = None) -> None:
         """Refuse an autonomous claim until the semantic manifest is complete."""
 
-        raise EnergyContractIncomplete(
-            "Archived readout has trajectories and stored terms, but flow/port sign conventions, "
-            "storage ownership, environment heat and independent closure metadata remain unresolved"
-        )
+        if manifest is None or not manifest.complete:
+            missing = "manifest unavailable" if manifest is None else ", ".join(manifest.missing_fields())
+            raise EnergyContractIncomplete(
+                "Archived readout requires a complete semantic energy manifest before an autonomous claim. "
+                f"Missing: {missing}"
+            )
 
 
 def _read_rows(path: Path) -> list[dict[str, str]]:

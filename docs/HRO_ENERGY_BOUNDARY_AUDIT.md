@@ -26,6 +26,10 @@ The source-to-export gap is recorded in [HRO energy export patch plan](HRO_ENERG
 
 源代码到导出缺口记录在[能量导出契约补丁计划](HRO_ENERGY_EXPORT_PATCH_PLAN.md)。hook 源代码包含环境热、管路方法、流量方向和拓扑字段，但当前导出器没有将其加入 HDF5 白名单。这使下一次物理数据增量可以精确实施，同时保持当前 HRO 输入契约不变。
 
+The blank manifest gate is recorded in [hro_energy_contract_manifest_20261124/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261124/audit.json). It reports 11 unresolved semantic fields and keeps autonomous energy acceptance closed.
+
+空白 manifest 门状态记录在 [hro_energy_contract_manifest_20261124/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261124/audit.json)。当前仍有 11 个语义字段未解决，自主能量接受继续关闭。
+
 ## Contract boundary / 契约边界
 
 | Contract item / 契约项 | Archived signal / 归档信号 | Boundary status / 边界状态 |
