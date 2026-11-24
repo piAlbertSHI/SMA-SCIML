@@ -5,6 +5,7 @@ from .deeponet import DeepONetStyleRandomFeatureRegressor
 from .metrics import operator_metrics, training_temperature_range
 from .spectral import SpectralResidualBaseline
 from .fno2d import FNO2DConfig, SpaceTimeFNO2d, SpectralConv2d
+from .graph_operator import GraphOperatorConfig, GraphMessageLayer, PathGraphSpaceTimeOperator
 
 __all__ = [
     "OperatorBatch",
@@ -17,4 +18,7 @@ __all__ = [
     "FNO2DConfig",
     "SpaceTimeFNO2d",
     "SpectralConv2d",
+    "GraphOperatorConfig",
+    "GraphMessageLayer",
+    "PathGraphSpaceTimeOperator",
 ]
