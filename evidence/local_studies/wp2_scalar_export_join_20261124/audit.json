@@ -1,0 +1,66 @@
+{
+  "status": "verified_wp2_scalar_export_join",
+  "scalar_case_count": 63,
+  "archived_case_index_count": 63,
+  "case_id_overlap_count": 63,
+  "feature_names": [
+    "radius_m",
+    "thickness_m",
+    "pressure_Pa",
+    "flush_volume_target_ratio",
+    "exchange_duration_s",
+    "material_recA",
+    "material_recAs"
+  ],
+  "target_names": [
+    "Qcool_J",
+    "Wpump_J",
+    "COP",
+    "SCP_W_per_kg",
+    "deltaT_hot_cold_max_K",
+    "Wtotal_for_COP_J"
+  ],
+  "feature_max_abs_residual_to_case_index": {
+    "radius_m": 0.0,
+    "thickness_m": 0.0,
+    "pressure_Pa": 0.0,
+    "flush_volume_target_ratio": 0.0,
+    "exchange_duration_s": 0.0,
+    "material_recA": 0.0,
+    "material_recAs": 0.0
+  },
+  "target_max_abs_residual_to_case_index_and_hdf5_performance": {
+    "Qcool_J": 0.0,
+    "Wpump_J": 0.0,
+    "COP": 0.0,
+    "SCP_W_per_kg": 0.0,
+    "deltaT_hot_cold_max_K": 0.0,
+    "Wtotal_for_COP_J": 0.0
+  },
+  "exchange_stage_count": 126,
+  "energy_field_presence_counts": {
+    "Q_cold_end_official_J": 126,
+    "Q_hot_end_official_J": 126,
+    "Q_internal_pipe_fluid_J": 126,
+    "Q_sma_htf_J": 126,
+    "Q_sma_state_J": 126,
+    "Q_stage4_CHEX_energy_residual_J": 126,
+    "energy_residual_J": 126,
+    "official_system_energy_residual_J": 126,
+    "simscape_cold_sink_pipe_first_law_residual_J": 126,
+    "system_energy_residual_J": 126
+  },
+  "all_required_energy_fields_present": true,
+  "required_stage_arrays_finite": true,
+  "failure_labels_linked": false,
+  "independent_new_design_confirmation": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "source_hashes": {
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "case_index.csv": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+    "fields.h5": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28",
+    "audit_code": "fbeecd32c7640cc6df9a1641528b68b7b0c368702bcda45311abb2254a4fdaae"
+  },
+  "interpretation": "The 63-case scalar snapshot is exactly joined to the archived case index, HDF5 performance targets and 126 exchange-stage energy records. This closes export-level scalar binding, while failure labels, independent energy semantics and new-design reliability remain open."
+}

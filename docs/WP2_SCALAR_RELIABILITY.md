@@ -66,3 +66,9 @@ The 63-case contract audit uses only the curated scalar snapshot and archived re
 python -m examples.audit_wp2_full_cycle_scalar_contract \
   --output run-output-wp2-full-cycle-contract
 ```
+
+## Scalar-to-export binding / 标量到导出绑定
+
+A separate read-only join matches all 63 scalar rows to the archived case index and HDF5 performance records. It checks seven input features, six scalar targets, 126 exchange stages and the ten required stage-level energy fields. The arithmetic and export binding are complete for the archived cohort. Failure labels, independent energy semantics and new-design reliability remain open. See [WP2 scalar export join](WP2_SCALAR_EXPORT_JOIN.md) and its [audit record](../evidence/local_studies/wp2_scalar_export_join_20261124/audit.json).
+
+独立只读关联将 63 行标量数据全部匹配到归档 case index 和 HDF5 性能记录，检查 7 个输入特征、6 个标量目标、126 个换热阶段以及 10 个必需阶段能量字段。归档工况的算术和导出绑定已经闭合，但失败标签、独立能量语义和新设计可靠性仍开放。详见 [WP2 标量导出关联](WP2_SCALAR_EXPORT_JOIN.md) 及其[审计记录](../evidence/local_studies/wp2_scalar_export_join_20261124/audit.json)。
