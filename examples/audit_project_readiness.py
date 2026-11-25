@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r23"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r24"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -42,6 +42,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_stage_residual_scale_screen": ROOT / "evidence/experiments/hro_stage_residual_scale_screen_20261126/summary.json",
         "wp4_coordinate_grid_transfer": ROOT / "evidence/local_studies/hro_coordinate_grid_transfer_20261126/summary.json",
         "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
+        "wp6_valid_only_conformal": ROOT / "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -63,6 +64,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_stage_residual_scale_screen": "completed_hro_decoder_head_screening",
         "wp4_coordinate_grid_transfer": "completed_hro_coordinate_grid_transfer_audit",
         "wp3_ensemble_long_horizon": "completed_hro_ensemble_long_horizon_audit",
+        "wp6_valid_only_conformal": "completed_wp6_valid_only_conformal_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -107,6 +109,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "single-seed stage-residual scale screening with strict late-SMA gate",
             "continuous-coordinate grid transfer diagnostic over archived fields",
             "three-seed six-cycle model-only ensemble stability diagnostic",
+            "valid-only historical conformal interval diagnostic",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

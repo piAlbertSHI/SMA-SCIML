@@ -17,3 +17,13 @@ The selected three-member HRO ensemble was replayed on the two internal validati
 Evidence is recorded in [hro ensemble uncertainty summary](../evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json). The diagnostic makes no engineering acceptance claim and uses zero new training calls and zero new solver calls.
 
 证据记录在 [HRO 集成不确定性摘要](../evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json)。该诊断不作工程接受声明，没有新增训练调用，也没有新增求解器调用。
+
+## Valid-only conformal diagnostic / 有效子集 conformal 诊断
+
+Using the reconciled labels, the existing scalar ensemble was recalibrated on the 13-case historical calibration split and evaluated on the 12 valid test cases. The calibration split contains no invalid rows, so the valid-only rule changes the train-scale floor and widens the mean interval widths by approximately **5%** for Qcool, pump work and COP-related targets. Historical simultaneous coverage is **100%** on 12 test cases, but the calibration rank is the maximum available order statistic. This remains a finite-sample historical diagnostic rather than independent engineering calibration.
+
+使用已对账标签，对现有标量集成在 13 个工况的历史 calibration 划分上重新校准，并在 12 个有效测试工况上评价。calibration 划分没有无效行，因此有效子集规则主要改变训练尺度下限，使 Qcool、泵功和 COP 相关目标的平均区间宽度约增加 **5%**。历史测试集同时覆盖率为 **100%**，但校准秩已经达到当前样本可用的最高顺序统计量。该结果仍是有限样本历史诊断，不构成独立工程校准。
+
+Evidence is recorded in [audit.json](../evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json). The WP6 engineering acceptance gate remains closed.
+
+证据记录在 [audit.json](../evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json)。WP6 工程接受门继续关闭。

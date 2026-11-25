@@ -1,0 +1,102 @@
+{
+  "status": "completed_wp6_valid_only_conformal_audit",
+  "nominal_coverage": 0.9,
+  "source_snapshots": {
+    "data/uq_predictions.npz": "311ea9fa71d0bdb45e49f7c08ad1f29b6e61db45bf9885dc2fb380757082be2d",
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "failure_labels": "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+    "failure_labels_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84"
+  },
+  "valid_case_count": 54,
+  "invalid_case_count": 9,
+  "invalid_counts_by_split": {
+    "train": 8,
+    "calibration": 0,
+    "test": 1
+  },
+  "records": {
+    "all_calibration_to_all_test": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 13,
+      "order_statistic_rank": 13,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        1.678703111524628,
+        0.0003199944980642353,
+        0.2029732779520272,
+        66.76544342432916,
+        0.1632207958806547,
+        1.101675552789248
+      ],
+      "evaluation_count": 13
+    },
+    "valid_calibration_to_valid_test": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 13,
+      "order_statistic_rank": 13,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        1.7611251747280425,
+        0.0003306300406968202,
+        0.21311203876941212,
+        67.63858600717151,
+        0.16999476479668263,
+        1.156693601533209
+      ],
+      "evaluation_count": 12
+    },
+    "valid_calibration_to_all_test": {
+      "nominal_coverage": 0.9,
+      "calibration_count": 13,
+      "order_statistic_rank": 13,
+      "status": "finite_calibrated_interval",
+      "finite_interval_available": true,
+      "quantile": 5.2226388532310795,
+      "test_simultaneous_coverage": 1.0,
+      "per_target_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_full_width": [
+        1.678703111524628,
+        0.0003199944980642353,
+        0.20296536875671128,
+        66.76544342432916,
+        0.1632207958806547,
+        1.101675552789248
+      ],
+      "evaluation_count": 13
+    }
+  },
+  "independent_calibration_established": false,
+  "engineering_acceptance_allowed": false,
+  "interpretation": "Valid-only conformal intervals are a historical split diagnostic. Removing reconciled invalid cases changes the calibration population but does not provide independent calibration, unseen-domain validation or an engineering uncertainty guarantee.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
