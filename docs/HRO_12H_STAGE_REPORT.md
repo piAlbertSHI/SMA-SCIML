@@ -55,7 +55,8 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Temporal diagnostic / 时间误差诊断 | [HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md](HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md) |
 | Material-conditioned negative result / 材料条件负面结果 | [HRO_MATERIAL_CONDITIONED_HTF.md](HRO_MATERIAL_CONDITIONED_HTF.md) |
 | Energy boundary / 能量边界 | [HRO_ENERGY_BOUNDARY_AUDIT.md](HRO_ENERGY_BOUNDARY_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r28/readiness.json) |
+| 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r30/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -98,3 +99,7 @@ WP6 集成不确定性诊断补充了描述性风险信号。在 4 个历史测�
 The 12-case HRO snapshot was also joined to the adjacent temporal12 source case index. All 12 cases carry `run_ok`, `physics_ok`, `observation_contract_ok` and `paper_grade_valid` labels, with zero invalid joins and zero new solver calls. This closes source-label validity for the archived HRO training cohort only. It does not close independent material, grid or long-horizon validation.
 
 12 工况 HRO 快照随后与相邻 temporal12 源工况索引完成关联。12 个工况全部具有 `run_ok`、`physics_ok`、`observation_contract_ok` 和 `paper_grade_valid` 标签，关联缺失为 0、无效工况为 0，且没有新的求解器调用。这只闭合归档 HRO 训练队列的源标签有效性，不能替代独立材料、网格或长时验证。
+
+The saved fluid-separated HRO ensemble was then rolled forward for 12 model-only cycles. All three members stayed finite and phase-bounded. Mean memory norm increased from **4.77** at cycle 1 to **6.63** at cycle 12, so the result supports numerical stability over the tested horizon while leaving long-horizon accuracy and hidden-state physical ownership open.
+
+随后将保存的流体分离 HRO 集成模型进行 12 循环模型内推演。三个成员始终有限且相分数保持在边界内。平均记忆范数从第 1 循环的 **4.77** 增至第 12 循环的 **6.63**，因此该结果支持测试范围内的数值稳定性，但长时精度和隐藏状态的物理归属仍然开放。

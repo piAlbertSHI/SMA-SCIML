@@ -28,14 +28,14 @@ def _paths(source: Path) -> list[Path]:
     return [source / CANDIDATE / f"s{seed}" / "model.pt" for seed in SEEDS]
 
 
-def _member_report(model: HierarchicalStateOperator, arrays: dict[str, torch.Tensor]) -> dict[str, object]:
+def _member_report(model: HierarchicalStateOperator, arrays: dict[str, torch.Tensor], cycles: int = CYCLES) -> dict[str, object]:
     with torch.no_grad():
-        result = model(arrays["initial"], arrays["control"], CYCLES)
+        result = model(arrays["initial"], arrays["control"], cycles)
     states = result["states"].cpu().numpy()
     memories = result["memories"].cpu().numpy()
     phase = states[..., BLOCKS["xi"]]
     per_cycle = {}
-    for cycle in range(1, CYCLES + 1):
+    for cycle in range(1, cycles + 1):
         cycle_states = states[:, : (cycle * 5), :]
         per_cycle[str(cycle)] = {
             "sma_state_rms_K": float(np.sqrt(np.mean(np.square(cycle_states[..., BLOCKS["sma_K"]])))),
@@ -52,9 +52,11 @@ def _member_report(model: HierarchicalStateOperator, arrays: dict[str, torch.Ten
     }
 
 
-def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
+def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT, cycles: int = CYCLES) -> dict[str, object]:
     source = Path(source).resolve()
     output = Path(output).resolve()
+    if cycles < 1:
+        raise ValueError("cycles must be positive")
     if output.exists():
         raise FileExistsError("use a new HRO ensemble long-horizon audit directory")
     arrays, case_ids, hashes = training_data()
@@ -67,7 +69,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "source": str(source.relative_to(ROOT)).replace("\\", "/"),
         "candidate": CANDIDATE,
         "seeds": list(SEEDS),
-        "cycles": CYCLES,
+        "cycles": cycles,
         "case_count": len(case_ids),
         "training_data_sha256": hashes,
         "checkpoint_sha256": {str(seed): sha(path) for seed, path in zip(SEEDS, paths)},
@@ -81,9 +83,9 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
     with threadpool_limits(limits=1):
         torch.set_num_threads(1)
         for seed, path in zip(SEEDS, paths):
-            reports.append({"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays)})
+            reports.append({"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays, cycles)})
     cycle_summary = {}
-    for cycle in range(1, CYCLES + 1):
+    for cycle in range(1, cycles + 1):
         values = {key: [row["per_cycle"][str(cycle)][key] for row in reports] for key in ("sma_state_rms_K", "htf4_state_rms_K", "memory_mean_l2")}
         cycle_summary[str(cycle)] = {
             key: {"mean": float(np.mean(value)), "sd": float(np.std(value, ddof=1)), "values": value}
@@ -98,7 +100,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "all_states_finite": all(row["finite_states"] for row in reports),
         "all_memories_finite": all(row["finite_memories"] for row in reports),
         "phase_range_valid": all(0.0 <= row["phase_min"] and row["phase_max"] <= 1.0 for row in reports),
-        "interpretation": "The three saved HRO members remain finite and phase-bounded through six model-only cycles. The cycle-wise spread is a seed-stability diagnostic, not a long-horizon accuracy or unseen-cycle generalization claim.",
+        "interpretation": f"The three saved HRO members remain finite and phase-bounded through {cycles} model-only cycles. The cycle-wise spread is a seed-stability diagnostic, not a long-horizon accuracy or unseen-cycle generalization claim.",
         "fresh_training_calls": 0,
         "fresh_solver_calls": 0,
         "artifacts": {
@@ -112,7 +114,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "status": summary["status"],
         "seed_count": len(SEEDS),
         "case_count": len(case_ids),
-        "cycles": CYCLES,
+        "cycles": cycles,
         "all_states_finite": summary["all_states_finite"],
         "phase_range_valid": summary["phase_range_valid"],
         "fresh_solver_calls": 0,
@@ -132,7 +134,7 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
     paths = [ROOT / protocol["source"] / protocol["candidate"] / f"s{seed}" / "model.pt" for seed in protocol["seeds"]]
     with threadpool_limits(limits=1):
         torch.set_num_threads(1)
-        replay = [{"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays)} for seed, path in zip(protocol["seeds"], paths)]
+        replay = [{"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays, protocol["cycles"])} for seed, path in zip(protocol["seeds"], paths)]
     if replay != summary["reports"]:
         raise ValueError("Long-horizon ensemble replay mismatch")
     return {
@@ -149,9 +151,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--cycles", type=int, default=CYCLES)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    result = verify(args.output) if args.verify_only else run(args.source, args.output)
+    result = verify(args.output) if args.verify_only else run(args.source, args.output, args.cycles)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

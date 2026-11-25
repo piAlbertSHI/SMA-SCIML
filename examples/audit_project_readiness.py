@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r29"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r30"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -42,6 +42,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_stage_residual_scale_screen": ROOT / "evidence/experiments/hro_stage_residual_scale_screen_20261126/summary.json",
         "wp4_coordinate_grid_transfer": ROOT / "evidence/local_studies/hro_coordinate_grid_transfer_20261126/summary.json",
         "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
+        "wp3_ensemble_12cycle": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json",
         "wp6_valid_only_conformal": ROOT / "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json",
         "wp5_local_thermal_tail": ROOT / "evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json",
         "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",
@@ -68,6 +69,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_stage_residual_scale_screen": "completed_hro_decoder_head_screening",
         "wp4_coordinate_grid_transfer": "completed_hro_coordinate_grid_transfer_audit",
         "wp3_ensemble_long_horizon": "completed_hro_ensemble_long_horizon_audit",
+        "wp3_ensemble_12cycle": "completed_hro_ensemble_long_horizon_audit",
         "wp6_valid_only_conformal": "completed_wp6_valid_only_conformal_audit",
         "wp5_local_thermal_tail": "completed_wp5_local_thermal_tail_audit",
         "wp3_hro_case_validity": "verified_hro_multicycle_case_validity",
@@ -117,6 +119,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "single-seed stage-residual scale screening with strict late-SMA gate",
             "continuous-coordinate grid transfer diagnostic over archived fields",
             "three-seed six-cycle model-only ensemble stability diagnostic",
+            "three-seed 12-cycle model-only ensemble stability diagnostic",
             "valid-only historical conformal interval diagnostic",
             "six-stage local thermal held-tail stability audit",
             "12-case HRO multicycle source-validity and physics-label audit",
