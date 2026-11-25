@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261124_r12"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261124_r13"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -33,6 +33,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp5_identifiability": ROOT / "evidence/local_studies/wp5_identifiability_interval_20261124/summary.json",
         "wp6_acceptance": ROOT / "evidence/local_studies/wp6_acceptance_gate_20261124/audit.json",
         "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261124_r10/audit.json",
+        "wp4_fluid_head_materials": ROOT / "evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -45,6 +46,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp5_identifiability": "completed_wp5_descriptive_identifiability_interval",
         "wp6_acceptance": "verified_wp6_conservative_acceptance_gate",
         "release_readiness": "completed_private_release_readiness_audit",
+        "wp4_fluid_head_materials": "completed_hro_ensemble_material_stratified_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -79,6 +81,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "manufactured-equation descriptive WP5 interval audit",
             "conservative WP6 prediction acceptance gate",
             "clean Python environment installation and offline HRO replay",
+            "material-stratified post-selection diagnostic for the fluid-separated HRO ensemble",
         ],
         "open_boundaries": [
             "full-cycle failure labels bound to scalar cases",
