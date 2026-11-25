@@ -1,8 +1,8 @@
 # Research roadmap / 研究路线图
 
-The project status maps the original work packages to current model evidence and orders the next experiments. The modal decoder improves spatial regularity, and the thermal response improves the pooled third-cycle SMA field RMSE on the historical benchmark. The fixed-budget HRO internal screening is complete, and no candidate passed the joint state, field-balance, entry-consistency and three-seed gates. The resulting default decision and negative evidence are recorded in [Next-stage HRO results](NEXT_STAGE_HRO_RESULTS.md). [Project status and priorities](PROJECT_STATUS.md) · [Thermal response](HRO_ERROR_SCALED_RESPONSE.md)
+The project status maps the original work packages to current model evidence and orders the next experiments. The modal decoder improves spatial regularity, and the thermal response improves the pooled third-cycle SMA field RMSE on the historical benchmark. The fixed-budget HRO internal screening is complete, and no candidate passed the joint state, field-balance, entry-consistency and three-seed gates. A decoder-only phase-context screen also worsened the material-stratified field and late-SMA gates. The resulting default decision and negative evidence are recorded in [Next-stage HRO results](NEXT_STAGE_HRO_RESULTS.md) and [the phase-context audit](HRO_PHASE_CONTEXT_AUDIT.md). [Project status and priorities](PROJECT_STATUS.md) · [Thermal response](HRO_ERROR_SCALED_RESPONSE.md)
 
-项目进度表对照原始工作包与当前证据，给出后续任务顺序。模态解码缓解空间振荡，误差收缩热响应在历史基准上降低了第三循环合并 SMA 场误差。固定预算 HRO 内部筛选已经完成，没有候选同时通过状态、场平衡、入口一致性和三种子门禁。默认决策及负面证据见[下一阶段 HRO 结果](NEXT_STAGE_HRO_RESULTS.md)。[项目进度与优先级](PROJECT_STATUS.md) · [物理接口审查](HRO_RESEARCH_DESIGN.md)
+项目进度表对照原始工作包与当前证据，给出后续任务顺序。模态解码缓解空间振荡，误差收缩热响应在历史基准上降低了第三循环合并 SMA 场误差。固定预算 HRO 内部筛选已经完成，没有候选同时通过状态、场平衡、入口一致性和三种子门禁。只作用于解码器的相分数条件筛选也使材料分层场指标和 SMA 后段门退步。默认决策及负面证据见[下一阶段 HRO 结果](NEXT_STAGE_HRO_RESULTS.md)和[相分数条件审计](HRO_PHASE_CONTEXT_AUDIT.md)。[项目进度与优先级](PROJECT_STATUS.md) · [物理接口审查](HRO_RESEARCH_DESIGN.md)
 
 | Direction / 方向 | Evidence / 依据 | Evaluation / 评价设计 |
 |---|---|---|

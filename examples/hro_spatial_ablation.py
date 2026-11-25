@@ -160,6 +160,10 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'material_context_dim': 2,
             'material_context_scale': float(settings.get('material_context_scale', 1.0)),
             'material_context_zero_init': bool(settings.get('material_context_zero_init', False)),
+            'decoder_phase_context': bool(settings.get('decoder_phase_context', False)),
+            'decoder_phase_context_dim': 6,
+            'decoder_phase_context_scale': float(settings.get('decoder_phase_context_scale', 1.0)),
+            'decoder_phase_context_zero_init': bool(settings.get('decoder_phase_context_zero_init', False)),
         },
     }
     write(output / 'protocol.json', protocol)
@@ -180,6 +184,10 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 material_context_dim=2,
                 material_context_scale=float(settings.get('material_context_scale', 1.0)),
                 material_context_zero_init=bool(settings.get('material_context_zero_init', False)),
+                decoder_phase_context=bool(settings.get('decoder_phase_context', False)),
+                decoder_phase_context_dim=6,
+                decoder_phase_context_scale=float(settings.get('decoder_phase_context_scale', 1.0)),
+                decoder_phase_context_zero_init=bool(settings.get('decoder_phase_context_zero_init', False)),
             ),
         )
         field_delta = arrays['fields'] - arrays['fields'][:, :, :, 0:1]

@@ -213,6 +213,39 @@ class HierarchicalTests(unittest.TestCase):
         self.assertEqual(tuple(result['field'].shape),
                          (1, 2, len(self.times), len(self.positions)))
 
+    def test_decoder_phase_context_is_decoder_only_and_replayable(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_phase_context=True,
+                                decoder_phase_context_zero_init=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(47)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertTrue(hasattr(model, 'decoder_phase_context_projection'))
+        self.assertTrue(torch.equal(model.decoder_phase_context_projection[-1].weight,
+                                    torch.zeros_like(model.decoder_phase_context_projection[-1].weight)))
+        features = model.decoder_phase_features(self.before[1:2])
+        self.assertEqual(tuple(features.shape), (1, 6))
+        with torch.no_grad():
+            result = model.step(self.before[1:2], self.control, 2,
+                                times=self.times, positions=self.positions)
+            state_only = model.step(self.before[1:2], self.control, 2)['state']
+        self.assertEqual(tuple(result['field'].shape),
+                         (1, 2, len(self.times), len(self.positions)))
+        self.assertTrue(torch.isfinite(result['field']).all())
+        torch.testing.assert_close(result['state'], state_only, rtol=0, atol=0)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'phase_context.pt'
+            model.save(path, metadata={'status':'unit_contract_only'})
+            loaded = HierarchicalStateOperator.load(path)
+            with torch.no_grad():
+                replay = loaded.step(self.before[1:2], self.control, 2,
+                                     times=self.times, positions=self.positions)
+            for key in ('state', 'memory', 'field'):
+                torch.testing.assert_close(result[key], replay[key], rtol=0, atol=0)
+
     def test_rejects_future_label_inputs_bad_queries_and_partial_coordinates(self):
         with self.assertRaises(TypeError):self.model(self.initial,self.control,2,future_truth=self.truth)
         with self.assertRaises(ValueError):self.model(self.initial,self.control,2,times=self.times)

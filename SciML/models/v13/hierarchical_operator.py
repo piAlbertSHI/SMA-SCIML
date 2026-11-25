@@ -37,6 +37,10 @@ class OperatorConfig:
     material_context_dim: int = 2
     material_context_scale: float = 1.0
     material_context_zero_init: bool = False
+    decoder_phase_context: bool = False
+    decoder_phase_context_dim: int = 6
+    decoder_phase_context_scale: float = 1.0
+    decoder_phase_context_zero_init: bool = False
 
     def __post_init__(self):
         if self.width < 8 or self.width % self.attention_heads or self.width % 8:
@@ -54,6 +58,10 @@ class OperatorConfig:
             raise ValueError('material_context_dim must be positive')
         if self.material_context_scale <= 0:
             raise ValueError('material_context_scale must be positive')
+        if self.decoder_phase_context_dim < 1:
+            raise ValueError('decoder_phase_context_dim must be positive')
+        if self.decoder_phase_context_scale <= 0:
+            raise ValueError('decoder_phase_context_scale must be positive')
 
 
 def fourier_features(coordinates, bands):
@@ -219,6 +227,13 @@ class HierarchicalStateOperator(nn.Module):
         if c.material_context and c.material_context_zero_init:
             nn.init.zeros_(self.material_context_projection[-1].weight)
             nn.init.zeros_(self.material_context_projection[-1].bias)
+        self.decoder_phase_context_projection = (
+            nn.Sequential(nn.Linear(c.decoder_phase_context_dim, w), nn.GELU(), nn.Linear(w, w))
+            if c.decoder_phase_context else None
+        )
+        if c.decoder_phase_context and c.decoder_phase_context_zero_init:
+            nn.init.zeros_(self.decoder_phase_context_projection[-1].weight)
+            nn.init.zeros_(self.decoder_phase_context_projection[-1].bias)
         self.encoder=LatentEncoder(c)
         self.recurrence=nn.GRUCell(2*w,c.memory_size)
         self.memory_projection=nn.Linear(c.memory_size,w)
@@ -246,6 +261,18 @@ class HierarchicalStateOperator(nn.Module):
         fluid=state[:,204:305] if stage==2 else state[:,305:406]
         return torch.stack((solid,fluid),dim=1)
 
+    @staticmethod
+    def decoder_phase_features(state):
+        phase = state[:, 153:204]
+        return torch.stack((
+            phase.mean(dim=-1),
+            phase.std(dim=-1, unbiased=False),
+            phase[:, 0],
+            phase[:, -1],
+            phase.amin(dim=-1),
+            phase.amax(dim=-1),
+        ), dim=-1)
+
     def step(self,state,control,stage,memory=None,*,times=None,positions=None,material_features=None):
         self._validate(state,control,stage,memory,material_features)
         if (times is None)!=(positions is None):raise ValueError('Supply both time and position coordinates')
@@ -271,10 +298,15 @@ class HierarchicalStateOperator(nn.Module):
         if not torch.isfinite(predicted).all():raise RuntimeError('Nonfinite forecast; no clipping or fallback')
         result={'state':predicted,'memory':hidden,'latent':conditioned}
         if times is not None:
+            decoder_latent = conditioned
+            if self.config.decoder_phase_context:
+                phase_bias = self.decoder_phase_context_projection(self.decoder_phase_features(state))
+                decoder_latent = conditioned + self.config.decoder_phase_context_scale * phase_bias[:, None, :]
+            result['latent'] = decoder_latent
             if self.config.decoder_fluid_stage_heads or self.config.decoder_fluid_stage_residual_head:
-                result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions,stage=stage)
+                result['field']=self.decoder(decoder_latent,self.initial_fields(state,stage),times,positions,stage=stage)
             else:
-                result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions)
+                result['field']=self.decoder(decoder_latent,self.initial_fields(state,stage),times,positions)
         return result
 
     def forward(self,initial,control,cycles,*,memory=None,times=None,positions=None,material_features=None):
