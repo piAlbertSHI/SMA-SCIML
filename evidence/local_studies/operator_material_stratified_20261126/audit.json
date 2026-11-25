@@ -1,0 +1,285 @@
+{
+  "status": "completed_operator_material_stratified_audit",
+  "state_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "branches": {
+    "graph_operator": {
+      "case_ids_by_material": {
+        "recA": [
+          "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+          "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c"
+        ],
+        "recAS": [
+          "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+          "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+        ]
+      },
+      "aggregate_by_material": {
+        "recA": {
+          "case_count": 10,
+          "future_field_rmse_K": {
+            "mean": 2.0077674485649823,
+            "sd": 0.14041228759303392,
+            "values": [
+              2.1592879801802694,
+              1.88203962446824,
+              1.9819747410464381
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "sma_future_rmse_K": {
+            "mean": 1.947974520379356,
+            "sd": 0.2931293122706207,
+            "values": [
+              2.2575520499842425,
+              1.6746694757456222,
+              1.9117020354082028
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "htf_future_rmse_K": {
+            "mean": 2.0582998869554685,
+            "sd": 0.009595562582601785,
+            "values": [
+              2.0563336072519744,
+              2.068726285215855,
+              2.0498397683985754
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "persistence_future_field_rmse_K": {
+            "mean": 3.8870004910707716,
+            "sd": 0.0,
+            "values": [
+              3.8870004910707716,
+              3.8870004910707716,
+              3.8870004910707716
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          }
+        },
+        "recAS": {
+          "case_count": 10,
+          "future_field_rmse_K": {
+            "mean": 3.717552225795453,
+            "sd": 0.20237152630280647,
+            "values": [
+              3.944052430378193,
+              3.5545278565470486,
+              3.654076390461117
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "sma_future_rmse_K": {
+            "mean": 4.040345065282439,
+            "sd": 0.36831313808197785,
+            "values": [
+              4.4522817761169415,
+              3.7428033655780393,
+              3.9259500541523358
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "htf_future_rmse_K": {
+            "mean": 3.358595824152967,
+            "sd": 0.0025142250866583755,
+            "values": [
+              3.359804478418534,
+              3.355705519343974,
+              3.3602774746963924
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "persistence_future_field_rmse_K": {
+            "mean": 6.330553999319967,
+            "sd": 0.0,
+            "values": [
+              6.330553999319967,
+              6.330553999319967,
+              6.330553999319967
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          }
+        }
+      },
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0
+    },
+    "fno2d": {
+      "case_ids_by_material": {
+        "recA": [
+          "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+          "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c"
+        ],
+        "recAS": [
+          "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+          "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+        ]
+      },
+      "aggregate_by_material": {
+        "recA": {
+          "case_count": 10,
+          "future_field_rmse_K": {
+            "mean": 2.6519186253736606,
+            "sd": 0.47299157091885186,
+            "values": [
+              2.7931366773121455,
+              3.0382167261985926,
+              2.1244024726102437
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "sma_future_rmse_K": {
+            "mean": 3.303898123728061,
+            "sd": 0.6381539788524675,
+            "values": [
+              3.422452161705322,
+              3.8744617240906285,
+              2.6147804853882333
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "htf_future_rmse_K": {
+            "mean": 1.7697716223470588,
+            "sd": 0.25781219433609426,
+            "values": [
+              1.9723200037344932,
+              1.8574358937154365,
+              1.479558969591246
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "persistence_future_field_rmse_K": {
+            "mean": 3.8870004910707716,
+            "sd": 0.0,
+            "values": [
+              3.8870004910707716,
+              3.8870004910707716,
+              3.8870004910707716
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          }
+        },
+        "recAS": {
+          "case_count": 10,
+          "future_field_rmse_K": {
+            "mean": 4.882962500035529,
+            "sd": 0.4267941080896147,
+            "values": [
+              4.861696832731215,
+              5.31999190877429,
+              4.467198758601081
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "sma_future_rmse_K": {
+            "mean": 6.21736480445152,
+            "sd": 0.602369447396627,
+            "values": [
+              6.108267045949471,
+              6.866827299679092,
+              5.677000067726
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "htf_future_rmse_K": {
+            "mean": 3.0007801089135007,
+            "sd": 0.2024011857120072,
+            "values": [
+              3.1561473162932656,
+              3.074298400485835,
+              2.771894609961402
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          },
+          "persistence_future_field_rmse_K": {
+            "mean": 6.330553999319967,
+            "sd": 0.0,
+            "values": [
+              6.330553999319967,
+              6.330553999319967,
+              6.330553999319967
+            ],
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ]
+          }
+        }
+      },
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0
+    }
+  },
+  "source_prediction_sha256": {
+    "graph_operator/s20261121/test_predictions.npz": "01ee1308313585b4a0ca63d82daeab1f5b5a804e47482db7704d50ee8ad73381",
+    "graph_operator/s20261122/test_predictions.npz": "53c11e9c53da8a8ea4461c1a8ec5727d248cc84dd58a550e693da819d54eee5d",
+    "graph_operator/s20261123/test_predictions.npz": "77b4f410086787de5db379f4269df82ca4ed4e27f9f3dd9bf4d5055cb9b0c557",
+    "fno2d/s20261121/test_predictions.npz": "e397fe92fc7129e84b6ef6b2cfeeab9570d0de9874015cd71da174b70c999673",
+    "fno2d/s20261122/test_predictions.npz": "4598c63723283cdc71b8731a8f4e225bce1c4477c0fafaf013fc4519fb4e9be1",
+    "fno2d/s20261123/test_predictions.npz": "2c864659961ff774f8fb6994f51552f4986dbfeab4997536e446c092d0218908"
+  },
+  "scope": "Observed-entry held-out material-stratified diagnostic over the existing four-case test cohort. It does not establish unseen-material transfer or autonomous rollout accuracy.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

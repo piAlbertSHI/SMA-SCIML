@@ -20,4 +20,6 @@ The aggregate evidence is [summary.json](../evidence/experiments/graph_operator_
 
 The reconciled branch table is [comparison.json](../evidence/local_studies/operator_branch_comparison_20261124/comparison.json). It places Persistence, POD/Ridge, FNO2D and the graph operator on the same 32/20 observed-entry split. POD/Ridge remains the lower-error reference, while the neural branches are retained for architectural development.
 
+A read-only material-stratified audit gives Graph future-field RMSE of **2.008 K** for recA and **3.718 K** for recAS, compared with persistence values of **3.887 K** and **6.331 K**. The recAS result is still a recorded-material diagnostic and does not establish unseen-material transfer. The evidence is in [operator material stratification](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md).
+
 A separate [nonuniform-grid diagnostic](../evidence/local_studies/graph_operator_nonuniform_grid_20261124/audit.json) queries the same graph checkpoint on an interpolated `linspace(0,1,101)^1.35` radial grid. The result tests implementation robustness only. It does not constitute independent-grid physical generalization because both entry fields and reference fields are interpolated from the existing uniform archive.
