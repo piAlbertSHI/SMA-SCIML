@@ -35,6 +35,8 @@ class OperatorConfig:
     decoder_fluid_stage_residual_head: bool = False
     material_context: bool = False
     material_context_dim: int = 2
+    material_context_scale: float = 1.0
+    material_context_zero_init: bool = False
 
     def __post_init__(self):
         if self.width < 8 or self.width % self.attention_heads or self.width % 8:
@@ -50,6 +52,8 @@ class OperatorConfig:
             raise ValueError('Choose at most one decoder head mode with a positive residual scale')
         if self.material_context_dim < 1:
             raise ValueError('material_context_dim must be positive')
+        if self.material_context_scale <= 0:
+            raise ValueError('material_context_scale must be positive')
 
 
 def fourier_features(coordinates, bands):
@@ -212,6 +216,9 @@ class HierarchicalStateOperator(nn.Module):
             nn.Sequential(nn.Linear(c.material_context_dim, w), nn.GELU(), nn.Linear(w, w))
             if c.material_context else None
         )
+        if c.material_context and c.material_context_zero_init:
+            nn.init.zeros_(self.material_context_projection[-1].weight)
+            nn.init.zeros_(self.material_context_projection[-1].bias)
         self.encoder=LatentEncoder(c)
         self.recurrence=nn.GRUCell(2*w,c.memory_size)
         self.memory_projection=nn.Linear(c.memory_size,w)
@@ -250,7 +257,7 @@ class HierarchicalStateOperator(nn.Module):
         transport=torch.stack((z[:,204:305],z[:,305:406],z[:,414:515]),dim=1)
         condition=self.condition(torch.cat((z[:,406:414],z[:,515:]),dim=-1))
         if self.config.material_context:
-            condition = condition + self.material_context_projection(material_features.to(condition))
+            condition = condition + self.config.material_context_scale * self.material_context_projection(material_features.to(condition))
         tokens=torch.cat((self.mechanical(mechanical),self.transport(transport)),dim=1)
         latent=self.encoder(tokens,condition)
         hidden=self.recurrence(torch.cat((latent.mean(1),condition),dim=-1),memory)

@@ -130,7 +130,7 @@ def _load_validation(model: HierarchicalStateOperator, arrays: dict[str, torch.T
     return {"base": _score_context(model, arrays, case_ids), "temporal": _temporal_score_context(model, arrays, case_ids)}
 
 
-def run(raw_output: Path = RAW_OUTPUT, compact_output: Path = COMPACT_OUTPUT, updates: int = UPDATES, batch_cases: int = BATCH_CASES, lr: float = LR) -> dict[str, object]:
+def run(raw_output: Path = RAW_OUTPUT, compact_output: Path = COMPACT_OUTPUT, updates: int = UPDATES, batch_cases: int = BATCH_CASES, lr: float = LR, settings_override: dict[str, object] | None = None) -> dict[str, object]:
     raw_output = Path(raw_output).resolve()
     compact_output = Path(compact_output).resolve()
     if raw_output.exists() or compact_output.exists():
@@ -140,6 +140,7 @@ def run(raw_output: Path = RAW_OUTPUT, compact_output: Path = COMPACT_OUTPUT, up
         raise ValueError("unexpected HRO fit and validation split")
     fit_arrays = _case_subset(arrays, all_ids, FIT_CASE_IDS)
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
+    settings = {**SETTINGS, **(settings_override or {})}
     protocol = {
         "status": "written_before_material_context_screen",
         "experiment": "hro_temporal_material_context_20261126_r1",
@@ -150,7 +151,7 @@ def run(raw_output: Path = RAW_OUTPUT, compact_output: Path = COMPACT_OUTPUT, up
         "learning_rate": lr,
         "fit_case_ids": list(FIT_CASE_IDS),
         "validation_case_ids": list(VALIDATION_CASE_IDS),
-        "settings": SETTINGS,
+        "settings": settings,
         "data_sha256": data_hashes,
         "reference_root": str(REFERENCE_ROOT.relative_to(ROOT)).replace("\\", "/"),
         "reference_protocol_sha256": sha(REFERENCE_ROOT.parent / "protocol.json"),
@@ -173,7 +174,7 @@ def run(raw_output: Path = RAW_OUTPUT, compact_output: Path = COMPACT_OUTPUT, up
         for seed in SEEDS:
             destination = raw_output / "material_context" / f"s{seed}"
             fit = _train_one(destination, fit_arrays, list(FIT_CASE_IDS), data_hashes, "material_context", seed,
-                             updates, batch_cases, lr, settings_override=SETTINGS)
+                             updates, batch_cases, lr, settings_override=settings)
             fit_seconds[f"material_context/s{seed}"] = fit["training_seconds"]
             model = HierarchicalStateOperator.load(destination / "model.pt")
             validation = _load_validation(model, validation_arrays)
@@ -225,9 +226,12 @@ def main() -> None:
     parser.add_argument("--updates", type=int, default=UPDATES)
     parser.add_argument("--batch-cases", type=int, default=BATCH_CASES)
     parser.add_argument("--lr", type=float, default=LR)
+    parser.add_argument("--zero-init", action="store_true")
+    parser.add_argument("--context-scale", type=float, default=1.0)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    result = verify(args.compact_output) if args.verify_only else run(args.raw_output, args.compact_output, args.updates, args.batch_cases, args.lr)
+    settings_override = {"material_context_zero_init": True, "material_context_scale": args.context_scale} if args.zero_init else None
+    result = verify(args.compact_output) if args.verify_only else run(args.raw_output, args.compact_output, args.updates, args.batch_cases, args.lr, settings_override)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
