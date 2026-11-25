@@ -1,0 +1,94 @@
+{
+  "status": "completed_wp5_local_thermal_tail_audit",
+  "source": "evidence/archive/wp5-local-thermal-r2",
+  "source_summary_sha256": "55dbc7a1b38161ad5f25f5e35582da44ef4d5d0fb97a1416a7a644d373a7dbd3",
+  "record_count": 6,
+  "records": [
+    {
+      "tag": "case1_stage2",
+      "case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+      "stage": 2,
+      "effective_rate_per_s": 0.5776908633916076,
+      "classical_rate_per_s": 0.5777343790788656,
+      "rate_relative_difference": 7.532127017852608e-05,
+      "full_curve_rmse_K": 0.0023218571267860353,
+      "held_tail_rmse_K": 0.0006785167901590817,
+      "classical_held_tail_rmse_K": 0.0005355021293827392,
+      "neural_tail_better": false
+    },
+    {
+      "tag": "case1_stage4",
+      "case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+      "stage": 4,
+      "effective_rate_per_s": 0.5709552393679451,
+      "classical_rate_per_s": 0.5708963539238948,
+      "rate_relative_difference": 0.00010314559489751964,
+      "full_curve_rmse_K": 0.0023751806470090355,
+      "held_tail_rmse_K": 0.0017956789570446215,
+      "classical_held_tail_rmse_K": 0.0035807973772448627,
+      "neural_tail_better": true
+    },
+    {
+      "tag": "case2_stage2",
+      "case_id": "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+      "stage": 2,
+      "effective_rate_per_s": 1.2529555829048893,
+      "classical_rate_per_s": 1.2534289295264878,
+      "rate_relative_difference": 0.00037764137275601124,
+      "full_curve_rmse_K": 0.010271625904391651,
+      "held_tail_rmse_K": 0.0030977189006069967,
+      "classical_held_tail_rmse_K": 0.0040696004362629585,
+      "neural_tail_better": true
+    },
+    {
+      "tag": "case2_stage4",
+      "case_id": "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+      "stage": 4,
+      "effective_rate_per_s": 1.2266222965311218,
+      "classical_rate_per_s": 1.2270713652216458,
+      "rate_relative_difference": 0.00036596786727474814,
+      "full_curve_rmse_K": 0.011991940700534083,
+      "held_tail_rmse_K": 0.01486067410235481,
+      "classical_held_tail_rmse_K": 0.01724085158821817,
+      "neural_tail_better": true
+    },
+    {
+      "tag": "case3_stage2",
+      "case_id": "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+      "stage": 2,
+      "effective_rate_per_s": 0.7711365154313315,
+      "classical_rate_per_s": 0.771213311216861,
+      "rate_relative_difference": 9.957787866532702e-05,
+      "full_curve_rmse_K": 0.0037346102298900174,
+      "held_tail_rmse_K": 0.0007208350329137803,
+      "classical_held_tail_rmse_K": 0.0004855308912592599,
+      "neural_tail_better": false
+    },
+    {
+      "tag": "case3_stage4",
+      "case_id": "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+      "stage": 4,
+      "effective_rate_per_s": 0.760752823632115,
+      "classical_rate_per_s": 0.7607697023615086,
+      "rate_relative_difference": 2.2186384843147256e-05,
+      "full_curve_rmse_K": 0.003600655539610214,
+      "held_tail_rmse_K": 0.0043709286059952345,
+      "classical_held_tail_rmse_K": 0.0054219103384897495,
+      "neural_tail_better": true
+    }
+  ],
+  "tail_summary": {
+    "neural_mean_rmse_K": 0.004254058731512421,
+    "classical_mean_rmse_K": 0.005222365460142957,
+    "neural_better_count": 4,
+    "classical_better_count": 2,
+    "equal_count": 0,
+    "max_neural_tail_rmse_K": 0.01486067410235481,
+    "max_classical_tail_rmse_K": 0.01724085158821817,
+    "mean_rate_relative_difference": 0.00017397339476921323,
+    "max_rate_relative_difference": 0.00037764137275601124
+  },
+  "interpretation": "The reduced node model gives stable effective rates and mixed held-tail performance across six archived stages. It is a conditional reconstruction with observed HTF forcing, not SMA material-parameter identification or autonomous forecasting.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

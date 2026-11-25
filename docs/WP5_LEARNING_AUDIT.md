@@ -44,3 +44,13 @@ The follow-up interval study repeats the manufactured fit for five fixed noise s
 后续区间研究在 3 种观测几何和 4 个噪声水平下使用 5 个固定噪声种子重复制造方程拟合，输出拟合扩散率、参数相对误差和稠密场 RMSE 的 q05/q50/q95 范围。低到中等噪声下，内部网格的参数范围最窄，近边界观测的范围更宽。这些结果是优化器与噪声经验包络，不是统计置信区间，也不是 SMA 可辨识性结论。
 
 The 60-fit interval evidence is [summary.json](../evidence/local_studies/wp5_identifiability_interval_20261124/summary.json), with the method boundary documented in [WP5_IDENTIFIABILITY_INTERVAL.md](WP5_IDENTIFIABILITY_INTERVAL.md).
+
+## Local thermal held-tail audit / 局部热响应尾段审计
+
+The archived reduced local thermal inverse was audited over six stages with eight sparse SMA observations used for fitting and the final ten time points held out. The effective PINN rate and the classical piecewise-linear ODE rate differ by at most **0.038%**. The neural tail RMSE is lower in **4 of 6** stages, with mean tail RMSE **0.00425 K** versus **0.00522 K** for the classical fit. The two classical wins occur in stage 2, while all three stage-4 cases improve under the neural reduced model. This supports conditional tail reconstruction for the archived forcing and leaves SMA parameter identification open.
+
+归档的局部热响应逆模型在 6 个换热阶段上完成尾段审计。每条曲线使用 8 个稀疏 SMA 温度点拟合，并将最后 10 个时间点留作尾段评价。PINN 有效响应率与经典分段线性 ODE 响应率的最大相对差为 **0.038%**。神经模型在 **6 个阶段中的 4 个**取得更低尾段 RMSE，平均尾段 RMSE 为 **0.00425 K**，经典拟合为 **0.00522 K**。经典方法胜出的 2 个阶段均为 stage 2，3 个 stage 4 工况均由神经简化模型改善。该结果支持在已观测 HTF forcing 下的条件尾段重构，但不闭合 SMA 参数辨识。
+
+The read-only evidence is [audit.json](../evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json). No training or solver call was made by this audit.
+
+只读证据见 [audit.json](../evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json)。该审计没有新增训练或求解器调用。
