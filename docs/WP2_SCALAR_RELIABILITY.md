@@ -92,3 +92,13 @@ A fixed-budget three-seed comparison tested the existing three-member MLP ensemb
 The comparison is recorded in [summary.json](../evidence/local_studies/wp2_valid_subset_training_20261125/summary.json). It used six new learning-only fits and zero solver calls.
 
 对比结果记录在 [summary.json](../evidence/local_studies/wp2_valid_subset_training_20261125/summary.json)。该实验使用 6 次新的纯学习拟合，没有调用求解器。
+
+## Leakage-safe failure-risk diagnostic / 无泄漏失败风险诊断
+
+A separate diagnostic fit a class-balanced Logistic model to the five physical design features and two material indicators. Standardization and fitting were repeated inside each of five training folds. The 37-case training OOF result reached ROC-AUC **0.832**, average precision **0.491** and Brier score **0.149**. The frozen model was then evaluated on the untouched roles. The calibration role contains **13 valid and 0 invalid cases**, so calibration metrics are unavailable. The 13-case test role contains one invalid case and gives ROC-AUC **0.417**, average precision **0.125** and balanced accuracy **0.417**. The invalid test case `paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c` was missed at the fixed 0.5 threshold.
+
+另行使用 5 个物理设计特征和 2 个材料指标拟合类别平衡 Logistic 模型。标准化和拟合均在 5 折训练划分内部独立执行。37 个训练工况的 OOF 结果 ROC-AUC 为 **0.832**，平均精确率为 **0.491**，Brier 分数为 **0.149**。随后对未参与拟合的角色进行冻结评估。校准角色包含 **13 个有效工况和 0 个无效工况**，因此无法计算校准指标。13 个测试工况包含 1 个无效工况，ROC-AUC 为 **0.417**，平均精确率为 **0.125**，平衡准确率为 **0.417**。唯一的测试无效工况 `paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c` 在固定 0.5 阈值下被漏判。
+
+This result is a leakage-safe ranking diagnostic for the reconciled historical labels. The label source combines case-index status and attrition dispositions, and the calibration role lacks the negative class. It does not authorize new-design acceptance or establish independent failure-label reliability. The machine-readable audit is [audit.json](../evidence/local_studies/wp2_failure_risk_oof_20261126/audit.json).
+
+该结果是针对已对账历史标签的无泄漏排序诊断。标签来源同时包含 case index 状态和 attrition disposition，校准角色缺少无效类。该结果不授权新设计接受，也不能建立独立失败标签可靠性。机器可读审计见 [audit.json](../evidence/local_studies/wp2_failure_risk_oof_20261126/audit.json)。

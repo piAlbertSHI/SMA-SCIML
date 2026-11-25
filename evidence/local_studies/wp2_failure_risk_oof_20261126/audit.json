@@ -1,0 +1,295 @@
+{
+  "status": "completed_wp2_failure_risk_oof_audit",
+  "snapshot": "data/scalar63.npz",
+  "snapshot_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+  "labels": "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+  "labels_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+  "feature_names": [
+    "radius_m",
+    "thickness_m",
+    "pressure_Pa",
+    "flush_volume_target_ratio",
+    "exchange_duration_s",
+    "material_recA",
+    "material_recAs"
+  ],
+  "case_count": 63,
+  "class_counts": {
+    "valid_physics_case": 54,
+    "invalid_or_failure": 9
+  },
+  "split_class_counts": {
+    "train": {
+      "valid": 29,
+      "invalid": 8,
+      "case_count": 37
+    },
+    "calibration": {
+      "valid": 13,
+      "invalid": 0,
+      "case_count": 13
+    },
+    "test": {
+      "valid": 12,
+      "invalid": 1,
+      "case_count": 13
+    }
+  },
+  "model": "StandardScaler + class-balanced LogisticRegression, fit inside each fold",
+  "folds": [
+    {
+      "fold": 1,
+      "case_count": 8,
+      "positive_count": 2,
+      "negative_count": 6,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.8333333333333334,
+      "average_precision": 0.75,
+      "balanced_accuracy": 0.8333333333333333,
+      "brier": 0.1839713114389521,
+      "probability_min": 0.01908372964267207,
+      "probability_max": 0.867534801941503
+    },
+    {
+      "fold": 2,
+      "case_count": 8,
+      "positive_count": 2,
+      "negative_count": 6,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.8333333333333334,
+      "average_precision": 0.5833333333333333,
+      "balanced_accuracy": 0.9166666666666667,
+      "brier": 0.11147362948457445,
+      "probability_min": 0.008200515395893357,
+      "probability_max": 0.7687474734619002
+    },
+    {
+      "fold": 3,
+      "case_count": 7,
+      "positive_count": 1,
+      "negative_count": 6,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.8333333333333334,
+      "average_precision": 0.5,
+      "balanced_accuracy": 0.9166666666666667,
+      "brier": 0.10361815877100397,
+      "probability_min": 0.022359290683569594,
+      "probability_max": 0.7394140696622109
+    },
+    {
+      "fold": 4,
+      "case_count": 7,
+      "positive_count": 1,
+      "negative_count": 6,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.8333333333333334,
+      "average_precision": 0.5,
+      "balanced_accuracy": 0.8333333333333333,
+      "brier": 0.2331185995813499,
+      "probability_min": 0.01720960053661021,
+      "probability_max": 0.9373516359883318
+    },
+    {
+      "fold": 5,
+      "case_count": 7,
+      "positive_count": 2,
+      "negative_count": 5,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.9,
+      "average_precision": 0.8333333333333333,
+      "balanced_accuracy": 0.75,
+      "brier": 0.1112893855287814,
+      "probability_min": 0.01911925285048118,
+      "probability_max": 0.6168513825792658
+    }
+  ],
+  "role_metrics": {
+    "train_oof": {
+      "case_count": 37,
+      "positive_count": 8,
+      "negative_count": 29,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          23,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.8318965517241379,
+      "average_precision": 0.49079254079254075,
+      "balanced_accuracy": 0.834051724137931,
+      "brier": 0.14864169012313946,
+      "probability_min": 0.008200515395893357,
+      "probability_max": 0.9373516359883318
+    },
+    "calibration": {
+      "case_count": 13,
+      "positive_count": 0,
+      "negative_count": 13,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          11,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "metrics_available": false,
+      "reason": "role does not contain both classes",
+      "case_ids": [
+        "paper220_reca_003_r35_t175_p0965_v0986_t2p4_1c",
+        "paper220_reca_004_r35_t175_p0912_v0853_t2p4_1c",
+        "paper220_reca_005_r42_t210_p0733_v1169_t2p4_1c",
+        "paper220_reca_006_r35_t175_p0916_v0959_t2p4_1c",
+        "paper220_reca_014_r42_t210_p0813_v0822_t2p4_1c",
+        "paper220_reca_018_r42_t210_p0771_v0939_t2p4_1c",
+        "paper220_reca_036_r40_t200_p0958_v0838_t2p0_1c",
+        "paper220_reca_048_r40_t200_p0728_v0933_t2p4_1c",
+        "paper220_reca_049_r35_t175_p1017_v1030_t2p4_1c",
+        "paper220_reca_050_r38_t190_p1039_v1113_t2p4_1c",
+        "paper220_reca_051_r35_t175_p0796_v1023_t2p4_1c",
+        "paper220_reca_105_r32_t160_p0803_v1159_t2p8_1c",
+        "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      ],
+      "probabilities": [
+        0.4501622319122448,
+        0.41959501148973133,
+        0.018956006549310966,
+        0.43507142510004465,
+        0.016855037451542022,
+        0.017295033685587456,
+        0.06111069518090765,
+        0.04538483139309374,
+        0.4684213646540164,
+        0.16582548945234935,
+        0.416301658679687,
+        0.7594697216993339,
+        0.8320585553855873
+      ]
+    },
+    "test": {
+      "case_count": 13,
+      "positive_count": 1,
+      "negative_count": 12,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          10,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "metrics_available": true,
+      "roc_auc": 0.41666666666666663,
+      "average_precision": 0.125,
+      "balanced_accuracy": 0.4166666666666667,
+      "brier": 0.20613261296378302,
+      "probability_min": 0.017146487828561634,
+      "probability_max": 0.8191204386348251,
+      "case_ids": [
+        "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c",
+        "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c",
+        "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c",
+        "paper220_reca_015_r42_t210_p0941_v1014_t2p4_1c",
+        "paper220_reca_032_r42_t210_p0793_v0917_t2p4_1c",
+        "paper220_reca_035_r40_t200_p0837_v0993_t2p8_1c",
+        "paper220_reca_037_r38_t190_p1004_v0814_t2p8_1c",
+        "paper220_reca_038_r40_t200_p1049_v1071_t2p4_1c",
+        "paper220_reca_043_r32_t160_p1023_v0931_t2p4_1c",
+        "paper220_reca_044_r35_t175_p1029_v0984_t2p4_1c",
+        "paper220_reca_047_r40_t200_p0967_v1245_t2p8_1c",
+        "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c",
+        "paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c"
+      ],
+      "probabilities": [
+        0.8191204386348251,
+        0.4770172101685743,
+        0.019636299611666058,
+        0.02107982257200956,
+        0.01743692882427274,
+        0.04472335942917163,
+        0.1226461618659088,
+        0.06493687765734169,
+        0.7989683131107579,
+        0.4648010597056775,
+        0.0574334468765208,
+        0.017146487828561634,
+        0.05087186546207904
+      ]
+    }
+  },
+  "acceptance": {
+    "passed": false,
+    "reason": "The calibration role contains no invalid cases, and the labels are reconciled source-status labels rather than an independent failure experiment. This is a leakage-safe ranking diagnostic only.",
+    "new_design_acceptance_authorized": false
+  },
+  "label_reconciliation_status": "verified_scalar63_failure_labels_reconciled",
+  "fresh_training_calls": 6,
+  "fresh_solver_calls": 0
+}
