@@ -21,9 +21,7 @@ from SciML.evaluation.archived_energy_readout import _series
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET = Path(
-    r"$SOURCE_REPOSITORY_ROOT\SciML\datasets\v12-learning-existing63-20260910"
-)
+DEFAULT_DATASET = Path("v12-learning-existing63-20260910")
 DEFAULT_OUTPUT = ROOT / "evidence/local_studies/archived_energy_readout_v12_20261125"
 CP_WATER = 4180.0
 RHO_WATER = 998.0
