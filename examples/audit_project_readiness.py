@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r30"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r31"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -131,6 +131,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "physical energy semantics and independent closure residual",
             "SMA-specific parameter calibration and engineering uncertainty",
             "independent material, geometry and grid truth",
+            "independent long-horizon truth and hidden-state physical ownership",
             "new-design solver confirmation and engineering limits",
             "real-browser rendering acceptance",
             "code/data/weight licensing and ownership review",
