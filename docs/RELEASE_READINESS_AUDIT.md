@@ -1,8 +1,8 @@
 # Private release-readiness audit / 私有仓库发布准备审计
 
-The machine-readable [audit](../evidence/local_studies/release_readiness_20261124_r9/audit.json) checks the private repository's public-facing inventory. It verifies the bilingual README markers, required documentation, known sensitive-text patterns, working-tree state and license-file presence.
+The machine-readable [audit](../evidence/local_studies/release_readiness_20261124_r10/audit.json) checks the private repository's public-facing inventory. It verifies the bilingual README markers, required documentation, known sensitive-text patterns, working-tree state and license-file presence.
 
-机器可读[审计](../evidence/local_studies/release_readiness_20261124_r9/audit.json) 检查私有仓库的公开展示清单，包括双语 README 标记、必需文档、已知敏感文本模式、工作树状态和许可证文件。
+机器可读[审计](../evidence/local_studies/release_readiness_20261124_r10/audit.json) 检查私有仓库的公开展示清单，包括双语 README 标记、必需文档、已知敏感文本模式、工作树状态和许可证文件。
 
 The audit deliberately leaves public release closed while clean-environment installation, real-browser rendering, ownership and redistribution permission, license selection and independent scientific validation remain pending. It does not change GitHub visibility.
 
