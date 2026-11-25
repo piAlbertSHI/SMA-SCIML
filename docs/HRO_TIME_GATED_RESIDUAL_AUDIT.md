@@ -33,5 +33,6 @@ The improvement is consistent with the diagnosed error pattern. A residual that 
 
 - [Screen summary](../evidence/experiments/hro_time_residual_screen_20261126/summary.json)
 - [Screen protocol](../evidence/experiments/hro_time_residual_screen_20261126/protocol.json)
+- [Matched confirmation runner](../examples/confirm_hro_time_residual.py)
 - [Model implementation](../SciML/models/v13/hierarchical_operator.py)
 - [Contract test](../SciML/tests/test_hierarchical_operator.py)
