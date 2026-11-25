@@ -55,7 +55,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Temporal diagnostic / 时间误差诊断 | [HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md](HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md) |
 | Material-conditioned negative result / 材料条件负面结果 | [HRO_MATERIAL_CONDITIONED_HTF.md](HRO_MATERIAL_CONDITIONED_HTF.md) |
 | Energy boundary / 能量边界 | [HRO_ENERGY_BOUNDARY_AUDIT.md](HRO_ENERGY_BOUNDARY_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r16/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r17/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -89,3 +89,7 @@ HTF 传播诊断发现 c3s4 HTF 场误差与 HTF2、HTF4 状态误差的合并�
 The subsequent sealed post-selection audit replays all three selected late-time checkpoints on the four historical test cases. The fixed third-cycle cohort remains at **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. The recAS HTF case remains the limiting material condition, so the late-time profile is retained as a specialized research checkpoint and the public state-protected reference is unchanged.
 
 随后进行的选择后封存审计使用 3 个选定后期时间检查点重放 4 个历史测试工况。固定第三循环工况的 SMA 场 RMSE 仍为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**。recAS HTF 工况仍是主要限制条件，因此后期时间方案保留为专项研究检查点，公共状态保护参考不变。
+
+The WP6 ensemble uncertainty diagnostic adds a descriptive risk signal. On the four historical test cases, spread and realized error correlate at **0.954** for state RMSE and **0.944** for future-field RMSE, while two-sigma coverage is only **22.2%** and **53.5%**. The acceptance gate remains closed until independent calibration and the physical boundaries are completed.
+
+WP6 集成不确定性诊断补充了描述性风险信号。在 4 个历史测试工况上，离散度与实际误差的相关系数分别为状态 **0.954** 和未来场 **0.944**，但二倍标准差覆盖率只有 **22.2%** 和 **53.5%**。在独立校准和物理边界完成前，接受门继续关闭。

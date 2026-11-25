@@ -7,3 +7,13 @@ The acceptance audit [audit.json](../evidence/local_studies/wp6_acceptance_gate_
 Every test prediction is rejected because the evidence manifest deliberately leaves independent calibration, unseen-domain validation, new-design solver confirmation, the energy contract and engineering limits false. The rejection is an explicit safety decision and does not imply that the ensemble has no predictive value inside its historical domain.
 
 所有测试预测均被拒绝，因为证据清单明确将独立校准、未见域验证、新设计求解器回验、能量契约和工程限制设置为未满足。该拒绝是显式安全决策，不表示集成模型在历史域内没有预测价值。
+
+## HRO ensemble spread diagnostic / HRO 集成离散度诊断
+
+The selected three-member HRO ensemble was replayed on the two internal validation cases and four historical test cases. Test-case spread co-varies with realized error at **0.954** for state RMSE and **0.944** for future-field RMSE. The mean two-sigma coverage is only **22.2%** for states and **53.5%** for future fields on the test cohort. The ensemble spread is therefore useful as a relative risk signal, but it is not a calibrated uncertainty interval. The WP6 acceptance verdict remains reject because the independent calibration, unseen-domain validation, new-design solver confirmation, energy contract and engineering limits are still absent.
+
+选定的三成员 HRO 集成在 2 个内部验证工况和 4 个历史测试工况上完成重放。测试工况中，离散度与实际误差的相关系数在状态 RMSE 上为 **0.954**，在未来场 RMSE 上为 **0.944**。测试集平均二倍标准差覆盖率只有状态 **22.2%**、未来场 **53.5%**。因此集成离散度可以作为相对风险信号，但还不是经过校准的不确定性区间。由于独立校准、未见域验证、新设计求解器回验、能量契约和工程限制仍未建立，WP6 接受结论继续为拒绝。
+
+Evidence is recorded in [hro ensemble uncertainty summary](../evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json). The diagnostic makes no engineering acceptance claim and uses zero new training calls and zero new solver calls.
+
+证据记录在 [HRO 集成不确定性摘要](../evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json)。该诊断不作工程接受声明，没有新增训练调用，也没有新增求解器调用。

@@ -1,0 +1,112 @@
+{
+  "status": "completed_hro_ensemble_uncertainty_diagnostic",
+  "selection_boundary": "The fluid-separated ensemble was selected before this uncertainty diagnostic",
+  "internal_validation": {
+    "rows": [
+      {
+        "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "state_rmse": 0.12901663675345523,
+        "field_rmse": 0.5947760421673959,
+        "state_mean_std": 0.013668294289540757,
+        "field_mean_std": 0.2331596489737355,
+        "state_2sigma_coverage": 0.27292340884573896,
+        "field_2sigma_coverage": 0.6511416447767225
+      },
+      {
+        "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "state_rmse": 0.2523153868378514,
+        "field_rmse": 0.9538846946462654,
+        "state_mean_std": 0.020402411073732255,
+        "field_mean_std": 0.3030180334624598,
+        "state_2sigma_coverage": 0.2614886731391586,
+        "field_2sigma_coverage": 0.5450343503738129
+      }
+    ],
+    "summary": {
+      "case_count": 2,
+      "mean_state_rmse": 0.1906660117956533,
+      "mean_field_rmse": 0.7743303684068306,
+      "mean_state_std": 0.017035352681636508,
+      "mean_field_std": 0.2680888412180977,
+      "mean_state_2sigma_coverage": 0.26720604099244877,
+      "mean_field_2sigma_coverage": 0.5980879975752678,
+      "error_spread_correlation": {
+        "state": null,
+        "field": null
+      }
+    }
+  },
+  "sealed_test": {
+    "rows": [
+      {
+        "case_id": "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+        "cycle_count": 2,
+        "material": "recA",
+        "state_rmse": 0.10416217744632779,
+        "field_rmse": 0.5996068992554721,
+        "state_mean_std": 0.01478879848115101,
+        "field_mean_std": 0.22034719183864207,
+        "state_2sigma_coverage": 0.24746494066882416,
+        "field_2sigma_coverage": 0.6088603758335017
+      },
+      {
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "cycle_count": 3,
+        "material": "recA",
+        "state_rmse": 0.2812468346707462,
+        "field_rmse": 0.9629161299333153,
+        "state_mean_std": 0.01901313012160677,
+        "field_mean_std": 0.34858053519854937,
+        "state_2sigma_coverage": 0.16893203883495145,
+        "field_2sigma_coverage": 0.551912844345659
+      },
+      {
+        "case_id": "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+        "cycle_count": 2,
+        "material": "recAS",
+        "state_rmse": 0.23393677355568276,
+        "field_rmse": 1.0724763393839913,
+        "state_mean_std": 0.02187166742493937,
+        "field_mean_std": 0.30483279006548714,
+        "state_2sigma_coverage": 0.26947141316073353,
+        "field_2sigma_coverage": 0.5478884623156193
+      },
+      {
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "cycle_count": 3,
+        "material": "recAS",
+        "state_rmse": 0.4794052584636354,
+        "field_rmse": 1.5233384739779838,
+        "state_mean_std": 0.03291766800077863,
+        "field_mean_std": 0.42775468137922523,
+        "state_2sigma_coverage": 0.20110957004160887,
+        "field_2sigma_coverage": 0.4323095574863609
+      }
+    ],
+    "summary": {
+      "case_count": 4,
+      "mean_state_rmse": 0.27468776103409803,
+      "mean_field_rmse": 1.0395844606376907,
+      "mean_state_std": 0.022147816007118945,
+      "mean_field_std": 0.32537879962047594,
+      "mean_state_2sigma_coverage": 0.22174449067652952,
+      "mean_field_2sigma_coverage": 0.5352428099952853,
+      "error_spread_correlation": {
+        "state": 0.9537386246721785,
+        "field": 0.9439360906358027
+      }
+    }
+  },
+  "acceptance": {
+    "independent_calibration_established": false,
+    "unseen_domain_validation_established": false,
+    "new_design_solver_confirmation": false,
+    "engineering_acceptance_allowed": false,
+    "interpretation": "Ensemble spread is retained as a descriptive risk signal. The two-case internal calibration and four-case historical test cohort do not establish an engineering uncertainty guarantee."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "artifacts": {
+    "protocol.json": "7ed48594fdec859df06fad001e07e6f19e6ab45562825d2c2ab712d4537436f0"
+  }
+}
