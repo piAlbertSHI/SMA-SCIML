@@ -42,6 +42,10 @@ The SMA-late objective passes the internal and confirmation gates. The HTF value
 
 SMA 后段目标通过了内部和确认门禁。HTF 相对于前一状态保护检查点高约 **0.010 K**。后期方案保留为专项研究检查点，公共全通道默认继续使用状态保护参考。
 
+The sealed four-case post-selection audit keeps the same decision boundary. On the two fixed third-cycle cases, the selected profile gives c3s4 SMA field RMSE **1.516 K** and HTF field RMSE **0.827 K** across three seeds. The recA case averages **1.439 K** SMA and **0.573 K** HTF, while the recAS case averages **1.576 K** SMA and **1.018 K** HTF. The recAS HTF spread is the dominant remaining third-cycle field error. These scores are reported after selection and were not used to promote the profile to the public default.
+
+选择后四工况审计保持同一决策边界。在两个固定第三循环工况上，选定方案的 c3s4 SMA 场 RMSE 为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**，统计 3 个种子。recA 工况平均为 **1.439 K** SMA 和 **0.573 K** HTF，recAS 工况平均为 **1.576 K** SMA 和 **1.018 K** HTF。recAS 的 HTF 离散度仍是第三循环场误差的主要来源。这些结果在候选选择后计算，没有用于将该方案提升为公共默认。
+
 The HTF propagation diagnostic finds strong descriptive co-variation between c3s4 HTF field error and HTF2/HTF4 state errors across the six seed–material rows. The pooled correlations are **0.968** for HTF2 and **0.934** for HTF4. Memory correlation is material-dependent and reverses sign between recA and recAS, so memory is retained as a diagnostic variable rather than a causal explanation.
 
 HTF 传播诊断显示，在 6 个种子—材料行上，c3s4 HTF 场误差与 HTF2/HTF4 状态误差存在较强描述性共变。合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性随材料改变符号，因此记忆只作为诊断变量保留，不能作为因果解释。
@@ -61,3 +65,4 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 - [HTF propagation diagnostic](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json)
 - [HTF late-light negative result](../evidence/local_studies/hro_temporal_htf_late_light_20261124/summary.json)
 - [HTF propagation report](HRO_HTF_PROPAGATION_DIAGNOSTIC.md)
+- [Sealed post-selection audit](../evidence/local_studies/hro_temporal_channel_postselection_20261125/summary.json)
