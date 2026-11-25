@@ -27,6 +27,10 @@ class OperatorConfig:
     fourier_bands: int = 4
     query_chunk: int = 1024
     correction_scale: float = 0.1
+    decoder_channel_heads: bool = False
+    decoder_fluid_head: bool = False
+    decoder_fluid_residual_head: bool = False
+    decoder_fluid_residual_scale: float = 0.25
 
     def __post_init__(self):
         if self.width < 8 or self.width % self.attention_heads or self.width % 8:
@@ -35,6 +39,10 @@ class OperatorConfig:
             raise ValueError('Model dimensions must be positive')
         if not self.conv_dilations or any(d<1 for d in self.conv_dilations) or self.correction_scale<=0:
             raise ValueError('Invalid dilation or residual scale')
+        decoder_head_modes = sum((self.decoder_channel_heads, self.decoder_fluid_head,
+                                  self.decoder_fluid_residual_head))
+        if decoder_head_modes > 1 or self.decoder_fluid_residual_scale <= 0:
+            raise ValueError('Choose at most one decoder head mode with a positive residual scale')
 
 
 def fourier_features(coordinates, bands):
@@ -110,7 +118,19 @@ class CoordinateDecoder(nn.Module):
         self.query=nn.Sequential(nn.Linear(2+4*config.fourier_bands,w),nn.GELU(),nn.Linear(w,w))
         self.attention=nn.MultiheadAttention(w,config.attention_heads,batch_first=True,dropout=0.)
         self.norm=nn.LayerNorm(w)
-        self.output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,2))
+        if config.decoder_channel_heads:
+            self.output_heads=nn.ModuleList([
+                nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+                for _ in range(2)
+            ])
+        else:
+            self.output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,2))
+            if config.decoder_fluid_head:
+                self.fluid_output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+            elif config.decoder_fluid_residual_head:
+                self.fluid_residual_output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+                nn.init.zeros_(self.fluid_residual_output[-1].weight)
+                nn.init.zeros_(self.fluid_residual_output[-1].bias)
         self.register_buffer('grid',torch.linspace(0,1,101,dtype=torch.float64))
         self.register_buffer('field_scale',torch.ones(2,dtype=torch.float64))
 
@@ -125,7 +145,18 @@ class CoordinateDecoder(nn.Module):
         for chunk in coords.split(self.config.query_chunk):
             query=self.query(fourier_features(chunk,self.config.fourier_bands))[None].expand(len(latent),-1,-1)
             attended,_=self.attention(query,latent,latent,need_weights=False)
-            outputs.append(self.output(self.norm(query+attended)))
+            features=self.norm(query+attended)
+            if self.config.decoder_channel_heads:
+                outputs.append(torch.cat([head(features) for head in self.output_heads],dim=-1))
+            else:
+                shared=self.output(features)
+                if self.config.decoder_fluid_head:
+                    outputs.append(torch.cat((shared[...,:1],self.fluid_output(features)),dim=-1))
+                elif self.config.decoder_fluid_residual_head:
+                    residual=self.fluid_residual_output(features)*self.config.decoder_fluid_residual_scale
+                    outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+residual),dim=-1))
+                else:
+                    outputs.append(shared)
         residual=torch.cat(outputs,dim=1).transpose(1,2).reshape(len(latent),2,len(times),len(positions))
         start=interpolate(initial,self.grid,positions)
         gate=-torch.expm1(-4*times)

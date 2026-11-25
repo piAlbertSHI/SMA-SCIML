@@ -143,13 +143,27 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         },
         'data_sha256': hashes,
         'baseline_summary_sha256': sha(FORMAL / 'summary.json'),
+        'architecture': {
+            'decoder_channel_heads': bool(settings.get('decoder_channel_heads', False)),
+            'decoder_fluid_head': bool(settings.get('decoder_fluid_head', False)),
+            'decoder_fluid_residual_head': bool(settings.get('decoder_fluid_residual_head', False)),
+            'decoder_fluid_residual_scale': float(settings.get('decoder_fluid_residual_scale', 0.25)),
+        },
     }
     write(output / 'protocol.json', protocol)
 
     with torch.random.fork_rng(devices=[]), threadpool_limits(limits=1):
         torch.manual_seed(seed)
         base = HistoricalModel.load(ROOT / 'checkpoints/historical-rollout-r1/s20260910/model.pt')
-        model = HierarchicalStateOperator(base, OperatorConfig())
+        model = HierarchicalStateOperator(
+            base,
+            OperatorConfig(
+                decoder_channel_heads=bool(settings.get('decoder_channel_heads', False)),
+                decoder_fluid_head=bool(settings.get('decoder_fluid_head', False)),
+                decoder_fluid_residual_head=bool(settings.get('decoder_fluid_residual_head', False)),
+                decoder_fluid_residual_scale=float(settings.get('decoder_fluid_residual_scale', 0.25)),
+            ),
+        )
         field_delta = arrays['fields'] - arrays['fields'][:, :, :, 0:1]
         model.decoder.field_scale.copy_(field_delta.square().mean(dim=(0, 1, 3, 4)).sqrt().clamp_min(.1))
         frozen = {name: value.clone() for name, value in model.named_buffers()}

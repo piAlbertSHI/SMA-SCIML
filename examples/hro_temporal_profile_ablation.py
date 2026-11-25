@@ -73,7 +73,7 @@ def _aggregate_temporal(rows, seeds):
             values = [row['temporal'][key] for row in candidate_rows]
             result[candidate]['temporal'][key] = {
                 'mean': float(np.mean(values)),
-                'sd': float(np.std(values, ddof=1)),
+                'sd': float(np.std(values, ddof=1)) if len(values) > 1 else 0.0,
                 'seeds': list(seeds),
                 'values': values,
             }

@@ -125,7 +125,7 @@ def _aggregate(rows, seeds):
                 values = [row[category][key] for row in candidate_rows]
                 result[candidate][category][key] = {
                     'mean': float(np.mean(values)),
-                    'sd': float(np.std(values, ddof=1)),
+                    'sd': float(np.std(values, ddof=1)) if len(values) > 1 else 0.0,
                     'seeds': list(seeds),
                     'values': values,
                 }
@@ -140,7 +140,7 @@ def _aggregate(rows, seeds):
                 values = [row['per_material'][material][key] for row in candidate_rows]
                 result[candidate]['per_material'][material][key] = {
                     'mean': float(np.mean(values)),
-                    'sd': float(np.std(values, ddof=1)),
+                    'sd': float(np.std(values, ddof=1)) if len(values) > 1 else 0.0,
                     'seeds': list(seeds),
                     'values': values,
                 }

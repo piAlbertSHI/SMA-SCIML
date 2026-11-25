@@ -75,6 +75,73 @@ class HierarchicalTests(unittest.TestCase):
             for k in ('states','fields','final_memory'):torch.testing.assert_close(a[k],b[k],rtol=0,atol=0)
             with self.assertRaises(FileExistsError):self.model.save(path)
 
+    def test_channel_separated_decoder_has_two_self_contained_heads(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_channel_heads=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(19)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertTrue(hasattr(model.decoder, 'output_heads'))
+        self.assertEqual(len(model.decoder.output_heads), 2)
+        with torch.no_grad():
+            result = model(self.initial, self.control, 1,
+                           times=self.times, positions=self.positions)
+        self.assertEqual(tuple(result['fields'].shape),
+                         (1, 2, 2, len(self.times), len(self.positions)))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'channel_heads.pt'
+            model.save(path, metadata={'status':'unit_contract_only'})
+            loaded = HierarchicalStateOperator.load(path)
+            with torch.no_grad():
+                replay = loaded(self.initial, self.control, 1,
+                                times=self.times, positions=self.positions)
+            for key in ('states', 'fields', 'final_memory'):
+                torch.testing.assert_close(result[key], replay[key], rtol=0, atol=0)
+
+    def test_fluid_only_decoder_head_preserves_sma_shared_path(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_fluid_head=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(23)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertTrue(hasattr(model.decoder, 'fluid_output'))
+        self.assertFalse(hasattr(model.decoder, 'output_heads'))
+        with torch.no_grad():
+            result = model(self.initial, self.control, 1,
+                           times=self.times, positions=self.positions)
+        self.assertEqual(tuple(result['fields'].shape),
+                         (1, 2, 2, len(self.times), len(self.positions)))
+        with self.assertRaises(ValueError):
+            OperatorConfig(decoder_channel_heads=True, decoder_fluid_head=True)
+
+    def test_fluid_residual_head_starts_from_shared_fluid_output(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_fluid_residual_head=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(29)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertTrue(torch.equal(model.decoder.fluid_residual_output[-1].weight,
+                                    torch.zeros_like(model.decoder.fluid_residual_output[-1].weight)))
+        self.assertTrue(torch.equal(model.decoder.fluid_residual_output[-1].bias,
+                                    torch.zeros_like(model.decoder.fluid_residual_output[-1].bias)))
+        with torch.no_grad():
+            result = model(self.initial, self.control, 1,
+                           times=self.times, positions=self.positions)
+        self.assertEqual(tuple(result['fields'].shape),
+                         (1, 2, 2, len(self.times), len(self.positions)))
+        with self.assertRaises(ValueError):
+            OperatorConfig(decoder_fluid_residual_head=True,
+                            decoder_fluid_residual_scale=0.0)
+
     def test_rejects_future_label_inputs_bad_queries_and_partial_coordinates(self):
         with self.assertRaises(TypeError):self.model(self.initial,self.control,2,future_truth=self.truth)
         with self.assertRaises(ValueError):self.model(self.initial,self.control,2,times=self.times)
