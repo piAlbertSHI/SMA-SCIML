@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r39"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r40"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -58,6 +58,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_operator_material_stratified": ROOT / "evidence/local_studies/operator_material_stratified_20261126/audit.json",
         "energy_source_semantics_current": ROOT / "evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json",
         "wp4_phase_context_screen": ROOT / "evidence/experiments/hro_phase_context_screen_20261126/summary.json",
+        "wp2_failure_risk_thresholds": ROOT / "evidence/local_studies/wp2_failure_risk_thresholds_20261126/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -95,6 +96,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_operator_material_stratified": "completed_operator_material_stratified_audit",
         "energy_source_semantics_current": "completed_energy_source_semantics_audit",
         "wp4_phase_context_screen": "completed_hro_decoder_head_screening",
+        "wp2_failure_risk_thresholds": "completed_wp2_failure_risk_threshold_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -154,6 +156,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "observed-entry Graph/FNO2D material-stratified held-out audit",
             "current hook-to-export energy semantic gap audit with source hashes",
             "decoder-only phase-context residual screen with strict gate rejection",
+            "fixed high-recall WP2 failure-risk threshold diagnostic with acceptance closed",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

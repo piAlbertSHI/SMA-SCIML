@@ -1,0 +1,362 @@
+{
+  "status": "completed_wp2_failure_risk_threshold_audit",
+  "snapshot": "data/scalar63.npz",
+  "snapshot_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+  "labels": "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+  "labels_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+  "feature_names": [
+    "radius_m",
+    "thickness_m",
+    "pressure_Pa",
+    "flush_volume_target_ratio",
+    "exchange_duration_s",
+    "material_recA",
+    "material_recAs"
+  ],
+  "threshold_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.5
+  ],
+  "selection_rule": "smallest fixed threshold with 100% train-OOF invalid-case sensitivity",
+  "selected_threshold": 0.05,
+  "selected_row": {
+    "threshold": 0.05,
+    "train_oof": {
+      "threshold": 0.05,
+      "case_count": 37,
+      "positive_count": 8,
+      "negative_count": 29,
+      "true_positive": 8,
+      "false_negative": 0,
+      "false_positive": 18,
+      "true_negative": 11,
+      "sensitivity": 1.0,
+      "specificity": 0.3793103448275862,
+      "valid_case_rejection_rate": 0.6206896551724138
+    },
+    "calibration": {
+      "threshold": 0.05,
+      "case_count": 13,
+      "positive_count": 0,
+      "negative_count": 13,
+      "true_positive": 0,
+      "false_negative": 0,
+      "false_positive": 9,
+      "true_negative": 4,
+      "sensitivity": null,
+      "specificity": 0.3076923076923077,
+      "valid_case_rejection_rate": 0.6923076923076923
+    },
+    "test": {
+      "threshold": 0.05,
+      "case_count": 13,
+      "positive_count": 1,
+      "negative_count": 12,
+      "true_positive": 1,
+      "false_negative": 0,
+      "false_positive": 7,
+      "true_negative": 5,
+      "sensitivity": 1.0,
+      "specificity": 0.4166666666666667,
+      "valid_case_rejection_rate": 0.5833333333333334
+    }
+  },
+  "rows": [
+    {
+      "threshold": 0.05,
+      "train_oof": {
+        "threshold": 0.05,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 8,
+        "false_negative": 0,
+        "false_positive": 18,
+        "true_negative": 11,
+        "sensitivity": 1.0,
+        "specificity": 0.3793103448275862,
+        "valid_case_rejection_rate": 0.6206896551724138
+      },
+      "calibration": {
+        "threshold": 0.05,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 9,
+        "true_negative": 4,
+        "sensitivity": null,
+        "specificity": 0.3076923076923077,
+        "valid_case_rejection_rate": 0.6923076923076923
+      },
+      "test": {
+        "threshold": 0.05,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 7,
+        "true_negative": 5,
+        "sensitivity": 1.0,
+        "specificity": 0.4166666666666667,
+        "valid_case_rejection_rate": 0.5833333333333334
+      }
+    },
+    {
+      "threshold": 0.1,
+      "train_oof": {
+        "threshold": 0.1,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 8,
+        "false_negative": 0,
+        "false_positive": 15,
+        "true_negative": 14,
+        "sensitivity": 1.0,
+        "specificity": 0.4827586206896552,
+        "valid_case_rejection_rate": 0.5172413793103449
+      },
+      "calibration": {
+        "threshold": 0.1,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 8,
+        "true_negative": 5,
+        "sensitivity": null,
+        "specificity": 0.38461538461538464,
+        "valid_case_rejection_rate": 0.6153846153846154
+      },
+      "test": {
+        "threshold": 0.1,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 5,
+        "true_negative": 7,
+        "sensitivity": 0.0,
+        "specificity": 0.5833333333333334,
+        "valid_case_rejection_rate": 0.4166666666666667
+      }
+    },
+    {
+      "threshold": 0.15,
+      "train_oof": {
+        "threshold": 0.15,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 8,
+        "false_negative": 0,
+        "false_positive": 13,
+        "true_negative": 16,
+        "sensitivity": 1.0,
+        "specificity": 0.5517241379310345,
+        "valid_case_rejection_rate": 0.4482758620689655
+      },
+      "calibration": {
+        "threshold": 0.15,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 8,
+        "true_negative": 5,
+        "sensitivity": null,
+        "specificity": 0.38461538461538464,
+        "valid_case_rejection_rate": 0.6153846153846154
+      },
+      "test": {
+        "threshold": 0.15,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 4,
+        "true_negative": 8,
+        "sensitivity": 0.0,
+        "specificity": 0.6666666666666666,
+        "valid_case_rejection_rate": 0.3333333333333333
+      }
+    },
+    {
+      "threshold": 0.2,
+      "train_oof": {
+        "threshold": 0.2,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 8,
+        "false_negative": 0,
+        "false_positive": 9,
+        "true_negative": 20,
+        "sensitivity": 1.0,
+        "specificity": 0.6896551724137931,
+        "valid_case_rejection_rate": 0.3103448275862069
+      },
+      "calibration": {
+        "threshold": 0.2,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 7,
+        "true_negative": 6,
+        "sensitivity": null,
+        "specificity": 0.46153846153846156,
+        "valid_case_rejection_rate": 0.5384615384615384
+      },
+      "test": {
+        "threshold": 0.2,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 4,
+        "true_negative": 8,
+        "sensitivity": 0.0,
+        "specificity": 0.6666666666666666,
+        "valid_case_rejection_rate": 0.3333333333333333
+      }
+    },
+    {
+      "threshold": 0.25,
+      "train_oof": {
+        "threshold": 0.25,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 8,
+        "false_negative": 0,
+        "false_positive": 7,
+        "true_negative": 22,
+        "sensitivity": 1.0,
+        "specificity": 0.7586206896551724,
+        "valid_case_rejection_rate": 0.2413793103448276
+      },
+      "calibration": {
+        "threshold": 0.25,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 7,
+        "true_negative": 6,
+        "sensitivity": null,
+        "specificity": 0.46153846153846156,
+        "valid_case_rejection_rate": 0.5384615384615384
+      },
+      "test": {
+        "threshold": 0.25,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 4,
+        "true_negative": 8,
+        "sensitivity": 0.0,
+        "specificity": 0.6666666666666666,
+        "valid_case_rejection_rate": 0.3333333333333333
+      }
+    },
+    {
+      "threshold": 0.5,
+      "train_oof": {
+        "threshold": 0.5,
+        "case_count": 37,
+        "positive_count": 8,
+        "negative_count": 29,
+        "true_positive": 7,
+        "false_negative": 1,
+        "false_positive": 6,
+        "true_negative": 23,
+        "sensitivity": 0.875,
+        "specificity": 0.7931034482758621,
+        "valid_case_rejection_rate": 0.20689655172413793
+      },
+      "calibration": {
+        "threshold": 0.5,
+        "case_count": 13,
+        "positive_count": 0,
+        "negative_count": 13,
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 2,
+        "true_negative": 11,
+        "sensitivity": null,
+        "specificity": 0.8461538461538461,
+        "valid_case_rejection_rate": 0.15384615384615385
+      },
+      "test": {
+        "threshold": 0.5,
+        "case_count": 13,
+        "positive_count": 1,
+        "negative_count": 12,
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 2,
+        "true_negative": 10,
+        "sensitivity": 0.0,
+        "specificity": 0.8333333333333334,
+        "valid_case_rejection_rate": 0.16666666666666666
+      }
+    }
+  ],
+  "case_ids": {
+    "calibration": [
+      "paper220_reca_003_r35_t175_p0965_v0986_t2p4_1c",
+      "paper220_reca_004_r35_t175_p0912_v0853_t2p4_1c",
+      "paper220_reca_005_r42_t210_p0733_v1169_t2p4_1c",
+      "paper220_reca_006_r35_t175_p0916_v0959_t2p4_1c",
+      "paper220_reca_014_r42_t210_p0813_v0822_t2p4_1c",
+      "paper220_reca_018_r42_t210_p0771_v0939_t2p4_1c",
+      "paper220_reca_036_r40_t200_p0958_v0838_t2p0_1c",
+      "paper220_reca_048_r40_t200_p0728_v0933_t2p4_1c",
+      "paper220_reca_049_r35_t175_p1017_v1030_t2p4_1c",
+      "paper220_reca_050_r38_t190_p1039_v1113_t2p4_1c",
+      "paper220_reca_051_r35_t175_p0796_v1023_t2p4_1c",
+      "paper220_reca_105_r32_t160_p0803_v1159_t2p8_1c",
+      "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+    ],
+    "test": [
+      "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c",
+      "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c",
+      "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c",
+      "paper220_reca_015_r42_t210_p0941_v1014_t2p4_1c",
+      "paper220_reca_032_r42_t210_p0793_v0917_t2p4_1c",
+      "paper220_reca_035_r40_t200_p0837_v0993_t2p8_1c",
+      "paper220_reca_037_r38_t190_p1004_v0814_t2p8_1c",
+      "paper220_reca_038_r40_t200_p1049_v1071_t2p4_1c",
+      "paper220_reca_043_r32_t160_p1023_v0931_t2p4_1c",
+      "paper220_reca_044_r35_t175_p1029_v0984_t2p4_1c",
+      "paper220_reca_047_r40_t200_p0967_v1245_t2p8_1c",
+      "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c",
+      "paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c"
+    ]
+  },
+  "acceptance": {
+    "passed": false,
+    "new_design_acceptance_authorized": false,
+    "reason": "The calibration partition has no invalid cases and the test partition has one invalid case. Threshold selection is a descriptive high-recall policy diagnostic, not an independent reliability or new-design acceptance result."
+  },
+  "label_reconciliation_status": "verified_scalar63_failure_labels_reconciled",
+  "fresh_training_calls": 6,
+  "fresh_solver_calls": 0
+}
