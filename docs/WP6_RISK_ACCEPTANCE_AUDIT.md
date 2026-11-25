@@ -27,3 +27,13 @@ Using the reconciled labels, the existing scalar ensemble was recalibrated on th
 Evidence is recorded in [audit.json](../evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json). The WP6 engineering acceptance gate remains closed.
 
 证据记录在 [audit.json](../evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json)。WP6 工程接受门继续关闭。
+
+## HRO conformal follow-up / HRO conformal 后续诊断
+
+A model-only conformal follow-up calibrated ensemble residual-to-spread ratios on the two internal validation cases and evaluated the resulting intervals on the four sealed historical test cases. The state multiplier was **19.93** and the future-field multiplier was **7.36**. Mean test coverage reached **86.2%** for states and **88.4%** for future fields against a 90% nominal level. The calibration sample is only two cases, and the empirical coverage remains below nominal, so the result is retained as a descriptive negative diagnostic. It does not authorize engineering acceptance or new-design rejection thresholds.
+
+一次模型内 conformal 后续诊断使用 2 个内部验证工况校准集成残差与离散度的比值，并在 4 个封存历史测试工况上评价区间。状态乘子为 **19.93**，未来场乘子为 **7.36**。测试集平均覆盖率在 90% 名义水平下，状态为 **86.2%**，未来场为 **88.4%**。校准样本只有 2 个，实际覆盖率仍低于名义水平，因此该结果作为描述性负面诊断保留，不授权工程接受或新设计拒绝阈值。
+
+Evidence is recorded in [audit.json](../evidence/local_studies/wp6_hro_conformal_20261126/audit.json). The engineering acceptance gate remains closed.
+
+证据记录在 [audit.json](../evidence/local_studies/wp6_hro_conformal_20261126/audit.json)。工程接受门继续关闭。

@@ -1,0 +1,107 @@
+{
+  "status": "completed_wp6_hro_conformal_diagnostic",
+  "source": "evidence/experiments/hro_fluid_head_confirmation_20261124",
+  "source_summary_sha256": "240eb2feb56cd5370c40020a4d5dad5903d9d2569a624133c3a3dffe1d7302b8",
+  "checkpoint_sha256": {
+    "20261121": "82fa480f60942c5b6de1ff4a2ba1dcfca8b88ad8a647164b637c2b29f1af5313",
+    "20261122": "27617804d9946c82f90f7f77b0600dd9b84e3c1db9df8a779f9437c3d7184d92",
+    "20261123": "2f7e715b04f2568fdbdd1307247824ed378f2b3cacb232f96b523cb7251e7d99"
+  },
+  "training_data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "state_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "internal_validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "sealed_test_case_count": 4,
+  "nominal_coverage": 0.9,
+  "calibration": {
+    "case_count": 2,
+    "state_multiplier": 19.930016574915808,
+    "field_multiplier": 7.360374691336494,
+    "state_ratio_quantile_input_count": 9270,
+    "field_ratio_quantile_input_count": 79184
+  },
+  "sealed_test": {
+    "rows": [
+      {
+        "case_id": "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+        "material": "recA",
+        "state": {
+          "coverage": 0.9344120819848976,
+          "mean_half_width": 0.2947409988524293,
+          "max_half_width": 3.834364348727974,
+          "element_count": 4635
+        },
+        "field": {
+          "coverage": 0.9094008890684987,
+          "mean_half_width": 1.6218378941162086,
+          "max_half_width": 6.0683340606716,
+          "element_count": 39592
+        }
+      },
+      {
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "material": "recA",
+        "state": {
+          "coverage": 0.7998613037447989,
+          "mean_half_width": 0.378931998464654,
+          "max_half_width": 5.889117831867461,
+          "element_count": 7210
+        },
+        "field": {
+          "coverage": 0.8843369030780629,
+          "mean_half_width": 2.5656833491679323,
+          "max_half_width": 10.423242862323455,
+          "element_count": 59388
+        }
+      },
+      {
+        "case_id": "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+        "material": "recAS",
+        "state": {
+          "coverage": 0.9391585760517799,
+          "mean_half_width": 0.4359026943000877,
+          "max_half_width": 5.903525001688716,
+          "element_count": 4635
+        },
+        "field": {
+          "coverage": 0.8864669630228329,
+          "mean_half_width": 2.2436835530875023,
+          "max_half_width": 9.291813335403598,
+          "element_count": 39592
+        }
+      },
+      {
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "material": "recAS",
+        "state": {
+          "coverage": 0.776005547850208,
+          "mean_half_width": 0.6560496688630938,
+          "max_half_width": 9.568367717466552,
+          "element_count": 7210
+        },
+        "field": {
+          "coverage": 0.8571596955613928,
+          "mean_half_width": 3.1484347309243548,
+          "max_half_width": 15.8004872848031,
+          "element_count": 59388
+        }
+      }
+    ],
+    "state_mean_coverage": 0.8623593774079211,
+    "field_mean_coverage": 0.8843411126826968,
+    "state_mean_half_width": 0.4414063401200662,
+    "field_mean_half_width": 2.3949098818239998
+  },
+  "acceptance": {
+    "independent_calibration_established": false,
+    "engineering_acceptance_allowed": false,
+    "reason": "Calibration uses two internal historical cases and the ensemble members are trained on the same historical domain. The interval is a finite-sample descriptive diagnostic."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
