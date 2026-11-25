@@ -56,6 +56,12 @@ The next fixed-budget screen repeated the protected-state control, light and mod
 
 下一轮固定预算复筛使用相同的 6 工况拟合划分、2 个内部验证工况、3 个种子和每种子 120 次更新，对照状态保护控制、轻量和中等全局后期权重。两个加权候选都降低了后期 SMA 误差并保持状态与入口门，但都未保持材料分层未来场门。轻量候选使后期 SMA RMSE 变化 **−5.7%**，中等候选变化 **−10.2%**。recA 综合未来场 RMSE 从 **0.661 K** 增至 **0.666 K** 和 **0.673 K**，recAS 则从 **1.054 K** 降至 **1.045 K** 和 **1.037 K**。严格门要求两种材料均不退步，因此两种候选均拒绝，不提升新的默认方案。
 
+## Material-balanced repair screen / 材料平衡修复筛选
+
+To address the recA trade-off, a second low-cost screen kept the late-time weights and reduced the recA HTF channel emphasis while retaining the recAS setting. The original training process completed all nine candidate fits but stopped during aggregation because the shared gate expected a control key that was absent from this candidate set. A deterministic repair replayed all nine candidate checkpoints and three same-split control checkpoints, then applied the unchanged gates. The three candidates had maximum state regressions of **5.42%**, **6.67%** and **5.28%**, and their late SMA errors increased by **8.5%**, **11.6%** and **3.4%**. All candidates failed state, entry or late-SMA gates and none was promoted.
+
+为处理 recA 取舍，第二轮低成本筛选保留后期时间权重，同时降低 recA 的 HTF 通道强调，并保留 recAS 设置。原训练过程完成了 9 个候选拟合，但在汇总阶段因共享门函数缺少控制候选键而停止。修复审计重放 9 个候选检查点和 3 个同划分控制检查点，再应用未改变的严格门。三个候选的最大状态回归分别为 **5.42%**、**6.67%** 和 **5.28%**，后期 SMA 误差分别上升 **8.5%**、**11.6%** 和 **3.4%**。所有候选均未通过状态、入口或后期 SMA 门，没有候选晋级。
+
 ## HTF-only late profile follow-up / HTF 专项后段复试
 
 A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.
@@ -73,3 +79,4 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 - [HTF propagation report](HRO_HTF_PROPAGATION_DIAGNOSTIC.md)
 - [Sealed post-selection audit](../evidence/local_studies/hro_temporal_channel_postselection_20261125/summary.json)
 - [Late-time profile re-screen](../evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json)
+- [Material-balanced repair screen](../evidence/local_studies/hro_material_balanced_late_screen_20261126_r1/audit.json)

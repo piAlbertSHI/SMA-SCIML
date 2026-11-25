@@ -69,7 +69,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Remaining work / 尚未完成
 
-1. Design a material-balanced late-time objective that addresses the recA trade-off without reopening entry, state or displacement gates.
+1. Design a staged or representation-level late-time objective that addresses the recA trade-off without reopening entry, state or displacement gates.
 2. Define an independent energy contract with signed flow, pressure, port ownership, work and storage terms before any field-to-performance claim.
 3. Add independent material and independent-grid coverage before changing the public benchmark default.
 4. Use a separately approved physical-simulation budget if new trajectories are required.
@@ -81,6 +81,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but recA combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
 
 阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。
+阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 
 The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with c3s4 HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
 

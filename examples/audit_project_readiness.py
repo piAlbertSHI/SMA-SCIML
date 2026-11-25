@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r28"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r29"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -46,6 +46,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp5_local_thermal_tail": ROOT / "evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json",
         "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",
         "wp4_temporal_profile_screen": ROOT / "evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json",
+        "wp4_material_balanced_late_profile": ROOT / "evidence/local_studies/hro_material_balanced_late_screen_20261126_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -71,6 +72,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp5_local_thermal_tail": "completed_wp5_local_thermal_tail_audit",
         "wp3_hro_case_validity": "verified_hro_multicycle_case_validity",
         "wp4_temporal_profile_screen": "completed_hro_temporal_profile_screening",
+        "wp4_material_balanced_late_profile": "verified_hro_material_balanced_late_profile_screening",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -119,6 +121,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "six-stage local thermal held-tail stability audit",
             "12-case HRO multicycle source-validity and physics-label audit",
             "three-seed late-time field-profile screen with material-stratified rejection evidence",
+            "deterministic repair audit of material-balanced late-profile aggregation failure",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
