@@ -4,9 +4,9 @@ This matrix is the current strict review of WP0–WP6. A work package is marked 
 
 本矩阵是当前对 WP0–WP6 的严格审查。只有证据和范围同时满足时，工作包才标记为完成。开放边界继续显式保留。
 
-The latest cross-work-package reconciliation is [readiness.json](../evidence/local_studies/project_readiness_20261125_r20/readiness.json). It combines the current WP2 scalar-export, failure-label reconciliation and valid-subset training comparison, WP3 restart and horizon, WP4 operator, WP5 interval, WP6 risk, HRO ensemble uncertainty diagnostic, observed energy readout, HTF propagation diagnostic, SMA late-time post-selection audit and the current private-release record without changing visibility or adding solver calls.
+The latest cross-work-package reconciliation is [readiness.json](../evidence/local_studies/project_readiness_20261125_r21/readiness.json). It combines the current WP2 scalar-export, failure-label reconciliation and valid-subset training comparison, WP3 restart and horizon, WP4 operator and stage-residual scale screen, WP5 interval, WP6 risk, HRO ensemble uncertainty diagnostic, observed energy readout, HTF propagation diagnostic, SMA late-time post-selection audit and the current private-release record without changing visibility or adding solver calls.
 
-最新的跨工作包汇总见 [readiness.json](../evidence/local_studies/project_readiness_20261125_r20/readiness.json)。该汇总整合当前 WP2 标量导出、失败标签对账和有效子集训练对比、WP3 重启与长时、WP4 算子、WP5 区间、WP6 风险、HRO 集成不确定性诊断、观测能量读出、HTF 传播诊断、SMA 后期时间选择后审计和当前私有发布记录，不改变可见性，也不新增求解器调用。
+最新的跨工作包汇总见 [readiness.json](../evidence/local_studies/project_readiness_20261125_r21/readiness.json)。该汇总整合当前 WP2 标量导出、失败标签对账和有效子集训练对比、WP3 重启与长时、WP4 算子与分阶段残差幅度筛选、WP5 区间、WP6 风险、HRO 集成不确定性诊断、观测能量读出、HTF 传播诊断、SMA 后期时间选择后审计和当前私有发布记录，不改变可见性，也不新增求解器调用。
 
 The latest machine-readable WP2–WP4 reconciliation is [readiness.json](../evidence/local_studies/wp2_wp4_readiness_20261124_r9/readiness.json). It includes the explicit WP2 label-join, WP3 transition, six-cycle and runtime-restart, and HTF stage-profile audits and records zero fresh solver calls.
 

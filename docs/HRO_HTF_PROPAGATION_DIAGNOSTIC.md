@@ -59,3 +59,13 @@ A residual stage-specific variant initialized from the shared fluid path preserv
 从共享流体路径初始化的分阶段残差变体保住了状态门，但单种子后段 SMA 误差增加 **0.6%**。它同样未通过联合后段 SMA 门，也未进行确认。
 
 Its retained screening evidence is [hro_stage_residual_screening_20261125/summary.json](../evidence/experiments/hro_stage_residual_screening_20261125/summary.json).
+
+## Residual scale screen / 残差幅度筛选
+
+Three smaller stage-specific residual amplitudes were screened with one seed and 80 updates. Scales **0.05**, **0.10** and **0.15** all preserved the state and entry gates, and each reduced the internal HTF future-field error slightly. Every scale increased late SMA error by **0.12%**, **0.24%** and **0.37%**, respectively, so all failed the strict late-SMA gate. The shared fluid-separated path remains the only promoted branch.
+
+使用 1 个种子和 80 次更新筛选了 3 个更小的分阶段残差幅度。幅度 **0.05**、**0.10** 和 **0.15** 均保住状态门和入口门，内部 HTF 后续场误差有小幅下降。但后段 SMA 误差分别增加 **0.12%**、**0.24%** 和 **0.37%**，全部未通过严格后段 SMA 门。共享流体分离路径仍是唯一晋级分支。
+
+The replayed negative result is [hro_stage_residual_scale_screen_20261126/summary.json](../evidence/experiments/hro_stage_residual_scale_screen_20261126/summary.json). No three-seed confirmation was started.
+
+重放后的负面结果见 [hro_stage_residual_scale_screen_20261126/summary.json](../evidence/experiments/hro_stage_residual_scale_screen_20261126/summary.json)。没有启动三种子确认。
