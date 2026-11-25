@@ -33,6 +33,7 @@ class OperatorConfig:
     decoder_fluid_residual_scale: float = 0.25
     decoder_fluid_stage_heads: bool = False
     decoder_fluid_stage_residual_head: bool = False
+    decoder_fluid_time_residual_head: bool = False
     material_context: bool = False
     material_context_dim: int = 2
     material_context_scale: float = 1.0
@@ -51,7 +52,8 @@ class OperatorConfig:
             raise ValueError('Invalid dilation or residual scale')
         decoder_head_modes = sum((self.decoder_channel_heads, self.decoder_fluid_head,
                                   self.decoder_fluid_residual_head, self.decoder_fluid_stage_heads,
-                                  self.decoder_fluid_stage_residual_head))
+                                  self.decoder_fluid_stage_residual_head,
+                                  self.decoder_fluid_time_residual_head))
         if decoder_head_modes > 1 or self.decoder_fluid_residual_scale <= 0:
             raise ValueError('Choose at most one decoder head mode with a positive residual scale')
         if self.material_context_dim < 1:
@@ -163,6 +165,10 @@ class CoordinateDecoder(nn.Module):
                 for head in self.fluid_stage_residual_outputs:
                     nn.init.zeros_(head[-1].weight)
                     nn.init.zeros_(head[-1].bias)
+            elif config.decoder_fluid_time_residual_head:
+                self.fluid_time_residual_output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+                nn.init.zeros_(self.fluid_time_residual_output[-1].weight)
+                nn.init.zeros_(self.fluid_time_residual_output[-1].bias)
         self.register_buffer('grid',torch.linspace(0,1,101,dtype=torch.float64))
         self.register_buffer('field_scale',torch.ones(2,dtype=torch.float64))
 
@@ -197,6 +203,10 @@ class CoordinateDecoder(nn.Module):
                         raise ValueError('Stage-specific fluid residual decoder requires exchange stage 2 or 4')
                     residual=self.fluid_stage_residual_outputs[0 if stage == 2 else 1](features)
                     outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+self.config.decoder_fluid_residual_scale*residual),dim=-1))
+                elif self.config.decoder_fluid_time_residual_head:
+                    residual=self.fluid_time_residual_output(features)
+                    time_gate=chunk[:,1:2].square()
+                    outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+self.config.decoder_fluid_residual_scale*residual*time_gate[None]),dim=-1))
                 else:
                     outputs.append(shared)
         residual=torch.cat(outputs,dim=1).transpose(1,2).reshape(len(latent),2,len(times),len(positions))

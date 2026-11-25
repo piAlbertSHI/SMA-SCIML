@@ -213,6 +213,32 @@ class HierarchicalTests(unittest.TestCase):
         self.assertEqual(tuple(result['field'].shape),
                          (1, 2, len(self.times), len(self.positions)))
 
+    def test_fluid_time_residual_head_is_zero_at_entry_and_replayable(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_fluid_time_residual_head=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(53)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertTrue(torch.equal(model.decoder.fluid_time_residual_output[-1].weight,
+                                    torch.zeros_like(model.decoder.fluid_time_residual_output[-1].weight)))
+        with torch.no_grad():
+            result = model.step(self.before[1:2], self.control, 2,
+                                times=self.times, positions=self.positions)
+        torch.testing.assert_close(result['field'][:, 1, 0],
+                                   model.initial_fields(self.before[1:2], 2)[:, 1].index_select(-1, torch.tensor([0, 10, 40, 80, 100])),
+                                   rtol=0, atol=1e-12)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'time_residual.pt'
+            model.save(path, metadata={'status':'unit_contract_only'})
+            loaded = HierarchicalStateOperator.load(path)
+            with torch.no_grad():
+                replay = loaded.step(self.before[1:2], self.control, 2,
+                                     times=self.times, positions=self.positions)
+            torch.testing.assert_close(result['field'], replay['field'], rtol=0, atol=0)
+
     def test_decoder_phase_context_is_decoder_only_and_replayable(self):
         base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
         config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
