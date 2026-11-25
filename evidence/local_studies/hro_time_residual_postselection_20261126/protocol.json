@@ -1,0 +1,20 @@
+{
+  "status": "written_before_postselection_inference",
+  "source": "evidence/experiments/hro_time_residual_screen_20261126",
+  "source_sha256": "b7c8d5a811749968b06abed6de220fa53eab2609193ff4abf79fbc5b46b3b1a6",
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "sealed_test_case_ids": [
+    "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "candidates": [
+    "protected_state_control",
+    "fluid_time_residual_025"
+  ],
+  "seed": 20261121,
+  "selection_boundary": "The time-gated residual candidate was selected by the single-seed internal screen before this descriptive audit",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

@@ -25,6 +25,10 @@ The single-seed screen passed state, entry, material-field and late-SMA gates. T
 
 单种子筛选通过状态、入口、材料场和 SMA 后段门禁。该结果只作为研究候选。任何默认方案决策前仍需完成三种子确认、200 次更新精确回放和固定第三循环选择后审计。
 
+A preliminary single-seed replay on the four sealed historical cases gives c3s4 HTF field RMSE **1.181 K** versus **1.195 K** for the matched control. c3s4 SMA field RMSE is **1.583 K** versus **1.577 K** for the control. This is descriptive post-selection evidence from one seed and does not replace the pending confirmation.
+
+对 4 个封存历史工况进行的单种子初步回放得到 c3s4 HTF 场 RMSE **1.181 K**，对照为 **1.195 K**。c3s4 SMA 场 RMSE 为 **1.583 K**，对照为 **1.577 K**。该结果属于单种子选择后描述性证据，不能替代待完成的确认。
+
 The improvement is consistent with the diagnosed error pattern. A residual that is inactive at entry can target late fluid propagation while leaving the hard initial-value construction intact. The current evidence does not establish long-horizon or unseen-material behavior.
 
 该改善与当前误差模式一致。入口处关闭的残差可以针对后段流体传播，同时保持硬初值结构。当前证据仍不能建立长时或未见材料行为。
@@ -34,5 +38,6 @@ The improvement is consistent with the diagnosed error pattern. A residual that 
 - [Screen summary](../evidence/experiments/hro_time_residual_screen_20261126/summary.json)
 - [Screen protocol](../evidence/experiments/hro_time_residual_screen_20261126/protocol.json)
 - [Matched confirmation runner](../examples/confirm_hro_time_residual.py)
+- [Preliminary post-selection audit](../evidence/local_studies/hro_time_residual_postselection_20261126/summary.json)
 - [Model implementation](../SciML/models/v13/hierarchical_operator.py)
 - [Contract test](../SciML/tests/test_hierarchical_operator.py)
