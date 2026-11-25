@@ -149,6 +149,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'decoder_fluid_head': bool(settings.get('decoder_fluid_head', False)),
             'decoder_fluid_residual_head': bool(settings.get('decoder_fluid_residual_head', False)),
             'decoder_fluid_residual_scale': float(settings.get('decoder_fluid_residual_scale', 0.25)),
+            'decoder_fluid_stage_heads': bool(settings.get('decoder_fluid_stage_heads', False)),
         },
     }
     write(output / 'protocol.json', protocol)
@@ -163,6 +164,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 decoder_fluid_head=bool(settings.get('decoder_fluid_head', False)),
                 decoder_fluid_residual_head=bool(settings.get('decoder_fluid_residual_head', False)),
                 decoder_fluid_residual_scale=float(settings.get('decoder_fluid_residual_scale', 0.25)),
+                decoder_fluid_stage_heads=bool(settings.get('decoder_fluid_stage_heads', False)),
             ),
         )
         field_delta = arrays['fields'] - arrays['fields'][:, :, :, 0:1]

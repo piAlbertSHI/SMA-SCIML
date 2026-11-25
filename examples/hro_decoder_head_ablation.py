@@ -103,6 +103,10 @@ CANDIDATES = {
         "entry_time_weight": 0.25,
         "entry_time_channel_weights": [0.0, 1.0],
     },
+    "fluid_stage_heads_balanced": {
+        **copy.deepcopy(BASE),
+        "decoder_fluid_stage_heads": True,
+    },
 }
 
 

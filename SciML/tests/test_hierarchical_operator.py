@@ -142,6 +142,29 @@ class HierarchicalTests(unittest.TestCase):
             OperatorConfig(decoder_fluid_residual_head=True,
                             decoder_fluid_residual_scale=0.0)
 
+    def test_fluid_stage_heads_use_exchange_stage_specific_paths(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_fluid_stage_heads=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(41)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertEqual(len(model.decoder.fluid_stage_outputs), 2)
+        with torch.no_grad():
+            stage2 = model.step(self.before[1:2], self.control, 2,
+                                times=self.times, positions=self.positions)
+            stage4 = model.step(self.before[3:4], self.control, 4,
+                                times=self.times, positions=self.positions)
+        self.assertEqual(tuple(stage2['field'].shape),
+                         (1, 2, len(self.times), len(self.positions)))
+        self.assertEqual(tuple(stage4['field'].shape),
+                         (1, 2, len(self.times), len(self.positions)))
+        with self.assertRaises(ValueError):
+            model.decoder(stage2['latent'], model.initial_fields(self.before[1:2], 2),
+                          self.times, self.positions)
+
     def test_rejects_future_label_inputs_bad_queries_and_partial_coordinates(self):
         with self.assertRaises(TypeError):self.model(self.initial,self.control,2,future_truth=self.truth)
         with self.assertRaises(ValueError):self.model(self.initial,self.control,2,times=self.times)
