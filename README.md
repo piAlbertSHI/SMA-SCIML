@@ -114,6 +114,8 @@ Matched-budget ablations, stage-consistent state/field coupling, uncertainty und
 
 匹配预算的消融、符合阶段语义的状态／场耦合、外推不确定性及能量核算构成后续研究方向。历史本构实现及材料参数已恢复，可用于后续兼容性验证和数据扩充。现有证据来自数值数据，实验验证及完整耦合能量闭合仍待完成。
 
+The current validation package separates recorded-material performance from transfer claims. HRO material-holdout transfer remains negative, while the observed-entry Graph and FNO2D branches improve persistence on both recorded materials. These results are retained as architecture and diagnostic evidence, with unseen-material, independent-grid and energy-contract gates still open. / 当前验证包明确区分已记录材料性能和迁移结论。HRO 材料留一迁移仍为负面结果，入口观测 Graph 与 FNO2D 分支在两种已记录材料上均优于持久化基线。相关结果作为架构与诊断证据保留，未见材料、独立网格和能量契约门仍保持开放。
+
 [Research overview / 研究概览](docs/SHOWCASE.md) · [Result gallery / 结果图集](docs/RESULTS_GALLERY.md) · [Full-cycle scalar contract / 完整循环标量契约](docs/WP2_SCALAR_RELIABILITY.md#full-cycle-scalar-contract) · [Data card / 数据说明](docs/DATA_CARD.md)
 
 ## Quickstart / 快速开始
