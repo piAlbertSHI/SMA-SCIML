@@ -98,6 +98,11 @@ def _query_positions(spatial_indices, jitter_fraction, rng):
 
 def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases, lr, settings_override=None):
     settings = VARIANTS[variant] if settings_override is None else settings_override
+    material_context = bool(settings.get('material_context', False))
+    material_features = torch.tensor([
+        [0., 1.] if '_recas_' in case_id.lower() else [1., 0.]
+        for case_id in ids
+    ], dtype=torch.float64)
     output.mkdir(parents=True)
     protocol = {
         'variant': variant,
@@ -151,6 +156,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'decoder_fluid_residual_scale': float(settings.get('decoder_fluid_residual_scale', 0.25)),
             'decoder_fluid_stage_heads': bool(settings.get('decoder_fluid_stage_heads', False)),
             'decoder_fluid_stage_residual_head': bool(settings.get('decoder_fluid_stage_residual_head', False)),
+            'material_context': material_context,
+            'material_context_dim': 2,
         },
     }
     write(output / 'protocol.json', protocol)
@@ -167,6 +174,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 decoder_fluid_residual_scale=float(settings.get('decoder_fluid_residual_scale', 0.25)),
                 decoder_fluid_stage_heads=bool(settings.get('decoder_fluid_stage_heads', False)),
                 decoder_fluid_stage_residual_head=bool(settings.get('decoder_fluid_stage_residual_head', False)),
+                material_context=material_context,
+                material_context_dim=2,
             ),
         )
         field_delta = arrays['fields'] - arrays['fields'][:, :, :, 0:1]
@@ -195,7 +204,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             positions = _query_positions(spatial_indices, settings.get('spatial_jitter_fraction', 0.0), rng)
             optimizer.zero_grad(set_to_none=True)
             prediction = model(arrays['initial'][chosen], arrays['control'][chosen], 2,
-                               times=times, positions=positions)
+                               times=times, positions=positions,
+                               material_features=material_features[chosen] if material_context else None)
             fields_at_times = arrays['fields'][chosen][:, :, :, time_indices]
             fields = (interpolate(fields_at_times, source_grid, positions)
                       if settings.get('spatial_jitter_fraction', 0.0)
@@ -262,7 +272,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         positions = torch.linspace(0, 1, 51, dtype=torch.float64)
         with torch.no_grad():
             execution = model(arrays['initial'][:1], arrays['control'][:1], 3,
-                              times=times, positions=positions)
+                              times=times, positions=positions,
+                              material_features=material_features[:1] if material_context else None)
         model.save(output / 'model.pt', metadata={
             'status': 'trained_spatial_supervision_ablation',
             'variant': variant,
@@ -273,7 +284,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         loaded = HierarchicalStateOperator.load(output / 'model.pt')
         with torch.no_grad():
             replay = loaded(arrays['initial'][:1], arrays['control'][:1], 3,
-                            times=times, positions=positions)
+                            times=times, positions=positions,
+                            material_features=material_features[:1] if material_context else None)
         for key in ('states', 'fields', 'final_memory'):
             torch.testing.assert_close(execution[key], replay[key], rtol=0, atol=0)
         with (output / 'training_state.pt').open('xb') as handle:

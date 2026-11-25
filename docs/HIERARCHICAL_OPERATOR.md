@@ -39,6 +39,12 @@ The explicit state stays at **515 dimensions**: 51 radial displacements, 51 tran
 
 显式状态仍为 **515 维**：径向位移 51、横向位移 51、SMA 温度 51、相分数 51、两条 101 点流体温度、侧温度 8，以及反对称温度记忆 101。**256 维学习隐状态**独立存在，不替代物理状态。径向和轴向坐标分别编码后再融合。
 
+## Optional material context / 可选材料条件
+
+The implementation provides an optional `material_context` branch. It accepts a two-component material indicator and adds a learned projection to the FiLM condition before the recurrent transition and field decoder. The default configuration keeps this branch disabled, so existing checkpoints and readout wrappers retain their original interface. A fixed six-case fit and two-case validation screen trained the material-conditioned branch with three seeds and 120 updates per seed. It failed the strict gate with **10.0%** maximum state regression, **2.5%** late-SMA regression, and higher recA and recAS future-field errors. The branch is retained as an implemented architecture experiment and is not the current default.
+
+实现提供可选的 `material_context` 分支。该分支接收二维材料指示量，并在循环转移和场解码前将学习投影加入 FiLM 条件。默认配置关闭该分支，因此旧检查点和读出包装器保持原有接口。材料条件分支使用 6 个拟合工况、2 个验证工况、3 个种子和每种子 120 次更新完成筛选。严格门结果为最大状态回归 **10.0%**、后期 SMA 回归 **2.5%**，recA 和 recAS 未来场误差均上升。该分支作为已实现的架构实验保留，当前默认不采用。
+
 For transition j at stage k, with known control u and normalized state/control features z:
 
 $$Z_j=\operatorname{AttentionEncoder}(x_j,u,k),\qquad h_{j+1}=\operatorname{GRU}([\operatorname{mean}(Z_j),c_j],h_j).$$

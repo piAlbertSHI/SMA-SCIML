@@ -25,8 +25,13 @@ The result is retained as a negative transfer branch. The mixed-material protect
 
 该结果作为材料迁移负面分支保留。混合材料状态保护检查点继续作为研究默认。后续修复需要加入显式材料表示或有物理依据的材料参数化，并在改变默认方案前重新执行相同的双向留一审计。
 
+An explicit one-hot material-context branch was also implemented and screened on the same six-case fit and two-case validation split. It regressed the maximum state block by **10.0%**, increased late SMA error by **2.5%**, and raised the combined future-field RMSE for recA from **0.661 K** to **0.737 K** and for recAS from **1.054 K** to **1.125 K**. Adding a material indicator alone is therefore insufficient for the current fixed-budget objective.
+
+随后在相同的 6 工况拟合和 2 工况验证划分上实现并筛选了显式 one-hot 材料条件分支。该分支使最大状态块回归 **10.0%**，后期 SMA 误差上升 **2.5%**，recA 综合未来场 RMSE 从 **0.661 K** 增至 **0.737 K**，recAS 从 **1.054 K** 增至 **1.125 K**。因此，在当前固定预算下，仅加入材料指示量不足以解决迁移问题。
+
 ## Evidence / 证据
 
 - [Directional transfer audit](../evidence/local_studies/hro_material_transfer_20261126_r1/audit.json)
 - [Case-level decomposition](../evidence/local_studies/hro_material_transfer_20261126_r2/audit.json)
 - [Checkpoint replay](../evidence/local_studies/hro_material_transfer_20261126_r1/replay.json)
+- [Material-context architecture screen](../evidence/local_studies/hro_material_context_screen_20261126_r2/audit.json)

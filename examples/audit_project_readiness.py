@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r34"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r35"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -53,6 +53,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_material_transfer_replay": ROOT / "evidence/local_studies/hro_material_transfer_20261126_r1/replay.json",
         "wp2_failure_risk_oof": ROOT / "evidence/local_studies/wp2_failure_risk_oof_20261126/audit.json",
         "wp6_hro_conformal": ROOT / "evidence/local_studies/wp6_hro_conformal_20261126/audit.json",
+        "wp3_material_context": ROOT / "evidence/local_studies/hro_material_context_screen_20261126_r2/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -85,6 +86,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_material_transfer_replay": "verified_hro_material_transfer_replay",
         "wp2_failure_risk_oof": "completed_wp2_failure_risk_oof_audit",
         "wp6_hro_conformal": "completed_wp6_hro_conformal_diagnostic",
+        "wp3_material_context": "completed_hro_material_context_screen",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -139,6 +141,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "exact replay of six material-transfer checkpoints and mixed-material references",
             "leakage-safe WP2 failure-risk OOF diagnostic with explicit rejection gate",
             "two-case HRO conformal interval diagnostic with below-nominal coverage recorded",
+            "explicit material-context HRO architecture screen with strict-gate rejection",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

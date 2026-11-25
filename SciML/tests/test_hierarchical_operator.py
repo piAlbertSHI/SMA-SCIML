@@ -75,6 +75,36 @@ class HierarchicalTests(unittest.TestCase):
             for k in ('states','fields','final_memory'):torch.testing.assert_close(a[k],b[k],rtol=0,atol=0)
             with self.assertRaises(FileExistsError):self.model.save(path)
 
+    def test_material_context_is_explicit_and_checkpoint_replayable(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, material_context=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(17)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        material_features = torch.tensor([[1., 0.]], dtype=torch.float64)
+        with self.assertRaises(ValueError):
+            model(self.initial, self.control, 1,
+                  times=self.times, positions=self.positions)
+        with torch.no_grad():
+            result = model(self.initial, self.control, 1,
+                           times=self.times, positions=self.positions,
+                           material_features=material_features)
+        self.assertEqual(tuple(result['fields'].shape),
+                         (1, 2, 2, len(self.times), len(self.positions)))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'material_context.pt'
+            model.save(path, metadata={'status':'unit_contract_only'})
+            loaded = HierarchicalStateOperator.load(path)
+            with torch.no_grad():
+                replay = loaded(self.initial, self.control, 1,
+                                times=self.times, positions=self.positions,
+                                material_features=material_features)
+            for key in ('states','fields','final_memory'):
+                torch.testing.assert_close(result[key], replay[key], rtol=0, atol=0)
+
     def test_channel_separated_decoder_has_two_self_contained_heads(self):
         base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
         config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,

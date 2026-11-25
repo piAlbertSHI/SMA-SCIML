@@ -33,6 +33,8 @@ class OperatorConfig:
     decoder_fluid_residual_scale: float = 0.25
     decoder_fluid_stage_heads: bool = False
     decoder_fluid_stage_residual_head: bool = False
+    material_context: bool = False
+    material_context_dim: int = 2
 
     def __post_init__(self):
         if self.width < 8 or self.width % self.attention_heads or self.width % 8:
@@ -46,6 +48,8 @@ class OperatorConfig:
                                   self.decoder_fluid_stage_residual_head))
         if decoder_head_modes > 1 or self.decoder_fluid_residual_scale <= 0:
             raise ValueError('Choose at most one decoder head mode with a positive residual scale')
+        if self.material_context_dim < 1:
+            raise ValueError('material_context_dim must be positive')
 
 
 def fourier_features(coordinates, bands):
@@ -204,6 +208,10 @@ class HierarchicalStateOperator(nn.Module):
         self.mechanical=SpatialEncoder(4,c)
         self.transport=SpatialEncoder(3,c)
         self.condition=nn.Sequential(nn.Linear(22,w),nn.GELU(),nn.Linear(w,w))
+        self.material_context_projection = (
+            nn.Sequential(nn.Linear(c.material_context_dim, w), nn.GELU(), nn.Linear(w, w))
+            if c.material_context else None
+        )
         self.encoder=LatentEncoder(c)
         self.recurrence=nn.GRUCell(2*w,c.memory_size)
         self.memory_projection=nn.Linear(c.memory_size,w)
@@ -212,12 +220,16 @@ class HierarchicalStateOperator(nn.Module):
         self.decoder=CoordinateDecoder(c)
         self.double()
 
-    def _validate(self,state,control,stage,memory):
+    def _validate(self,state,control,stage,memory,material_features):
         if state.ndim!=2 or state.shape[1]!=515 or control.shape!=(len(state),9) or stage not in range(1,6):
             raise ValueError('Expected state Bx515, control Bx9, stage in 1..5')
         if memory is not None and memory.shape!=(len(state),self.config.memory_size):raise ValueError('Memory shape mismatch')
         if not all(torch.isfinite(x).all() for x in (state,control) if x is not None):raise ValueError('Nonfinite inputs')
         if memory is not None and not torch.isfinite(memory).all():raise ValueError('Nonfinite memory')
+        if self.config.material_context:
+            if material_features is None or material_features.shape != (len(state), self.config.material_context_dim):
+                raise ValueError('Material context requires a B x material_context_dim feature tensor')
+            if not torch.isfinite(material_features).all():raise ValueError('Nonfinite material context')
 
     @staticmethod
     def initial_fields(state,stage):
@@ -227,8 +239,8 @@ class HierarchicalStateOperator(nn.Module):
         fluid=state[:,204:305] if stage==2 else state[:,305:406]
         return torch.stack((solid,fluid),dim=1)
 
-    def step(self,state,control,stage,memory=None,*,times=None,positions=None):
-        self._validate(state,control,stage,memory)
+    def step(self,state,control,stage,memory=None,*,times=None,positions=None,material_features=None):
+        self._validate(state,control,stage,memory,material_features)
         if (times is None)!=(positions is None):raise ValueError('Supply both time and position coordinates')
         if times is not None and stage not in (2,4):raise ValueError('Only exchange stages have field outputs')
         if memory is None:memory=state.new_zeros(len(state),self.config.memory_size)
@@ -237,6 +249,8 @@ class HierarchicalStateOperator(nn.Module):
         mechanical=torch.stack([z[:,i:i+51] for i in (0,51,102,153)],dim=1)
         transport=torch.stack((z[:,204:305],z[:,305:406],z[:,414:515]),dim=1)
         condition=self.condition(torch.cat((z[:,406:414],z[:,515:]),dim=-1))
+        if self.config.material_context:
+            condition = condition + self.material_context_projection(material_features.to(condition))
         tokens=torch.cat((self.mechanical(mechanical),self.transport(transport)),dim=1)
         latent=self.encoder(tokens,condition)
         hidden=self.recurrence(torch.cat((latent.mean(1),condition),dim=-1),memory)
@@ -256,7 +270,7 @@ class HierarchicalStateOperator(nn.Module):
                 result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions)
         return result
 
-    def forward(self,initial,control,cycles,*,memory=None,times=None,positions=None):
+    def forward(self,initial,control,cycles,*,memory=None,times=None,positions=None,material_features=None):
         if type(cycles) is not int or cycles<1:raise ValueError('cycles must be a positive integer')
         if (times is None)!=(positions is None):raise ValueError('Supply both query coordinate vectors')
         state=initial;states=[];memories=[];fields=[];keys=[];field_keys=[]
@@ -264,7 +278,10 @@ class HierarchicalStateOperator(nn.Module):
             stages=([5] if cycle>1 else [])+[1,2,3,4]
             for stage in stages:
                 decode=times is not None and stage in (2,4)
-                out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None)
+                if getattr(getattr(self, 'config', None), 'material_context', False):
+                    out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None,material_features=material_features)
+                else:
+                    out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None)
                 state,memory=out['state'],out['memory'];states.append(state);memories.append(memory)
                 keys.append((cycle-1 if stage==5 else cycle,stage))
                 if decode:fields.append(out['field']);field_keys.append((cycle,stage))
