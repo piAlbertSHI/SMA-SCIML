@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r26"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r28"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -44,6 +44,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
         "wp6_valid_only_conformal": ROOT / "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json",
         "wp5_local_thermal_tail": ROOT / "evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json",
+        "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",
+        "wp4_temporal_profile_screen": ROOT / "evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -67,6 +69,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_ensemble_long_horizon": "completed_hro_ensemble_long_horizon_audit",
         "wp6_valid_only_conformal": "completed_wp6_valid_only_conformal_audit",
         "wp5_local_thermal_tail": "completed_wp5_local_thermal_tail_audit",
+        "wp3_hro_case_validity": "verified_hro_multicycle_case_validity",
+        "wp4_temporal_profile_screen": "completed_hro_temporal_profile_screening",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -113,6 +117,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "three-seed six-cycle model-only ensemble stability diagnostic",
             "valid-only historical conformal interval diagnostic",
             "six-stage local thermal held-tail stability audit",
+            "12-case HRO multicycle source-validity and physics-label audit",
+            "three-seed late-time field-profile screen with material-stratified rejection evidence",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

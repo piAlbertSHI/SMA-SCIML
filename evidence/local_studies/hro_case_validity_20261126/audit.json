@@ -1,0 +1,167 @@
+{
+  "status": "verified_hro_multicycle_case_validity",
+  "source_snapshot": "data/historical12_state.npz",
+  "source_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_case_index": "SciML/datasets/v1.2-confirm-temporal12/case_index.csv",
+  "source_case_index_sha256": "3d3a38aa7a780b7028282877c5e8d55f481fd97ab21165007abf55133cc12f1a",
+  "case_count": 12,
+  "split_counts": {
+    "train": 8,
+    "test": 4
+  },
+  "cycle_counts": {
+    "2": 10,
+    "3": 2
+  },
+  "source_valid_count": 12,
+  "source_invalid_count": 0,
+  "records": [
+    {
+      "case_id": "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+      "split": "test",
+      "cycle_count": 2,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+      "split": "test",
+      "cycle_count": 3,
+      "material_id": "recA",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+      "split": "test",
+      "cycle_count": 2,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c",
+      "split": "train",
+      "cycle_count": 2,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    },
+    {
+      "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+      "split": "test",
+      "cycle_count": 3,
+      "material_id": "recAs",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": "",
+      "source_valid_for_hro": true
+    }
+  ],
+  "interpretation": "All HRO multicycle cases have valid source, physics and observation-contract labels in the temporal12 case index. This verifies training-cohort source validity, not independent material/grid generalization or long-horizon accuracy.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

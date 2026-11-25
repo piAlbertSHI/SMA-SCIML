@@ -50,6 +50,12 @@ The HTF propagation diagnostic finds strong descriptive co-variation between c3s
 
 HTF 传播诊断显示，在 6 个种子—材料行上，c3s4 HTF 场误差与 HTF2/HTF4 状态误差存在较强描述性共变。合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性随材料改变符号，因此记忆只作为诊断变量保留，不能作为因果解释。
 
+## Late-time profile re-screen / 后期时间权重复筛
+
+The next fixed-budget screen repeated the protected-state control, light and moderate global late-time weights with the same six-case fit split, two internal validation cases, three seeds and 120 updates per seed. Both weighted candidates improved late SMA RMSE while preserving the state and entry gates, but neither preserved the material-stratified future-field gate. The light candidate changed late SMA RMSE by **−5.7%** and the moderate candidate by **−10.2%**. Their recA combined future-field RMSE increased from **0.661 K** to **0.666 K** and **0.673 K**, while recAS improved from **1.054 K** to **1.045 K** and **1.037 K**. The shared gate requires both materials to be non-regressive, so both candidates are rejected and no new default is promoted.
+
+下一轮固定预算复筛使用相同的 6 工况拟合划分、2 个内部验证工况、3 个种子和每种子 120 次更新，对照状态保护控制、轻量和中等全局后期权重。两个加权候选都降低了后期 SMA 误差并保持状态与入口门，但都未保持材料分层未来场门。轻量候选使后期 SMA RMSE 变化 **−5.7%**，中等候选变化 **−10.2%**。recA 综合未来场 RMSE 从 **0.661 K** 增至 **0.666 K** 和 **0.673 K**，recAS 则从 **1.054 K** 降至 **1.045 K** 和 **1.037 K**。严格门要求两种材料均不退步，因此两种候选均拒绝，不提升新的默认方案。
+
 ## HTF-only late profile follow-up / HTF 专项后段复试
 
 A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.
@@ -66,3 +72,4 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 - [HTF late-light negative result](../evidence/local_studies/hro_temporal_htf_late_light_20261124/summary.json)
 - [HTF propagation report](HRO_HTF_PROPAGATION_DIAGNOSTIC.md)
 - [Sealed post-selection audit](../evidence/local_studies/hro_temporal_channel_postselection_20261125/summary.json)
+- [Late-time profile re-screen](../evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json)

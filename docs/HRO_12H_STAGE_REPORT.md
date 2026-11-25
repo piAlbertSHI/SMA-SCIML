@@ -55,7 +55,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Temporal diagnostic / 时间误差诊断 | [HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md](HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md) |
 | Material-conditioned negative result / 材料条件负面结果 | [HRO_MATERIAL_CONDITIONED_HTF.md](HRO_MATERIAL_CONDITIONED_HTF.md) |
 | Energy boundary / 能量边界 | [HRO_ENERGY_BOUNDARY_AUDIT.md](HRO_ENERGY_BOUNDARY_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r26/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r28/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -69,7 +69,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Remaining work / 尚未完成
 
-1. Add a fixed late-time field profile candidate and test whether recA SMA mid/late error can improve without reopening entry or displacement gates.
+1. Design a material-balanced late-time objective that addresses the recA trade-off without reopening entry, state or displacement gates.
 2. Define an independent energy contract with signed flow, pressure, port ownership, work and storage terms before any field-to-performance claim.
 3. Add independent material and independent-grid coverage before changing the public benchmark default.
 4. Use a separately approved physical-simulation budget if new trajectories are required.
@@ -78,9 +78,9 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Continuation after the stage report / 阶段报告后的继续推进
 
-The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference.
+The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but recA combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
 
-阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。
+阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。
 
 The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with c3s4 HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
 
@@ -93,3 +93,7 @@ The subsequent sealed post-selection audit replays all three selected late-time 
 The WP6 ensemble uncertainty diagnostic adds a descriptive risk signal. On the four historical test cases, spread and realized error correlate at **0.954** for state RMSE and **0.944** for future-field RMSE, while two-sigma coverage is only **22.2%** and **53.5%**. The acceptance gate remains closed until independent calibration and the physical boundaries are completed.
 
 WP6 集成不确定性诊断补充了描述性风险信号。在 4 个历史测试工况上，离散度与实际误差的相关系数分别为状态 **0.954** 和未来场 **0.944**，但二倍标准差覆盖率只有 **22.2%** 和 **53.5%**。在独立校准和物理边界完成前，接受门继续关闭。
+
+The 12-case HRO snapshot was also joined to the adjacent temporal12 source case index. All 12 cases carry `run_ok`, `physics_ok`, `observation_contract_ok` and `paper_grade_valid` labels, with zero invalid joins and zero new solver calls. This closes source-label validity for the archived HRO training cohort only. It does not close independent material, grid or long-horizon validation.
+
+12 工况 HRO 快照随后与相邻 temporal12 源工况索引完成关联。12 个工况全部具有 `run_ok`、`physics_ok`、`observation_contract_ok` 和 `paper_grade_valid` 标签，关联缺失为 0、无效工况为 0，且没有新的求解器调用。这只闭合归档 HRO 训练队列的源标签有效性，不能替代独立材料、网格或长时验证。
