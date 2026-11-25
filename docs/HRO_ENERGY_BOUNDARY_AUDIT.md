@@ -57,6 +57,14 @@ The channel-aware adapter in [`SciML/evaluation/archived_energy_readout.py`](../
 
 带通道语义的适配器位于 [`SciML/evaluation/archived_energy_readout.py`](../SciML/evaluation/archived_energy_readout.py)。它读取观测换热阶段，验证数组并计算端口热量和液压功诊断值。适配器将这些数值标记为仅供审计，并在请求自主能量结论时抛出 `EnergyContractIncomplete`。当前 HRO 输入契约保持不变。
 
+A refreshed read-only audit now evaluates all **63 cases and 126 exchange stages** directly from the relocated v12 `case_index.csv`, `cycle_index.csv` and `fields.h5`. The archive identities remain exact, with maximum residuals of `0 J` for the COP and total-work identities and `2.17 × 10⁻¹⁹ J` for the pump-stage sum. Fixed-property observed-port quadrature differs from stored `Q_sma_htf_J` by a mean absolute **0.00793 J** and a maximum **0.02122 J**. The internal-field endpoint to named-port gap remains about **13 K**. This report is an observed-readout diagnostic and explicitly records that historical raw source paths could not be reverified after relocation.
+
+重新进行的只读审计直接读取迁移后的 v12 `case_index.csv`、`cycle_index.csv` 和 `fields.h5`，覆盖 **63 个工况和 126 个换热阶段**。归档恒等关系仍精确成立，COP 和总功恒等关系最大残差为 `0 J`，泵功分阶段求和最大残差为 `2.17 × 10⁻¹⁹ J`。固定物性下的观测端口积分与存储 `Q_sma_htf_J` 的平均绝对差为 **0.00793 J**，最大绝对差为 **0.02122 J**。内部场端点与命名端口的差异仍约为 **13 K**。该报告属于观测读出诊断，并明确记录原始文件迁移后无法重新核验历史 source path。
+
+The machine-readable report is [archived_energy_readout_v12_20251125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20251125_r1/summary.json). It does not change the energy gate or authorize a field-to-COP claim.
+
+机器可读报告见 [archived_energy_readout_v12_20251125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20251125_r1/summary.json)。该报告不改变能量门，也不授权场到 COP 的结论。
+
 A field-to-energy model still requires explicit flow and port sign conventions, storage ownership across restarts, environment heat, internal-fluid method metadata and a residual assembled from independently exported terms. The energy gate remains open until those invariants are verified.
 
 场到能量模型仍需明确流量与端口符号约定、跨重启储能归属、环境热、内部流体方法元数据，以及由独立导出项组装的残差。在这些不变量得到验证前，能量门保持开放。

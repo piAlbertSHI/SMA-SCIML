@@ -1,0 +1,41 @@
+{
+  "status": "completed_archived_observed_energy_readout_audit",
+  "dataset_root": "v12-learning-existing63-20260910",
+  "dataset_fields_h5_sha256": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28",
+  "case_index_sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+  "cycle_index_sha256": "b1b5e8101538eb771bfc4dbc531778fa74fcf9add347d649c3c939cd9cd3a433",
+  "case_count": 63,
+  "exchange_stage_count": 126,
+  "diagnostic_constants": {
+    "cp_water_J_per_kgK": 4180.0,
+    "rho_water_kg_per_m3": 998.0,
+    "constant_source": "explicit audit constants, not inferred from HRO"
+  },
+  "max_export_identity_abs_residuals": {
+    "qcool_identity_residual_J": 0.0,
+    "cop_identity_residual": 0.0,
+    "pump_stage_sum_residual_J": 2.168404344971009e-19,
+    "work_plus_identity_residual_J": 0.0
+  },
+  "observed_quadrature_diagnostics": {
+    "heat_mean_abs_difference_J": 0.007929763796572044,
+    "heat_max_abs_difference_J": 0.021220608868461,
+    "pump_work_mean_abs_difference_J": 1.553700434677888e-19,
+    "pump_work_max_abs_difference_J": 8.673617379884035e-19
+  },
+  "endpoint_port_gaps_K": {
+    "internal_endpoint_first_vs_inlet_max_K": 12.999177231152316,
+    "internal_endpoint_last_vs_outlet_max_K": 12.93937223351088,
+    "internal_endpoint_last_vs_inlet_max_K": 12.928231328733432,
+    "internal_endpoint_first_vs_outlet_max_K": 12.898859531672542
+  },
+  "raw_source_path_linkage": {
+    "status": "not_reverified",
+    "reason": "historical source_artifact paths are no longer present after workspace relocation"
+  },
+  "energy_gate_passed": false,
+  "autonomous_field_to_COP_claim": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "Observed trajectory quadratures and archive identities are verified as diagnostics. Missing sign, port, storage and independent-residual semantics keep the autonomous energy gate closed."
+}
