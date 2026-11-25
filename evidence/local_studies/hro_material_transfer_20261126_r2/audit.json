@@ -1,0 +1,314 @@
+{
+  "status": "completed_hro_material_transfer_case_diagnostic",
+  "source_transfer_protocol_sha256": "ac23a992b5bc0c49e37ae6afdaba56817bbe13d08678b68964d3784362d332f4",
+  "source_transfer_audit_sha256": "8fdafd134c48f8a3edd5db25fe4a40625e365184790603f2de96537f7a09f7ae",
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "directions": {
+    "recA_to_recAS": {
+      "target_case_ids": [
+        "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+        "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+        "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+      ],
+      "per_case": [
+        {
+          "case_id": "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+          "transfer": {
+            "sma_future_K": 5.202509798923071,
+            "htf_future_K": 4.074822039003404,
+            "combined_future_K": 4.6386659189632375,
+            "sma_entry_K": 1.1882082774382547,
+            "htf_entry_K": 0.13025624567450297,
+            "seed_values": [
+              4.681858176911628,
+              4.55153170047671,
+              4.682607879501376
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 1.0626556290554998,
+            "htf_future_K": 1.8608742203949393,
+            "combined_future_K": 1.4617649247252196,
+            "sma_entry_K": 1.1816553280927373,
+            "htf_entry_K": 0.29286885917278005,
+            "seed_values": [
+              1.5012889459339087,
+              1.3959055444410389,
+              1.4881002838007114
+            ]
+          },
+          "combined_future_regression_fraction": 2.1733323467418724
+        },
+        {
+          "case_id": "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c",
+          "transfer": {
+            "sma_future_K": 2.998647280094152,
+            "htf_future_K": 1.7682940207919742,
+            "combined_future_K": 2.383470650443063,
+            "sma_entry_K": 0.4409355449400352,
+            "htf_entry_K": 0.14470727672179826,
+            "seed_values": [
+              2.414536884127827,
+              2.3533260433199454,
+              2.382549023881416
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.6447928287712593,
+            "htf_future_K": 0.9523614980625013,
+            "combined_future_K": 0.7985771634168803,
+            "sma_entry_K": 0.4423570685626235,
+            "htf_entry_K": 0.1577263416673089,
+            "seed_values": [
+              0.8272986519419896,
+              0.8017172943358702,
+              0.7667155439727811
+            ]
+          },
+          "combined_future_regression_fraction": 1.9846466435940675
+        },
+        {
+          "case_id": "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+          "transfer": {
+            "sma_future_K": 1.8432776761209813,
+            "htf_future_K": 1.3731440292817787,
+            "combined_future_K": 1.60821085270138,
+            "sma_entry_K": 0.3463801518926499,
+            "htf_entry_K": 0.11220551173260994,
+            "seed_values": [
+              1.5697047462452887,
+              1.65947905989499,
+              1.5954487519638616
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.7022453444244446,
+            "htf_future_K": 0.7400881469585104,
+            "combined_future_K": 0.7211667456914777,
+            "sma_entry_K": 0.36974604483934415,
+            "htf_entry_K": 0.12948132122627823,
+            "seed_values": [
+              0.7353156092335089,
+              0.6989628986803172,
+              0.7292217291606067
+            ]
+          },
+          "combined_future_regression_fraction": 1.2300124933788736
+        },
+        {
+          "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+          "transfer": {
+            "sma_future_K": 2.1876216201772327,
+            "htf_future_K": 1.3405615477641961,
+            "combined_future_K": 1.7640915839707143,
+            "sma_entry_K": 0.7020784432103646,
+            "htf_entry_K": 0.2250963030029205,
+            "seed_values": [
+              1.738457056282047,
+              1.834015702714735,
+              1.7198019929153612
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.8342649393270175,
+            "htf_future_K": 0.8314657728100957,
+            "combined_future_K": 0.8328653560685565,
+            "sma_entry_K": 0.7536692637236829,
+            "htf_entry_K": 0.2832205392347091,
+            "seed_values": [
+              0.8305578929940853,
+              0.8419057723971195,
+              0.826132402814465
+            ]
+          },
+          "combined_future_regression_fraction": 1.1180993675831377
+        }
+      ],
+      "worst_case": {
+        "case_id": "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+        "transfer": {
+          "sma_future_K": 5.202509798923071,
+          "htf_future_K": 4.074822039003404,
+          "combined_future_K": 4.6386659189632375,
+          "sma_entry_K": 1.1882082774382547,
+          "htf_entry_K": 0.13025624567450297,
+          "seed_values": [
+            4.681858176911628,
+            4.55153170047671,
+            4.682607879501376
+          ]
+        },
+        "mixed_material_reference": {
+          "sma_future_K": 1.0626556290554998,
+          "htf_future_K": 1.8608742203949393,
+          "combined_future_K": 1.4617649247252196,
+          "sma_entry_K": 1.1816553280927373,
+          "htf_entry_K": 0.29286885917278005,
+          "seed_values": [
+            1.5012889459339087,
+            1.3959055444410389,
+            1.4881002838007114
+          ]
+        },
+        "combined_future_regression_fraction": 2.1733323467418724
+      }
+    },
+    "recAS_to_recA": {
+      "target_case_ids": [
+        "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+        "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+        "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c"
+      ],
+      "per_case": [
+        {
+          "case_id": "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+          "transfer": {
+            "sma_future_K": 1.4649522094897929,
+            "htf_future_K": 1.031283288109761,
+            "combined_future_K": 1.248117748799777,
+            "sma_entry_K": 0.39239982216787755,
+            "htf_entry_K": 0.12749868079444135,
+            "seed_values": [
+              1.3684317340415602,
+              1.1554654061053435,
+              1.2204561062524273
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.5279443916974743,
+            "htf_future_K": 0.50434640815997,
+            "combined_future_K": 0.5161453999287223,
+            "sma_entry_K": 0.34490573061890983,
+            "htf_entry_K": 0.09945667344245677,
+            "seed_values": [
+              0.5198236223601029,
+              0.525606808336165,
+              0.5030057690898987
+            ]
+          },
+          "combined_future_regression_fraction": 1.4181514530055623
+        },
+        {
+          "case_id": "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+          "transfer": {
+            "sma_future_K": 1.3388635980471424,
+            "htf_future_K": 0.8306156792772965,
+            "combined_future_K": 1.0847396386622192,
+            "sma_entry_K": 0.6465923624601845,
+            "htf_entry_K": 0.1436117156021268,
+            "seed_values": [
+              1.3496690552255926,
+              1.0397149122228315,
+              0.8648349485382341
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.4342368323843908,
+            "htf_future_K": 0.5232724507124723,
+            "combined_future_K": 0.47875464154843156,
+            "sma_entry_K": 0.549969918246963,
+            "htf_entry_K": 0.13585519299189017,
+            "seed_values": [
+              0.48546301278767034,
+              0.4627754898434596,
+              0.4880254220141647
+            ]
+          },
+          "combined_future_regression_fraction": 1.2657527353757994
+        },
+        {
+          "case_id": "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+          "transfer": {
+            "sma_future_K": 1.3884151296284664,
+            "htf_future_K": 0.9819832936609202,
+            "combined_future_K": 1.1851992116446934,
+            "sma_entry_K": 0.39594929337683943,
+            "htf_entry_K": 0.18166333745849314,
+            "seed_values": [
+              1.3702906554800127,
+              1.153549532650246,
+              1.031757446803821
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.4688377066067304,
+            "htf_future_K": 0.6637369450551666,
+            "combined_future_K": 0.5662873258309485,
+            "sma_entry_K": 0.3971966155629268,
+            "htf_entry_K": 0.16913895632076226,
+            "seed_values": [
+              0.5963590345821407,
+              0.564775010559408,
+              0.5377279323512967
+            ]
+          },
+          "combined_future_regression_fraction": 1.0929290796073832
+        },
+        {
+          "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+          "transfer": {
+            "sma_future_K": 1.2294802404594287,
+            "htf_future_K": 0.9072910153897796,
+            "combined_future_K": 1.0683856279246042,
+            "sma_entry_K": 0.5365063230621031,
+            "htf_entry_K": 0.09244757371255159,
+            "seed_values": [
+              1.2809856571631195,
+              1.0061528023108521,
+              0.9180184242998413
+            ]
+          },
+          "mixed_material_reference": {
+            "sma_future_K": 0.44477520557046163,
+            "htf_future_K": 0.5835272544246274,
+            "combined_future_K": 0.5141512299975445,
+            "sma_entry_K": 0.45374387805584154,
+            "htf_entry_K": 0.07849504300153821,
+            "seed_values": [
+              0.5118363662238388,
+              0.5442898439715615,
+              0.48632747979723323
+            ]
+          },
+          "combined_future_regression_fraction": 1.0779598794885832
+        }
+      ],
+      "worst_case": {
+        "case_id": "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+        "transfer": {
+          "sma_future_K": 1.4649522094897929,
+          "htf_future_K": 1.031283288109761,
+          "combined_future_K": 1.248117748799777,
+          "sma_entry_K": 0.39239982216787755,
+          "htf_entry_K": 0.12749868079444135,
+          "seed_values": [
+            1.3684317340415602,
+            1.1554654061053435,
+            1.2204561062524273
+          ]
+        },
+        "mixed_material_reference": {
+          "sma_future_K": 0.5279443916974743,
+          "htf_future_K": 0.50434640815997,
+          "combined_future_K": 0.5161453999287223,
+          "sma_entry_K": 0.34490573061890983,
+          "htf_entry_K": 0.09945667344245677,
+          "seed_values": [
+            0.5198236223601029,
+            0.525606808336165,
+            0.5030057690898987
+          ]
+        },
+        "combined_future_regression_fraction": 1.4181514530055623
+      }
+    }
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The case decomposition identifies where each directional material-holdout error concentrates. It uses the same six transfer checkpoints and the same mixed-material reference checkpoints from the preceding audit. It is diagnostic evidence, not a new material-generalization claim."
+}

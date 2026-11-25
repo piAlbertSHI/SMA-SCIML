@@ -33,8 +33,13 @@ The material-conditioned follow-up was completed with strong and refined weights
 
 材料条件后续已经完成强权重和轻权重筛选。强权重重新触发状态安全失败，轻权重保持状态安全但使合并场和入口指标退步。该支线作为负面结果保留在[材料条件 HTF 加权审计](HRO_MATERIAL_CONDITIONED_HTF.md)中。
 
+The subsequent bidirectional material-holdout audit trained on four cases from one material and evaluated four cases from the other. The recA → recAS transfer reached **2.873 K** combined future-field RMSE against **1.006 K** for the mixed-material reference. The recAS → recA transfer reached **1.153 K** against **0.522 K**. The largest case-level regression was **217.3%** on the recAS case with radius 32 and thickness 160. This is direct evidence that the current state representation needs an explicit material-transfer mechanism before unseen-material claims can be made.
+
+随后进行的双向材料留一审计使用一种材料的 4 个工况训练，并在另一种材料的 4 个工况上评估。recA → recAS 迁移的综合未来场 RMSE 为 **2.873 K**，混合材料参考为 **1.006 K**。recAS → recA 迁移为 **1.153 K**，参考为 **0.522 K**。逐工况最大退化为 **217.3%**，出现在半径 32、厚度 160 的 recAS 工况。该结果直接说明当前状态表示需要显式材料迁移机制，才能讨论未见材料泛化。
+
 ## Evidence / 证据
 
 - [Machine-readable material-stage diagnostic](../evidence/local_studies/hro_protected_state_confirmation_20261123/material_stage_diagnostics.json)
 - [Post-selection test audit](../evidence/local_studies/hro_protected_state_confirmation_20261123/test_audit.json)
 - [Energy boundary audit](HRO_ENERGY_BOUNDARY_AUDIT.md)
+- [Bidirectional material transfer audit](HRO_MATERIAL_TRANSFER_AUDIT.md)

@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r31"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r32"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -48,6 +48,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",
         "wp4_temporal_profile_screen": ROOT / "evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json",
         "wp4_material_balanced_late_profile": ROOT / "evidence/local_studies/hro_material_balanced_late_screen_20261126_r1/audit.json",
+        "wp3_material_transfer": ROOT / "evidence/local_studies/hro_material_transfer_20261126_r1/audit.json",
+        "wp3_material_transfer_cases": ROOT / "evidence/local_studies/hro_material_transfer_20261126_r2/audit.json",
+        "wp3_material_transfer_replay": ROOT / "evidence/local_studies/hro_material_transfer_20261126_r1/replay.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -75,6 +78,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_hro_case_validity": "verified_hro_multicycle_case_validity",
         "wp4_temporal_profile_screen": "completed_hro_temporal_profile_screening",
         "wp4_material_balanced_late_profile": "verified_hro_material_balanced_late_profile_screening",
+        "wp3_material_transfer": "completed_hro_material_transfer_audit",
+        "wp3_material_transfer_cases": "completed_hro_material_transfer_case_diagnostic",
+        "wp3_material_transfer_replay": "verified_hro_material_transfer_replay",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -125,6 +131,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "12-case HRO multicycle source-validity and physics-label audit",
             "three-seed late-time field-profile screen with material-stratified rejection evidence",
             "deterministic repair audit of material-balanced late-profile aggregation failure",
+            "bidirectional HRO material-holdout transfer audit and case decomposition",
+            "exact replay of six material-transfer checkpoints and mixed-material references",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
