@@ -61,9 +61,9 @@ A refreshed read-only audit now evaluates all **63 cases and 126 exchange stages
 
 重新进行的只读审计直接读取迁移后的 v12 `case_index.csv`、`cycle_index.csv` 和 `fields.h5`，覆盖 **63 个工况和 126 个换热阶段**。归档恒等关系仍精确成立，COP 和总功恒等关系最大残差为 `0 J`，泵功分阶段求和最大残差为 `2.17 × 10⁻¹⁹ J`。固定物性下的观测端口积分与存储 `Q_sma_htf_J` 的平均绝对差为 **0.00793 J**，最大绝对差为 **0.02122 J**。内部场端点与命名端口的差异仍约为 **13 K**。该报告属于观测读出诊断，并明确记录原始文件迁移后无法重新核验历史 source path。
 
-The machine-readable report is [archived_energy_readout_v12_20251125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20251125_r1/summary.json). It does not change the energy gate or authorize a field-to-COP claim.
+The machine-readable report is [archived_energy_readout_v12_20261125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20261125_r1/summary.json). It does not change the energy gate or authorize a field-to-COP claim.
 
-机器可读报告见 [archived_energy_readout_v12_20251125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20251125_r1/summary.json)。该报告不改变能量门，也不授权场到 COP 的结论。
+机器可读报告见 [archived_energy_readout_v12_20261125_r1/summary.json](../evidence/local_studies/archived_energy_readout_v12_20261125_r1/summary.json)。该报告不改变能量门，也不授权场到 COP 的结论。
 
 A field-to-energy model still requires explicit flow and port sign conventions, storage ownership across restarts, environment heat, internal-fluid method metadata and a residual assembled from independently exported terms. The energy gate remains open until those invariants are verified.
 
