@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r19"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r20"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -38,6 +38,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_htf_time_radius": ROOT / "evidence/local_studies/hro_ensemble_htf_propagation_20261125_r1/summary.json",
         "wp4_temporal_channel_postselection": ROOT / "evidence/local_studies/hro_temporal_channel_postselection_20261125/summary.json",
         "wp6_hro_ensemble_uncertainty": ROOT / "evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json",
+        "wp2_valid_subset_training": ROOT / "evidence/local_studies/wp2_valid_subset_training_20261125/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -55,6 +56,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_htf_time_radius": "completed_hro_ensemble_htf_time_radius_diagnostic",
         "wp4_temporal_channel_postselection": "completed_hro_temporal_channel_postselection_audit",
         "wp6_hro_ensemble_uncertainty": "completed_hro_ensemble_uncertainty_diagnostic",
+        "wp2_valid_subset_training": "completed_wp2_valid_subset_training_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -95,6 +97,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "post-selection test-cohort audit of the SMA late-time profile",
             "descriptive HRO ensemble spread and historical-error diagnostic",
             "63-case status-to-source failure-label reconciliation",
+            "fixed-budget valid-subset scalar training comparison",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

@@ -1,0 +1,170 @@
+{
+  "status": "completed_wp2_valid_subset_training_audit",
+  "protocol": {
+    "status": "written_before_valid_subset_training",
+    "source_data": "data/scalar63.npz",
+    "source_data_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "source_labels": "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+    "source_labels_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "policies": {
+      "all_train_rows": "all scalar63 rows in the train split",
+      "valid_physics_train_only": "train rows whose reconciled failure_label is valid_physics_case"
+    },
+    "seeds": [
+      701,
+      702,
+      703
+    ],
+    "members": 3,
+    "epochs": 300,
+    "train_case_count_all": 37,
+    "train_case_count_valid": 29,
+    "valid_test_case_count": 12,
+    "invalid_test_case_count": 1,
+    "test_selection_used_for_training": false,
+    "fresh_solver_calls": 0,
+    "environment": {
+      "python": "3.12.4",
+      "numpy": "2.4.6"
+    }
+  },
+  "aggregate": {
+    "all_train_rows": {
+      "mean_valid_test_rmse": [
+        0.19411445376044503,
+        3.9747946428868955e-05,
+        0.03401069461383982,
+        7.5778295040388315,
+        0.02160738383373066,
+        0.12194246205243052
+      ],
+      "sd_valid_test_rmse": [
+        0.011418938548292994,
+        4.057214578418586e-06,
+        0.005654677401588916,
+        3.2434592150916233,
+        0.012129348916128086,
+        0.030143222180643154
+      ],
+      "target_names": [
+        "Qcool_J",
+        "Wpump_J",
+        "COP",
+        "SCP_W_per_kg",
+        "deltaT_hot_cold_max_K",
+        "Wtotal_for_COP_J"
+      ],
+      "values_by_seed": [
+        [
+          0.19638779731506867,
+          4.054316011586461e-05,
+          0.03504735503985221,
+          5.29942782873288,
+          0.017524042512138363,
+          0.11659275229564871
+        ],
+        [
+          0.18172984486641355,
+          3.53520003639764e-05,
+          0.03907531862659039,
+          11.29126654577935,
+          0.012046647508572969,
+          0.09483226535171109
+        ],
+        [
+          0.2042257190998529,
+          4.3348678806765855e-05,
+          0.027909410175076872,
+          6.142794137604263,
+          0.03525146148048063,
+          0.15440236850993175
+        ]
+      ]
+    },
+    "valid_physics_train_only": {
+      "mean_valid_test_rmse": [
+        0.22276104408041705,
+        5.1423719605719636e-05,
+        0.026172098264275846,
+        6.1961236791347245,
+        0.020272238233408915,
+        0.1444912571378116
+      ],
+      "sd_valid_test_rmse": [
+        0.042395567915455276,
+        9.16430741860973e-06,
+        0.004453794045442116,
+        2.234462054313091,
+        0.008302621364378263,
+        0.029815932763231637
+      ],
+      "target_names": [
+        "Qcool_J",
+        "Wpump_J",
+        "COP",
+        "SCP_W_per_kg",
+        "deltaT_hot_cold_max_K",
+        "Wtotal_for_COP_J"
+      ],
+      "values_by_seed": [
+        [
+          0.2665705206783625,
+          6.196555633684606e-05,
+          0.028435096311007192,
+          4.562700584916055,
+          0.01758477799862069,
+          0.156908641474437
+        ],
+        [
+          0.21977538342900768,
+          4.695079197537238e-05,
+          0.02904002560972648,
+          8.742507859611399,
+          0.013646232493507984,
+          0.11047346086276891
+        ],
+        [
+          0.18193722813388094,
+          4.535481050494045e-05,
+          0.02104117287209386,
+          5.283162592876717,
+          0.029585704208098074,
+          0.1660916690762289
+        ]
+      ]
+    }
+  },
+  "valid_only_change_fraction": {
+    "Qcool_J": 0.14757577174198744,
+    "Wpump_J": 0.2937453183334915,
+    "COP": -0.23047445630158492,
+    "SCP_W_per_kg": -0.18233530117927377,
+    "deltaT_hot_cold_max_K": -0.06179117335979778,
+    "Wtotal_for_COP_J": 0.1849133985476361
+  },
+  "interpretation": "This is a fixed-budget historical comparison. It measures the effect of excluding reconciled invalid training rows and does not establish a new-design reliability guarantee.",
+  "fresh_training_calls": 6,
+  "fresh_solver_calls": 0,
+  "elapsed_seconds": 7.017363499995554,
+  "artifacts": {
+    "all_train_rows/s701/ensemble.pt": "70a9ebc2a5e481053c17e3c34f64441ad2b38a4a7e9597d312a39cbadb7c48ea",
+    "all_train_rows/s701/metrics.json": "61a11b7d7326b5b874b0abfb3210abffeb5588f77d4a31cf06405fa559fb332c",
+    "all_train_rows/s701/predictions.npz": "c726745831b0b2e5779488b440c857f00c5e953d4f01931a98159fd977f1e358",
+    "all_train_rows/s702/ensemble.pt": "9c622273605576c706d6a518652c86d403d9685d6992461a1946fb9de2b5b7fa",
+    "all_train_rows/s702/metrics.json": "a1a6859544e39be4c785f706bde1a9157bc36b365da23795c0aca5d611572c44",
+    "all_train_rows/s702/predictions.npz": "8e91da27625bf5fdb6ca037b291920fd4170fc307fd128c4a439ff02b668afb5",
+    "all_train_rows/s703/ensemble.pt": "afe0be8cf14a4f7624f0943ded18d7f29277bd9f9d1be775a67314ee6cf29fc1",
+    "all_train_rows/s703/metrics.json": "10775b292203e3817471ad100f15a445bc6f51baee56ce80fddd7f39f9a0e280",
+    "all_train_rows/s703/predictions.npz": "5ff64dc58ee3cf5615cb066a6ceb1bc1a960f699f3dfaf2c36ac145ddb65a05e",
+    "protocol.json": "78bfcc05bc12065056b49e896a6b9de0b8de6217bf813f92781e82636ab33d46",
+    "valid_physics_train_only/s701/ensemble.pt": "e5443e8633628d96f0ff9fff9949e922c7bdc2324a69c1c0eebef8f44782b7e7",
+    "valid_physics_train_only/s701/metrics.json": "390309ff92df592c685b43551d51af1196e4cc807b641f386f172ed05ffa042a",
+    "valid_physics_train_only/s701/predictions.npz": "c232bde703a8cbe6bdf0e4dee082fd0d935d7839ba84ef9a96cb16f4c1d92e05",
+    "valid_physics_train_only/s702/ensemble.pt": "7f39b55f657ef9c2f5dc091973f1489610fd97ed52a39d997f7b9568082d535d",
+    "valid_physics_train_only/s702/metrics.json": "5be885951a397dc87cd6955b42151c2826cbb07b1e104050198717a0c5cf7b48",
+    "valid_physics_train_only/s702/predictions.npz": "f39b7fe2a18a7b56e1d1ce2102f780eaa4e3c40858c84cd2ea2eb4b042ee7660",
+    "valid_physics_train_only/s703/ensemble.pt": "9ad1108146674c012e2022ff2c273183025231b4caa37fee4e163290c8687e37",
+    "valid_physics_train_only/s703/metrics.json": "36cb18fe1d47b164955990dcc4b09ab3f5eef1b01151b1f5a2ad74e40dd620d8",
+    "valid_physics_train_only/s703/predictions.npz": "fc7d947f47027d30be186683a1e095a53caf19315ce78c5881437b79009bddc6"
+  }
+}

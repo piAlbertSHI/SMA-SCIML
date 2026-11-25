@@ -81,4 +81,14 @@ The 63-case scalar snapshot now has a complete case-level status reconciliation.
 
 The historical target rows are preserved for traceability. They are excluded from physics-valid performance claims, and this audit does not rewrite the snapshot or retrain the scalar model. A leakage-safe training policy for valid-only surrogate claims remains open. The reconciliation evidence is [audit.json](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json).
 
-历史目标行保留用于追溯。它们不得用于 physics-valid 性能结论，本审计没有改写快照，也没有重新训练标量模型。面向 valid-only 代理的无泄漏训练策略仍待完成。重conciliation 证据见 [audit.json](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json)。
+历史目标行保留用于追溯。它们不得用于 physics-valid 性能结论，本审计没有改写快照，也没有重新训练标量模型。面向 valid-only 代理的无泄漏训练策略仍待完成。标签对账证据见 [audit.json](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json)。
+
+## Valid-subset training comparison / 有效子集训练对比
+
+A fixed-budget three-seed comparison tested the existing three-member MLP ensemble with all 37 training rows and with only the 29 reconciled physics-valid rows. Evaluation used the 12 valid cases in the historical test split. The valid-only policy reduced mean RMSE for COP by **23.0%**, SCP by **18.2%** and maximum temperature span by **6.2%**, while increasing Qcool by **14.8%**, pump work by **29.4%** and total COP work by **18.5%**. No policy is promoted because the target trade-off is mixed and the comparison is limited to the historical snapshot.
+
+固定预算的 3 种子对比使用现有三成员 MLP 集成，分别训练全部 37 行训练数据和仅包含 29 个 physics-valid 工况的训练数据。评价只使用历史测试划分中的 12 个有效工况。有效子集方案使 COP RMSE 降低 **23.0%**、SCP 降低 **18.2%**、最大温差降低 **6.2%**，但 Qcool 增加 **14.8%**、泵功增加 **29.4%**、COP 总功增加 **18.5%**。由于目标之间存在取舍，且对比仅基于历史快照，当前不提升任何一种策略为默认方案。
+
+The comparison is recorded in [summary.json](../evidence/local_studies/wp2_valid_subset_training_20261125/summary.json). It used six new learning-only fits and zero solver calls.
+
+对比结果记录在 [summary.json](../evidence/local_studies/wp2_valid_subset_training_20261125/summary.json)。该实验使用 6 次新的纯学习拟合，没有调用求解器。
