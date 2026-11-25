@@ -18,6 +18,10 @@ The protected-state HRO continuation adds normalized state-block weights, late-t
 
 HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM 阶段头及联合坐标场解码，约 **311 万可训练参数**。固定训练配置为三种子各200次更新，第三循环 SMA 状态/场 RMSE 为 **1.120/1.600 K**；早期循环及部分状态量退步。下表继续保留已有参考模型记录。
 
+**[Fluid-separated HRO ensemble / 流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md):** the decoder keeps the shared SMA path and adds one fluid-temperature head. Three fixed-seed checkpoints are averaged at inference. On the sealed c3s4 cohort, ensemble SMA/HTF field RMSE is **1.563/0.852 K**, compared with **1.609/0.873 K** for the protected-state control. It is retained as a research checkpoint and does not change the public benchmark default.
+
+**[流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md)：** 解码器保留共享 SMA 路径，并增加一个流体温度头。推理时对三个固定种子检查点取均值。在封存 c3s4 工况上，集成 SMA／HTF 场 RMSE 为 **1.563／0.852 K**，状态保护对照为 **1.609／0.873 K**。该配置作为研究检查点保留，不改变公共基准默认方案。
+
 `a→b` 表示全连接层维度，除注明外在 CPU float64 上训练。下面列的是实际已运行配置，不是拟议架构。
 
 | 模型 | 输入与输出 | 架构 | 训练 |

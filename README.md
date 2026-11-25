@@ -60,6 +60,14 @@ Compared with coordinate HRO, modal HRO reduces third-cycle SMA-state error by *
 
 [Per-case results, diagnostics and protocol / 逐工况结果、诊断与协议](docs/HRO_MODAL.md) · [Residual-cascade comparison / 残差级联对照](docs/MULTICYCLE_BENCHMARK.md) · [Spatial-supervision ablation / 空间监督消融](docs/HRO_SPATIAL_SUPERVISION.md)
 
+### Fluid-separated HRO ensemble / 流体分离 HRO 集成
+
+The current research checkpoint keeps the HRO state backbone and shared SMA decoder path, then adds one independent fluid-temperature head. Three fixed-seed checkpoints are averaged during inference, with member dispersion retained as a diagnostic. On the sealed historical third-cycle cohort, SMA field RMSE improves from **1.609 to 1.563 K**, HTF field RMSE from **0.873 to 0.852 K**, and HTF4 state RMSE from **0.402 to 0.370 K**. The internal gate records maximum state regression of **1.10%** and zero entry or material-wise future-field regression.
+
+当前研究检查点保留 HRO 状态主干和共享 SMA 解码路径，并增加一个独立流体温度头。推理时对三个固定种子检查点取均值，同时保留成员离散度作为诊断。在封存历史第三循环工况上，SMA 场 RMSE 从 **1.609 降至 1.563 K**，HTF 场 RMSE 从 **0.873 降至 0.852 K**，HTF4 状态 RMSE 从 **0.402 降至 0.370 K**。内部门禁记录最大状态退步 **1.10%**，入口场和按材料拆分的后续场均无退步。
+
+[Fluid-separated HRO ensemble report / 流体分离 HRO 集成报告](docs/HRO_FLUID_HEAD_ENSEMBLE.md) · [Machine-readable ensemble audit / 机器可读集成审计](evidence/local_studies/hro_fluid_head_ensemble_audit_20261124_r1/summary.json)
+
 ## Field demonstrations / 场演示
 
 ### Error-scaled thermal response / 误差收缩热响应
