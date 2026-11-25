@@ -8,9 +8,13 @@ The current WP2-WP4 archive and low-cost model evidence has been reconciled in a
 
 The strict WP0–WP6 review is maintained in the [project readiness matrix](PROJECT_READINESS_20261124.md).
 
+The latest strict matrix is [readiness.json](../evidence/local_studies/project_readiness_20261125_r38/readiness.json). It records 33 reconciled evidence records, zero fresh solver calls for the current audit bundle and nine open scientific or release boundaries. The hook-to-export energy audit is included in that matrix, while independent energy closure remains unresolved.
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
+
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261125_r38/readiness.json)。当前矩阵整合 33 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计已经纳入矩阵，但独立能量闭合仍未解决。
 
 ## 最早的方案与正式编号
 

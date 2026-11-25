@@ -1,8 +1,8 @@
 # Research roadmap / 研究路线图
 
-The project status maps the original work packages to current model evidence and orders the next experiments. The modal decoder improves spatial regularity, and the thermal response improves the pooled third-cycle SMA field RMSE on the historical benchmark. The next fixed-budget internal validation protocol is recorded in [Next-stage HRO plan](NEXT_STAGE_HRO_PLAN.md). [Project status and priorities](PROJECT_STATUS.md) · [Thermal response](HRO_ERROR_SCALED_RESPONSE.md)
+The project status maps the original work packages to current model evidence and orders the next experiments. The modal decoder improves spatial regularity, and the thermal response improves the pooled third-cycle SMA field RMSE on the historical benchmark. The fixed-budget HRO internal screening is complete, and no candidate passed the joint state, field-balance, entry-consistency and three-seed gates. The resulting default decision and negative evidence are recorded in [Next-stage HRO results](NEXT_STAGE_HRO_RESULTS.md). [Project status and priorities](PROJECT_STATUS.md) · [Thermal response](HRO_ERROR_SCALED_RESPONSE.md)
 
-项目进度表对照原始工作包与当前证据，给出后续任务顺序。模态解码缓解空间振荡，误差收缩热响应在历史基准上降低了第三循环合并 SMA 场误差。下一阶段的固定预算内部验证协议见[下一阶段 HRO 计划](NEXT_STAGE_HRO_PLAN.md)。[项目进度与优先级](PROJECT_STATUS.md) · [物理接口审查](HRO_RESEARCH_DESIGN.md)
+项目进度表对照原始工作包与当前证据，给出后续任务顺序。模态解码缓解空间振荡，误差收缩热响应在历史基准上降低了第三循环合并 SMA 场误差。固定预算 HRO 内部筛选已经完成，没有候选同时通过状态、场平衡、入口一致性和三种子门禁。默认决策及负面证据见[下一阶段 HRO 结果](NEXT_STAGE_HRO_RESULTS.md)。[项目进度与优先级](PROJECT_STATUS.md) · [物理接口审查](HRO_RESEARCH_DESIGN.md)
 
 | Direction / 方向 | Evidence / 依据 | Evaluation / 评价设计 |
 |---|---|---|
@@ -19,9 +19,13 @@ The internal screening result is recorded in [Next-stage HRO results](NEXT_STAGE
 
 The completed continuation is summarized in [HRO twelve-hour stage report](HRO_12H_STAGE_REPORT.md).
 
+The current strict cross-work-package reconciliation is [project readiness](PROJECT_READINESS_20261124.md). It includes the current hook-to-export energy semantic audit, which confirms that seven source-level semantic fields are still absent from the archived HDF5 whitelist. The energy contract therefore remains open.
+
 内部筛选结果见[下一阶段 HRO 结果](NEXT_STAGE_HRO_RESULTS.md)。当前筛选发现了场误差改善与状态安全之间的权衡，但没有候选同时满足固定的全通道安全门。持续十二小时推进阶段见[HRO 十二小时推进计划](HRO_12H_DEVELOPMENT_PLAN.md)。
 
 已完成的持续推进总结见[HRO 十二小时阶段报告](HRO_12H_STAGE_REPORT.md)。
+
+当前跨工作包严格汇总见[项目就绪审查](PROJECT_READINESS_20261124.md)。其中包含最新的 hook 到 exporter 能量语义审计，确认 7 个源级语义字段仍未进入归档 HDF5 白名单，因此能量契约继续开放。
 
 The multi-cycle historical test cohort has already been examined. Further development should use training-only validation and distinguish subsequent exploratory evaluation from independent confirmation. Numerical accuracy, engineering suitability and experimental validation are separate claims.
 
