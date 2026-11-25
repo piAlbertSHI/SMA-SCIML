@@ -235,7 +235,10 @@ class HierarchicalStateOperator(nn.Module):
         if not torch.isfinite(predicted).all():raise RuntimeError('Nonfinite forecast; no clipping or fallback')
         result={'state':predicted,'memory':hidden,'latent':conditioned}
         if times is not None:
-            result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions,stage=stage)
+            if self.config.decoder_fluid_stage_heads:
+                result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions,stage=stage)
+            else:
+                result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions)
         return result
 
     def forward(self,initial,control,cycles,*,memory=None,times=None,positions=None):
