@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r22"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r23"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -41,6 +41,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_valid_subset_training": ROOT / "evidence/local_studies/wp2_valid_subset_training_20261125/summary.json",
         "wp4_stage_residual_scale_screen": ROOT / "evidence/experiments/hro_stage_residual_scale_screen_20261126/summary.json",
         "wp4_coordinate_grid_transfer": ROOT / "evidence/local_studies/hro_coordinate_grid_transfer_20261126/summary.json",
+        "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -61,6 +62,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_valid_subset_training": "completed_wp2_valid_subset_training_audit",
         "wp4_stage_residual_scale_screen": "completed_hro_decoder_head_screening",
         "wp4_coordinate_grid_transfer": "completed_hro_coordinate_grid_transfer_audit",
+        "wp3_ensemble_long_horizon": "completed_hro_ensemble_long_horizon_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -104,6 +106,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "fixed-budget valid-subset scalar training comparison",
             "single-seed stage-residual scale screening with strict late-SMA gate",
             "continuous-coordinate grid transfer diagnostic over archived fields",
+            "three-seed six-cycle model-only ensemble stability diagnostic",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

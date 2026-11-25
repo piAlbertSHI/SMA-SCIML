@@ -1,0 +1,25 @@
+{
+  "status": "written_before_ensemble_long_horizon_audit",
+  "source": "evidence/experiments/hro_fluid_head_confirmation_20261124",
+  "candidate": "fluid_separated_balanced",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "cycles": 6,
+  "case_count": 8,
+  "training_data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "checkpoint_sha256": {
+    "20261121": "82fa480f60942c5b6de1ff4a2ba1dcfca8b88ad8a647164b637c2b29f1af5313",
+    "20261122": "27617804d9946c82f90f7f77b0600dd9b84e3c1db9df8a779f9437c3d7184d92",
+    "20261123": "2f7e715b04f2568fdbdd1307247824ed378f2b3cacb232f96b523cb7251e7d99"
+  },
+  "model_only": true,
+  "accuracy_claim": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
