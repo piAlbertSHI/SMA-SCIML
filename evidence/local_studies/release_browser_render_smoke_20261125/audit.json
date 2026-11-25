@@ -1,0 +1,28 @@
+{
+  "status": "completed_local_browser_render_smoke",
+  "browser": "Microsoft Edge",
+  "window_title": "SMA-SCIML · Thermal field explorer 和另外 8 个页面 - 用户配置 1 - Microsoft Edge",
+  "workspace_relative_path": "assets/showcase/explorer.html",
+  "observed_at_utc": "2026-11-25 23:49:47 UTC",
+  "rendered_document_title": "SMA-SCIML · Thermal field explorer",
+  "screenshot_observed": true,
+  "accessibility_tree_observed": true,
+  "visible_contract": {
+    "bilingual_header": true,
+    "hro_architecture_text": true,
+    "segment_selector": true,
+    "view_selector": true,
+    "time_slider": true,
+    "play_control": true,
+    "reset_control": true,
+    "sma_field_image": true,
+    "fluid_field_image": true,
+    "rmse_and_max_error_labels": true,
+    "evidence_text": true
+  },
+  "interaction_actions": [],
+  "interaction_acceptance": "not_attempted",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The local explorer rendered in a real Microsoft Edge window and exposed the maintained bilingual architecture, controls, field images and metrics. This smoke record does not close hosted interaction acceptance, ownership review, licensing or public-release gates."
+}
