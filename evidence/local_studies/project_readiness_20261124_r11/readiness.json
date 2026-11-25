@@ -1,0 +1,96 @@
+{
+  "status": "verified_project_readiness_current",
+  "evidence_status_checks": {
+    "wp2_scalar_export_join": true,
+    "wp2_failure_labels": true,
+    "wp3_transition_semantics": true,
+    "wp3_runtime_restart": true,
+    "wp3_long_horizon": true,
+    "wp4_operator_branches": true,
+    "wp5_identifiability": true,
+    "wp6_acceptance": true,
+    "release_readiness": true
+  },
+  "evidence_records": {
+    "wp2_scalar_export_join": {
+      "status": "verified_wp2_scalar_export_join",
+      "sha256": "dcd4759cd636915a69dbb8d47067ac34d89b1d1665231e5b205209b1cf5f0680"
+    },
+    "wp2_failure_labels": {
+      "status": "verified_scalar63_failure_labels_unbound",
+      "sha256": "23c4b10f074b4f99e711ac1c0b90cda0916413b03574c31539a47659da64842d"
+    },
+    "wp3_transition_semantics": {
+      "status": "verified_wp3_explicit_transition_semantics",
+      "sha256": "03ca0e0dab5260090aa5f889e55692ff867b5d0da09b76cf56bbd3282961b58e"
+    },
+    "wp3_runtime_restart": {
+      "status": "verified_hro_runtime_restart_exact",
+      "sha256": "738e51535e62a2101e8b0dd15e8e62892d49ec7afa8a668599f6c2306c4c4960"
+    },
+    "wp3_long_horizon": {
+      "status": "verified_hro_model_only_six_cycle_stability",
+      "sha256": "6efa45596e8d074c543c678064649407f38476ae6cfe891c84d91672b7ccf739"
+    },
+    "wp4_operator_branches": {
+      "status": "verified_existing_data_operator_branch_comparison",
+      "sha256": "3cfeaf77dd78d48321f1bee448da35c73f410ee0660dd4b77a6bfef5183a577f"
+    },
+    "wp5_identifiability": {
+      "status": "completed_wp5_descriptive_identifiability_interval",
+      "sha256": "87fe644033923558f74c1f057db076abf243c6c5f1f8a3a8f9a3ef75b465b1d3"
+    },
+    "wp6_acceptance": {
+      "status": "verified_wp6_conservative_acceptance_gate",
+      "sha256": "7fa286873869442d2e315a9d90719d7fdc103188c9375d73b17e18127b74bb10"
+    },
+    "release_readiness": {
+      "status": "completed_private_release_readiness_audit",
+      "sha256": "9a87edfd4bc2b9bc0014ab207f237d702a45d6d1eecb4428724292ac9757a442"
+    }
+  },
+  "fresh_solver_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 0,
+    "wp6_acceptance": 0,
+    "release_readiness": 0
+  },
+  "fresh_training_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 60,
+    "wp6_acceptance": 0,
+    "release_readiness": 0
+  },
+  "closed_scopes": [
+    "63-case scalar feature, target and HDF5 export binding",
+    "explicit state transition and runtime restart replay",
+    "six-cycle model-only finite rollout and exact restart continuation",
+    "existing-data operator branch comparison",
+    "manufactured-equation descriptive WP5 interval audit",
+    "conservative WP6 prediction acceptance gate",
+    "clean Python environment installation and offline HRO replay"
+  ],
+  "open_boundaries": [
+    "full-cycle failure labels bound to scalar cases",
+    "physical energy semantics and independent closure residual",
+    "SMA-specific parameter calibration and engineering uncertainty",
+    "independent material, geometry and grid truth",
+    "new-design solver confirmation and engineering limits",
+    "real-browser rendering acceptance",
+    "code/data/weight licensing and ownership review",
+    "independent experimental or FE validation"
+  ],
+  "public_release_ready": false,
+  "github_visibility_change_requested": false,
+  "interpretation": "The repository has a reconciled private research and presentation package. Scientific and release boundaries remain explicit and prevent an automatic public-release decision."
+}
