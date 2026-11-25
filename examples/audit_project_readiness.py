@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r37"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r38"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -56,6 +56,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_material_context": ROOT / "evidence/local_studies/hro_material_context_screen_20261126_r2/audit.json",
         "wp3_material_context_residual": ROOT / "evidence/local_studies/hro_material_context_screen_20261126_r3/audit.json",
         "wp4_operator_material_stratified": ROOT / "evidence/local_studies/operator_material_stratified_20261126/audit.json",
+        "energy_source_semantics_current": ROOT / "evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -91,6 +92,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_material_context": "completed_hro_material_context_screen",
         "wp3_material_context_residual": "completed_hro_material_context_screen",
         "wp4_operator_material_stratified": "completed_operator_material_stratified_audit",
+        "energy_source_semantics_current": "completed_energy_source_semantics_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -148,6 +150,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "explicit material-context HRO architecture screen with strict-gate rejection",
             "zero-initialized material-residual HRO repair screen with strict-gate rejection",
             "observed-entry Graph/FNO2D material-stratified held-out audit",
+            "current hook-to-export energy semantic gap audit with source hashes",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

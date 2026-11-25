@@ -10,9 +10,9 @@ The hook contains fields for environment heat, internal-fluid method and sign co
 
 hook 中包含环境热、内部流体方法和符号约定、质量流量方向、分阶段端口归属及管路能量承接字段。当前导出器只白名单导出聚合能量标量和残差，遗漏了这些语义字段。
 
-The audit record is [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261124/audit.json). It binds the claim to hashes of `Run_Simulink_Exchange_Hook.m`, `Export_SCIML_V11_Case.m` and the archived `fields.h5`.
+The current audit record is [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json). It binds the claim to hashes of `Run_Simulink_Exchange_Hook.m`, `Export_SCIML_V11_Case.m` and the archived `fields.h5`.
 
-审计记录见 [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261124/audit.json)。记录绑定了 `Run_Simulink_Exchange_Hook.m`、`Export_SCIML_V11_Case.m` 和归档 `fields.h5` 的哈希。
+当前审计记录见 [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json)。记录绑定了 `Run_Simulink_Exchange_Hook.m`、`Export_SCIML_V11_Case.m` 和归档 `fields.h5` 的哈希。
 
 ## Required exporter increment / 导出器补充项
 

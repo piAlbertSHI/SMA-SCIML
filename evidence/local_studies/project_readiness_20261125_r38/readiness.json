@@ -1,0 +1,289 @@
+{
+  "status": "verified_project_readiness_current",
+  "evidence_status_checks": {
+    "wp2_scalar_export_join": true,
+    "wp2_failure_labels": true,
+    "wp3_transition_semantics": true,
+    "wp3_runtime_restart": true,
+    "wp3_long_horizon": true,
+    "wp4_operator_branches": true,
+    "wp5_identifiability": true,
+    "wp6_acceptance": true,
+    "release_readiness": true,
+    "wp4_fluid_head_materials": true,
+    "energy_observed_readout": true,
+    "wp4_htf_time_radius": true,
+    "wp4_temporal_channel_postselection": true,
+    "wp6_hro_ensemble_uncertainty": true,
+    "wp2_valid_subset_training": true,
+    "wp4_stage_residual_scale_screen": true,
+    "wp4_coordinate_grid_transfer": true,
+    "wp3_ensemble_long_horizon": true,
+    "wp3_ensemble_12cycle": true,
+    "wp6_valid_only_conformal": true,
+    "wp5_local_thermal_tail": true,
+    "wp3_hro_case_validity": true,
+    "wp4_temporal_profile_screen": true,
+    "wp4_material_balanced_late_profile": true,
+    "wp3_material_transfer": true,
+    "wp3_material_transfer_cases": true,
+    "wp3_material_transfer_replay": true,
+    "wp2_failure_risk_oof": true,
+    "wp6_hro_conformal": true,
+    "wp3_material_context": true,
+    "wp3_material_context_residual": true,
+    "wp4_operator_material_stratified": true,
+    "energy_source_semantics_current": true
+  },
+  "evidence_records": {
+    "wp2_scalar_export_join": {
+      "status": "verified_wp2_scalar_export_join",
+      "sha256": "dcd4759cd636915a69dbb8d47067ac34d89b1d1665231e5b205209b1cf5f0680"
+    },
+    "wp2_failure_labels": {
+      "status": "verified_scalar63_failure_labels_reconciled",
+      "sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84"
+    },
+    "wp3_transition_semantics": {
+      "status": "verified_wp3_explicit_transition_semantics",
+      "sha256": "03ca0e0dab5260090aa5f889e55692ff867b5d0da09b76cf56bbd3282961b58e"
+    },
+    "wp3_runtime_restart": {
+      "status": "verified_hro_runtime_restart_exact",
+      "sha256": "738e51535e62a2101e8b0dd15e8e62892d49ec7afa8a668599f6c2306c4c4960"
+    },
+    "wp3_long_horizon": {
+      "status": "verified_hro_model_only_six_cycle_stability",
+      "sha256": "6efa45596e8d074c543c678064649407f38476ae6cfe891c84d91672b7ccf739"
+    },
+    "wp4_operator_branches": {
+      "status": "verified_existing_data_operator_branch_comparison",
+      "sha256": "3cfeaf77dd78d48321f1bee448da35c73f410ee0660dd4b77a6bfef5183a577f"
+    },
+    "wp5_identifiability": {
+      "status": "completed_wp5_descriptive_identifiability_interval",
+      "sha256": "87fe644033923558f74c1f057db076abf243c6c5f1f8a3a8f9a3ef75b465b1d3"
+    },
+    "wp6_acceptance": {
+      "status": "verified_wp6_conservative_acceptance_gate",
+      "sha256": "7fa286873869442d2e315a9d90719d7fdc103188c9375d73b17e18127b74bb10"
+    },
+    "release_readiness": {
+      "status": "completed_private_release_readiness_audit",
+      "sha256": "9a87edfd4bc2b9bc0014ab207f237d702a45d6d1eecb4428724292ac9757a442"
+    },
+    "wp4_fluid_head_materials": {
+      "status": "completed_hro_ensemble_material_stratified_audit",
+      "sha256": "dfa3340287d920e5b34b227a5197d25d07471ec5ab7d571dafd1e0bf52844c97"
+    },
+    "energy_observed_readout": {
+      "status": "completed_archived_observed_energy_readout_audit",
+      "sha256": "b1894cb5d15323c0f37229164c2299e8a4424b0535f2587bf89057e6c4c8c030"
+    },
+    "wp4_htf_time_radius": {
+      "status": "completed_hro_ensemble_htf_time_radius_diagnostic",
+      "sha256": "6d5644fa3e83bc311aa1153443c31ab6fef3ea48e298ee6f5c1985bb59ca4aec"
+    },
+    "wp4_temporal_channel_postselection": {
+      "status": "completed_hro_temporal_channel_postselection_audit",
+      "sha256": "ba46b040c5ea1c67ac0af03733bf1729886d8e2cf136cf9bd7827294d07cd91f"
+    },
+    "wp6_hro_ensemble_uncertainty": {
+      "status": "completed_hro_ensemble_uncertainty_diagnostic",
+      "sha256": "708972afc792628adad7130e78deb522180f591258bbce5b5c85aff2ee5f1b01"
+    },
+    "wp2_valid_subset_training": {
+      "status": "completed_wp2_valid_subset_training_audit",
+      "sha256": "9aef1871e1370284415bbf4737f6064909863ffd27b6fd734a91a4f8ba1ad6b3"
+    },
+    "wp4_stage_residual_scale_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "fb098896d8b771277a3b14f0589f57ccba90318c672246502e4630e09a5b4499"
+    },
+    "wp4_coordinate_grid_transfer": {
+      "status": "completed_hro_coordinate_grid_transfer_audit",
+      "sha256": "728bebd9ed87cb1c90e20701f44ae3d4b92f616ce7c2f6921802f38e919020bf"
+    },
+    "wp3_ensemble_long_horizon": {
+      "status": "completed_hro_ensemble_long_horizon_audit",
+      "sha256": "c66be26358f23cf9ac6e498dbec54167edf96c922adc33a85cbf905421fe6bf7"
+    },
+    "wp3_ensemble_12cycle": {
+      "status": "completed_hro_ensemble_long_horizon_audit",
+      "sha256": "7732f75a0ac03cf3c32993495c005b98242219c3f1b657b634d6bca6338dfa5a"
+    },
+    "wp6_valid_only_conformal": {
+      "status": "completed_wp6_valid_only_conformal_audit",
+      "sha256": "0594fb59cf3268325cbd8f47c270c94423e76550b8b10d23507ab120516087b1"
+    },
+    "wp5_local_thermal_tail": {
+      "status": "completed_wp5_local_thermal_tail_audit",
+      "sha256": "edc4afe91a5e6a2bfa1e8df572058ddb3bc07ff2f16e44abfdf8e5c7f60d4b98"
+    },
+    "wp3_hro_case_validity": {
+      "status": "verified_hro_multicycle_case_validity",
+      "sha256": "d938d4f0d20bc0eb416fc046654e1c1b6243961587d1a1c1c6cd66833559da96"
+    },
+    "wp4_temporal_profile_screen": {
+      "status": "completed_hro_temporal_profile_screening",
+      "sha256": "b08891b94b62374c6df5a3d23b854cbe8405ca8c70fdaaa2faae10892f075a37"
+    },
+    "wp4_material_balanced_late_profile": {
+      "status": "verified_hro_material_balanced_late_profile_screening",
+      "sha256": "da7b9c86a08579de12aa3421d8385ee73420ac58c0dc163fe7aac2d0c01dce59"
+    },
+    "wp3_material_transfer": {
+      "status": "completed_hro_material_transfer_audit",
+      "sha256": "8fdafd134c48f8a3edd5db25fe4a40625e365184790603f2de96537f7a09f7ae"
+    },
+    "wp3_material_transfer_cases": {
+      "status": "completed_hro_material_transfer_case_diagnostic",
+      "sha256": "3e2887ed774293038f62830fb3bb65adb574a110d237d306c9680651ed1982cf"
+    },
+    "wp3_material_transfer_replay": {
+      "status": "verified_hro_material_transfer_replay",
+      "sha256": "2ab36f0df9cedad8986fe5812a6c78681885be434b58c511ed8578e3d640debe"
+    },
+    "wp2_failure_risk_oof": {
+      "status": "completed_wp2_failure_risk_oof_audit",
+      "sha256": "907bf529ad53da0826125a5e96f24ced0f13d704a4a07637e85a660480523e06"
+    },
+    "wp6_hro_conformal": {
+      "status": "completed_wp6_hro_conformal_diagnostic",
+      "sha256": "76b3e3a73df9d6560a2eeff1d668d99e59da46eb9263afe4d96d104eb09cfb5e"
+    },
+    "wp3_material_context": {
+      "status": "completed_hro_material_context_screen",
+      "sha256": "9cac67daf8688a7c1e154a47b1b79a82173ba859ab21749fcc2347028360c51e"
+    },
+    "wp3_material_context_residual": {
+      "status": "completed_hro_material_context_screen",
+      "sha256": "e014a6fef56df7129e1849ce605bb69226e74897f334aef1bbc13cabfbcabfb8"
+    },
+    "wp4_operator_material_stratified": {
+      "status": "completed_operator_material_stratified_audit",
+      "sha256": "d52d177ac665e2e7faa54954cd099faa3dcabbe31bfd7010b134c5f38207d706"
+    },
+    "energy_source_semantics_current": {
+      "status": "completed_energy_source_semantics_audit",
+      "sha256": "e3a27f35d2337c56bf23cb59bcd16a1008e4d1a8fdf22adaeb5f1acf4be904ac"
+    }
+  },
+  "fresh_solver_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 0,
+    "wp6_acceptance": 0,
+    "release_readiness": 0,
+    "wp4_fluid_head_materials": 0,
+    "energy_observed_readout": 0,
+    "wp4_htf_time_radius": 0,
+    "wp4_temporal_channel_postselection": 0,
+    "wp6_hro_ensemble_uncertainty": 0,
+    "wp2_valid_subset_training": 0,
+    "wp4_stage_residual_scale_screen": 0,
+    "wp4_coordinate_grid_transfer": 0,
+    "wp3_ensemble_long_horizon": 0,
+    "wp3_ensemble_12cycle": 0,
+    "wp6_valid_only_conformal": 0,
+    "wp5_local_thermal_tail": 0,
+    "wp3_hro_case_validity": 0,
+    "wp4_temporal_profile_screen": 0,
+    "wp4_material_balanced_late_profile": 0,
+    "wp3_material_transfer": 0,
+    "wp3_material_transfer_cases": 0,
+    "wp3_material_transfer_replay": 0,
+    "wp2_failure_risk_oof": 0,
+    "wp6_hro_conformal": 0,
+    "wp3_material_context": 0,
+    "wp3_material_context_residual": 0,
+    "wp4_operator_material_stratified": 0,
+    "energy_source_semantics_current": 0
+  },
+  "fresh_training_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 60,
+    "wp6_acceptance": 0,
+    "release_readiness": 0,
+    "wp4_fluid_head_materials": 0,
+    "energy_observed_readout": 0,
+    "wp4_htf_time_radius": 0,
+    "wp4_temporal_channel_postselection": 0,
+    "wp6_hro_ensemble_uncertainty": 0,
+    "wp2_valid_subset_training": 6,
+    "wp4_stage_residual_scale_screen": 5,
+    "wp4_coordinate_grid_transfer": 0,
+    "wp3_ensemble_long_horizon": 0,
+    "wp3_ensemble_12cycle": 0,
+    "wp6_valid_only_conformal": 0,
+    "wp5_local_thermal_tail": 0,
+    "wp3_hro_case_validity": 0,
+    "wp4_temporal_profile_screen": 0,
+    "wp4_material_balanced_late_profile": 9,
+    "wp3_material_transfer": 6,
+    "wp3_material_transfer_cases": 0,
+    "wp3_material_transfer_replay": 0,
+    "wp2_failure_risk_oof": 6,
+    "wp6_hro_conformal": 0,
+    "wp3_material_context": 3,
+    "wp3_material_context_residual": 3,
+    "wp4_operator_material_stratified": 0,
+    "energy_source_semantics_current": 0
+  },
+  "closed_scopes": [
+    "63-case scalar feature, target and HDF5 export binding",
+    "explicit state transition and runtime restart replay",
+    "six-cycle model-only finite rollout and exact restart continuation",
+    "existing-data operator branch comparison",
+    "manufactured-equation descriptive WP5 interval audit",
+    "conservative WP6 prediction acceptance gate",
+    "clean Python environment installation and offline HRO replay",
+    "material-stratified post-selection diagnostic for the fluid-separated HRO ensemble",
+    "63-case observed energy readout and archive-identity audit",
+    "c3s4 HTF time-radius propagation diagnostic",
+    "post-selection test-cohort audit of the SMA late-time profile",
+    "descriptive HRO ensemble spread and historical-error diagnostic",
+    "63-case status-to-source failure-label reconciliation",
+    "fixed-budget valid-subset scalar training comparison",
+    "single-seed stage-residual scale screening with strict late-SMA gate",
+    "continuous-coordinate grid transfer diagnostic over archived fields",
+    "three-seed six-cycle model-only ensemble stability diagnostic",
+    "three-seed 12-cycle model-only ensemble stability diagnostic",
+    "valid-only historical conformal interval diagnostic",
+    "six-stage local thermal held-tail stability audit",
+    "12-case HRO multicycle source-validity and physics-label audit",
+    "three-seed late-time field-profile screen with material-stratified rejection evidence",
+    "deterministic repair audit of material-balanced late-profile aggregation failure",
+    "bidirectional HRO material-holdout transfer audit and case decomposition",
+    "exact replay of six material-transfer checkpoints and mixed-material references",
+    "leakage-safe WP2 failure-risk OOF diagnostic with explicit rejection gate",
+    "two-case HRO conformal interval diagnostic with below-nominal coverage recorded",
+    "explicit material-context HRO architecture screen with strict-gate rejection",
+    "zero-initialized material-residual HRO repair screen with strict-gate rejection",
+    "observed-entry Graph/FNO2D material-stratified held-out audit",
+    "current hook-to-export energy semantic gap audit with source hashes"
+  ],
+  "open_boundaries": [
+    "valid-subset failure-label reliability and leakage-safe scalar training policy",
+    "physical energy semantics and independent closure residual",
+    "SMA-specific parameter calibration and engineering uncertainty",
+    "independent material, geometry and grid truth",
+    "independent long-horizon truth and hidden-state physical ownership",
+    "new-design solver confirmation and engineering limits",
+    "real-browser rendering acceptance",
+    "code/data/weight licensing and ownership review",
+    "independent experimental or FE validation"
+  ],
+  "public_release_ready": false,
+  "github_visibility_change_requested": false,
+  "interpretation": "The repository has a reconciled private research and presentation package. Scientific and release boundaries remain explicit and prevent an automatic public-release decision."
+}

@@ -26,9 +26,9 @@ The source-to-export gap is recorded in [HRO energy export patch plan](HRO_ENERG
 
 源代码到导出缺口记录在[能量导出契约补丁计划](HRO_ENERGY_EXPORT_PATCH_PLAN.md)。hook 源代码包含环境热、管路方法、流量方向和拓扑字段，但当前导出器没有将其加入 HDF5 白名单。这使下一次物理数据增量可以精确实施，同时保持当前 HRO 输入契约不变。
 
-The source-level semantic audit was rerun against the hashed `v12-learning-existing63-20260910` export. It reproduced the same hook and exporter hashes and confirmed that all seven semantic fields remain present in the physical hook but absent from the archived HDF5 whitelist. The refreshed evidence is [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261124_r2/audit.json).
+The source-level semantic audit was rerun against the hashed `v12-learning-existing63-20260910` export. It reproduced the same hook and exporter hashes and confirmed that all seven semantic fields remain present in the physical hook but absent from the archived HDF5 whitelist. The current evidence is [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json).
 
-针对带哈希的 `v12-learning-existing63-20260910` 导出重新进行了源级语义审计。审计复现了相同的 hook 和 exporter 哈希，并确认 7 个语义字段仍存在于物理 hook，但全部不在归档 HDF5 白名单中。刷新后的证据见 [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261124_r2/audit.json)。
+针对带哈希的 `v12-learning-existing63-20260910` 导出重新进行了源级语义审计。审计复现了相同的 hook 和 exporter 哈希，并确认 7 个语义字段仍存在于物理 hook，但全部不在归档 HDF5 白名单中。当前证据见 [audit.json](../evidence/local_studies/hro_energy_source_semantics_20261126_r3/audit.json)。
 
 The blank manifest gate is recorded in [hro_energy_contract_manifest_20261124/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261124/audit.json). It reports 11 unresolved semantic fields and keeps autonomous energy acceptance closed.
 
