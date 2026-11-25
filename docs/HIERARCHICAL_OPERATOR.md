@@ -45,6 +45,10 @@ The implementation provides an optional `material_context` branch. It accepts a 
 
 实现提供可选的 `material_context` 分支。该分支接收二维材料指示量，并在循环转移和场解码前将学习投影加入 FiLM 条件。默认配置关闭该分支，因此旧检查点和读出包装器保持原有接口。材料条件分支使用 6 个拟合工况、2 个验证工况、3 个种子和每种子 120 次更新完成筛选。严格门结果为最大状态回归 **10.0%**、后期 SMA 回归 **2.5%**，recA 和 recAS 未来场误差均上升。该分支作为已实现的架构实验保留，当前默认不采用。
 
+A zero-initialized residual version reduced the maximum state regression to **4.65%**, but entry, material-field and late-SMA gates still failed. This repair keeps the original state transition closer to the protected reference while leaving the material-conditioned field trade-off unresolved.
+
+零初始化残差版本将最大状态回归降至 **4.65%**，但入口、材料场和后期 SMA 门仍失败。该修复使原状态转移更接近状态保护参考，但材料条件场的取舍仍未解决。
+
 For transition j at stage k, with known control u and normalized state/control features z:
 
 $$Z_j=\operatorname{AttentionEncoder}(x_j,u,k),\qquad h_{j+1}=\operatorname{GRU}([\operatorname{mean}(Z_j),c_j],h_j).$$
