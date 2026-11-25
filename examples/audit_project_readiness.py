@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261124_r10"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261124_r11"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -32,7 +32,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_operator_branches": ROOT / "evidence/local_studies/operator_branch_comparison_20261124/comparison.json",
         "wp5_identifiability": ROOT / "evidence/local_studies/wp5_identifiability_interval_20261124/summary.json",
         "wp6_acceptance": ROOT / "evidence/local_studies/wp6_acceptance_gate_20261124/audit.json",
-        "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261124_r5/audit.json",
+        "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261124_r7/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
