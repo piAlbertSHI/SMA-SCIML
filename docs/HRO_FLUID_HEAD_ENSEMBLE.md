@@ -37,6 +37,23 @@ The internal gate records maximum state-block regression of **1.10%**, no entry-
 
 内部门禁记录的最大状态块退步为 **1.10%**，入口场没有退步，按材料拆分的后续场也没有退步。三成员内部离散度为后续 SMA 场 **0.335 K**、后续 HTF 场 **0.201 K**。这些数值表示成员分歧，不能当作经过校准的预测区间。
 
+## Material-stratified result / 分材料结果
+
+The fixed third-cycle audit contains one recA and one recAS case. The aggregate improvement is heterogeneous. recA gains in HTF field and state error while its SMA field error rises slightly. recAS gains in SMA field and state error while its HTF field changes only marginally. This is a material-conditioned diagnostic, not unseen-material transfer.
+
+固定第三循环审计各包含一个 recA 和一个 recAS 工况。总体改善具有材料差异。recA 的 HTF 场和状态误差改善，但 SMA 场误差略升；recAS 的 SMA 场和状态误差改善，HTF 场变化很小。这是材料条件诊断，不是未见材料迁移验证。
+
+| Material / 材料 | Metric / 指标 | Control / 对照 | Fluid-separated ensemble / 流体分离集成 |
+|---|---|---:|---:|
+| recA | c3s4 SMA field RMSE / SMA 场 RMSE | 1.386 K | 1.418 K |
+| recA | c3s4 HTF field RMSE / HTF 场 RMSE | 0.614 K | **0.537 K** |
+| recAS | c3s4 SMA field RMSE / SMA 场 RMSE | 1.805 K | **1.696 K** |
+| recAS | c3s4 HTF field RMSE / HTF 场 RMSE | 1.071 K | 1.078 K |
+
+The material-stratified machine-readable audit is [available here](../evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json).
+
+分材料机器可读审计见[此处](../evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json)。
+
 ## Evidence boundary / 证据边界
 
 - [Ensemble audit summary / 集成审计摘要](../evidence/local_studies/hro_fluid_head_ensemble_audit_20261124_r1/summary.json)

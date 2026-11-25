@@ -1,0 +1,38 @@
+{
+  "status": "written_before_material_stratified_inference",
+  "source": "evidence/experiments/hro_fluid_head_confirmation_20261124",
+  "source_sha256": "240eb2feb56cd5370c40020a4d5dad5903d9d2569a624133c3a3dffe1d7302b8",
+  "selection_audit": "evidence/local_studies/hro_fluid_head_ensemble_audit_20261124_r1",
+  "selection_audit_sha256": "f7be4810f280b5edfea7c4a026e01e66fd9b7ff23d7984d384fd151ddef8e09a",
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "candidate_names": [
+    "protected_state_control",
+    "fluid_separated_balanced"
+  ],
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "test_case_ids_by_material": {
+    "recA": [
+      "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+      "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c"
+    ],
+    "recAS": [
+      "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+      "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+    ]
+  },
+  "fixed_three_cycle_case_ids_by_material": {
+    "recA": [
+      "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c"
+    ],
+    "recAS": [
+      "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+    ]
+  },
+  "selection_boundary": "The ensemble candidate was selected before this material-stratified audit",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}
