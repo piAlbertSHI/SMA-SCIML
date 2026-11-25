@@ -22,6 +22,10 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 
 **[流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md)：** 解码器保留共享 SMA 路径，并增加一个流体温度头。推理时对三个固定种子检查点取均值。在封存 c3s4 工况上，集成 SMA／HTF 场 RMSE 为 **1.563／0.852 K**，状态保护对照为 **1.609／0.873 K**。该配置作为研究检查点保留，不改变公共基准默认方案。
 
+**Optional material-conditioned HRO / 可选材料条件 HRO：** the implementation adds a two-component material indicator through a learned FiLM projection while keeping the default checkpoint interface unchanged. The fixed 6/2 screen rejected the branch after **10.0%** maximum state regression and **2.5%** late-SMA regression. It remains an architecture experiment for future physically grounded material descriptors. [Material transfer audit](HRO_MATERIAL_TRANSFER_AUDIT.md)
+
+**可选材料条件 HRO：** 实现通过学习型 FiLM 投影加入二维材料指示量，同时保持默认检查点接口不变。固定 6/2 筛选出现最大状态回归 **10.0%** 和后期 SMA 回归 **2.5%**，因此拒绝该分支。它作为后续物理材料描述符研究的架构实验保留。[材料迁移审计](HRO_MATERIAL_TRANSFER_AUDIT.md)
+
 `a→b` 表示全连接层维度，除注明外在 CPU float64 上训练。下面列的是实际已运行配置，不是拟议架构。
 
 | 模型 | 输入与输出 | 架构 | 训练 |
