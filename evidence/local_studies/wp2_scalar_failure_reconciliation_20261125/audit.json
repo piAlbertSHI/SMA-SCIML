@@ -1,0 +1,1482 @@
+{
+  "status": "verified_scalar63_failure_labels_reconciled",
+  "source_snapshots": {
+    "scalar63": "data/scalar63.npz",
+    "paper220_case_index": "SciML/datasets/v1.1-paper220/case_index.csv",
+    "paper220_attrition_ledger": "SciML/configs/wp1_v11_paper220_attrition_ledger.json"
+  },
+  "source_sha256": {
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "paper220_case_index.csv": "588854b761bb5f59ffe5f43e949beb840b699a2025a024f17ba4bdb5f2629254",
+    "wp1_v11_paper220_attrition_ledger.json": "9480e268a5f0d6a03d3c7ff847a72e76c154de18d30a675945d8f6a3d1309fd1"
+  },
+  "scalar_case_count": 63,
+  "case_index_row_count": 229,
+  "case_index_match_count": 57,
+  "attrition_ledger_match_count": 6,
+  "unresolved_case_count": 0,
+  "feature_mismatch_count": 0,
+  "valid_physics_case_count": 54,
+  "invalid_case_count": 9,
+  "invalid_case_counts_by_label": {
+    "physics_invalid_case_index": 3,
+    "execution_domain_failure": 3,
+    "completed_nonexportable_negative": 3
+  },
+  "invalid_case_counts_by_split": {
+    "train": 8,
+    "test": 1
+  },
+  "invalid_cases": [
+    {
+      "case_id": "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1006000.0,
+        "flush_volume_target_ratio": 0.813,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 887000.0,
+        "flush_volume_target_ratio": 1.216,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage4_cooldown_exchange",
+      "negative_gate": null,
+      "repeated_identifier": "Simulink:Solver:Error",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 730000.0,
+        "flush_volume_target_ratio": 0.999,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "flush_volume_control_not_within_tolerance",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 866000.0,
+        "flush_volume_target_ratio": 1.083,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 746000.0,
+        "flush_volume_target_ratio": 0.781,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1070000.0,
+        "flush_volume_target_ratio": 1.183,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "flush_volume_control_not_within_tolerance",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 870000.0,
+        "flush_volume_target_ratio": 0.909,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage1_load_adiabatic",
+      "negative_gate": null,
+      "repeated_identifier": "global_xi_line_search_failed",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1254000.0,
+        "flush_volume_target_ratio": 1.225,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage4_cooldown_exchange",
+      "negative_gate": null,
+      "repeated_identifier": "Simulink:Solver:Error",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1642000.0,
+        "flush_volume_target_ratio": 1.186,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "observation_contract_stage4_retry_and_pump_work_incomplete",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    }
+  ],
+  "all_case_labels": [
+    {
+      "case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 823000.0,
+        "flush_volume_target_ratio": 1.0,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 993000.0,
+        "flush_volume_target_ratio": 0.944,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_003_r35_t175_p0965_v0986_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 965000.0,
+        "flush_volume_target_ratio": 0.986,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_004_r35_t175_p0912_v0853_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 912000.0,
+        "flush_volume_target_ratio": 0.853,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_005_r42_t210_p0733_v1169_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 733000.0,
+        "flush_volume_target_ratio": 1.169,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_006_r35_t175_p0916_v0959_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 916000.0,
+        "flush_volume_target_ratio": 0.959,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 1034000.0,
+        "flush_volume_target_ratio": 1.063,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 938000.0,
+        "flush_volume_target_ratio": 0.89,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 874000.0,
+        "flush_volume_target_ratio": 1.164,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 1008000.0,
+        "flush_volume_target_ratio": 1.14,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 830000.0,
+        "flush_volume_target_ratio": 0.785,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 848000.0,
+        "flush_volume_target_ratio": 0.964,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 1056000.0,
+        "flush_volume_target_ratio": 1.155,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_014_r42_t210_p0813_v0822_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 813000.0,
+        "flush_volume_target_ratio": 0.822,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_015_r42_t210_p0941_v1014_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 941000.0,
+        "flush_volume_target_ratio": 1.014,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 918000.0,
+        "flush_volume_target_ratio": 1.225,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 785000.0,
+        "flush_volume_target_ratio": 1.115,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_018_r42_t210_p0771_v0939_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 771000.0,
+        "flush_volume_target_ratio": 0.939,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1006000.0,
+        "flush_volume_target_ratio": 0.813,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 887000.0,
+        "flush_volume_target_ratio": 1.216,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage4_cooldown_exchange",
+      "negative_gate": null,
+      "repeated_identifier": "Simulink:Solver:Error",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 752000.0,
+        "flush_volume_target_ratio": 0.874,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 724000.0,
+        "flush_volume_target_ratio": 1.067,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 761000.0,
+        "flush_volume_target_ratio": 1.187,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 1052000.0,
+        "flush_volume_target_ratio": 0.865,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 996000.0,
+        "flush_volume_target_ratio": 0.844,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 840000.0,
+        "flush_volume_target_ratio": 0.98,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 972000.0,
+        "flush_volume_target_ratio": 1.221,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 879000.0,
+        "flush_volume_target_ratio": 1.201,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 841000.0,
+        "flush_volume_target_ratio": 0.892,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 1001000.0,
+        "flush_volume_target_ratio": 1.098,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 832000.0,
+        "flush_volume_target_ratio": 0.804,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_032_r42_t210_p0793_v0917_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 793000.0,
+        "flush_volume_target_ratio": 0.917,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 730000.0,
+        "flush_volume_target_ratio": 0.999,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "flush_volume_control_not_within_tolerance",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 866000.0,
+        "flush_volume_target_ratio": 1.083,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_035_r40_t200_p0837_v0993_t2p8_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 837000.0,
+        "flush_volume_target_ratio": 0.993,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_036_r40_t200_p0958_v0838_t2p0_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 958000.0,
+        "flush_volume_target_ratio": 0.838,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_037_r38_t190_p1004_v0814_t2p8_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 1004000.0,
+        "flush_volume_target_ratio": 0.814,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_038_r40_t200_p1049_v1071_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 1049000.0,
+        "flush_volume_target_ratio": 1.071,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 743000.0,
+        "flush_volume_target_ratio": 1.129,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 737000.0,
+        "flush_volume_target_ratio": 0.872,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 766000.0,
+        "flush_volume_target_ratio": 0.879,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 820000.0,
+        "flush_volume_target_ratio": 0.92,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_043_r32_t160_p1023_v0931_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1023000.0,
+        "flush_volume_target_ratio": 0.931,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_044_r35_t175_p1029_v0984_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 1029000.0,
+        "flush_volume_target_ratio": 0.984,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 974000.0,
+        "flush_volume_target_ratio": 1.103,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 746000.0,
+        "flush_volume_target_ratio": 0.781,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "physics_invalid_case_index",
+      "run_ok": true,
+      "physics_ok": false,
+      "observation_contract_ok": true,
+      "paper_grade_valid": false,
+      "validation_warnings": "flush_volume_control_not_within_tolerance"
+    },
+    {
+      "case_id": "paper220_reca_047_r40_t200_p0967_v1245_t2p8_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 967000.0,
+        "flush_volume_target_ratio": 1.245,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_048_r40_t200_p0728_v0933_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 728000.0,
+        "flush_volume_target_ratio": 0.933,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_049_r35_t175_p1017_v1030_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 1017000.0,
+        "flush_volume_target_ratio": 1.03,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_050_r38_t190_p1039_v1113_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 1039000.0,
+        "flush_volume_target_ratio": 1.113,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_051_r35_t175_p0796_v1023_t2p4_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "pressure_Pa": 796000.0,
+        "flush_volume_target_ratio": 1.023,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 1079000.0,
+        "flush_volume_target_ratio": 0.827,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1070000.0,
+        "flush_volume_target_ratio": 1.183,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "flush_volume_control_not_within_tolerance",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 746000.0,
+        "flush_volume_target_ratio": 1.235,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c",
+      "split": "test",
+      "features": {
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "pressure_Pa": 870000.0,
+        "flush_volume_target_ratio": 0.909,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage1_load_adiabatic",
+      "negative_gate": null,
+      "repeated_identifier": "global_xi_line_search_failed",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_reca_105_r32_t160_p0803_v1159_t2p8_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 803000.0,
+        "flush_volume_target_ratio": 1.159,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recA",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1254000.0,
+        "flush_volume_target_ratio": 1.225,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "execution_domain_failure",
+      "disposition": "terminal_execution_domain_failure",
+      "stage": "cycle1_stage4_cooldown_exchange",
+      "negative_gate": null,
+      "repeated_identifier": "Simulink:Solver:Error",
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "pressure_Pa": 1289000.0,
+        "flush_volume_target_ratio": 1.196,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c",
+      "split": "calibration",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1521000.0,
+        "flush_volume_target_ratio": 1.016,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 1167000.0,
+        "flush_volume_target_ratio": 1.25,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1251000.0,
+        "flush_volume_target_ratio": 1.135,
+        "exchange_duration_s": 2.0
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    },
+    {
+      "case_id": "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "pressure_Pa": 1642000.0,
+        "flush_volume_target_ratio": 1.186,
+        "exchange_duration_s": 2.4
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_attrition_ledger",
+      "failure_label": "completed_nonexportable_negative",
+      "disposition": "completed_nonexportable_negative",
+      "stage": null,
+      "negative_gate": "observation_contract_stage4_retry_and_pump_work_incomplete",
+      "repeated_identifier": null,
+      "evidence_file_count": 3
+    },
+    {
+      "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+      "split": "train",
+      "features": {
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "pressure_Pa": 1240000.0,
+        "flush_volume_target_ratio": 0.979,
+        "exchange_duration_s": 2.8
+      },
+      "material_id": "recAs",
+      "target_values_finite": true,
+      "label_source": "paper220_case_index",
+      "failure_label": "valid_physics_case",
+      "run_ok": true,
+      "physics_ok": true,
+      "observation_contract_ok": true,
+      "paper_grade_valid": true,
+      "validation_warnings": ""
+    }
+  ],
+  "target_policy": {
+    "finite_target_rows_preserved": true,
+    "invalid_targets_imputed": false,
+    "invalid_rows_allowed_in_physics_valid_claims": false,
+    "interpretation": "Historical scalar targets remain available for traceability, but nine reconciled invalid cases are excluded from physics-valid performance claims. This audit does not rewrite scalar63 or retrain a model."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

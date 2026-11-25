@@ -72,3 +72,13 @@ python -m examples.audit_wp2_full_cycle_scalar_contract \
 A separate read-only join matches all 63 scalar rows to the archived case index and HDF5 performance records. It checks seven input features, six scalar targets, 126 exchange stages and the ten required stage-level energy fields. The arithmetic and export binding are complete for the archived cohort. Failure labels, independent energy semantics and new-design reliability remain open. See [WP2 scalar export join](WP2_SCALAR_EXPORT_JOIN.md) and its [audit record](../evidence/local_studies/wp2_scalar_export_join_20261124/audit.json).
 
 独立只读关联将 63 行标量数据全部匹配到归档 case index 和 HDF5 性能记录，检查 7 个输入特征、6 个标量目标、126 个换热阶段以及 10 个必需阶段能量字段。归档工况的算术和导出绑定已经闭合，但失败标签、独立能量语义和新设计可靠性仍开放。详见 [WP2 标量导出关联](WP2_SCALAR_EXPORT_JOIN.md) 及其[审计记录](../evidence/local_studies/wp2_scalar_export_join_20261124/audit.json)。
+
+## Failure-label reconciliation / 失败标签重conciliation
+
+The 63-case scalar snapshot now has a complete case-level status reconciliation. Fifty-seven rows match the current paper220 case index with exact radius, thickness, pressure, flush-ratio and exchange-duration features. The remaining six IDs match the predeclared attrition ledger. The resulting label set contains **54 physics-valid cases** and **9 invalid cases**. The invalid group contains three case-index physics-gate failures, three terminal execution-domain failures and three completed non-exportable negatives. Eight invalid rows are in the training split and one is in the test split.
+
+63 例标量快照现已完成工况级状态对账。57 行与当前 paper220 case index 精确匹配，半径、厚度、压力、冲洗比例和换热时长全部一致。剩余 6 个工况 ID 与预先登记的 attrition ledger 一一匹配。最终标签包含 **54 个 physics-valid 工况**和 **9 个无效工况**。无效组由 3 个 case index 物理门失败、3 个终止执行域失败和 3 个已完成但不可导出的负例组成。8 个无效工况位于训练划分，1 个位于测试划分。
+
+The historical target rows are preserved for traceability. They are excluded from physics-valid performance claims, and this audit does not rewrite the snapshot or retrain the scalar model. A leakage-safe training policy for valid-only surrogate claims remains open. The reconciliation evidence is [audit.json](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json).
+
+历史目标行保留用于追溯。它们不得用于 physics-valid 性能结论，本审计没有改写快照，也没有重新训练标量模型。面向 valid-only 代理的无泄漏训练策略仍待完成。重conciliation 证据见 [audit.json](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json)。

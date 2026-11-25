@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r18"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r19"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -25,7 +25,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         raise FileExistsError("use a new project-readiness audit directory")
     evidence_paths = {
         "wp2_scalar_export_join": ROOT / "evidence/local_studies/wp2_scalar_export_join_20261124/audit.json",
-        "wp2_failure_labels": ROOT / "evidence/local_studies/wp2_failure_label_contract_20261124_r4/audit.json",
+        "wp2_failure_labels": ROOT / "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
         "wp3_transition_semantics": ROOT / "evidence/local_studies/wp3_transition_semantics_20261124/audit.json",
         "wp3_runtime_restart": ROOT / "evidence/local_studies/wp3_hro_restart_runtime_20261124/audit.json",
         "wp3_long_horizon": ROOT / "evidence/local_studies/wp3_hro_long_horizon_stability_20261124/audit.json",
@@ -42,7 +42,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
         "wp2_scalar_export_join": "verified_wp2_scalar_export_join",
-        "wp2_failure_labels": "verified_scalar63_failure_labels_unbound",
+        "wp2_failure_labels": "verified_scalar63_failure_labels_reconciled",
         "wp3_transition_semantics": "verified_wp3_explicit_transition_semantics",
         "wp3_runtime_restart": "verified_hro_runtime_restart_exact",
         "wp3_long_horizon": "verified_hro_model_only_six_cycle_stability",
@@ -94,9 +94,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "c3s4 HTF time-radius propagation diagnostic",
             "post-selection test-cohort audit of the SMA late-time profile",
             "descriptive HRO ensemble spread and historical-error diagnostic",
+            "63-case status-to-source failure-label reconciliation",
         ],
         "open_boundaries": [
-            "full-cycle failure labels bound to scalar cases",
+            "valid-subset failure-label reliability and leakage-safe scalar training policy",
             "physical energy semantics and independent closure residual",
             "SMA-specific parameter calibration and engineering uncertainty",
             "independent material, geometry and grid truth",
