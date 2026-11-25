@@ -43,3 +43,13 @@ The next low-budget screen added an HTF-only entry-time profile to the fluid-sep
 The retained negative branches are [strong-entry screening](../evidence/experiments/hro_htf_entry_screening_20261125/summary.json) and [light-entry screening](../evidence/experiments/hro_htf_entry_light_screening_20261125/summary.json).
 
 保留的负面分支见[强入口筛选](../evidence/experiments/hro_htf_entry_screening_20261125/summary.json)和[轻入口筛选](../evidence/experiments/hro_htf_entry_light_screening_20261125/summary.json)。
+
+## Stage-specific fluid head / 分阶段流体头
+
+A stage-specific fluid decoder was screened as an architectural alternative. It reduced the one-seed internal late HTF RMSE to **0.677 K** and the combined future-field RMSE to **1.086 K**, but its maximum state-block regression was **11.0%**. The strict state gate therefore failed, and no three-seed confirmation was started.
+
+分阶段流体解码器作为结构替代方案进行了筛选。它将单种子内部后段 HTF RMSE 降至 **0.677 K**，合并后续场 RMSE 降至 **1.086 K**，但最大状态块退步达到 **11.0%**。因此严格状态门失败，没有启动三种子确认。
+
+The negative architectural branch is [hro_stage_head_screening_20261125/summary.json](../evidence/experiments/hro_stage_head_screening_20261125/summary.json). The shared-path fluid-separated ensemble remains the active research checkpoint.
+
+负面结构分支见 [hro_stage_head_screening_20261125/summary.json](../evidence/experiments/hro_stage_head_screening_20261125/summary.json)。共享路径的流体分离集成继续作为当前研究检查点。
