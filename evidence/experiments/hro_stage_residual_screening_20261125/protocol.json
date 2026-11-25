@@ -1,0 +1,153 @@
+{
+  "status": "written_before_fitting",
+  "experiment": "hro_decoder_head_ablation_20261124",
+  "seeds": [
+    20261121
+  ],
+  "updates_per_seed": 80,
+  "batch_cases": 2,
+  "learning_rate": 0.0003,
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "candidates": {
+    "protected_state_control": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.0,
+      "late_time_channel_weights": null,
+      "decoder_channel_heads": false
+    },
+    "fluid_separated_balanced": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.0,
+      "late_time_channel_weights": null,
+      "decoder_fluid_head": true
+    },
+    "fluid_stage_residual_balanced": {
+      "spatial_points": 51,
+      "gradient_weight": 0.01,
+      "curvature_weight": 0.0,
+      "curvature_channel_weights": null,
+      "field_channel_weights": [
+        1.0,
+        1.5
+      ],
+      "curvature_start_fraction": 1.0,
+      "spatial_jitter_fraction": 0.5,
+      "entry_time_weight": 0.5,
+      "entry_field_weight": 0.75,
+      "state_block_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.5,
+        2.5,
+        1.25
+      ],
+      "state_stage_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "late_time_weight": 0.0,
+      "late_time_channel_weights": null,
+      "decoder_fluid_stage_residual_head": true,
+      "decoder_fluid_residual_scale": 0.25
+    }
+  },
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "source_sha256": {
+    "examples/hro_decoder_head_ablation.py": "0a3615f20e9ae6deebb4358f2c36cbb7284638dd115f60d1422ae6127a421f96",
+    "examples/hro_spatial_ablation.py": "12e05960f49472b7781feadada2f6887bad99ea02a6c5bab3f4e781bbfc8d2ad",
+    "SciML/models/v13/hierarchical_operator.py": "c4f82e2074d275f236ea6c1112d3140a5d041f6a6a85293717ced977d9f56f6e"
+  },
+  "environment": {
+    "python": "3.12.4"
+  }
+}

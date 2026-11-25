@@ -53,3 +53,9 @@ A stage-specific fluid decoder was screened as an architectural alternative. It 
 The negative architectural branch is [hro_stage_head_screening_20261125/summary.json](../evidence/experiments/hro_stage_head_screening_20261125/summary.json). The shared-path fluid-separated ensemble remains the active research checkpoint.
 
 负面结构分支见 [hro_stage_head_screening_20261125/summary.json](../evidence/experiments/hro_stage_head_screening_20261125/summary.json)。共享路径的流体分离集成继续作为当前研究检查点。
+
+A residual stage-specific variant initialized from the shared fluid path preserved the state gate, but increased the one-seed late SMA error by **0.6%**. It also failed the joint late-SMA gate and was not confirmed.
+
+从共享流体路径初始化的分阶段残差变体保住了状态门，但单种子后段 SMA 误差增加 **0.6%**。它同样未通过联合后段 SMA 门，也未进行确认。
+
+Its retained screening evidence is [hro_stage_residual_screening_20261125/summary.json](../evidence/experiments/hro_stage_residual_screening_20261125/summary.json).

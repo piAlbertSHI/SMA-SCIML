@@ -32,6 +32,7 @@ class OperatorConfig:
     decoder_fluid_residual_head: bool = False
     decoder_fluid_residual_scale: float = 0.25
     decoder_fluid_stage_heads: bool = False
+    decoder_fluid_stage_residual_head: bool = False
 
     def __post_init__(self):
         if self.width < 8 or self.width % self.attention_heads or self.width % 8:
@@ -41,7 +42,8 @@ class OperatorConfig:
         if not self.conv_dilations or any(d<1 for d in self.conv_dilations) or self.correction_scale<=0:
             raise ValueError('Invalid dilation or residual scale')
         decoder_head_modes = sum((self.decoder_channel_heads, self.decoder_fluid_head,
-                                  self.decoder_fluid_residual_head, self.decoder_fluid_stage_heads))
+                                  self.decoder_fluid_residual_head, self.decoder_fluid_stage_heads,
+                                  self.decoder_fluid_stage_residual_head))
         if decoder_head_modes > 1 or self.decoder_fluid_residual_scale <= 0:
             raise ValueError('Choose at most one decoder head mode with a positive residual scale')
 
@@ -137,6 +139,14 @@ class CoordinateDecoder(nn.Module):
                     nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
                     for _ in range(2)
                 ])
+            elif config.decoder_fluid_stage_residual_head:
+                self.fluid_stage_residual_outputs=nn.ModuleList([
+                    nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+                    for _ in range(2)
+                ])
+                for head in self.fluid_stage_residual_outputs:
+                    nn.init.zeros_(head[-1].weight)
+                    nn.init.zeros_(head[-1].bias)
         self.register_buffer('grid',torch.linspace(0,1,101,dtype=torch.float64))
         self.register_buffer('field_scale',torch.ones(2,dtype=torch.float64))
 
@@ -166,6 +176,11 @@ class CoordinateDecoder(nn.Module):
                         raise ValueError('Stage-specific fluid decoder requires exchange stage 2 or 4')
                     fluid=self.fluid_stage_outputs[0 if stage == 2 else 1](features)
                     outputs.append(torch.cat((shared[...,:1],fluid),dim=-1))
+                elif self.config.decoder_fluid_stage_residual_head:
+                    if stage not in (2,4):
+                        raise ValueError('Stage-specific fluid residual decoder requires exchange stage 2 or 4')
+                    residual=self.fluid_stage_residual_outputs[0 if stage == 2 else 1](features)
+                    outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+self.config.decoder_fluid_residual_scale*residual),dim=-1))
                 else:
                     outputs.append(shared)
         residual=torch.cat(outputs,dim=1).transpose(1,2).reshape(len(latent),2,len(times),len(positions))
@@ -235,7 +250,7 @@ class HierarchicalStateOperator(nn.Module):
         if not torch.isfinite(predicted).all():raise RuntimeError('Nonfinite forecast; no clipping or fallback')
         result={'state':predicted,'memory':hidden,'latent':conditioned}
         if times is not None:
-            if self.config.decoder_fluid_stage_heads:
+            if self.config.decoder_fluid_stage_heads or self.config.decoder_fluid_stage_residual_head:
                 result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions,stage=stage)
             else:
                 result['field']=self.decoder(conditioned,self.initial_fields(state,stage),times,positions)

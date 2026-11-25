@@ -107,6 +107,11 @@ CANDIDATES = {
         **copy.deepcopy(BASE),
         "decoder_fluid_stage_heads": True,
     },
+    "fluid_stage_residual_balanced": {
+        **copy.deepcopy(BASE),
+        "decoder_fluid_stage_residual_head": True,
+        "decoder_fluid_residual_scale": 0.25,
+    },
 }
 
 
