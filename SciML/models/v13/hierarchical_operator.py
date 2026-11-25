@@ -272,7 +272,7 @@ class HierarchicalStateOperator(nn.Module):
 def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale=None,positions=None,
                field_weight=1.,gradient_weight=.01,curvature_weight=0.,curvature_scale=None,
                curvature_channel_weights=None,field_channel_weights=None,times=None,
-               entry_time_weight=0.,late_time_weight=0.,late_time_channel_weights=None,entry_field_weight=0.,state_block_weights=None,
+               entry_time_weight=0.,entry_time_channel_weights=None,late_time_weight=0.,late_time_channel_weights=None,entry_field_weight=0.,state_block_weights=None,
                state_stage_weights=None,field_sample_channel_weights=None,field_stage_weights=None,
                field_sample_stage_weights=None):
     """Supervised state + field + spatial derivative losses; no claimed PDE residual.
@@ -286,6 +286,8 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
     two-channel mean. ``field_channel_weights`` applies the same normalized
     weighting to field-value and spatial-gradient supervision. ``entry_time_weight``
     emphasizes early nonzero field times with a normalized exponential weight.
+    ``entry_time_channel_weights`` optionally restricts that early profile to
+    selected field channels.
     ``late_time_weight`` emphasizes late nonzero field times with a quadratic
     time profile.
     ``late_time_channel_weights`` optionally restricts that late profile to
@@ -306,6 +308,10 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
         raise ValueError('Loss weights must be nonnegative')
     if entry_time_weight < 0:
         raise ValueError('Entry time weight must be nonnegative')
+    if entry_time_channel_weights is not None:
+        entry_channel_weights=torch.as_tensor(entry_time_channel_weights,dtype=torch.float64)
+        if entry_channel_weights.shape!=(2,) or not torch.isfinite(entry_channel_weights).all() or torch.any(entry_channel_weights<0) or not torch.any(entry_channel_weights>0):
+            raise ValueError('Entry time channel weights must be two finite nonnegative values with one positive value')
     if late_time_weight < 0:
         raise ValueError('Late time weight must be nonnegative')
     if late_time_channel_weights is not None:
@@ -382,16 +388,20 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
                 raise ValueError('Increasing field times are required for entry weighting')
             if torch.any(times < 0) or torch.any(times > 1) or not torch.all(torch.diff(times) > 0):
                 raise ValueError('Field times must increase within [0,1]')
-            entry_profile=entry_time_weight*torch.exp(-4.*times[1:])
+            time_points=times[1:]
+            if entry_time_channel_weights is None:
+                entry_component=entry_time_weight*torch.exp(-4.*time_points).view(1,-1)
+            else:
+                normalized_entry_weights=entry_channel_weights*2/entry_channel_weights.sum()
+                entry_component=entry_time_weight*normalized_entry_weights.view(-1,1)*torch.exp(-4.*time_points).view(1,-1)
             if late_time_channel_weights is None:
-                temporal_weights=1.+entry_profile+late_time_weight*times[1:].square()
-                temporal_weights=temporal_weights*len(temporal_weights)/temporal_weights.sum()
-                temporal_weight_tensor=temporal_weights.to(scaled).view(1,1,1,-1,1)
+                late_component=late_time_weight*time_points.square().view(1,-1)
             else:
                 normalized_late_weights=late_channel_weights*2/late_channel_weights.sum()
-                temporal_weights=1.+entry_profile.view(1,-1)+late_time_weight*normalized_late_weights.view(-1,1)*times[1:].square().view(1,-1)
-                temporal_weights=temporal_weights*temporal_weights.numel()/temporal_weights.sum()
-                temporal_weight_tensor=temporal_weights.to(scaled).view(1,1,2,-1,1)
+                late_component=late_time_weight*normalized_late_weights.view(-1,1)*time_points.square().view(1,-1)
+            temporal_weights=1.+entry_component+late_component
+            temporal_weights=temporal_weights*temporal_weights.numel()/temporal_weights.sum()
+            temporal_weight_tensor=temporal_weights.to(scaled).view(1,1,temporal_weights.shape[0],-1,1)
         else:
             temporal_weight_tensor=1.
         if entry_field_weight:

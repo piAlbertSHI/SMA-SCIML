@@ -250,5 +250,14 @@ class HierarchicalTests(unittest.TestCase):
                             late_time_channel_weights=[1.,0.])
         self.assertTrue(torch.isfinite(weighted['field']))
 
+    def test_entry_time_channel_weights_can_restrict_profile(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        truth=out['fields'].detach()+.25*self.times.view(1,1,1,-1,1)
+        weighted=joint_loss(out,self.truth,self.model.feature_scale,field_truth=truth,
+                            field_scale=torch.ones(2),positions=self.positions,
+                            times=self.times,entry_time_weight=.5,
+                            entry_time_channel_weights=[0.,1.])
+        self.assertTrue(torch.isfinite(weighted['field']))
+
 
 if __name__=='__main__':unittest.main()

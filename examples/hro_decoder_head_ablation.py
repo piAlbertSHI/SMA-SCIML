@@ -91,6 +91,18 @@ CANDIDATES = {
         "late_time_weight": 0.10,
         "late_time_channel_weights": [0.0, 1.0],
     },
+    "fluid_separated_htf_entry": {
+        **copy.deepcopy(BASE),
+        "decoder_fluid_head": True,
+        "entry_time_weight": 1.0,
+        "entry_time_channel_weights": [0.0, 1.0],
+    },
+    "fluid_separated_htf_entry_light": {
+        **copy.deepcopy(BASE),
+        "decoder_fluid_head": True,
+        "entry_time_weight": 0.25,
+        "entry_time_channel_weights": [0.0, 1.0],
+    },
 }
 
 

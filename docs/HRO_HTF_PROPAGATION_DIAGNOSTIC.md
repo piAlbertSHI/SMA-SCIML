@@ -33,3 +33,13 @@ A read-only audit of the selected fluid-separated ensemble and the protected-sta
 The detailed time and radius profiles are in [hro_ensemble_htf_propagation_20261125_r1/summary.json](../evidence/local_studies/hro_ensemble_htf_propagation_20261125_r1/summary.json). The result is a diagnostic over two historical test cases. It does not establish causal memory attribution or independent material/grid generalization.
 
 详细时间和径向曲线见 [hro_ensemble_htf_propagation_20261125_r1/summary.json](../evidence/local_studies/hro_ensemble_htf_propagation_20261125_r1/summary.json)。该结果是两个历史测试工况上的诊断，不能建立记忆模块的因果归因，也不能证明独立材料或网格泛化。
+
+## Entrance-weight screening / 入口权重筛选
+
+The next low-budget screen added an HTF-only entry-time profile to the fluid-separated decoder. A strong weight of **1.0** increased the maximum state-block regression to **13.0%** and failed the entry and material gates. A light weight of **0.25** passed the one-seed internal safety screen, but its combined future-field RMSE was **1.101 K** versus **1.093 K** for the existing fluid-separated checkpoint, and its late HTF RMSE was **0.747 K** versus **0.740 K**. Neither entry-weight candidate is promoted or confirmed with three seeds.
+
+下一轮低成本筛选在流体分离解码器上增加 HTF-only 入口时间权重。强权重 **1.0** 使最大状态块退步达到 **13.0%**，并未通过入口和材料门。轻权重 **0.25** 通过单种子内部安全筛选，但合并后续场 RMSE 为 **1.101 K**，高于现有流体分离检查点的 **1.093 K**；后段 HTF RMSE 为 **0.747 K**，也高于 **0.740 K**。两个入口权重候选均不晋级，也不进行三种子确认。
+
+The retained negative branches are [strong-entry screening](../evidence/experiments/hro_htf_entry_screening_20261125/summary.json) and [light-entry screening](../evidence/experiments/hro_htf_entry_light_screening_20261125/summary.json).
+
+保留的负面分支见[强入口筛选](../evidence/experiments/hro_htf_entry_screening_20261125/summary.json)和[轻入口筛选](../evidence/experiments/hro_htf_entry_light_screening_20261125/summary.json)。
