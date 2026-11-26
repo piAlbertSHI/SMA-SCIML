@@ -1,0 +1,103 @@
+{
+  "status": "verified_hro_temporal_entry_anchor_screen",
+  "runs": [
+    {
+      "run": "evidence/experiments/hro_temporal_sma_late_htf_entry_screen_20261127_r1",
+      "protocol_sha256": "a7eeeca54b110875c36b125158e4de120f9f785e3cb5707974d68666c40fe3c7",
+      "summary_sha256": "fac8e783110c32c9d0bb53d1afc9d39d7bf317841be171df19415a673c98d5e8",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 3,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "sma_late_htf_entry_micro": {
+          "state_safe": false,
+          "entry_safe": false,
+          "material_field_safe": false,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.28104943038352626,
+          "late_sma_change_fraction": -0.03685845022666501,
+          "passed": false
+        },
+        "sma_late_htf_entry_small": {
+          "state_safe": false,
+          "entry_safe": false,
+          "material_field_safe": false,
+          "late_sma_improved_or_preserved": false,
+          "three_seed_late_sma_non_regression": false,
+          "max_state_regression_fraction": 0.15662120772188426,
+          "late_sma_change_fraction": 0.0029765161310384425,
+          "passed": false
+        }
+      },
+      "fresh_training_calls": 3,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    },
+    {
+      "run": "evidence/experiments/hro_temporal_sma_late_htf_entry_screen_20261127_r2",
+      "protocol_sha256": "bf2f53854ee518798ded915c54a7858785a200eb958d2b161c4252416768d35b",
+      "summary_sha256": "652a31904196b8d1cb66b87cdf6394a547b262b7e43e0a197c4d91eb720c9783",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 2,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "sma_late_htf_entry_tiny": {
+          "state_safe": false,
+          "entry_safe": false,
+          "material_field_safe": false,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.32312733677095573,
+          "late_sma_change_fraction": -0.16911529121862634,
+          "passed": false
+        }
+      },
+      "fresh_training_calls": 2,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    }
+  ],
+  "fresh_training_calls": 5,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "selection_boundary": "Exploratory one-seed screens remain below the three-seed promotion boundary."
+}

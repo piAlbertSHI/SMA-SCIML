@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r60"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r61"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -64,7 +64,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r10.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r11.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -72,6 +72,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp6_acceptance_matrix": ROOT / "evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json",
         "wp6_hro_uncertainty_profile": ROOT / "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json",
         "wp4_temporal_profile_failure_attribution": ROOT / "evidence/local_studies/hro_temporal_profile_failure_attribution_20261127_r2/audit.json",
+        "wp4_temporal_entry_anchor_screen": ROOT / "evidence/local_studies/hro_temporal_entry_anchor_screen_20261127_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -123,6 +124,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp6_acceptance_matrix": "verified_wp6_acceptance_matrix",
         "wp6_hro_uncertainty_profile": "completed_wp6_hro_uncertainty_profile",
         "wp4_temporal_profile_failure_attribution": "completed_hro_temporal_profile_failure_attribution",
+        "wp4_temporal_entry_anchor_screen": "verified_hro_temporal_entry_anchor_screen",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -196,6 +198,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "unified WP6 uncertainty and acceptance boundary matrix with engineering acceptance disabled",
             "c3s4 HTF time-radius uncertainty profile with descriptive coverage limits",
             "global late-time profile failure attribution with material and spatiotemporal deltas",
+            "exploratory HTF-entry anchor screen with strict state and material rejection",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

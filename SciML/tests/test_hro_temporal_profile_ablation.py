@@ -22,6 +22,11 @@ class HROTemporalProfileTests(unittest.TestCase):
             0.0,
         )
 
+    def test_temporal_profile_runner_accepts_a_reduced_exploratory_seed_set(self):
+        from examples.hro_temporal_profile_ablation import SEEDS
+
+        self.assertEqual(tuple(SEEDS), (20261121, 20261122, 20261123))
+
 
 if __name__ == '__main__':
     unittest.main()

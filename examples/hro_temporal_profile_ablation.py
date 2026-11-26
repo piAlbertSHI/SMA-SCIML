@@ -114,9 +114,12 @@ def _gate(aggregate):
     return {'candidates': gates, 'selected_candidate': selected}
 
 
-def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candidate_settings=None, experiment_name='hro_temporal_profile_ablation_20261123', source_hashes=None):
+def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candidate_settings=None, experiment_name='hro_temporal_profile_ablation_20261123', source_hashes=None, seeds=SEEDS):
     if output.exists():
         raise FileExistsError('Use a new temporal-profile experiment directory')
+    seed_list = tuple(int(seed) for seed in seeds)
+    if not seed_list:
+        raise ValueError('At least one seed is required for temporal profile screening')
     arrays, all_ids, hashes = training_data()
     fit_arrays = _case_subset(arrays, all_ids, FIT_CASE_IDS)
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
@@ -127,7 +130,7 @@ def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candida
     protocol = {
         'status': 'written_before_fitting',
         'experiment': experiment_name,
-        'seeds': list(SEEDS),
+        'seeds': list(seed_list),
         'updates_per_seed': updates,
         'batch_cases': batch_cases,
         'learning_rate': lr,
@@ -153,7 +156,7 @@ def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candida
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
         for candidate, settings in candidate_settings.items():
-            for seed in SEEDS:
+            for seed in seed_list:
                 destination = output / candidate / f's{seed}'
                 fit = _train_one(destination, fit_arrays, list(FIT_CASE_IDS), hashes, candidate, seed,
                                  updates, batch_cases, lr, settings_override=settings)
@@ -163,7 +166,7 @@ def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candida
                 write(destination / 'validation.json', validation)
                 rows[candidate].append(validation)
                 fit_seconds[f'{candidate}/s{seed}'] = fit['training_seconds']
-    aggregate = _aggregate_temporal(rows, SEEDS)
+    aggregate = _aggregate_temporal(rows, seed_list)
     gates = _gate(aggregate)
     summary = {
         'status': 'completed_hro_temporal_profile_screening',
