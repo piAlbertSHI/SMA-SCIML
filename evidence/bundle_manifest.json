@@ -288,7 +288,7 @@
     "docs/WP5_LEARNING_AUDIT.md": "be3ac01bca6cda313bfba13fb169c74ac4b03c5e38939465570a757b938980b8",
     "docs/WP6_CROSS_MATERIAL_CALIBRATION.md": "608d2e9e270c7851104d6fb9a45ac69476e81a25c08d538a1c71a91b881dc4a6",
     "docs/WP6_READINESS_AUDIT.md": "334e2d82a59d700d7fc795431455d70bb74652d1cd8bfc7b0d644a47e99c3bbe",
-    "docs/WP6_RISK_ACCEPTANCE_AUDIT.md": "814a90263183d1d93fd383cec225442c3a764c0abcf26cc2c110b33e94f2791c",
+    "docs/WP6_RISK_ACCEPTANCE_AUDIT.md": "d5512d0ce25f5f4565114f25dc995805ac0944c918cb8d74cc006db98e52025c",
     "evidence/architecture/v13_execution_v1/execution_arrays.npz": "537369c86fbfa06a2a25b92b9610ea11e4442b51982ec28d32ddeedeafda3df9",
     "evidence/architecture/v13_execution_v1/history.json": "b0bba24b8a70839c737d6c66a557244f4b7a3ad04ab7bbd8e601d55017d8afb3",
     "evidence/architecture/v13_execution_v1/model.pt": "b897c987bc9d76e1fcd6ce469081fc689976c4e67803152097fe80469401212a",
@@ -2255,7 +2255,7 @@
     "SciML/tests/test_material_stage4_residual.py": "91c4b34c0c7f7a6ac9ab52f1ab2f1216dc7e0d2f3ffeafd233042a64b8914b9a",
     "examples/hro_recas_transition_residual_screen.py": "e4096583c8d18b8214924488ff7ddd4a10dabba611e814fe000ead5cb7fbecc2",
     "examples/hro_temporal_profile_ablation.py": "1625708174041cb14b04552d7b6fb1265de41cbce71db367f05dd2dceacf8e28",
-    "examples/audit_project_readiness.py": "af00a1abf58a9201b73744e0d3640b5f4291158b84abb0b56257cb6cfe7c9e50",
+    "examples/audit_project_readiness.py": "89c66fbe300319c79fb6068fbac399e0a1db943e95f281b94e3ff7961d33591f",
     "evidence/local_studies/release_presentation_audit_20261126_r3.json": "c0663c67667aa978e26e01492bf014b3a461eddb4411e7fc1e73ce27551b5656",
     "evidence/local_studies/release_presentation_audit_20261126_r4.json": "268c239ccefe2d2cf9bb953193c00fd7c32b7991d39a235aeea7cf4727f2e295",
     "evidence/local_studies/project_readiness_20261125_r49/manifest.json": "e7cc654a9392ca0fb198cfa945f3c4f7e011dd375ad20ba7007afe75aa511c33",
@@ -2288,6 +2288,15 @@
     "evidence/local_studies/project_readiness_20261125_r55/manifest.json": "2cbeeda0c535971dd5bac022c5baf5567c2a2a2977e7d5026f56998dc2dc21f6",
     "evidence/local_studies/project_readiness_20261125_r55/readiness.json": "36c5c2af7a1cff3360db9807bf66f55ec0426abdd34322a9f098b5fb9ddce97d",
     "evidence/local_studies/project_readiness_20261125_r56/manifest.json": "181cf3f9fbf40509a7fa7ef8a95bb7b786ad1750621b9d936b95d8f0bbf0e526",
-    "evidence/local_studies/project_readiness_20261125_r56/readiness.json": "d4b8173ecea765a443202ee6b6a29deb80d3b32966bc4099880070f5625c744a"
+    "evidence/local_studies/project_readiness_20261125_r56/readiness.json": "d4b8173ecea765a443202ee6b6a29deb80d3b32966bc4099880070f5625c744a",
+    "examples/audit_wp6_hro_uncertainty_profile.py": "b745d8068f7a3df88999d13e55e7875d863f83a0e3e957d6dd123ae4c4a99d03",
+    "SciML/tests/test_wp6_hro_uncertainty_profile.py": "1ff244f06db8d13072fd03aa8de4cc57ca1eed9352d60e803e93e9683dceea91",
+    "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json": "6058fed59c47fa6cff5b03d0ec839e6e6281862405221eb7588625689e1f16b2",
+    "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/protocol.json": "a0a24ceef3bd08d1632b9652c08c5a96e05cee5b6a0fe4f7d7bbaefb7567ab04",
+    "evidence/local_studies/release_presentation_audit_20261126_r8.json": "843b86921c0ffbceef4c1684a20c2a75c7920400452aa9b6d161deba25b5019b",
+    "evidence/local_studies/project_readiness_20261125_r57/manifest.json": "18a9852aaf0a599d9a0f3d7b65e6bea96079bf46f5eb4dd8c6c570f4cc3d6c97",
+    "evidence/local_studies/project_readiness_20261125_r57/readiness.json": "a3993f4f07bdfc37e4447f485f522321ea3faf54e0b301bb57a060faf0420508",
+    "evidence/local_studies/project_readiness_20261125_r58/manifest.json": "f4dcdb8f80efa2a96c7bfc5f82ee6fc0275373280c53a16cd4c8bbffa406b2ec",
+    "evidence/local_studies/project_readiness_20261125_r58/readiness.json": "5f27a614e4da8bd41472643a301eee1c07d663e6a408e3f8501d04b133fa5fda"
   }
 }

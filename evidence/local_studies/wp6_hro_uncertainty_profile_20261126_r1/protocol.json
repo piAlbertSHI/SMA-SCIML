@@ -1,0 +1,25 @@
+{
+  "status": "written_before_wp6_hro_uncertainty_profile",
+  "source": "evidence/experiments/hro_fluid_head_confirmation_20261124",
+  "source_summary_sha256": "240eb2feb56cd5370c40020a4d5dad5903d9d2569a624133c3a3dffe1d7302b8",
+  "checkpoint_sha256": {
+    "20261121": "82fa480f60942c5b6de1ff4a2ba1dcfca8b88ad8a647164b637c2b29f1af5313",
+    "20261122": "27617804d9946c82f90f7f77b0600dd9b84e3c1db9df8a779f9437c3d7184d92",
+    "20261123": "2f7e715b04f2568fdbdd1307247824ed378f2b3cacb232f96b523cb7251e7d99"
+  },
+  "candidate": "fluid_separated_balanced",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "fixed_three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "state_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "selection_boundary": "The fluid-separated ensemble was selected before this coverage profile.",
+  "metric": "HTF channel of c3s4, excluding time zero, two-sigma empirical coverage",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

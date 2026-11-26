@@ -41,3 +41,7 @@ Evidence is recorded in [audit.json](../evidence/local_studies/wp6_hro_conformal
 The current WP6 acceptance boundary is consolidated in [wp6_acceptance_matrix_20261126_r1/audit.json](../evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json). It verifies the conservative rejection gate, ensemble coverage, valid-only calibration and HRO conformal follow-up in one replayable record. Every route remains descriptive and engineering acceptance remains disabled.
 
 当前 WP6 接受边界汇总在 [wp6_acceptance_matrix_20261126_r1/audit.json](../evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json)。该记录统一回放保守拒绝门、集成覆盖率、有效子集校准和 HRO conformal 后续诊断。所有路径仍属于描述性证据，工程接受继续关闭。
+
+A c3s4 HTF time-radius profile is now recorded in [wp6_hro_uncertainty_profile_20261126_r1/summary.json](../evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json). It locates where the two historical three-cycle cases fall outside two ensemble standard deviations and keeps the result descriptive.
+
+c3s4 HTF 时间—径向不确定性剖面记录在 [wp6_hro_uncertainty_profile_20261126_r1/summary.json](../evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json)。它定位两个历史三循环工况在哪些时间和径向区间超出集成二倍标准差，并继续将结果限定为描述性证据。

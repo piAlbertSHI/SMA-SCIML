@@ -1,0 +1,208 @@
+{
+  "status": "completed_wp6_hro_uncertainty_profile",
+  "selection_boundary": "The fluid-separated ensemble was selected before this coverage profile.",
+  "rows": [
+    {
+      "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+      "material": "recA",
+      "overall": {
+        "rmse_K": 0.5374340285193108,
+        "mean_spread_K": 0.13305267251703806,
+        "two_sigma_coverage": 0.47221660941604365,
+        "undercoverage_fraction": 0.5277833905839564,
+        "peak_error_time_fraction": 0.020833333333333332,
+        "peak_error_radius_fraction": 0.98
+      },
+      "time_bins": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "rmse_K": 0.814018943929734,
+          "mean_spread_K": 0.14510274511693005,
+          "two_sigma_coverage": 0.44752475247524753,
+          "undercoverage_fraction": 0.5524752475247525
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "rmse_K": 0.39556639913696234,
+          "mean_spread_K": 0.13100349403311126,
+          "two_sigma_coverage": 0.48118811881188117,
+          "undercoverage_fraction": 0.5188118811881188
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "rmse_K": 0.4984608715034651,
+          "mean_spread_K": 0.1657448545166577,
+          "two_sigma_coverage": 0.5203520352035204,
+          "undercoverage_fraction": 0.47964796479647964
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "rmse_K": 0.45331505041857784,
+          "mean_spread_K": 0.11155393322360829,
+          "two_sigma_coverage": 0.4168316831683168,
+          "undercoverage_fraction": 0.5831683168316831
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "rmse_K": 0.4087567406597384,
+          "mean_spread_K": 0.11512755389484494,
+          "two_sigma_coverage": 0.5,
+          "undercoverage_fraction": 0.5
+        }
+      ],
+      "radius_bins": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "rmse_K": 0.5116780229172117,
+          "mean_spread_K": 0.13490795466527936,
+          "two_sigma_coverage": 0.5989795918367347,
+          "undercoverage_fraction": 0.4010204081632653
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "rmse_K": 0.2217162181841881,
+          "mean_spread_K": 0.09542772851794058,
+          "two_sigma_coverage": 0.7316326530612245,
+          "undercoverage_fraction": 0.2683673469387755
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "rmse_K": 0.24673354767236366,
+          "mean_spread_K": 0.14831961812806185,
+          "two_sigma_coverage": 0.7540816326530613,
+          "undercoverage_fraction": 0.24591836734693878
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "rmse_K": 0.6132814312472196,
+          "mean_spread_K": 0.15352438512020367,
+          "two_sigma_coverage": 0.20204081632653062,
+          "undercoverage_fraction": 0.7979591836734694
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "rmse_K": 0.8226868893483846,
+          "mean_spread_K": 0.1330821997900541,
+          "two_sigma_coverage": 0.09329446064139942,
+          "undercoverage_fraction": 0.9067055393586005
+        }
+      ]
+    },
+    {
+      "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+      "material": "recAS",
+      "overall": {
+        "rmse_K": 1.0782281844311261,
+        "mean_spread_K": 0.24394100991110199,
+        "two_sigma_coverage": 0.3574459486765003,
+        "undercoverage_fraction": 0.6425540513234997,
+        "peak_error_time_fraction": 0.020833333333333332,
+        "peak_error_radius_fraction": 0.98
+      },
+      "time_bins": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "rmse_K": 1.6717367429648498,
+          "mean_spread_K": 0.13987520452989066,
+          "two_sigma_coverage": 0.09405940594059406,
+          "undercoverage_fraction": 0.905940594059406
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "rmse_K": 0.5115425836660288,
+          "mean_spread_K": 0.23642820142616067,
+          "two_sigma_coverage": 0.6247524752475248,
+          "undercoverage_fraction": 0.37524752475247525
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "rmse_K": 0.7654988602218501,
+          "mean_spread_K": 0.39724397608407636,
+          "two_sigma_coverage": 0.7040704070407041,
+          "undercoverage_fraction": 0.29592959295929594
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "rmse_K": 0.9117527526856026,
+          "mean_spread_K": 0.24914745165616964,
+          "two_sigma_coverage": 0.2881188118811881,
+          "undercoverage_fraction": 0.7118811881188118
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "rmse_K": 1.1320601563189914,
+          "mean_spread_K": 0.21234051247651006,
+          "two_sigma_coverage": 0.11089108910891089,
+          "undercoverage_fraction": 0.8891089108910891
+        }
+      ],
+      "radius_bins": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "rmse_K": 1.0053294406738449,
+          "mean_spread_K": 0.27925694089573466,
+          "two_sigma_coverage": 0.5704081632653061,
+          "undercoverage_fraction": 0.42959183673469387
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "rmse_K": 0.570551857075321,
+          "mean_spread_K": 0.20965465238796205,
+          "two_sigma_coverage": 0.5051020408163265,
+          "undercoverage_fraction": 0.49489795918367346
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "rmse_K": 0.6660257222519528,
+          "mean_spread_K": 0.18501853349686487,
+          "two_sigma_coverage": 0.3948979591836735,
+          "undercoverage_fraction": 0.6051020408163266
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "rmse_K": 1.2293994344063324,
+          "mean_spread_K": 0.22639620064758653,
+          "two_sigma_coverage": 0.19183673469387755,
+          "undercoverage_fraction": 0.8081632653061225
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "rmse_K": 1.5674604731025361,
+          "mean_spread_K": 0.3157864501170638,
+          "two_sigma_coverage": 0.1360544217687075,
+          "undercoverage_fraction": 0.8639455782312925
+        }
+      ]
+    }
+  ],
+  "acceptance": {
+    "independent_calibration_established": false,
+    "engineering_acceptance_allowed": false,
+    "interpretation": "The profile locates historical time-radius undercoverage and is not an independent uncertainty guarantee."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "artifacts": {
+    "protocol.json": "a0a24ceef3bd08d1632b9652c08c5a96e05cee5b6a0fe4f7d7bbaefb7567ab04"
+  }
+}
