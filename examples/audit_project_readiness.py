@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r43"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r46"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -62,6 +62,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_time_gated_residual_screen": ROOT / "evidence/experiments/hro_time_residual_screen_20261126/summary.json",
         "wp4_time_gated_residual_postselection": ROOT / "evidence/local_studies/hro_time_residual_postselection_20261126/summary.json",
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
+        "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
+        "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r1.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -103,6 +106,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_time_gated_residual_screen": "completed_hro_decoder_head_screening",
         "wp4_time_gated_residual_postselection": "completed_hro_time_residual_postselection_audit",
         "release_browser_render_smoke": "completed_local_browser_render_smoke",
+        "wp4_htf_stage_propagation": "completed_hro_htf_stage_propagation_audit",
+        "wp4_htf4_state_weight_screen": "completed_hro_decoder_head_screening",
+        "release_presentation_audit": "passed_presentation_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -166,6 +172,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "single-seed time-gated HTF residual screen with fixed internal gates",
             "single-seed time-gated HTF residual post-selection replay with promotion boundary preserved",
             "real Microsoft Edge local explorer render smoke with public interaction gate open",
+            "HTF-only stage and cycle propagation audit across both fixed three-cycle materials",
+            "single-seed HTF4 state-block weighting screen with strict late-SMA and material gates",
+            "maintained prose, generated showcase-label and repository-inventory presentation audit",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
