@@ -88,6 +88,16 @@ The replay is recorded in [hro_temporal_entry_anchor_screen_20261127_r1/audit.js
 
 回放记录在 [hro_temporal_entry_anchor_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_entry_anchor_screen_20261127_r1/audit.json)。该审计包含 5 次新增训练调用和 0 次物理求解调用。在状态保护门下，入口加权不能作为当前 HTF 尖峰的低成本修复。
 
+## Staged late-time follow-up / 分阶段后期时间复试
+
+The next screen delayed SMA-only late weighting until the final 40% of updates. The staged light candidate reduced late SMA RMSE by **2.7%**, kept the maximum state regression at **1.4%** and preserved the material-field gate. The stronger staged candidate reduced late SMA RMSE by **3.9%** with a **2.1%** maximum state regression. A staged SMA-entry variant reduced late SMA RMSE by **6.7%** with a **1.2%** maximum state regression and preserved the material-field gate. All staged variants increased the SMA entry RMSE, so the strict entry gate rejected them. The staged objective is retained as a candidate for a future three-seed run after the entry constraint is redesigned.
+
+下一轮筛选将只作用于 SMA 的后期权重延迟到最后 **40%** 更新。分阶段轻量候选使 SMA 后段 RMSE 下降 **2.7%**，最大状态退步为 **1.4%**，并保持材料场门。更强的分阶段候选使 SMA 后段下降 **3.9%**，最大状态退步为 **2.1%**。分阶段 SMA 入口候选使 SMA 后段下降 **6.7%**，最大状态退步为 **1.2%**，并保持材料场门。所有分阶段候选都使 SMA 入口 RMSE 增加，因此严格入口门拒绝这些候选。分阶段目标保留为后续候选，下一次需要先重新设计入口约束，再进行三种子运行。
+
+The four exploratory replays are bound in [hro_temporal_staged_late_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_staged_late_screen_20261127_r1/audit.json). They contain 14 fresh training calls and zero physical solver calls. No staged candidate is promoted.
+
+四次探索性回放统一记录在 [hro_temporal_staged_late_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_staged_late_screen_20261127_r1/audit.json)。这些运行包含 14 次新增训练调用和 0 次物理求解调用。没有分阶段候选晋级。
+
 ## HTF-only late profile follow-up / HTF 专项后段复试
 
 A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.

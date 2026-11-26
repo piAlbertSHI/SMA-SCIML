@@ -1,0 +1,259 @@
+{
+  "status": "verified_hro_temporal_staged_late_screen",
+  "runs": [
+    {
+      "run": "evidence/experiments/hro_temporal_staged_late_profile_20261127_r1",
+      "protocol_sha256": "40fa19085b3dfae767b5a3cc5b0f6852036a171b089a2ada67f59959f70db113",
+      "summary_sha256": "e8f39e4adec46bb59e3728b5b9597be1bb8c54dd28b0bb04e36c79488ad57d8a",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 2,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "protected_state_sma_late_staged": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.02097126370822955,
+          "late_sma_change_fraction": -0.03859501039730917,
+          "passed": false
+        }
+      },
+      "candidate_names": [
+        "protected_state_control",
+        "protected_state_sma_late_staged"
+      ],
+      "fresh_training_calls": 2,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    },
+    {
+      "run": "evidence/experiments/hro_temporal_staged_late_profile_20261127_r2",
+      "protocol_sha256": "d11d35b6053af267e87ecd12c67b53f0824992ca9fdb7bb173f836150527f20d",
+      "summary_sha256": "19670f5ee5b6a3e91e0bcdb1d24fc9f9b3362a06973748ce7422df1ba75dcd8e",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 3,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_light": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.014150411412628294,
+          "late_sma_change_fraction": -0.02701120584348593,
+          "passed": false
+        },
+        "protected_state_sma_late_staged": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.02097126370822955,
+          "late_sma_change_fraction": -0.03859501039730917,
+          "passed": false
+        }
+      },
+      "candidate_names": [
+        "protected_state_control",
+        "protected_state_sma_late_staged_light",
+        "protected_state_sma_late_staged"
+      ],
+      "fresh_training_calls": 3,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    },
+    {
+      "run": "evidence/experiments/hro_temporal_staged_late_profile_20261127_r3",
+      "protocol_sha256": "80d2fb6ea797d43b67ae7579bcc7ae1d3d9d2dae23bc6aaac045f4821f189692",
+      "summary_sha256": "4d8b684dafea35572980495552c22189a14b09b85d4e7f232acd9625bf4969ef",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 4,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_light": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.014150411412628294,
+          "late_sma_change_fraction": -0.02701120584348593,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_entry_field": {
+          "state_safe": false,
+          "entry_safe": false,
+          "material_field_safe": false,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.3040004197282604,
+          "late_sma_change_fraction": -0.08451242294559036,
+          "passed": false
+        },
+        "protected_state_sma_late_staged": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.02097126370822955,
+          "late_sma_change_fraction": -0.03859501039730917,
+          "passed": false
+        }
+      },
+      "candidate_names": [
+        "protected_state_control",
+        "protected_state_sma_late_staged_light",
+        "protected_state_sma_late_staged_entry_field",
+        "protected_state_sma_late_staged"
+      ],
+      "fresh_training_calls": 4,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    },
+    {
+      "run": "evidence/experiments/hro_temporal_staged_late_profile_20261127_r4",
+      "protocol_sha256": "b7afecfdf36ea793192f0b29497aba41fdec6e16b6c67d06db5972487a261979",
+      "summary_sha256": "d88e7fb7682ece1a1da9a6e2317e756fe1b7597c40c680e12454e568048089d0",
+      "verification": {
+        "status": "verified_hro_temporal_profile_screening",
+        "checkpoint_replays": 5,
+        "scores_recomputed": true,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": false
+      },
+      "status": "completed_hro_temporal_profile_screening",
+      "selected_candidate": null,
+      "candidate_gates": {
+        "protected_state_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_light": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.014150411412628294,
+          "late_sma_change_fraction": -0.02701120584348593,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_entry_field": {
+          "state_safe": false,
+          "entry_safe": false,
+          "material_field_safe": false,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.3040004197282604,
+          "late_sma_change_fraction": -0.08451242294559036,
+          "passed": false
+        },
+        "protected_state_sma_late_staged_sma_entry": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.012115816923396583,
+          "late_sma_change_fraction": -0.06674570640221333,
+          "passed": false
+        },
+        "protected_state_sma_late_staged": {
+          "state_safe": true,
+          "entry_safe": false,
+          "material_field_safe": true,
+          "late_sma_improved_or_preserved": true,
+          "three_seed_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.02097126370822955,
+          "late_sma_change_fraction": -0.03859501039730917,
+          "passed": false
+        }
+      },
+      "candidate_names": [
+        "protected_state_control",
+        "protected_state_sma_late_staged_light",
+        "protected_state_sma_late_staged_entry_field",
+        "protected_state_sma_late_staged_sma_entry",
+        "protected_state_sma_late_staged"
+      ],
+      "fresh_training_calls": 5,
+      "fresh_solver_calls": 0,
+      "updates_per_seed": 80,
+      "seeds": [
+        20261121
+      ]
+    }
+  ],
+  "fresh_training_calls": 14,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "selection_boundary": "Staged candidates remain exploratory one-seed screens below the three-seed promotion boundary."
+}

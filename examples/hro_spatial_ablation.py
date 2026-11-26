@@ -96,6 +96,24 @@ def _query_positions(spatial_indices, jitter_fraction, rng):
     return torch.tensor(positions, dtype=torch.float64)
 
 
+def _resolve_loss_settings(settings, step, updates):
+    schedule = settings.get('loss_schedule')
+    if schedule is None:
+        return settings, None
+    if not isinstance(schedule, (list, tuple)) or not schedule:
+        raise ValueError('Loss schedule must contain at least one phase')
+    limits = [float(phase.get('until_fraction', 0.0)) for phase in schedule]
+    if any(limit <= 0.0 or limit > 1.0 for limit in limits) or any(
+        right <= left for left, right in zip(limits, limits[1:])
+    ) or limits[-1] < 1.0:
+        raise ValueError('Loss schedule limits must increase to 1.0')
+    fraction = (step + 1) / updates
+    phase_index = next(index for index, limit in enumerate(limits) if fraction <= limit)
+    effective = dict(settings)
+    effective.update({key: value for key, value in schedule[phase_index].items() if key != 'until_fraction'})
+    return effective, phase_index
+
+
 def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases, lr, settings_override=None):
     settings = VARIANTS[variant] if settings_override is None else settings_override
     material_context = bool(settings.get('material_context', False))
@@ -135,6 +153,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'late_time_weight': settings.get('late_time_weight', 0.0),
             'late_time_channel_weights': settings.get('late_time_channel_weights'),
             'entry_field_weight': settings.get('entry_field_weight', 0.0),
+            'loss_schedule': settings.get('loss_schedule'),
             'state_block_weights': settings.get('state_block_weights'),
             'state_stage_weights': settings.get('state_stage_weights'),
             'field_stage_weights': settings.get('field_stage_weights'),
@@ -219,6 +238,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         started = time.perf_counter()
         model.train()
         for step in range(updates):
+            loss_settings, loss_schedule_phase = _resolve_loss_settings(settings, step, updates)
             chosen = np.sort(rng.choice(len(ids), batch_cases, replace=False))
             time_indices = np.r_[0, np.sort(rng.choice(np.arange(1, 49), 6, replace=False)), 49]
             time_indices, spatial_indices = _coordinates(settings['spatial_points'], time_indices)
@@ -244,8 +264,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                     settings['material_field_stage_weights']['recAS' if '_recas_' in ids[i].lower() else 'recA']
                     for i in chosen
                 ], dtype=torch.float64)
-            curvature_weight = (settings['curvature_weight'] if
-                                (step + 1) > int(updates * settings['curvature_start_fraction']) else 0.0)
+            curvature_weight = (loss_settings['curvature_weight'] if
+                                (step + 1) > int(updates * loss_settings['curvature_start_fraction']) else 0.0)
             losses = joint_loss(
                 prediction,
                 arrays['states'][chosen],
@@ -253,18 +273,18 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 field_truth=fields,
                 field_scale=model.decoder.field_scale,
                 positions=positions,
-                gradient_weight=settings['gradient_weight'],
+                gradient_weight=loss_settings['gradient_weight'],
                 curvature_weight=curvature_weight,
-                curvature_channel_weights=settings['curvature_channel_weights'],
-                field_channel_weights=settings['field_channel_weights'],
+                curvature_channel_weights=loss_settings['curvature_channel_weights'],
+                field_channel_weights=loss_settings['field_channel_weights'],
                 times=times,
-                entry_time_weight=settings.get('entry_time_weight', 0.0),
-                entry_time_channel_weights=settings.get('entry_time_channel_weights'),
-                late_time_weight=settings.get('late_time_weight', 0.0),
-                late_time_channel_weights=settings.get('late_time_channel_weights'),
-                entry_field_weight=settings.get('entry_field_weight', 0.0),
-                state_block_weights=settings.get('state_block_weights'),
-                state_stage_weights=settings.get('state_stage_weights'),
+                entry_time_weight=loss_settings.get('entry_time_weight', 0.0),
+                entry_time_channel_weights=loss_settings.get('entry_time_channel_weights'),
+                late_time_weight=loss_settings.get('late_time_weight', 0.0),
+                late_time_channel_weights=loss_settings.get('late_time_channel_weights'),
+                entry_field_weight=loss_settings.get('entry_field_weight', 0.0),
+                state_block_weights=loss_settings.get('state_block_weights'),
+                state_stage_weights=loss_settings.get('state_stage_weights'),
                 field_sample_channel_weights=sample_field_weights,
                 field_stage_weights=settings.get('field_stage_weights'),
                 field_sample_stage_weights=sample_field_stage_weights,
@@ -279,6 +299,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 'lr': float(optimizer.param_groups[0]['lr']),
                 'gradient_norm_before_clip': float(norm),
                 'curvature_weight_active': curvature_weight,
+                'loss_schedule_phase': loss_schedule_phase,
                 **{key: float(value.detach()) for key, value in losses.items()},
             })
             optimizer.step()
