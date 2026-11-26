@@ -32,10 +32,9 @@ SMA-SCIML 研究压力驱动形状记忆合金制冷中的力学、相变与传�
 | Modal decoder / 模态解码器 | Time-query attention → two sets of 24 spatial coefficients; exact stage-entry temperatures | Predict continuous fields with explicit spatial structure / 以显式空间结构预测连续温度场 |
 | Two-phase training / 双阶段训练 | 200 joint updates + 320 cached decoder updates; all 101 spatial points | Learn complete trajectories, then refine fields with the state backbone frozen / 训练完整轨迹，再冻结状态主干精炼温度场 |
 
-The model uses its own predicted states during autonomous rollout. Training spans two cycles; evaluation extends to three. The modal decoder shares latent memory with the state predictor, while decoded fields do not directly update the explicit state. It has **3,111,771 trainable parameters**. Three fixed-seed fits took **7.9 minutes** of CPU training, with no fresh physical simulations.
+The model uses its own predicted states during autonomous rollout. Training spans two cycles; evaluation extends to three. The modal decoder shares latent memory with the state predictor, while decoded fields do not directly update the explicit state. It has **3,111,771 trainable parameters**.
 
-自主推进使用模型自身的预测状态；训练覆盖两循环，评价延伸至三循环。模态解码器与状态预测器共享潜变量记忆，解码温度场不直接回写显式状态。模型包含 **3,111,771 个可训练参数**，三种子正式训练合计耗时 **7.9 分钟 CPU 时间**，未新增物理仿真。
-
+自主推进使用模型自身的预测状态；训练覆盖两循环，评价延伸至三循环。模态解码器与状态预测器共享潜变量记忆，解码温度场不直接回写显式状态。模型包含 **3,111,771 个可训练参数**。
 [Equations, dimensions and training settings / 公式、维度与训练设置](docs/HRO_MODAL.md) · [Research design and literature / 研究设计与论文对照](docs/HRO_RESEARCH_DESIGN.md) · [Editable architecture figure / 可编辑架构图](assets/hro_modal/architecture.svg)
 
 ## Multi-cycle benchmark / 多循环基准
@@ -51,43 +50,15 @@ The historical multi-cycle dataset contains **eight two-cycle training cases and
 | Residual cascade · multi-step fine-tuning / 残差级联·多步微调 | 1.533 ± 0.113 | 2.069 ± 0.048 | 0.985 ± 0.249 |
 | HRO · coordinate decoder / 坐标解码 | 1.120 ± 0.061 | 1.600 ± 0.118 | 0.775 ± 0.020 |
 | **HRO · modal decoder, two-phase training / 模态解码、双阶段训练** | **1.040 ± 0.068** | **1.627 ± 0.148** | **0.619 ± 0.112** |
-| **HRO · error-scaled thermal response / 误差收缩热响应** | 1.040 ± 0.068 | **1.176 ± 0.165** | 0.619 ± 0.112 |
 | Affine state baseline / 仿射状态基线 | 1.176 | — | — |
 
 Compared with coordinate HRO, modal HRO reduces third-cycle SMA-state error by **7.2%** and fluid-field error by **20.1%**; SMA-field error increases **1.7%**. Across all four test cases and exchange stages, SMA/fluid field RMSE decreases **18.6% / 36.4%**, with substantially lower spatial-gradient error. Improvements vary by case. Training budgets and spatial supervision differ; this is a system comparison on an already examined historical test set, not independent confirmatory evidence.
 
 相比坐标 HRO，模态 HRO 将第三循环 SMA 状态误差降低 **7.2%**、流体场误差降低 **20.1%**，SMA 场误差增加 **1.7%**。汇总全部四个测试工况及换热阶段，SMA／流体场 RMSE 下降 **18.6%／36.4%**，空间梯度误差显著减小。不同工况改善程度不同，训练预算及空间监督也存在差异；这是在已分析历史测试集上的系统对照，并非独立确证证据。
 
-[Per-case results, diagnostics and protocol / 逐工况结果、诊断与协议](docs/HRO_MODAL.md) · [Residual-cascade comparison / 残差级联对照](docs/MULTICYCLE_BENCHMARK.md) · [Spatial-supervision ablation / 空间监督消融](docs/HRO_SPATIAL_SUPERVISION.md)
-
-### Fluid-separated HRO ensemble / 流体分离 HRO 集成
-
-The current research checkpoint keeps the HRO state backbone and shared SMA decoder path, then adds one independent fluid-temperature head. Three fixed-seed checkpoints are averaged during inference, with member dispersion retained as a diagnostic. On the sealed historical third-cycle cohort, SMA field RMSE improves from **1.609 to 1.563 K**, HTF field RMSE from **0.873 to 0.852 K**, and HTF4 state RMSE from **0.402 to 0.370 K**. The internal gate records maximum state regression of **1.10%** and zero entry or material-wise future-field regression.
-
-当前研究检查点保留 HRO 状态主干和共享 SMA 解码路径，并增加一个独立流体温度头。推理时对三个固定种子检查点取均值，同时保留成员离散度作为诊断。在封存历史第三循环工况上，SMA 场 RMSE 从 **1.609 降至 1.563 K**，HTF 场 RMSE 从 **0.873 降至 0.852 K**，HTF4 状态 RMSE 从 **0.402 降至 0.370 K**。内部门禁记录最大状态退步 **1.10%**，入口场和按材料拆分的后续场均无退步。
-
-[Fluid-separated HRO ensemble report / 流体分离 HRO 集成报告](docs/HRO_FLUID_HEAD_ENSEMBLE.md) · [Machine-readable ensemble audit / 机器可读集成审计](evidence/local_studies/hro_fluid_head_ensemble_audit_20261124_r1/summary.json)
+[Per-case results, diagnostics and protocol / 逐工况结果、诊断与协议](docs/HRO_MODAL.md) · [Residual-cascade comparison / 残差级联对照](docs/MULTICYCLE_BENCHMARK.md)
 
 ## Field demonstrations / 场演示
-
-### Error-scaled thermal response / 误差收缩热响应
-
-The error-scaled thermal response configuration extends the frozen modal HRO with a stage-specific spatial readout and a fluid-driven mean-temperature response. Training-case error scales shrink weak corrections. Relative to the spatial readout alone, overall SMA field RMSE improves from **0.8999 to 0.8565 K**, and the pooled third-cycle RMSE across both exchange stages improves from **0.9887 to 0.9726 K**. All ten stage-2 segment means improve across three fixed seeds. Two individual seed-segment comparisons regress. These results use the historical development benchmark.
-
-误差收缩热响应配置在冻结模态 HRO 上加入分阶段空间读出和流体驱动的均温响应，通过训练工况的经验误差尺度收缩较弱的修正。相比分阶段空间读出，总体 SMA 场 RMSE 从 **0.8999 降至 0.8565 K**，第三循环两个换热阶段合并后从 **0.9887 降至 0.9726 K**。十个第二阶段换热段的三种子均值全部改善，两个单种子段退步。结果来自历史开发回归基准。
-
-![Error-scaled thermal response / 误差收缩热响应架构](assets/sma_risk_limited_readout/architecture.png)
-
-[Architecture, native field comparisons and limitations / 架构、原生场对照与局限](docs/HRO_ERROR_SCALED_RESPONSE.md) · [Verified checkpoints / 已验证检查点](checkpoints/hro_recommended.json)
-
-<details>
-<summary><strong>Stage-2 temperature and error fields / 第二阶段温度场与误差场</strong></summary>
-
-![Four exchange segments with paired error maps / 四个换热段的配对误差场](assets/sma_risk_limited_readout/four_segments.png)
-
-The error maps use pointwise RMS across three seeds, with a common reference and candidate scale within each row. / 误差图为三种子逐点均方根，同一行的基线和响应配置共用误差色标。
-
-</details>
 
 <details>
 <summary><strong>Space–time fields for both three-cycle cases / 两个三循环工况的时空场</strong></summary>
@@ -106,23 +77,20 @@ Each band represents local time within one exchange stage; mechanical-stage dura
 
 ## Research scope / 研究范围
 
-The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, FNO2D and path-graph operator branches, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On the matched observed-entry field split, the path-graph operator reaches **2.958 ± 0.171 K** held-out field RMSE versus **5.200 K** persistence. On a **separate 63-case single-cycle dataset**, the performance ensemble reduces COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
+The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On a **separate 63-case single-cycle dataset**, the performance ensemble reduces COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
 
-项目还包含性能代理、DeepONet/Fourier/POD 对照、FNO2D 与路径图算子分支、逆问题 PINN、保形不确定性校准及离线选样/设计研究。在匹配的入口观测场划分上，路径图算子留出场 RMSE 为 **2.958 ± 0.171 K**，持久化基线为 **5.200 K**。在**独立配置的 63 工况单循环数据集**中，性能集成相对 Ridge 将 COP 预测 RMSE 从 **0.0627 降至 0.0192**；固定检查点级联对照中，方向记忆接口将第四阶段 SMA 场误差从 **1.6966 降至 0.5927 K**。
+项目还包含性能代理、DeepONet/Fourier/POD 对照、逆问题 PINN、保形不确定性校准及离线选样/设计研究。在**独立配置的 63 工况单循环数据集**中，性能集成相对 Ridge 将 COP 预测 RMSE 从 **0.0627 降至 0.0192**；固定检查点级联对照中，方向记忆接口将第四阶段 SMA 场误差从 **1.6966 降至 0.5927 K**。
 
-Matched-budget ablations, stage-consistent state/field coupling, uncertainty under extrapolation and energy accounting define the research directions. The historical constitutive implementation and material parameters have been recovered for compatible data expansion. The evidence is numerical; experimental validation and complete coupled energy closure remain open.
+Matched-budget ablations, stage-consistent state/field coupling, uncertainty under extrapolation and energy accounting define the research directions. 
 
-匹配预算的消融、符合阶段语义的状态／场耦合、外推不确定性及能量核算构成后续研究方向。历史本构实现及材料参数已恢复，可用于后续兼容性验证和数据扩充。现有证据来自数值数据，实验验证及完整耦合能量闭合仍待完成。
-
-The current validation package separates recorded-material performance from transfer claims. HRO material-holdout transfer remains negative, while the observed-entry Graph and FNO2D branches improve persistence on both recorded materials. These results are retained as architecture and diagnostic evidence, with unseen-material, independent-grid and energy-contract gates still open. / 当前验证包明确区分已记录材料性能和迁移结论。HRO 材料留一迁移仍为负面结果，入口观测 Graph 与 FNO2D 分支在两种已记录材料上均优于持久化基线。相关结果作为架构与诊断证据保留，未见材料、独立网格和能量契约门仍保持开放。
-
-[Research overview / 研究概览](docs/SHOWCASE.md) · [Result gallery / 结果图集](docs/RESULTS_GALLERY.md) · [Full-cycle scalar contract / 完整循环标量契约](docs/WP2_SCALAR_RELIABILITY.md#full-cycle-scalar-contract) · [Data card / 数据说明](docs/DATA_CARD.md)
+匹配预算的消融、符合阶段语义的状态／场耦合、外推不确定性及能量核算构成后续研究方向。
+[Research overview / 研究概览](docs/SHOWCASE.md) · [Result gallery / 结果图集](docs/RESULTS_GALLERY.md) · [Data card / 数据说明](docs/DATA_CARD.md)
 
 ## Quickstart / 快速开始
 
 Python 3.12 · PyTorch · CPU. Verification and demonstrations use the bundled data and checkpoints.
 
-验证及演示使用仓库内的数据与检查点，支持 CPU 运行。
+验证及演示使用仓库内的数据与检查点。
 
 ```bash
 git clone https://github.com/piAlbertSHI/SMA-SCIML.git
