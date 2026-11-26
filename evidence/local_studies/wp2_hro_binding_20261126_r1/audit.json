@@ -1,0 +1,21 @@
+{
+  "status": "completed_wp2_hro_binding_boundary_audit",
+  "scalar_snapshot": "data/scalar63.npz",
+  "scalar_snapshot_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+  "hro_snapshot": "data/historical12_state.npz",
+  "hro_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "labels": "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+  "labels_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+  "scalar_case_count": 63,
+  "hro_case_count": 12,
+  "exact_case_id_intersection": [],
+  "canonical_signature_intersection": [],
+  "scalar_signature_count": 63,
+  "hro_signature_count": 12,
+  "label_reconciliation_status": "verified_scalar63_failure_labels_reconciled",
+  "state_field_failure_binding_established": false,
+  "scalar_failure_prediction_authorized_for_hro": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The scalar risk labels and HRO state-field cases are separate cohorts with no exact or canonical design-signature overlap. The WP2 risk model cannot be presented as an HRO failure predictor until a shared case-level binding is exported."
+}
