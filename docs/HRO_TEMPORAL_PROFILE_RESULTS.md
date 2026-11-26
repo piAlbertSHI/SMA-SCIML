@@ -62,6 +62,22 @@ To address the recA trade-off, a second low-cost screen kept the late-time weigh
 
 为处理 recA 取舍，第二轮低成本筛选保留后期时间权重，同时降低 recA 的 HTF 通道强调，并保留 recAS 设置。原训练过程完成了 9 个候选拟合，但在汇总阶段因共享门函数缺少控制候选键而停止。修复审计重放 9 个候选检查点和 3 个同划分控制检查点，再应用未改变的严格门。三个候选的最大状态回归分别为 **5.42%**、**6.67%** 和 **5.28%**，后期 SMA 误差分别上升 **8.5%**、**11.6%** 和 **3.4%**。所有候选均未通过状态、入口或后期 SMA 门，没有候选晋级。
 
+The screening implementation now checks for the protected-state control candidate before creating an output directory or fitting checkpoints. The material-balanced protocol declares this reference explicitly, so the previous aggregation failure cannot consume a full fitting budget again.
+
+筛选实现现在会在创建输出目录和拟合检查点之前检查是否声明状态保护对照候选。材料平衡协议已显式声明该参考，因此之前的汇总错误不会再次消耗完整拟合预算。
+
+## Failure attribution / 失败归因
+
+The saved global late-time candidates were replayed on the same two-case internal validation split. The light candidate reduced late SMA RMSE by **6.7%** for recA and **5.6%** for recAS, while its HTF future-field RMSE increased by **2.2%** and **1.7%**. The moderate candidate reduced late SMA RMSE by **11.2%** and **10.0%**, while HTF future-field RMSE increased by **4.1%** and **2.9%**. The positive HTF deltas are concentrated in the first normalized-time bin, with the largest recAS increases at the entry-side radial bins. The SMA reductions concentrate in the late-time radial bands. This shared-objective trade-off prevents either global candidate from satisfying the material-stratified gate.
+
+同一两个内部验证工况上的回放显示，轻量全局后期权重使 recA 和 recAS 的 SMA 后段 RMSE 分别下降 **6.7%** 和 **5.6%**，但 HTF 未来场 RMSE 分别上升 **2.2%** 和 **1.7%**。中等权重使 SMA 后段分别下降 **11.2%** 和 **10.0%**，但 HTF 未来场分别上升 **4.1%** 和 **2.9%**。HTF 正误差主要集中在归一化时间的第一段，recAS 的最大增加位于入口侧径向区间。SMA 的下降主要集中在后段径向带。这一共享目标的取舍使两个全局候选都无法满足材料分层门。
+
+![Global late-time profile failure attribution](../assets/research_v1/hro_temporal_profile_failure_attribution.png)
+
+The machine-readable replay is stored in [hro_temporal_profile_failure_attribution_20261127_r2/audit.json](../evidence/local_studies/hro_temporal_profile_failure_attribution_20261127_r2/audit.json). The diagnostic uses zero fresh training calls and zero fresh solver calls. The strict gate remains unchanged, and no global late-time candidate is promoted.
+
+机器可读回放记录在 [hro_temporal_profile_failure_attribution_20261127_r2/audit.json](../evidence/local_studies/hro_temporal_profile_failure_attribution_20261127_r2/audit.json)。该诊断没有新增训练调用和物理求解调用。严格门保持不变，没有全局后期时间候选晋级。
+
 ## HTF-only late profile follow-up / HTF 专项后段复试
 
 A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.

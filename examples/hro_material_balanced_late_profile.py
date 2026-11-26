@@ -16,6 +16,10 @@ from SciML.models.v12.multistep_historical import sha
 DEFAULT_OUTPUT = ROOT / "evidence/experiments/hro_temporal_material_balanced_20261126_r1"
 BASE = copy.deepcopy(TEMPORAL_BASE)
 CANDIDATES = {
+    "protected_state_control": {
+        **copy.deepcopy(BASE),
+        "late_time_weight": 0.0,
+    },
     "late_light_recA_guard": {
         **copy.deepcopy(BASE),
         "late_time_weight": 0.25,

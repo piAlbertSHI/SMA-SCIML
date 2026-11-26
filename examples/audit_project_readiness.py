@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r59"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r60"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -64,13 +64,14 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r9.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r10.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
         "wp2_hro_binding": ROOT / "evidence/local_studies/wp2_hro_binding_20261126_r1/audit.json",
         "wp6_acceptance_matrix": ROOT / "evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json",
         "wp6_hro_uncertainty_profile": ROOT / "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json",
+        "wp4_temporal_profile_failure_attribution": ROOT / "evidence/local_studies/hro_temporal_profile_failure_attribution_20261127_r2/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -121,6 +122,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_hro_binding": "completed_wp2_hro_binding_boundary_audit",
         "wp6_acceptance_matrix": "verified_wp6_acceptance_matrix",
         "wp6_hro_uncertainty_profile": "completed_wp6_hro_uncertainty_profile",
+        "wp4_temporal_profile_failure_attribution": "completed_hro_temporal_profile_failure_attribution",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -193,6 +195,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "scalar-risk to HRO state-field binding boundary audit with zero cohort overlap",
             "unified WP6 uncertainty and acceptance boundary matrix with engineering acceptance disabled",
             "c3s4 HTF time-radius uncertainty profile with descriptive coverage limits",
+            "global late-time profile failure attribution with material and spatiotemporal deltas",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

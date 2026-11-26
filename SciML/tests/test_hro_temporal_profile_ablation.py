@@ -1,6 +1,7 @@
 import unittest
 
 from examples.hro_temporal_profile_ablation import CANDIDATES
+from examples.hro_material_balanced_late_profile import CANDIDATES as MATERIAL_BALANCED_CANDIDATES
 
 
 class HROTemporalProfileTests(unittest.TestCase):
@@ -13,6 +14,13 @@ class HROTemporalProfileTests(unittest.TestCase):
         self.assertEqual(CANDIDATES['protected_state_control']['late_time_weight'], 0.0)
         self.assertEqual(CANDIDATES['protected_state_late_light']['late_time_weight'], 0.25)
         self.assertEqual(CANDIDATES['protected_state_late_moderate']['late_time_weight'], 0.5)
+
+    def test_material_balanced_screen_declares_its_strict_reference(self):
+        self.assertIn('protected_state_control', MATERIAL_BALANCED_CANDIDATES)
+        self.assertEqual(
+            MATERIAL_BALANCED_CANDIDATES['protected_state_control']['late_time_weight'],
+            0.0,
+        )
 
 
 if __name__ == '__main__':

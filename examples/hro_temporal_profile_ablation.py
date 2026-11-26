@@ -120,8 +120,10 @@ def run(output=DEFAULT, updates=UPDATES, batch_cases=BATCH_CASES, lr=LR, candida
     arrays, all_ids, hashes = training_data()
     fit_arrays = _case_subset(arrays, all_ids, FIT_CASE_IDS)
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
-    output.mkdir(parents=True)
     candidate_settings = CANDIDATES if candidate_settings is None else candidate_settings
+    if 'protected_state_control' not in candidate_settings:
+        raise ValueError('Temporal profile screening requires a protected_state_control candidate for strict comparison')
+    output.mkdir(parents=True)
     protocol = {
         'status': 'written_before_fitting',
         'experiment': experiment_name,
