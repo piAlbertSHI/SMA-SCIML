@@ -1,0 +1,59 @@
+{
+  "status": "verified_wp6_acceptance_matrix",
+  "matrix": [
+    {
+      "evidence": "conservative_acceptance",
+      "scope": "13 historical scalar test cases",
+      "result": "all predictions rejected",
+      "acceptance_allowed": false,
+      "limitation": "independent calibration, unseen-domain truth, energy and engineering limits absent"
+    },
+    {
+      "evidence": "ensemble_uncertainty",
+      "scope": "2 internal and 4 historical HRO cases",
+      "result": {
+        "state_2sigma_coverage": 0.22174449067652952,
+        "field_2sigma_coverage": 0.5352428099952853
+      },
+      "acceptance_allowed": false,
+      "limitation": "descriptive spread signal without independent calibration"
+    },
+    {
+      "evidence": "valid_only_conformal",
+      "scope": "13-case calibration and 12 valid historical test cases",
+      "result": "historical valid-only coverage reported",
+      "acceptance_allowed": false,
+      "limitation": "calibration role has no invalid class and finite-sample rank is extreme"
+    },
+    {
+      "evidence": "hro_conformal",
+      "scope": "2 internal calibration cases and 4 sealed historical test cases",
+      "result": {
+        "nominal_coverage": 0.9,
+        "state_mean_coverage": 0.8623593774079211,
+        "field_mean_coverage": 0.8843411126826968,
+        "state_multiplier": 19.930016574915808,
+        "field_multiplier": 7.360374691336494
+      },
+      "acceptance_allowed": false,
+      "limitation": "two-case historical calibration and below-nominal empirical coverage"
+    }
+  ],
+  "required_evidence": [
+    "independent_calibration",
+    "unseen_domain_validation",
+    "new_design_solver_confirmation",
+    "energy_contract_complete",
+    "engineering_limits_declared"
+  ],
+  "all_engineering_acceptance_disabled": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "WP6 uncertainty outputs remain descriptive risk signals. Independent calibration, unseen-domain truth, energy semantics and engineering limits are not established.",
+  "source_sha256": {
+    "conservative_acceptance": "7fa286873869442d2e315a9d90719d7fdc103188c9375d73b17e18127b74bb10",
+    "ensemble_uncertainty": "708972afc792628adad7130e78deb522180f591258bbce5b5c85aff2ee5f1b01",
+    "valid_only_conformal": "0594fb59cf3268325cbd8f47c270c94423e76550b8b10d23507ab120516087b1",
+    "hro_conformal": "76b3e3a73df9d6560a2eeff1d668d99e59da46eb9263afe4d96d104eb09cfb5e"
+  }
+}

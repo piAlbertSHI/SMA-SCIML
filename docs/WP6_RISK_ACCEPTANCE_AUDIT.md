@@ -37,3 +37,7 @@ A model-only conformal follow-up calibrated ensemble residual-to-spread ratios o
 Evidence is recorded in [audit.json](../evidence/local_studies/wp6_hro_conformal_20261126/audit.json). The engineering acceptance gate remains closed.
 
 证据记录在 [audit.json](../evidence/local_studies/wp6_hro_conformal_20261126/audit.json)。工程接受门继续关闭。
+
+The current WP6 acceptance boundary is consolidated in [wp6_acceptance_matrix_20261126_r1/audit.json](../evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json). It verifies the conservative rejection gate, ensemble coverage, valid-only calibration and HRO conformal follow-up in one replayable record. Every route remains descriptive and engineering acceptance remains disabled.
+
+当前 WP6 接受边界汇总在 [wp6_acceptance_matrix_20261126_r1/audit.json](../evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json)。该记录统一回放保守拒绝门、集成覆盖率、有效子集校准和 HRO conformal 后续诊断。所有路径仍属于描述性证据，工程接受继续关闭。
