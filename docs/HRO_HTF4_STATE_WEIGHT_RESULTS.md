@@ -18,11 +18,16 @@ The failure supports the stage-propagation diagnosis. The c3s4 recAS problem can
 
 该失败结果支持分阶段传播诊断。全局放大 HTF4 状态损失不能安全修复 c3s4 recAS 问题。下一候选需要在保持 SMA 状态和材料平衡的同时，针对 recAS c3s4 转移进行改进，该项仍属于未完成的模型开发任务。
 
+A separate material-targeted screen increased only the recAS stage-4 field weight to 1.5 or 2.0. Both candidates failed the late-SMA and material-stratified field gates, so material targeting at the field-loss level was also rejected.
+
+另一轮材料定向筛选只将 recAS 第四阶段场权重提高到 1.5 或 2.0。两个候选均失败后段 SMA 门和材料分层场门，因此场损失层面的材料定向也被拒绝。
+
 ## Evidence / 证据
 
 - [Screen summary](../evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json)
 - [Replay protocol](../evidence/experiments/hro_htf4_state_weight_screen_20261126/protocol.json)
 - [Stage propagation audit](HRO_HTF_STAGE_PROPAGATION_AUDIT.md)
+- [recAS stage-4 field-weight screen](HRO_RECAS_STAGE4_FIELD_WEIGHT_RESULTS.md)
 
 Fresh training calls: **3**. Fresh physical solver calls: **0**.
 

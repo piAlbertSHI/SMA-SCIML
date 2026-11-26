@@ -35,7 +35,7 @@ The earlier time–radius audit averaged both field channels. This audit selects
 
 - [Machine-readable audit](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json)
 - [Replay protocol](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/protocol.json)
-- [Readiness record](../evidence/local_studies/project_readiness_20261125_r46/readiness.json)
+- [Readiness record](../evidence/local_studies/project_readiness_20261125_r47/readiness.json)
 - [HTF4 state-weight screen](HRO_HTF4_STATE_WEIGHT_RESULTS.md)
 
 Fresh training calls: **0**. Fresh physical solver calls: **0**.
