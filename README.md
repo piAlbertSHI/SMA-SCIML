@@ -75,6 +75,20 @@ Each band represents local time within one exchange stage; mechanical-stage dura
 
 [Coordinate-HRO field explorer / 坐标 HRO 场浏览器](assets/showcase/explorer.html) — download the repository and open the HTML locally to inspect the coordinate-decoder reference. The animation and atlases above compare it with modal HRO. / 下载仓库后在本地打开 HTML，可查看坐标解码基线；上方动画和时空图给出与模态 HRO 的对照。
 
+## Research diagnostics / 研究诊断
+
+![Late-time objective trade-off by material and field channel / 按材料与场通道展示的后期目标取舍](assets/research_v1/hro_temporal_profile_failure_attribution.png)
+
+The late-time diagnostic separates SMA and HTF error by material, normalized time and normalized radius. Global late-time weighting improves the late SMA profile while increasing the early HTF error and the recA future-field error. A staged objective delays the SMA emphasis until the final part of training and keeps state regression within the 5% safety limit. Its entry-field regression still fails the strict promotion gate, so the protected-state recipe remains the current public baseline. The full replay and decision boundary are documented in [HRO temporal profile results](docs/HRO_TEMPORAL_PROFILE_RESULTS.md).
+
+后期时间诊断按材料、归一化时间和归一化半径拆分 SMA 与 HTF 误差。全局后期加权改善了 SMA 后段剖面，同时增加了 HTF 早期误差和 recA 后续场误差。分阶段目标把 SMA 强调延迟到训练后段，并将状态退步控制在 5% 安全范围内，但入口场仍未通过严格晋级门，因此当前公共基线继续使用状态保护方案。完整回放和决策边界见 [HRO 后期时间剖面结果](docs/HRO_TEMPORAL_PROFILE_RESULTS.md)。
+
+![Ensemble coverage by normalized time and radius / 按归一化时间与半径展示的集成覆盖率](assets/research_v1/wp6_hro_uncertainty_profile.png)
+
+The uncertainty profile identifies recAS entry and outer-radius coverage as the main calibration targets. Coverage remains descriptive, and engineering acceptance stays closed until independent calibration, energy closure and unseen-domain validation are available. The boundary is recorded in [WP6 risk acceptance audit](docs/WP6_RISK_ACCEPTANCE_AUDIT.md).
+
+不确定性剖面将 recAS 入口和外侧径向带确定为主要校准目标。当前覆盖率仍属于描述性证据，在独立校准、能量闭合和未见域验证完成前，工程接受门继续关闭。边界记录在 [WP6 风险接受审计](docs/WP6_RISK_ACCEPTANCE_AUDIT.md)。
+
 ## Research scope / 研究范围
 
 The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On a **separate 63-case single-cycle dataset**, the performance ensemble reduces COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
