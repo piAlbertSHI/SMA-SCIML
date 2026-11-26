@@ -51,8 +51,8 @@ CANDIDATES = {
 }
 
 
-def _temporal_score(model, arrays):
-    prediction = _predict(model, arrays)
+def _temporal_score(model, arrays, case_ids=None):
+    prediction = _predict(model, arrays, case_ids)
     truth = arrays['fields'].numpy()
     times = np.linspace(0., 1., truth.shape[3])
     late = times >= .7

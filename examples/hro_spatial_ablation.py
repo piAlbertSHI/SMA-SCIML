@@ -99,6 +99,8 @@ def _query_positions(spatial_indices, jitter_fraction, rng):
 def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases, lr, settings_override=None):
     settings = VARIANTS[variant] if settings_override is None else settings_override
     material_context = bool(settings.get('material_context', False))
+    material_stage4_residual_head = bool(settings.get('material_stage4_residual_head', False))
+    needs_material_features = material_context or material_stage4_residual_head
     material_features = torch.tensor([
         [0., 1.] if '_recas_' in case_id.lower() else [1., 0.]
         for case_id in ids
@@ -161,6 +163,9 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'material_context_dim': 2,
             'material_context_scale': float(settings.get('material_context_scale', 1.0)),
             'material_context_zero_init': bool(settings.get('material_context_zero_init', False)),
+            'material_stage4_residual_head': material_stage4_residual_head,
+            'material_stage4_residual_scale': float(settings.get('material_stage4_residual_scale', 0.25)),
+            'material_stage4_gate_index': int(settings.get('material_stage4_gate_index', 1)),
             'decoder_phase_context': bool(settings.get('decoder_phase_context', False)),
             'decoder_phase_context_dim': 6,
             'decoder_phase_context_scale': float(settings.get('decoder_phase_context_scale', 1.0)),
@@ -186,6 +191,9 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 material_context_dim=2,
                 material_context_scale=float(settings.get('material_context_scale', 1.0)),
                 material_context_zero_init=bool(settings.get('material_context_zero_init', False)),
+                material_stage4_residual_head=material_stage4_residual_head,
+                material_stage4_residual_scale=float(settings.get('material_stage4_residual_scale', 0.25)),
+                material_stage4_gate_index=int(settings.get('material_stage4_gate_index', 1)),
                 decoder_phase_context=bool(settings.get('decoder_phase_context', False)),
                 decoder_phase_context_dim=6,
                 decoder_phase_context_scale=float(settings.get('decoder_phase_context_scale', 1.0)),
@@ -219,7 +227,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             optimizer.zero_grad(set_to_none=True)
             prediction = model(arrays['initial'][chosen], arrays['control'][chosen], 2,
                                times=times, positions=positions,
-                               material_features=material_features[chosen] if material_context else None)
+                               material_features=material_features[chosen] if needs_material_features else None)
             fields_at_times = arrays['fields'][chosen][:, :, :, time_indices]
             fields = (interpolate(fields_at_times, source_grid, positions)
                       if settings.get('spatial_jitter_fraction', 0.0)
@@ -287,7 +295,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         with torch.no_grad():
             execution = model(arrays['initial'][:1], arrays['control'][:1], 3,
                               times=times, positions=positions,
-                              material_features=material_features[:1] if material_context else None)
+                              material_features=material_features[:1] if needs_material_features else None)
         model.save(output / 'model.pt', metadata={
             'status': 'trained_spatial_supervision_ablation',
             'variant': variant,
@@ -299,7 +307,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
         with torch.no_grad():
             replay = loaded(arrays['initial'][:1], arrays['control'][:1], 3,
                             times=times, positions=positions,
-                            material_features=material_features[:1] if material_context else None)
+                            material_features=material_features[:1] if needs_material_features else None)
         for key in ('states', 'fields', 'final_memory'):
             torch.testing.assert_close(execution[key], replay[key], rtol=0, atol=0)
         with (output / 'training_state.pt').open('xb') as handle:

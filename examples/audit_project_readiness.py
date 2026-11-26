@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r47"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r50"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -64,8 +64,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r1.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r4.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
+        "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -111,6 +112,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_htf4_state_weight_screen": "completed_hro_decoder_head_screening",
         "release_presentation_audit": "passed_presentation_audit",
         "wp4_recas_stage4_field_weight_screen": "completed_hro_decoder_head_screening",
+        "wp4_recas_transition_residual_screen": "completed_hro_decoder_head_screening",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -178,6 +180,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "single-seed HTF4 state-block weighting screen with strict late-SMA and material gates",
             "maintained prose, generated showcase-label and repository-inventory presentation audit",
             "single-seed recAS stage-4 field-weight screen with strict late-SMA and material gates",
+            "zero-initialized recAS-gated stage-4 transition-residual screen with strict rejection",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

@@ -183,7 +183,7 @@ def run(
                 model = HierarchicalStateOperator.load(destination / "model.pt")
                 validation = {
                     "base": _score(model, validation_arrays, VALIDATION_CASE_IDS),
-                    "temporal": _temporal_score(model, validation_arrays),
+                    "temporal": _temporal_score(model, validation_arrays, VALIDATION_CASE_IDS),
                 }
                 write(destination / "validation.json", validation)
                 rows[candidate].append(validation)
@@ -236,7 +236,7 @@ def verify(output: Path = DEFAULT) -> dict[str, object]:
                 saved = json.loads((destination / "validation.json").read_text(encoding="utf-8"))
                 replay = {
                     "base": _score(model, validation_arrays, protocol["validation_case_ids"]),
-                    "temporal": _temporal_score(model, validation_arrays),
+                    "temporal": _temporal_score(model, validation_arrays, protocol["validation_case_ids"]),
                 }
                 if replay != saved:
                     raise ValueError(f"Validation replay mismatch: {candidate}/s{seed}")

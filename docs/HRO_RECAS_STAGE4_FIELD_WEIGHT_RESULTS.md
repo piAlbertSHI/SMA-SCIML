@@ -2,7 +2,7 @@
 
 The HTF propagation audit identified a material-specific c3s4 transition error. This low-cost screen increased only the recAS stage-4 field-supervision weight to **1.5** or **2.0** while retaining the selected fluid decoder and the fixed six-case fit split, two validation cases, one seed and 80 updates. No physical solver call was made.
 
-HTF 传播审计发现了材料特异的 c3s4 转移误差。本轮低成本筛选只将 recAS 第四阶段场监督权重提高到 **1.5** 或 **2.0**，保持选定的流体解码器、固定 6 个拟合工况、2 个验证工况、1 个种子和 80 次更新。没有调用物理求解器。
+HTF 传播审计发现了材料特异的 c3s4 转移误差。该项低成本筛选只将 recAS 第四阶段场监督权重提高到 **1.5** 或 **2.0**，保持选定的流体解码器、固定 6 个拟合工况、2 个验证工况、1 个种子和 80 次更新。没有调用物理求解器。
 
 | Candidate / 候选 | Max state regression / 最大状态退步 | Late SMA change / 后段 SMA 变化 | recAS combined field change / recAS 综合场变化 | Decision / 决策 |
 |---|---:|---:|---:|---|
@@ -23,6 +23,7 @@ The combined evidence now rules out both global HTF4 state amplification and iso
 - [Screen summary](../evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json)
 - [Replay protocol](../evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/protocol.json)
 - [HTF stage propagation audit](HRO_HTF_STAGE_PROPAGATION_AUDIT.md)
+- [Material-gated transition residual screen](HRO_RECAS_TRANSITION_RESIDUAL_RESULTS.md)
 
 Fresh training calls: **3**. Fresh physical solver calls: **0**.
 

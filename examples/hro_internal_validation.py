@@ -61,12 +61,28 @@ def _material(case_id):
     return 'recAS' if '_recas_' in case_id.lower() else 'recA'
 
 
-def _predict(model, arrays):
+def _predict(model, arrays, case_ids=None):
     model.eval()
     times = torch.linspace(0, 1, 50, dtype=torch.float64)
     positions = torch.linspace(0, 1, 101, dtype=torch.float64)
+    needs_material_features = bool(
+        getattr(model.config, 'material_context', False) or
+        getattr(model.config, 'material_stage4_residual_head', False)
+    )
+    material_features = None
+    if needs_material_features:
+        if case_ids is None:
+            raise ValueError('Material-conditioned prediction requires case_ids')
+        material_features = torch.tensor([
+            [0., 1.] if '_recas_' in case_id.lower() else [1., 0.]
+            for case_id in case_ids
+        ], dtype=torch.float64)
     with torch.no_grad():
-        output = model(arrays['initial'], arrays['control'], 2, times=times, positions=positions)
+        output = model(
+            arrays['initial'], arrays['control'], 2,
+            times=times, positions=positions,
+            material_features=material_features,
+        )
     result = {
         'states': output['states'].cpu().numpy(),
         'fields': output['fields'].cpu().numpy(),
@@ -81,7 +97,7 @@ def _rmse(prediction, truth):
 
 
 def _score(model, arrays, case_ids):
-    prediction = _predict(model, arrays)
+    prediction = _predict(model, arrays, case_ids)
     state_metrics = {name: _rmse(prediction['states'][:, :, sl], arrays['states'][:, :, sl].numpy())
                      for name, sl in BLOCKS.items()}
     truth_fields = arrays['fields'].numpy()

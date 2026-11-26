@@ -38,6 +38,9 @@ class OperatorConfig:
     material_context_dim: int = 2
     material_context_scale: float = 1.0
     material_context_zero_init: bool = False
+    material_stage4_residual_head: bool = False
+    material_stage4_residual_scale: float = 0.25
+    material_stage4_gate_index: int = 1
     decoder_phase_context: bool = False
     decoder_phase_context_dim: int = 6
     decoder_phase_context_scale: float = 1.0
@@ -60,6 +63,10 @@ class OperatorConfig:
             raise ValueError('material_context_dim must be positive')
         if self.material_context_scale <= 0:
             raise ValueError('material_context_scale must be positive')
+        if self.material_stage4_residual_scale <= 0:
+            raise ValueError('material_stage4_residual_scale must be positive')
+        if self.material_stage4_gate_index < 0 or self.material_stage4_gate_index >= self.material_context_dim:
+            raise ValueError('material_stage4_gate_index must select a material feature')
         if self.decoder_phase_context_dim < 1:
             raise ValueError('decoder_phase_context_dim must be positive')
         if self.decoder_phase_context_scale <= 0:
@@ -237,6 +244,17 @@ class HierarchicalStateOperator(nn.Module):
         if c.material_context and c.material_context_zero_init:
             nn.init.zeros_(self.material_context_projection[-1].weight)
             nn.init.zeros_(self.material_context_projection[-1].bias)
+        self.material_stage4_material_projection = (
+            nn.Linear(c.material_context_dim, w)
+            if c.material_stage4_residual_head else None
+        )
+        self.material_stage4_residual_projection = (
+            nn.Sequential(nn.Linear(2*w, w), nn.GELU(), nn.Linear(w, 101))
+            if c.material_stage4_residual_head else None
+        )
+        if c.material_stage4_residual_head:
+            nn.init.zeros_(self.material_stage4_residual_projection[-1].weight)
+            nn.init.zeros_(self.material_stage4_residual_projection[-1].bias)
         self.decoder_phase_context_projection = (
             nn.Sequential(nn.Linear(c.decoder_phase_context_dim, w), nn.GELU(), nn.Linear(w, w))
             if c.decoder_phase_context else None
@@ -258,9 +276,9 @@ class HierarchicalStateOperator(nn.Module):
         if memory is not None and memory.shape!=(len(state),self.config.memory_size):raise ValueError('Memory shape mismatch')
         if not all(torch.isfinite(x).all() for x in (state,control) if x is not None):raise ValueError('Nonfinite inputs')
         if memory is not None and not torch.isfinite(memory).all():raise ValueError('Nonfinite memory')
-        if self.config.material_context:
+        if self.config.material_context or self.config.material_stage4_residual_head:
             if material_features is None or material_features.shape != (len(state), self.config.material_context_dim):
-                raise ValueError('Material context requires a B x material_context_dim feature tensor')
+                raise ValueError('Material-conditioned operator requires a B x material_context_dim feature tensor')
             if not torch.isfinite(material_features).all():raise ValueError('Nonfinite material context')
 
     @staticmethod
@@ -304,7 +322,21 @@ class HierarchicalStateOperator(nn.Module):
         active=getattr(self,f'indices_{stage}')
         prior=F.linear(z,getattr(self,f'coef_{stage}'),getattr(self,f'intercept_{stage}'))
         correction=self.transitions[str(stage)](context,condition)*self.feature_scale[active]*self.config.correction_scale
-        predicted=project_tensor(state.index_add(-1,active,prior+correction))
+        predicted=state.index_add(-1,active,prior+correction)
+        if self.config.material_stage4_residual_head and stage == 4:
+            material = material_features.to(condition)
+            material_context = context.clone()
+            material_context[:, :self.config.width] = (
+                material_context[:, :self.config.width] +
+                self.material_stage4_material_projection(material)
+            )
+            residual = self.material_stage4_residual_projection(material_context)
+            gate = material[:, self.config.material_stage4_gate_index:self.config.material_stage4_gate_index + 1]
+            predicted[:, 305:406] = predicted[:, 305:406] + (
+                gate * self.config.material_stage4_residual_scale * residual *
+                self.feature_scale[305:406][None, :] * self.config.correction_scale
+            )
+        predicted=project_tensor(predicted)
         if not torch.isfinite(predicted).all():raise RuntimeError('Nonfinite forecast; no clipping or fallback')
         result={'state':predicted,'memory':hidden,'latent':conditioned}
         if times is not None:
@@ -327,7 +359,7 @@ class HierarchicalStateOperator(nn.Module):
             stages=([5] if cycle>1 else [])+[1,2,3,4]
             for stage in stages:
                 decode=times is not None and stage in (2,4)
-                if getattr(getattr(self, 'config', None), 'material_context', False):
+                if getattr(getattr(self, 'config', None), 'material_context', False) or getattr(getattr(self, 'config', None), 'material_stage4_residual_head', False):
                     out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None,material_features=material_features)
                 else:
                     out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None)
