@@ -1,0 +1,22 @@
+{
+  "status": "written_before_energy_contract_matrix_verification",
+  "source": "evidence/local_studies/hro_energy_boundary_20261124/audit.json",
+  "source_sha256": "7fa425a70ec5f30e6e4e21deb2d72ac58068dad89b5edefd2c230506b1285c9b",
+  "required_fields": [
+    "realized_signed_mass_flow",
+    "pressure_command_trajectory",
+    "port_temperature_value",
+    "port_temperature_owner",
+    "mechanical_work",
+    "pump_work_convention",
+    "sensible_storage",
+    "latent_storage",
+    "restart_storage_ownership",
+    "environment_heat",
+    "internal_pipe_fluid_method",
+    "internal_pipe_fluid_temperature",
+    "independent_signed_energy_residual"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

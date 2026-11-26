@@ -1,0 +1,174 @@
+{
+  "case_count": 63,
+  "exchange_stage_count": 126,
+  "work_identity": {
+    "max_plus_identity_residual_J": 0.0,
+    "max_COP_identity_residual": 0.0,
+    "max_pump_stage_identity_residual_J": 2.168404344971009e-19
+  },
+  "contract_fields": [
+    {
+      "name": "realized_signed_mass_flow",
+      "status": "trajectory_available_sign_convention_unrecorded",
+      "archive_paths": [
+        "stage2_hold_exchange/mass_flow_t_kgps",
+        "stage4_cooldown_exchange/mass_flow_t_kgps"
+      ],
+      "available": false
+    },
+    {
+      "name": "pressure_command_trajectory",
+      "status": "trajectory_available_unit_encoded_in_field_name_sign_convention_unrecorded",
+      "archive_paths": [
+        "stage2_hold_exchange/pressure_pi_command_MPa_t",
+        "stage4_cooldown_exchange/pressure_pi_command_MPa_t"
+      ],
+      "available": false
+    },
+    {
+      "name": "port_temperature_value",
+      "status": "trajectory_available",
+      "archive_paths": [
+        "stage2_hold_exchange/htf_T_in_t_K",
+        "stage2_hold_exchange/htf_T_out_t_K",
+        "stage4_cooldown_exchange/htf_T_in_t_K",
+        "stage4_cooldown_exchange/htf_T_out_t_K"
+      ],
+      "available": true
+    },
+    {
+      "name": "port_temperature_owner",
+      "status": "not_exported_as_owner_metadata",
+      "archive_paths": [],
+      "available": false
+    },
+    {
+      "name": "mechanical_work",
+      "status": "stored_terms_available_plus_identity_verified",
+      "archive_paths": [
+        "performance/W1_J",
+        "performance/Wunload_recovered_J",
+        "performance/Wpump_J",
+        "performance/Wtotal_for_COP_J"
+      ],
+      "available": true
+    },
+    {
+      "name": "pump_work_convention",
+      "status": "stage_sum_identity_verified_archive_convention_only",
+      "archive_paths": [
+        "performance/Wpump_stage2_J",
+        "performance/Wpump_stage4_J"
+      ],
+      "available": true
+    },
+    {
+      "name": "sensible_storage",
+      "status": "aggregate_state_term_present_storage_decomposition_unrecorded",
+      "archive_paths": [
+        "stage2_hold_exchange/energy/Q_sma_state_J",
+        "stage4_cooldown_exchange/energy/Q_sma_state_J"
+      ],
+      "available": false
+    },
+    {
+      "name": "latent_storage",
+      "status": "not_exported_as_separate_term",
+      "archive_paths": [],
+      "available": false
+    },
+    {
+      "name": "restart_storage_ownership",
+      "status": "not_exported",
+      "archive_paths": [],
+      "available": false
+    },
+    {
+      "name": "environment_heat",
+      "status": "not_exported",
+      "archive_paths": [],
+      "available": false
+    },
+    {
+      "name": "internal_pipe_fluid_method",
+      "status": "temperature_field_available_method_metadata_unrecorded",
+      "archive_paths": [
+        "stage2_hold_exchange/htf_internal_T_K_t",
+        "stage4_cooldown_exchange/htf_internal_T_K_t"
+      ],
+      "available": false
+    },
+    {
+      "name": "internal_pipe_fluid_temperature",
+      "status": "field_available",
+      "archive_paths": [
+        "stage2_hold_exchange/htf_internal_T_K_t",
+        "stage4_cooldown_exchange/htf_internal_T_K_t"
+      ],
+      "available": true
+    },
+    {
+      "name": "independent_signed_energy_residual",
+      "status": "residual_fields_present_independence_unproven",
+      "archive_paths": [
+        "stage2_hold_exchange/energy/official_system_energy_residual_J",
+        "stage4_cooldown_exchange/energy/official_system_energy_residual_J"
+      ],
+      "available": false
+    }
+  ],
+  "open_field_names": [
+    "environment_heat",
+    "independent_signed_energy_residual",
+    "internal_pipe_fluid_method",
+    "latent_storage",
+    "port_temperature_owner",
+    "pressure_command_trajectory",
+    "realized_signed_mass_flow",
+    "restart_storage_ownership",
+    "sensible_storage"
+  ],
+  "operator_training_snapshot_boundary": {
+    "data/historical12_state.npz": {
+      "present": true,
+      "sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+      "keys": [
+        "after",
+        "before",
+        "case_ids",
+        "case_index",
+        "control",
+        "cycle",
+        "cycles",
+        "field_case_index",
+        "field_cycle",
+        "field_stage",
+        "field_truth",
+        "initial",
+        "sample_ids",
+        "split",
+        "stage"
+      ],
+      "contains_archived_energy_channels": false
+    },
+    "data/historical12_training_fields.npz": {
+      "present": true,
+      "sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+      "keys": [
+        "case_ids",
+        "cycle",
+        "stage",
+        "truth"
+      ],
+      "contains_archived_energy_channels": false
+    }
+  },
+  "energy_gate_passed": false,
+  "autonomous_field_to_COP_claim": false,
+  "status": "verified_hro_energy_contract_matrix",
+  "source": "evidence/local_studies/hro_energy_boundary_20261124/audit.json",
+  "source_sha256": "7fa425a70ec5f30e6e4e21deb2d72ac58068dad89b5edefd2c230506b1285c9b",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "Archived identities and available trajectories are verified, while unresolved semantic fields keep the autonomous field-to-energy gate closed."
+}

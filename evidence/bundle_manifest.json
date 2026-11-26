@@ -231,7 +231,7 @@
     "docs/HRO_12H_STAGE_REPORT.md": "8148efbbd0cee4d0cd4cfac3d37798b236e9d1f0aa1c81a1c2d9fe0a15174a8e",
     "docs/HRO_COORDINATE_GRID_TRANSFER.md": "327d8f4f18caf9438aa0d8c6123276e9ad686a67398454441d5e63ca6cb2fd88",
     "docs/HRO_COUPLED_THERMAL_RESPONSE.md": "5b77e67f3f95d0d7d935809f634311f7bd2d8425366a4e28d0b941f465c43b96",
-    "docs/HRO_ENERGY_BOUNDARY_AUDIT.md": "162ef21e65381ccdd3c2413cecf34d8eb080930240dbc96e17028f0cd3fa7251",
+    "docs/HRO_ENERGY_BOUNDARY_AUDIT.md": "2915c8591e18fecfedf888c7837c430af6c36e961d92588f77577904c3645d5f",
     "docs/HRO_ENERGY_CONTRACT_SCHEMA.md": "56ceb54df490e02d416af4336f509961f7aab35d33b6b406aa7fc74b812ee881",
     "docs/HRO_ENERGY_EXPORT_PATCH_PLAN.md": "110b35dc32ae5d2d5cb82d6e4db0723b16af72c3da90fce7b2540c1e9e58bb96",
     "docs/HRO_ERROR_SCALED_RESPONSE.md": "95fad10bf8749dbc9b9fb69b6e4843556db9e1c5ea80ab2466ef218be8a6a981",
@@ -2255,12 +2255,21 @@
     "SciML/tests/test_material_stage4_residual.py": "91c4b34c0c7f7a6ac9ab52f1ab2f1216dc7e0d2f3ffeafd233042a64b8914b9a",
     "examples/hro_recas_transition_residual_screen.py": "e4096583c8d18b8214924488ff7ddd4a10dabba611e814fe000ead5cb7fbecc2",
     "examples/hro_temporal_profile_ablation.py": "1625708174041cb14b04552d7b6fb1265de41cbce71db367f05dd2dceacf8e28",
-    "examples/audit_project_readiness.py": "4c86820e276a2984942b267972154e7c2830f389ef91736197e9a85b686ae8be",
+    "examples/audit_project_readiness.py": "b601b689f357dab70972de58f35c63092fc990af8f37fdcfcc7aebdbed3e397d",
     "evidence/local_studies/release_presentation_audit_20261126_r3.json": "c0663c67667aa978e26e01492bf014b3a461eddb4411e7fc1e73ce27551b5656",
     "evidence/local_studies/release_presentation_audit_20261126_r4.json": "268c239ccefe2d2cf9bb953193c00fd7c32b7991d39a235aeea7cf4727f2e295",
     "evidence/local_studies/project_readiness_20261125_r49/manifest.json": "e7cc654a9392ca0fb198cfa945f3c4f7e011dd375ad20ba7007afe75aa511c33",
     "evidence/local_studies/project_readiness_20261125_r49/readiness.json": "59c93e3544e11c023956f61e2df2e891543607496853fffb839d1d60b7788eba",
     "evidence/local_studies/project_readiness_20261125_r50/manifest.json": "188b43db7c08e1519e43f80b1e4f6aa546c5117e6d4c453712bffcf2b58e6c6a",
-    "evidence/local_studies/project_readiness_20261125_r50/readiness.json": "3297f2dd999117145705ccff9936e468bd3de5ea5b63446fe000cfdd4e3d16cf"
+    "evidence/local_studies/project_readiness_20261125_r50/readiness.json": "3297f2dd999117145705ccff9936e468bd3de5ea5b63446fe000cfdd4e3d16cf",
+    "evidence/local_studies/release_presentation_audit_20261126_r5.json": "27d0ccccc5b99c21ba42d82cbd9b5f7960b446205d6f9e21c2b9d3b2ec144728",
+    "evidence/local_studies/project_readiness_20261125_r52/manifest.json": "62311fbecee41c8babdb3e4290a5b11339abed7b1480633b986498e21c42b4bb",
+    "evidence/local_studies/project_readiness_20261125_r52/readiness.json": "0907fc2c935fe8e86ec1ecbf4d35776bc0179d0c7f5ba34aa9bc6918f2162a95",
+    "examples/verify_hro_energy_contract_matrix.py": "5b4a76fe0a5995f3f71dd9fa85e18514e51fb93d1c848fa918580fea939031cf",
+    "SciML/tests/test_hro_energy_contract_matrix.py": "474683e3fa70ec55af226d0094acfd727d181244fa5a4a4dcb57a1a7afafaebf",
+    "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json": "584acd1b6b52423b72f696b2dc693127ff2794784c3e658353dbaefc4ea40de6",
+    "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/protocol.json": "5c5f28ce199127d04842c014a30e7c7df4f9454252b479e825f76e690aa5ada3",
+    "evidence/local_studies/project_readiness_20261125_r51/manifest.json": "56e4749def1302836810f398b297f6a52f135ec2714fe41b89e0815d1955cd93",
+    "evidence/local_studies/project_readiness_20261125_r51/readiness.json": "672b973be8e0fe57cb332ee5d2762e915f09abbe93df5a0776a2a3c1805c9058"
   }
 }
