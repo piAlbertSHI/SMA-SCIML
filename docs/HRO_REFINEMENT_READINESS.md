@@ -17,4 +17,8 @@ machine-readable localization is recorded in
 
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r4/readiness.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
+The archived delta-localization figure summarizes the same result across the two fixed third-cycle cases.
+
+![Third-cycle SMA delta localization](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/delta_localization.png)
+
 Open boundaries remain unseen-material and independent-grid generalization, long-horizon physical truth, hidden-state storage ownership, port-level energy closure, new-design solver confirmation, independent experiment or FE validation, default-model promotion, and public-release review.
