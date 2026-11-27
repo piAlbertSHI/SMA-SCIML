@@ -1,0 +1,62 @@
+# Composite HRO candidate delta localization
+
+The selected `composite_projection_010` continuation was compared with its
+matched ordinary continuation on the four archived third-cycle exchange rows.
+The comparison uses the saved predictions from all three seeds and does not
+recompute candidate selection. It opens the historical test cohort only as a
+post-selection audit. No training or physical-solver call was made.
+
+## Aggregate third-cycle field changes
+
+| Case | Channel | Ordinary RMSE (K) | Composite RMSE (K) | Relative change |
+|---|---|---:|---:|---:|
+| c3s2 recA | SMA | 0.8597 | 0.8253 | −4.00% |
+| c3s2 recA | HTF | 0.8851 | 0.8889 | +0.56% |
+| c3s4 recA | SMA | 1.5304 | 1.5318 | +0.13% |
+| c3s4 recA | HTF | 0.6090 | 0.6107 | +0.30% |
+| c3s2 recAS | SMA | 1.6092 | 1.4652 | **−8.55%** |
+| c3s2 recAS | HTF | 1.3009 | 1.2961 | −0.23% |
+| c3s4 recAS | SMA | 1.8173 | 1.7405 | **−3.90%** |
+| c3s4 recAS | HTF | 1.0758 | 1.0721 | −0.38% |
+
+The aggregate SMA gains are concentrated in the recAS cases. The recA cases
+remain close to the ordinary continuation, with a small c3s4 increase of
+0.13%. HTF changes are within 0.56% in these rows, so the composite objective
+does not exchange its SMA gain for a material HTF regression at the aggregate
+case level.
+
+## Time and radial localization
+
+The largest recAS SMA improvements occur at the terminal end of the exchange
+window. For c3s2 recAS the largest mean time-profile improvement is **−0.3345 K
+at normalized time 1.00**, and for c3s4 recAS it is **−0.3049 K at 0.98**.
+The corresponding largest radial improvements are **−0.2547 K at radius 0.35**
+and **−0.2220 K at radius 0.71**. The largest local regressions are small in
+comparison, at **+0.0306 K near radius 0.87** for c3s2 recAS and **+0.0397 K at
+radius 0.99** for c3s4 recAS.
+
+The recA c3s4 SMA row is the only material-stage row with a positive aggregate
+change. Its maximum radial regression is **+0.0740 K near radius 0.38**, while
+the strongest local improvement is **−0.0733 K near radius 0.71**. This is a
+localized trade-off rather than a broad drift in the field profile.
+
+Across the three seeds, the recAS SMA direction is stable. c3s2 improves for
+all seeds by 6.31%, 7.39% and 11.95%, while c3s4 improves by 2.19%, 2.44% and
+7.08%. The recA SMA c3s4 row increases for two seeds and decreases for one,
+which is why it is retained as a monitored boundary rather than claimed as a
+uniform gain.
+
+## Decision boundary
+
+This audit supports retaining `composite_projection_010` as the strongest
+screened research checkpoint and identifies a focused next experiment. A new
+training run should target the recAS terminal-time and mid-radius region while
+protecting the recA c3s4 radial profile and both entry channels. The current
+candidate remains local and is not promoted to the default model. Unseen
+materials, independent grids, long-horizon physical truth, energy closure and
+new-design solver confirmation remain open.
+
+Machine-readable evidence is in
+[analysis.json](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/analysis.json),
+with the reproducible audit in
+[`examples/audit_hro_composite_candidate_delta.py`](../examples/audit_hro_composite_candidate_delta.py).
