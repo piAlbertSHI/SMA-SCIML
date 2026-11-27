@@ -15,6 +15,6 @@ monitored boundary for the next candidate rather than a closed claim. The
 machine-readable localization is recorded in
 [HRO_COMPOSITE_CANDIDATE_DELTA_LOCALIZATION.md](HRO_COMPOSITE_CANDIDATE_DELTA_LOCALIZATION.md).
 
-The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r3/readiness.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
+The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r4/readiness.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
 Open boundaries remain unseen-material and independent-grid generalization, long-horizon physical truth, hidden-state storage ownership, port-level energy closure, new-design solver confirmation, independent experiment or FE validation, default-model promotion, and public-release review.

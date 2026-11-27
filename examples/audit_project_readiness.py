@@ -79,6 +79,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_refinement_readiness_current": ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r4/readiness.json",
         "hro_composite_delta_localization": ROOT / "evidence/local_studies/hro_composite_candidate_delta_20261127_r1/summary.json",
         "hro_radial_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_radial_gradient_20261127_r2/audit.json",
+        "wp4_temporal_material_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_material_time_gate_screen_20261127_r1/audit.json",
+        "wp4_temporal_material_time_gate_attribution": ROOT / "evidence/local_studies/hro_temporal_material_time_gate_attribution_20261127_r1/audit.json",
+        "wp4_temporal_material_additive_sma_screen": ROOT / "evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json",
+        "wp4_temporal_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_time_gate_screen_20261127_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -137,6 +141,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_refinement_readiness_current": "verified_hro_refinement_readiness_boundary",
         "hro_composite_delta_localization": "completed_hro_composite_candidate_delta_audit",
         "hro_radial_gradient_audit": "completed_hro_terminal_sma_radial_gradient_conflict_audit",
+        "wp4_temporal_material_time_gate_screen": "verified_hro_temporal_material_time_gate_screen",
+        "wp4_temporal_material_time_gate_attribution": "completed_hro_temporal_profile_failure_attribution",
+        "wp4_temporal_material_additive_sma_screen": "verified_hro_temporal_material_additive_sma_screen",
+        "wp4_temporal_time_gate_screen": "verified_hro_temporal_time_gate_screen",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -216,6 +224,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "current WP2-WP4 evidence boundary reconciliation",
             "composite HRO third-cycle time and radial delta localization",
             "radial-window terminal-SMA gradient conflict diagnostic",
+            "material-conditional late-time SMA screen with strict recA protection",
+            "material-conditional temporal failure attribution replay",
+            "additive recAS late-SMA objective screen with entry-gate rejection",
+            "single-seed temporal time-gate screen with exact checkpoint replay",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
