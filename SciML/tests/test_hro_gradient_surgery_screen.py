@@ -1,7 +1,11 @@
 import unittest
+from types import SimpleNamespace
+
+import torch
 
 from examples.hro_gradient_surgery_screen import (
     CANDIDATES,
+    _late_field_combo_loss,
     _gate,
     _recas_late_sma_score,
 )
@@ -65,6 +69,41 @@ class GradientSurgeryScreenTests(unittest.TestCase):
         gates = _gate(aggregate)
         self.assertTrue(gates["candidates"]["gradient_projection_005"]["passed"])
         self.assertEqual(gates["selected_candidate"], "gradient_projection_005")
+
+    def test_position_window_selects_only_requested_radial_queries(self):
+        prediction = {"fields": torch.zeros((2, 1, 2, 2, 4), dtype=torch.float64)}
+        truth = torch.zeros_like(prediction["fields"])
+        prediction["fields"][0, 0, 0, :, 2] = 2.0
+        prediction["fields"][0, 0, 0, :, 3] = 10.0
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        loss = _late_field_combo_loss(
+            prediction,
+            truth,
+            model,
+            torch.tensor([0.9, 1.0], dtype=torch.float64),
+            ["x_recas_x", "x_reca_x"],
+            ({"channel": 0, "start_fraction": 0.9, "position_window": [0.25, 0.5]},),
+            positions=torch.tensor([0.0, 0.2, 0.4, 0.8], dtype=torch.float64),
+        )
+        self.assertAlmostEqual(float(loss), 4.0)
+
+    def test_position_window_requires_a_selected_query(self):
+        prediction = {"fields": torch.zeros((1, 1, 2, 1, 2), dtype=torch.float64)}
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        with self.assertRaises(ValueError):
+            _late_field_combo_loss(
+                prediction,
+                prediction["fields"].clone(),
+                model,
+                torch.tensor([1.0], dtype=torch.float64),
+                ["x_recas_x"],
+                ({"channel": 0, "position_window": [0.3, 0.4]},),
+                positions=torch.tensor([0.0, 0.8], dtype=torch.float64),
+            )
 
 
 if __name__ == "__main__":

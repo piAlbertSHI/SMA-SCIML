@@ -110,8 +110,13 @@ def _saved_rng(training_state_path: Path) -> tuple[np.random.Generator, dict]:
     return rng, state
 
 
-def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, objectives):
-    """Weighted material-conditional late-field error for one or more channels."""
+def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, objectives,
+                           positions=None):
+    """Weighted material-conditional late-field error for one or more channels.
+
+    An objective may optionally provide ``position_window`` as a two-element
+    normalized radial interval. Omitting it retains the full spatial field.
+    """
     total = prediction["fields"].sum() * 0.0
     use = torch.tensor(
         [_material(case_id) == "recAS" for case_id in case_ids],
@@ -128,11 +133,25 @@ def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, obje
             raise ValueError("Auxiliary field start fraction must be within [0, 1]")
         if weight < 0.0:
             raise ValueError("Auxiliary field objective weight must be non-negative")
+        position_window = objective.get("position_window")
+        if position_window is None:
+            radial = slice(None)
+        else:
+            if positions is None:
+                raise ValueError("Position-window objectives require query positions")
+            if len(position_window) != 2:
+                raise ValueError("position_window must contain lower and upper bounds")
+            lower, upper = (float(value) for value in position_window)
+            if lower < 0.0 or upper > 1.0 or lower >= upper:
+                raise ValueError("position_window must be an increasing interval in [0, 1]")
+            radial = (positions >= lower) & (positions <= upper)
+            if not bool(radial.any()):
+                raise ValueError("position_window selects no query positions")
         late = times >= start_fraction
         if not bool(use.any()) or not bool(late.any()):
             continue
-        predicted = prediction["fields"][use][:, :, channel][:, :, late, :]
-        truth = field_truth[use][:, :, channel][:, :, late, :]
+        predicted = prediction["fields"][use][:, :, channel][:, :, late, :][..., radial]
+        truth = field_truth[use][:, :, channel][:, :, late, :][..., radial]
         error = (predicted - truth) / model.decoder.field_scale[channel]
         total = total + weight * error.square().mean()
     return total
@@ -299,6 +318,8 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
                 "decoded_stages": "cycle 1 and cycle 2 exchange fields",
                 "start_fraction": float(objective.get("start_fraction", LATE_START)),
                 "weight": float(objective.get("weight", 1.0)),
+                **({"position_window": list(objective["position_window"])}
+                   if "position_window" in objective else {}),
                 "normalization": "saved decoder field scale",
             }
             for objective in objective_specs
@@ -420,6 +441,7 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 "start_fraction": LATE_START,
                 "weight": 1.0,
             },),
+            positions=positions,
         )
         entry_scaled = (
             prediction["fields"][:, :, :, 0] - fields[:, :, :, 0]
