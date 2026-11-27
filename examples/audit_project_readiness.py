@@ -227,6 +227,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "real-browser rendering acceptance",
             "code/data/weight licensing and ownership review",
             "independent experimental or FE validation",
+            "archived WP2-WP4 checkpoint bundle is not present for a fresh local replay",
         ],
         "public_release_ready": False,
         "github_visibility_change_requested": False,
