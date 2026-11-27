@@ -1,0 +1,11 @@
+{
+  "status": "failed_before_replay",
+  "experiment": "wp2_wp4_existing_replay_20261127_r1",
+  "error_type": "FileNotFoundError",
+  "error": "The supplied result root SciML/results/learning-closed-loop-20260910 has no summary.json or saved WP2/WP3/WP4 checkpoints.",
+  "diagnosis": "The workspace retains presentation figures under that directory, but the checkpoint bundle required by audit_learning_existing.py is absent. The audit therefore cannot claim a replay from the current workspace.",
+  "repair": "No alternate checkpoint path was invented and no training or solver call was started. The existing WP2-WP4 readiness evidence remains the authoritative replay boundary.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "candidate_promoted": false
+}
