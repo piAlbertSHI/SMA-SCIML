@@ -83,7 +83,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_material_time_gate_attribution": ROOT / "evidence/local_studies/hro_temporal_material_time_gate_attribution_20261127_r1/audit.json",
         "wp4_temporal_material_additive_sma_screen": ROOT / "evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json",
         "wp4_temporal_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_time_gate_screen_20261127_r1/audit.json",
-        "hro_radial_composite_preflight": ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r1/preflight.json",
+        "hro_radial_composite_preflight": ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r2/preflight.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {

@@ -11,12 +11,19 @@ from .multicycle_multistep import ROOT, write
 from SciML.models.v12.multistep_historical import sha
 
 
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r1"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r2"
 RADIAL_SOURCE = ROOT / "examples/hro_radial_composite_screen.py"
 
 
 def _read(path: Path) -> dict[str, object]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _stable_preflight(report: dict[str, object]) -> dict[str, object]:
+    """Return preflight fields that remain invariant after a later run."""
+    stable = dict(report)
+    stable.pop("output_exists", None)
+    return stable
 
 
 def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
@@ -55,7 +62,7 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         raise ValueError("Radial preflight audit source changed")
     if report["radial_source_sha256"] != sha(RADIAL_SOURCE):
         raise ValueError("Radial screen source changed")
-    if report["preflight"] != preflight():
+    if _stable_preflight(report["preflight"]) != _stable_preflight(preflight()):
         raise ValueError("Radial preflight replay mismatch")
     if report["fresh_training_calls"] != 0 or report["fresh_solver_calls"] != 0:
         raise ValueError("Radial preflight recorded fresh computation")

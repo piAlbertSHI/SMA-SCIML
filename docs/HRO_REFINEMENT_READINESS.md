@@ -21,9 +21,9 @@ Before any approved radial-window continuation, the source bundle passes the rea
 
 在批准径向窗口续训前，来源包可通过只读预检命令 `python -m examples.hro_radial_composite_screen --preflight-only`。预检将三个来源检查点绑定到复合实验汇总，并报告 `examples/hro_gradient_surgery_screen.py` 存在一处历史运行器哈希漂移。当前运行器包含已提交的径向窗口扩展，后续运行协议会同时记录当前源码哈希和历史检查点绑定。
 
-The persisted preflight record is [hro_radial_composite_preflight_20261127_r1/preflight.json](../evidence/local_studies/hro_radial_composite_preflight_20261127_r1/preflight.json).
+The persisted preflight record is [hro_radial_composite_preflight_20261127_r2/preflight.json](../evidence/local_studies/hro_radial_composite_preflight_20261127_r2/preflight.json).
 
-预检证据保存在 [hro_radial_composite_preflight_20261127_r1/preflight.json](../evidence/local_studies/hro_radial_composite_preflight_20261127_r1/preflight.json)。
+预检证据保存在 [hro_radial_composite_preflight_20261127_r2/preflight.json](../evidence/local_studies/hro_radial_composite_preflight_20261127_r2/preflight.json)。
 
 The archived delta-localization figure summarizes the same result across the two fixed third-cycle cases.
 

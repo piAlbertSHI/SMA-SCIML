@@ -1,5 +1,6 @@
 import unittest
 
+from examples.audit_hro_radial_composite_preflight import _stable_preflight
 from examples.hro_radial_composite_screen import (
     AUXILIARY_OBJECTIVES,
     CANDIDATES,
@@ -34,6 +35,12 @@ class HroRadialCompositeScreenTests(unittest.TestCase):
         self.assertIn("source_code_hashes", result)
         self.assertIn("source_code_refresh_required", result)
         self.assertEqual(result["fresh_solver_calls"], 0)
+
+    def test_persisted_preflight_ignores_later_output_creation(self):
+        captured = preflight()
+        later = dict(captured)
+        later["output_exists"] = not captured["output_exists"]
+        self.assertEqual(_stable_preflight(captured), _stable_preflight(later))
 
 
 if __name__ == "__main__":

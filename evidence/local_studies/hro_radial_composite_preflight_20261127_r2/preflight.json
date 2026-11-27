@@ -1,0 +1,41 @@
+{
+  "status": "completed_hro_radial_composite_preflight",
+  "preflight": {
+    "status": "passed_hro_radial_composite_preflight",
+    "source_experiment": "hro_composite_late_field_screen_20261127_r1",
+    "source_protocol_sha256": "aaba48de82d32051849348746460ed1a11733958aba8518c2f6ff2d1e2d2eb54",
+    "source_summary_sha256": "92d5ee8f53c0dd4360720e5898baa3e5456a6556f514e5341af53d5b7976b86e",
+    "source_checkpoint_binding": "source summary artifact hashes",
+    "fit_case_count": 6,
+    "validation_case_count": 2,
+    "source_checkpoint_count": 3,
+    "source_code_count": 3,
+    "source_code_hashes": {
+      "examples/hro_gradient_surgery_screen.py": {
+        "historical_sha256": "16c9ee29b1da7a1ed80285c13cc5920520d4ef31d1609d3b3cd91f82be581280",
+        "current_sha256": "31028ac7746fec4d205cd39f594816ec1bd510fec43f223e8a0699d37b7c2250"
+      },
+      "examples/hro_composite_late_field_screen.py": {
+        "historical_sha256": "18b0d42c69b2e42909ffa705c591463dacb18d876f9ed16420667b098588f32f",
+        "current_sha256": "18b0d42c69b2e42909ffa705c591463dacb18d876f9ed16420667b098588f32f"
+      },
+      "SciML/models/v13/gradient_surgery.py": {
+        "historical_sha256": "c72b6e9024ee66755ba061af3df62ed7fac4fe0027eec560a40324e980069158",
+        "current_sha256": "c72b6e9024ee66755ba061af3df62ed7fac4fe0027eec560a40324e980069158"
+      }
+    },
+    "source_code_drift": [
+      "examples/hro_gradient_surgery_screen.py"
+    ],
+    "source_code_refresh_required": true,
+    "output_exists": false,
+    "fresh_training_calls": 0,
+    "fresh_solver_calls": 0,
+    "sealed_test_cases_opened": false
+  },
+  "audit_source_sha256": "e2e391dc89cc008a7ad6b1a3e655907ac2e611ab4b3a8cf8763f3c56a1918ea2",
+  "radial_source_sha256": "5c5e4bb8771d837b4e174dfd3c4436bc8b60969223bb89e92071c34a8a2ff91b",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false
+}
