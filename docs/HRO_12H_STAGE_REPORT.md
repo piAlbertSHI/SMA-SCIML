@@ -105,3 +105,35 @@ The 12-case HRO snapshot was also joined to the adjacent temporal12 source case 
 The saved fluid-separated HRO ensemble was then rolled forward for 12 model-only cycles. All three members stayed finite and phase-bounded. Mean memory norm increased from **4.77** at cycle 1 to **6.63** at cycle 12, so the result supports numerical stability over the tested horizon while leaving long-horizon accuracy and hidden-state physical ownership open.
 
 随后将保存的流体分离 HRO 集成模型进行 12 循环模型内推演。三个成员始终有限且相分数保持在边界内。平均记忆范数从第 1 循环的 **4.77** 增至第 12 循环的 **6.63**，因此该结果支持测试范围内的数值稳定性，但长时精度和隐藏状态的物理归属仍然开放。
+
+## Composite late-field continuation / 复合后期场续训
+
+After the original stage report, a protected continuation combined late HTF
+supervision with terminal recAS SMA supervision. The strength-0.10 candidate
+passed the registered state, entry, material and three-seed gates. Its
+post-selection third-cycle SMA field RMSE decreased by **7.68%** on c3s2 and
+**2.43%** on c3s4, while the corresponding HTF changes were **−0.11%** and
+**−0.18%**. A twelve-cycle model-only rollout remained finite and reproduced
+exactly after a cycle-6 restart. The candidate remains a local research
+checkpoint.
+
+原阶段报告之后，完成了受保护的复合续训，将后段 HTF 监督与末端 recAS SMA
+监督结合。强度 0.10 候选通过状态、入口、材料和三种子门禁。选择后第三循环
+SMA 场 RMSE 在 c3s2、c3s4 分别降低 **7.68%** 和 **2.43%**，对应 HTF 变化为
+**−0.11%** 和 **−0.18%**。十二循环模型内推演保持有限，并在第六循环重启后
+精确复现。该候选继续作为本地研究检查点。
+
+The follow-up localization places the recAS SMA gain near terminal normalized
+time and intermediate radial positions. A radial-window auxiliary objective is
+implemented with active-set protection against both the joint and entry-field
+gradients. Its checkpoint-only gradient audit shows entry-field conflict for
+all three seeds, so a future radial screen must retain that protection. The
+matched 9-branch training screen is prepared locally and awaits the separately
+reported CPU budget. The current project readiness audit records 55 evidence
+records and 10 open boundaries.
+
+后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。当前已
+实现带联合损失与入口场梯度主动集保护的径向辅助目标。检查点梯度审计显示三个
+种子均存在入口场冲突，因此后续径向筛选必须保留该保护。匹配控制的 9 分支训练
+筛选已在本地准备，等待单独报告的 CPU 预算确认。当前项目就绪审计包含 55 条
+证据和 10 个开放边界。
