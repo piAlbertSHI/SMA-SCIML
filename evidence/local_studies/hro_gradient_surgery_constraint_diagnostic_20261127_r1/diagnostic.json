@@ -1,0 +1,60 @@
+{
+  "status": "completed_gradient_constraint_diagnostic",
+  "objective": "diagnose why late-SMA gradient surgery improves recAS late error but violates the entry-field gate",
+  "source_run": "evidence/experiments/hro_temporal_material_time_gate_screen_20261127_r1/protected_state_control",
+  "query": {
+    "fit_cases": 6,
+    "time_indices": [0, 7, 14, 21, 28, 35, 42, 49],
+    "position_indices": "51 uniformly spaced points",
+    "late_start_fraction": 0.5,
+    "protected_objective": "normalized time-zero field MSE over both exchange stages and both channels",
+    "projection_strength_for_diagnostic": 0.1
+  },
+  "source_checkpoint_sha256": {
+    "20261121": "0dc37ba4d70baa680e81726e5560980196706f777f53cd8488c74071ebfc6a13",
+    "20261122": "8c9d46079ad1f28d3eaec5393de6dd6765ea86ebdb3a7eb31e4e7ce41a91e3a7",
+    "20261123": "8273f9d9a62f2e6bec7b86372b5042d4a9c44ef3331d3516ad6430d62b1bd642"
+  },
+  "rows": [
+    {
+      "seed": 20261121,
+      "base_auxiliary_cosine": -0.02341839168540862,
+      "entry_auxiliary_cosine": -0.2386072703757338,
+      "entry_projected_auxiliary_dot": 0.00012149965378561795,
+      "entry_base_dot": 0.0012653924888711013,
+      "auxiliary_norm": 1.0952152512255342,
+      "entry_norm": 0.04423890202265733,
+      "base_projection_applied": true
+    },
+    {
+      "seed": 20261122,
+      "base_auxiliary_cosine": 0.036348453579433754,
+      "entry_auxiliary_cosine": -0.3057277483908341,
+      "entry_projected_auxiliary_dot": 0.0014278628236964591,
+      "entry_base_dot": 0.002939200774907776,
+      "auxiliary_norm": 1.029019775378564,
+      "entry_norm": 0.04804000116115699,
+      "base_projection_applied": false
+    },
+    {
+      "seed": 20261123,
+      "base_auxiliary_cosine": 0.3622881433723218,
+      "entry_auxiliary_cosine": -0.2853187538223684,
+      "entry_projected_auxiliary_dot": -0.002234260696944341,
+      "entry_base_dot": -0.0003159494274664338,
+      "auxiliary_norm": 1.1574090193088669,
+      "entry_norm": 0.05809006966300787,
+      "base_projection_applied": false
+    }
+  ],
+  "interpretation": {
+    "finding": "The late-SMA auxiliary gradient opposes the entry-field gradient for all three seeds.",
+    "mechanism": "Projecting only against the joint base gradient does not enforce an entry-field constraint; the projected auxiliary component can still point toward larger entry error.",
+    "next_low_cost_change": "Use a multi-constraint projection that also removes the component opposing the entry-field gradient, then screen it against the same gates.",
+    "scope_limit": "This is a local gradient diagnostic, not a causal attribution and not a validation or sealed-test score."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "validation_scores_evaluated": false,
+  "sealed_test_cases_opened": false
+}

@@ -1,0 +1,109 @@
+{
+  "status": "written_before_continuation",
+  "experiment": "hro_gradient_surgery_screen_20261127_r1",
+  "candidates": {
+    "continuation_control": 0.0,
+    "gradient_projection_005": 0.05,
+    "gradient_projection_010": 0.1,
+    "gradient_projection_020": 0.2
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "appended_updates_per_branch": 120,
+  "batch_cases": 2,
+  "learning_rate": 3e-05,
+  "source_run": "evidence/experiments/hro_temporal_material_time_gate_screen_20261127_r1",
+  "source_control_settings": {
+    "spatial_points": 51,
+    "gradient_weight": 0.01,
+    "curvature_weight": 0.0,
+    "curvature_channel_weights": null,
+    "field_channel_weights": [
+      1.0,
+      1.5
+    ],
+    "curvature_start_fraction": 1.0,
+    "spatial_jitter_fraction": 0.5,
+    "entry_time_weight": 0.5,
+    "entry_field_weight": 0.75,
+    "state_block_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.5,
+      2.5,
+      1.25
+    ],
+    "state_stage_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.25,
+      1.5,
+      1.75
+    ],
+    "late_time_weight": 0.0
+  },
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "selection_gates": {
+    "state_block_regression_fraction_max": 0.05,
+    "entry_sma_and_htf_non_regression": true,
+    "recA_and_recAS_future_field_non_regression": true,
+    "recAS_late_sma_mean_improves_or_preserved": true,
+    "recAS_late_sma_three_seed_non_regression": true,
+    "exact_checkpoint_replay": true
+  },
+  "source_code_sha256": {
+    "examples/hro_gradient_surgery_screen.py": "55aa5578e3dfa4680457ffd274454d2be2b324b89ad47c59a7845816b8371040",
+    "SciML/models/v13/gradient_surgery.py": "e3c703fc18458c21d1186f72e12b454285ae99d0287a7632173345baa7c7cf78",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "source_run_protocol_sha256": "a0f201294a57b0f0eada212943e146c85ebd76d131726b42543803d84393741f",
+  "source_run_summary_sha256": "62fdc22aa9e7bb138372825d1485fec29bc1532fcc7689523acf1562f3a9411e",
+  "source_checkpoint_sha256": {
+    "20261121": {
+      "model": "0dc37ba4d70baa680e81726e5560980196706f777f53cd8488c74071ebfc6a13",
+      "training_state": "975101c2cdb52f4b7aaf31b1af7fb15d91f352c71f4216b9e8509ed33057071e"
+    },
+    "20261122": {
+      "model": "8c9d46079ad1f28d3eaec5393de6dd6765ea86ebdb3a7eb31e4e7ce41a91e3a7",
+      "training_state": "6d5bdceda501355f04bf1b261aa0ccc2ee8f2c1e004b73932ab89c57d555a8a8"
+    },
+    "20261123": {
+      "model": "8273f9d9a62f2e6bec7b86372b5042d4a9c44ef3331d3516ad6430d62b1bd642",
+      "training_state": "1a4f03cf1cca02f2f4541827f005247c8a47dd7f0eece19ad6daa7d50fa03730"
+    }
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "interpretation_limit": "A selected candidate is a screened continuation only; it does not replace the default checkpoint without a separate promotion review."
+}
