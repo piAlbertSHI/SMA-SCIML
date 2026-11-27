@@ -4,6 +4,7 @@ from examples.hro_radial_composite_screen import (
     AUXILIARY_OBJECTIVES,
     CANDIDATES,
     RADIAL_WINDOW,
+    preflight,
 )
 
 
@@ -23,6 +24,16 @@ class HroRadialCompositeScreenTests(unittest.TestCase):
         self.assertEqual(AUXILIARY_OBJECTIVES[0]["channel"], 1)
         self.assertEqual(AUXILIARY_OBJECTIVES[1]["channel"], 0)
         self.assertEqual(AUXILIARY_OBJECTIVES[1]["position_window"], [0.25, 0.80])
+
+    def test_preflight_validates_registered_source_bundle(self):
+        result = preflight()
+        self.assertEqual(result["status"], "passed_hro_radial_composite_preflight")
+        self.assertEqual(result["fit_case_count"], 6)
+        self.assertEqual(result["validation_case_count"], 2)
+        self.assertEqual(result["source_checkpoint_count"], 3)
+        self.assertIn("source_code_hashes", result)
+        self.assertIn("source_code_refresh_required", result)
+        self.assertEqual(result["fresh_solver_calls"], 0)
 
 
 if __name__ == "__main__":

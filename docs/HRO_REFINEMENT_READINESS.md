@@ -17,6 +17,10 @@ machine-readable localization is recorded in
 
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r4/readiness.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
+Before any approved radial-window continuation, the source bundle passes the read-only preflight command `python -m examples.hro_radial_composite_screen --preflight-only`. The preflight binds the three source checkpoints to the archived composite summary and reports one historical runner hash drift in `examples/hro_gradient_surgery_screen.py`. The current runner contains the committed radial-window extension, and a future run will record both the current source hash and the historical checkpoint binding.
+
+在批准径向窗口续训前，来源包可通过只读预检命令 `python -m examples.hro_radial_composite_screen --preflight-only`。预检将三个来源检查点绑定到复合实验汇总，并报告 `examples/hro_gradient_surgery_screen.py` 存在一处历史运行器哈希漂移。当前运行器包含已提交的径向窗口扩展，后续运行协议会同时记录当前源码哈希和历史检查点绑定。
+
 The archived delta-localization figure summarizes the same result across the two fixed third-cycle cases.
 
 ![Third-cycle SMA delta localization](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/delta_localization.png)

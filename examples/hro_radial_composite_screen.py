@@ -80,6 +80,67 @@ def _load_source_protocol() -> dict:
     return protocol
 
 
+def preflight() -> dict[str, object]:
+    """Validate the registered source bundle without fitting or writing output."""
+    source_protocol = _load_source_protocol()
+    arrays, all_ids, hashes = training_data()
+    if hashes != source_protocol["data_sha256"]:
+        raise ValueError("Training snapshot checksum changed")
+    expected_ids = set(source_protocol["fit_case_ids"]) | set(source_protocol["validation_case_ids"])
+    if set(all_ids) != expected_ids or len(all_ids) != len(expected_ids):
+        raise ValueError("Training snapshot split changed")
+    source_code_hashes = {
+        relative: {
+            "historical_sha256": expected,
+            "current_sha256": sha(ROOT / relative),
+        }
+        for relative, expected in source_protocol["source_code_sha256"].items()
+    }
+    source_code_drift = [
+        relative
+        for relative, values in source_code_hashes.items()
+        if values["historical_sha256"] != values["current_sha256"]
+    ]
+    source_run_protocol = ROOT / source_protocol["source_run"] / "protocol.json"
+    source_run_summary = ROOT / source_protocol["source_run"] / "summary.json"
+    if sha(source_run_protocol) != source_protocol["source_run_protocol_sha256"]:
+        raise ValueError("Historical source-run protocol changed")
+    if sha(source_run_summary) != source_protocol["source_run_summary_sha256"]:
+        raise ValueError("Historical source-run summary changed")
+    source_summary_path = SOURCE_ROOT / "summary.json"
+    source_summary = json.loads(source_summary_path.read_text(encoding="utf-8"))
+    source_artifacts = source_summary.get("artifacts", {})
+    checkpoint_hashes = {}
+    for seed in SEEDS:
+        model_path, state_path = _source_paths(seed)
+        expected = {
+            "model": source_artifacts[f"{SOURCE_BRANCH.name}/s{seed}/model.pt"],
+            "training_state": source_artifacts[f"{SOURCE_BRANCH.name}/s{seed}/training_state.pt"],
+        }
+        actual = {"model": sha(model_path), "training_state": sha(state_path)}
+        if actual != expected:
+            raise ValueError(f"Composite source checkpoint changed for seed {seed}")
+        checkpoint_hashes[str(seed)] = actual
+    return {
+        "status": "passed_hro_radial_composite_preflight",
+        "source_experiment": source_protocol["experiment"],
+        "source_protocol_sha256": sha(SOURCE_PROTOCOL),
+        "source_summary_sha256": sha(SOURCE_ROOT / "summary.json"),
+        "source_checkpoint_binding": "source summary artifact hashes",
+        "fit_case_count": len(source_protocol["fit_case_ids"]),
+        "validation_case_count": len(source_protocol["validation_case_ids"]),
+        "source_checkpoint_count": len(checkpoint_hashes),
+        "source_code_count": len(source_protocol["source_code_sha256"]),
+        "source_code_hashes": source_code_hashes,
+        "source_code_drift": source_code_drift,
+        "source_code_refresh_required": bool(source_code_drift),
+        "output_exists": DEFAULT_OUTPUT.exists(),
+        "fresh_training_calls": 0,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": False,
+    }
+
+
 def _terminal_score(model, arrays, case_ids, channel: int, window=None) -> float:
     prediction = _predict(model, arrays, case_ids)
     truth = arrays["fields"].numpy()
@@ -241,6 +302,13 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
             "examples/hro_radial_composite_screen.py": sha(Path(__file__)),
             "SciML/models/v13/gradient_surgery.py": sha(ROOT / "SciML/models/v13/gradient_surgery.py"),
         },
+        "source_checkpoint_code_sha256": source_protocol["source_code_sha256"],
+        "source_code_drift": [
+            relative
+            for relative, expected in source_protocol["source_code_sha256"].items()
+            if sha(ROOT / relative) != expected
+        ],
+        "source_checkpoint_binding": "source summary artifact hashes",
         "source_protocol_sha256": sha(SOURCE_PROTOCOL),
         "source_summary_sha256": sha(SOURCE_ROOT / "summary.json"),
         "source_checkpoint_sha256": {
@@ -306,6 +374,18 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
     source_protocol = _load_source_protocol()
     if sha(SOURCE_PROTOCOL) != protocol["source_protocol_sha256"]:
         raise ValueError("Source protocol changed")
+    for relative, expected in protocol["source_code_sha256"].items():
+        if sha(ROOT / relative) != expected:
+            raise ValueError(f"Radial screen source changed: {relative}")
+    if protocol["source_checkpoint_code_sha256"] != source_protocol["source_code_sha256"]:
+        raise ValueError("Historical source-code binding changed")
+    expected_drift = [
+        relative
+        for relative, expected in source_protocol["source_code_sha256"].items()
+        if sha(ROOT / relative) != expected
+    ]
+    if protocol.get("source_code_drift") != expected_drift:
+        raise ValueError("Historical source-code drift record changed")
     validation_arrays = _case_subset(arrays, all_ids, protocol["validation_case_ids"])
     rows = {candidate: [] for candidate in protocol["candidates"]}
     replay_count = 0
@@ -342,7 +422,10 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    result = verify(args.output) if args.verify_only else run(args.output)
+    if args.preflight_only and args.verify_only:
+        parser.error("--preflight-only and --verify-only are mutually exclusive")
+    result = preflight() if args.preflight_only else verify(args.output) if args.verify_only else run(args.output)
     print(json.dumps(result, indent=2, ensure_ascii=False))
