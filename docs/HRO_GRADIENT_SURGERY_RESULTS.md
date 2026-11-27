@@ -37,4 +37,10 @@ The local gradient diagnosis found a negative late-SMA/entry-field cosine for al
 
 ## Next gate
 
-Before any default-model promotion, evaluate the selected candidate on an independently frozen multi-cycle/third-cycle protocol and retain the same entry, state, material-field, replay, and no-solver gates. The current screen intentionally keeps the historical sealed test cases closed.
+Before any default-model promotion, evaluate the selected candidate on an independently frozen multi-cycle/third-cycle protocol and retain the same entry, state, material-field, replay, and no-solver gates. The initial internal screen intentionally keeps the historical sealed test cases closed.
+
+## HTF and terminal-SMA follow-up
+
+The selected SMA candidate was followed by a protected recAS late-HTF screen. The HTF candidate reduced internal late-HTF error by **5.52%** at projection strength 0.10 and passed the same state, entry, material, three-seed, and replay gates. Its independent three-cycle audit improved HTF field error by **0.73%** on c3s2 and **1.42%** on c3s4, while exposing a small c3s2 SMA regression. The gradient and three-cycle records are documented in [HRO_HTF_MULTICONSTRAINT_RESULTS.md](HRO_HTF_MULTICONSTRAINT_RESULTS.md), [HRO_HTF_POSTSELECTION_THREE_CYCLE.md](HRO_HTF_POSTSELECTION_THREE_CYCLE.md), and [HRO_TERMINAL_SMA_GRADIENT_DIAGNOSTIC.md](HRO_TERMINAL_SMA_GRADIENT_DIAGNOSTIC.md).
+
+A composite objective then combined late HTF supervision with terminal recAS SMA supervision while retaining both protected gradients. Its strength-0.10 candidate passed all internal gates. The independent three-cycle audit reduced SMA field error by **7.68%** on c3s2 and **2.43%** on c3s4, while preserving HTF field error with changes of **−0.11%** and **−0.18%**. The candidate remains a local screened checkpoint. The full record is in [HRO_COMPOSITE_POSTSELECTION_THREE_CYCLE.md](HRO_COMPOSITE_POSTSELECTION_THREE_CYCLE.md).
