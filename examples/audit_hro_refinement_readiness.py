@@ -8,7 +8,7 @@ from .multicycle_multistep import ROOT, write
 from SciML.models.v12.multistep_historical import sha
 
 
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r1"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r2"
 
 EVIDENCE = {
     "single_constraint_screen": ROOT / "evidence/local_studies/hro_gradient_surgery_screen_20261127_r2/summary.json",
@@ -18,6 +18,7 @@ EVIDENCE = {
     "sma_three_cycle": ROOT / "evidence/local_studies/hro_postselection_three_cycle_20261127_r1/summary.json",
     "htf_three_cycle": ROOT / "evidence/local_studies/hro_htf_postselection_three_cycle_20261127_r1/summary.json",
     "composite_three_cycle": ROOT / "evidence/local_studies/hro_composite_postselection_three_cycle_20261127_r1/summary.json",
+    "composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json",
     "htf_gradient_audit": ROOT / "evidence/local_studies/hro_late_htf_gradient_conflict_20261127_r1/results.json",
     "terminal_sma_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_gradient_conflict_20261127_r1/results.json",
 }
@@ -30,6 +31,7 @@ EXPECTED_STATUS = {
     "sma_three_cycle": "completed_hro_postselection_three_cycle_audit",
     "htf_three_cycle": "completed_hro_htf_postselection_three_cycle_audit",
     "composite_three_cycle": "completed_hro_composite_postselection_three_cycle_audit",
+    "composite_long_horizon": "completed_hro_composite_long_horizon_audit",
     "htf_gradient_audit": "completed_hro_late_htf_gradient_conflict_analysis",
     "terminal_sma_gradient_audit": "completed_hro_terminal_sma_gradient_conflict_audit",
 }
@@ -83,6 +85,7 @@ def _build_readiness() -> dict:
             "three-seed composite late-HTF plus terminal-SMA screen",
             "post-selection historical three-cycle replay for all retained candidates",
             "terminal-SMA and HTF local gradient-conflict diagnostics",
+            "twelve-cycle model-only rollout and cycle-6 restart replay for the composite candidate",
         ],
         "open_boundaries": [
             "unseen-material and independent-grid generalization",
