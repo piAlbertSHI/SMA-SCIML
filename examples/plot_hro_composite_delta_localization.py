@@ -26,7 +26,9 @@ def render(input_path: Path = DEFAULT_INPUT, output_path: Path = DEFAULT_OUTPUT)
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    analysis = _load(Path(input_path))
+    input_path = Path(input_path).resolve()
+    output_path = Path(output_path).resolve()
+    analysis = _load(input_path)
     aggregate = analysis["aggregate"]
     figure, axes = plt.subplots(2, 2, figsize=(11.5, 7.2), dpi=220)
     figure.subplots_adjust(left=0.07, right=0.98, top=0.87, bottom=0.14, wspace=0.20, hspace=0.34)
@@ -85,7 +87,6 @@ def render(input_path: Path = DEFAULT_INPUT, output_path: Path = DEFAULT_OUTPUT)
         fontsize=9.5,
         color="#4A5560",
     )
-    output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output_path, bbox_inches="tight", facecolor="white")
     plt.close(figure)
