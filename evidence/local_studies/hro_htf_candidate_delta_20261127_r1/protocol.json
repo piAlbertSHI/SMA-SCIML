@@ -1,0 +1,34 @@
+{
+  "status": "written_before_candidate_delta_audit",
+  "experiment": "hro_htf_candidate_delta_20261127_r1",
+  "runs": {
+    "ordinary_continuation": "evidence/local_studies/hro_htf_postselection_three_cycle_20261127_r1/ordinary_continuation",
+    "selected_htf": "evidence/local_studies/hro_htf_postselection_three_cycle_20261127_r1/selected_htf"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "field_rows": [
+    8,
+    9,
+    18,
+    19
+  ],
+  "channels": {
+    "SMA": 0,
+    "HTF": 1
+  },
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "fresh_training_calls": 0,
+  "fresh_inference_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "candidate_promoted": false,
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.4.6"
+  }
+}
