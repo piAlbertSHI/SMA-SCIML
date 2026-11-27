@@ -83,6 +83,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_material_time_gate_attribution": ROOT / "evidence/local_studies/hro_temporal_material_time_gate_attribution_20261127_r1/audit.json",
         "wp4_temporal_material_additive_sma_screen": ROOT / "evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json",
         "wp4_temporal_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_time_gate_screen_20261127_r1/audit.json",
+        "hro_radial_composite_preflight": ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r1/preflight.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -145,6 +146,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_material_time_gate_attribution": "completed_hro_temporal_profile_failure_attribution",
         "wp4_temporal_material_additive_sma_screen": "verified_hro_temporal_material_additive_sma_screen",
         "wp4_temporal_time_gate_screen": "verified_hro_temporal_time_gate_screen",
+        "hro_radial_composite_preflight": "completed_hro_radial_composite_preflight",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -228,6 +230,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "material-conditional temporal failure attribution replay",
             "additive recAS late-SMA objective screen with entry-gate rejection",
             "single-seed temporal time-gate screen with exact checkpoint replay",
+            "radial-window continuation source preflight with explicit historical source drift",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
