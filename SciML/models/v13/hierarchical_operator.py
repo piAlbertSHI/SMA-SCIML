@@ -399,7 +399,9 @@ class HierarchicalStateOperator(nn.Module):
 def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale=None,positions=None,
                field_weight=1.,gradient_weight=.01,curvature_weight=0.,curvature_scale=None,
                curvature_channel_weights=None,field_channel_weights=None,times=None,
-               entry_time_weight=0.,entry_time_channel_weights=None,late_time_weight=0.,late_time_channel_weights=None,entry_field_weight=0.,state_block_weights=None,
+               entry_time_weight=0.,entry_time_channel_weights=None,late_time_weight=0.,late_time_channel_weights=None,late_time_start=0.,late_time_sample_weights=None,
+               late_time_additive_weight=0.,late_time_additive_start=0.,late_time_additive_channel_weights=None,
+               late_time_additive_sample_weights=None,entry_field_weight=0.,state_block_weights=None,
                state_stage_weights=None,field_sample_channel_weights=None,field_stage_weights=None,
                field_sample_stage_weights=None):
     """Supervised state + field + spatial derivative losses; no claimed PDE residual.
@@ -416,9 +418,16 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
     ``entry_time_channel_weights`` optionally restricts that early profile to
     selected field channels.
     ``late_time_weight`` emphasizes late nonzero field times with a quadratic
-    time profile.
+    time profile. ``late_time_start`` can gate that profile to a final time
+    interval while preserving the original profile when it is zero.
+    ``late_time_sample_weights`` optionally applies that profile per sample,
+    which allows a material-conditional temporal objective without changing
+    the base field loss for other samples.
     ``late_time_channel_weights`` optionally restricts that late profile to
     selected field channels.
+    ``late_time_additive_weight`` adds a separately normalized late-field MSE
+    without reweighting the base field or spatial-gradient objectives. Its
+    start, channel, and sample weights can be restricted independently.
     ``entry_field_weight`` adds a supervised loss on the time-zero field
     reconstructed from the predicted stage-entry state.
     ``state_block_weights`` and ``state_stage_weights`` optionally reweight
@@ -441,10 +450,20 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
             raise ValueError('Entry time channel weights must be two finite nonnegative values with one positive value')
     if late_time_weight < 0:
         raise ValueError('Late time weight must be nonnegative')
+    if not torch.isfinite(torch.as_tensor(late_time_start, dtype=torch.float64)) or not 0. <= float(late_time_start) < 1.:
+        raise ValueError('Late time start must be finite and in [0,1)')
     if late_time_channel_weights is not None:
         late_channel_weights=torch.as_tensor(late_time_channel_weights,dtype=torch.float64)
         if late_channel_weights.shape!=(2,) or not torch.isfinite(late_channel_weights).all() or torch.any(late_channel_weights<0) or not torch.any(late_channel_weights>0):
             raise ValueError('Late time channel weights must be two finite nonnegative values with one positive value')
+    if late_time_additive_weight < 0:
+        raise ValueError('Additive late-time weight must be nonnegative')
+    if not torch.isfinite(torch.as_tensor(late_time_additive_start, dtype=torch.float64)) or not 0. <= float(late_time_additive_start) < 1.:
+        raise ValueError('Additive late-time start must be finite and in [0,1)')
+    if late_time_additive_channel_weights is not None:
+        additive_channel_weights=torch.as_tensor(late_time_additive_channel_weights,dtype=torch.float64)
+        if additive_channel_weights.shape!=(2,) or not torch.isfinite(additive_channel_weights).all() or torch.any(additive_channel_weights<0) or not torch.any(additive_channel_weights>0):
+            raise ValueError('Additive late-time channel weights must be two finite nonnegative values with one positive value')
     if entry_field_weight < 0:
         raise ValueError('Entry field weight must be nonnegative')
     if state_block_weights is not None:
@@ -469,6 +488,14 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
         sample_field_weights=torch.as_tensor(field_sample_channel_weights,dtype=torch.float64)
         if sample_field_weights.shape!=(prediction['states'].shape[0],2) or not torch.isfinite(sample_field_weights).all() or torch.any(sample_field_weights<0) or not torch.all(torch.any(sample_field_weights>0,dim=1)):
             raise ValueError('Per-sample field weights must have shape [batch,2] with one positive value per sample')
+    if late_time_sample_weights is not None:
+        sample_late_weights=torch.as_tensor(late_time_sample_weights,dtype=torch.float64)
+        if sample_late_weights.shape != (prediction['states'].shape[0],) or not torch.isfinite(sample_late_weights).all() or torch.any(sample_late_weights < 0):
+            raise ValueError('Per-sample late-time weights must have shape [batch] with finite nonnegative values')
+    if late_time_additive_sample_weights is not None:
+        sample_additive_weights=torch.as_tensor(late_time_additive_sample_weights,dtype=torch.float64)
+        if sample_additive_weights.shape != (prediction['states'].shape[0],) or not torch.isfinite(sample_additive_weights).all() or torch.any(sample_additive_weights < 0):
+            raise ValueError('Per-sample additive late-time weights must have shape [batch] with finite nonnegative values')
     if field_stage_weights is not None:
         stage_field_weights=torch.as_tensor(field_stage_weights,dtype=torch.float64)
         expected_field_count = prediction['fields'].shape[1] if 'fields' in prediction else 0
@@ -510,7 +537,7 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
         if field_sample_stage_weights is not None:
             normalized_sample_stage_weights=sample_stage_weights.to(scaled)*scaled.shape[1]/sample_stage_weights.sum(dim=1,keepdim=True)
             field_weight_tensor=field_weight_tensor*normalized_sample_stage_weights.view(-1,scaled.shape[1],1,1,1)
-        if entry_time_weight or late_time_weight:
+        if entry_time_weight or late_time_weight or late_time_additive_weight:
             if times is None or times.ndim != 1 or len(times) != scaled.shape[3] or not torch.isfinite(times).all():
                 raise ValueError('Increasing field times are required for entry weighting')
             if torch.any(times < 0) or torch.any(times > 1) or not torch.all(torch.diff(times) > 0):
@@ -521,14 +548,24 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
             else:
                 normalized_entry_weights=entry_channel_weights*2/entry_channel_weights.sum()
                 entry_component=entry_time_weight*normalized_entry_weights.view(-1,1)*torch.exp(-4.*time_points).view(1,-1)
+            if float(late_time_start) == 0.:
+                late_profile=time_points.square()
+            else:
+                late_profile=((time_points-float(late_time_start))/(1.-float(late_time_start))).clamp_min(0.).clamp_max(1.).square()
             if late_time_channel_weights is None:
-                late_component=late_time_weight*time_points.square().view(1,-1)
+                late_component=late_time_weight*late_profile.view(1,-1)
             else:
                 normalized_late_weights=late_channel_weights*2/late_channel_weights.sum()
-                late_component=late_time_weight*normalized_late_weights.view(-1,1)*time_points.square().view(1,-1)
-            temporal_weights=1.+entry_component+late_component
-            temporal_weights=temporal_weights*temporal_weights.numel()/temporal_weights.sum()
-            temporal_weight_tensor=temporal_weights.to(scaled).view(1,1,temporal_weights.shape[0],-1,1)
+                late_component=late_time_weight*normalized_late_weights.view(-1,1)*late_profile.view(1,-1)
+            if late_time_sample_weights is None:
+                temporal_weights=1.+entry_component+late_component
+                temporal_weights=temporal_weights*temporal_weights.numel()/temporal_weights.sum()
+                temporal_weight_tensor=temporal_weights.to(scaled).view(1,1,temporal_weights.shape[0],-1,1)
+            else:
+                temporal_weights=(1.+entry_component.unsqueeze(0)+
+                                  late_component.unsqueeze(0)*sample_late_weights.to(scaled).view(-1,1,1))
+                temporal_weights=temporal_weights*temporal_weights.shape[-2]/temporal_weights.sum(dim=(-2,-1),keepdim=True)*temporal_weights.shape[-1]
+                temporal_weight_tensor=temporal_weights.to(scaled).view(temporal_weights.shape[0],1,temporal_weights.shape[1],temporal_weights.shape[2],1)
         else:
             temporal_weight_tensor=1.
         if entry_field_weight:
@@ -537,6 +574,24 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
         result['field']=(scaled[:,:,:,1:].square()*field_weight_tensor*temporal_weight_tensor).mean()
         if positions is None or len(positions)<2 or not torch.all(torch.diff(positions)>0):raise ValueError('Increasing spatial grid required')
         result['spatial_gradient']=(torch.diff(scaled[:,:,:,1:],dim=-1).div(torch.diff(positions)).square()*field_weight_tensor*temporal_weight_tensor).mean()
+        if late_time_additive_weight:
+            additive_times=times[1:]
+            additive_profile=((additive_times-float(late_time_additive_start))/(1.-float(late_time_additive_start))).clamp_min(0.).clamp_max(1.).square()
+            if late_time_additive_channel_weights is None:
+                additive_channel_weights=torch.ones(2,dtype=scaled.dtype,device=scaled.device)
+            else:
+                additive_channel_weights=additive_channel_weights.to(scaled)
+            if late_time_additive_sample_weights is None:
+                additive_sample_weights=torch.ones(scaled.shape[0],dtype=scaled.dtype,device=scaled.device)
+            else:
+                additive_sample_weights=sample_additive_weights.to(scaled)
+            additive_weights=(additive_sample_weights.view(-1,1,1,1,1)*
+                              additive_channel_weights.view(1,1,2,1,1)*
+                              additive_profile.to(scaled).view(1,1,1,-1,1))
+            additive_error=scaled[:,:,:,1:].square()
+            additive_denominator=(additive_sample_weights.sum()*additive_channel_weights.sum()*
+                                  additive_profile.to(scaled).sum()*additive_error.shape[1]*additive_error.shape[-1])
+            result['late_time_additive']=(additive_error*additive_weights).sum()/additive_denominator.clamp_min(torch.finfo(scaled.dtype).tiny)
         if curvature_weight:
             if len(positions)<3:
                 raise ValueError('At least three spatial points are required for curvature loss')
@@ -560,6 +615,7 @@ def joint_loss(prediction,state_truth,state_scale,*,field_truth=None,field_scale
     total=(state_loss+field_weight*result.get('field',0.)+
            gradient_weight*result.get('spatial_gradient',0.)+
            curvature_weight*result.get('spatial_curvature',0.)+
+           late_time_additive_weight*result.get('late_time_additive',0.)+
            entry_field_weight*result.get('entry_field',0.))
     if not torch.isfinite(total):raise RuntimeError('Nonfinite joint loss')
     result['total']=total

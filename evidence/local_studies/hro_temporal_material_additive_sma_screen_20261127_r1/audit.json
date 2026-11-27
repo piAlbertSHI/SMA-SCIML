@@ -1,0 +1,105 @@
+{
+  "status": "verified_hro_temporal_material_additive_sma_screen",
+  "run": "evidence/experiments/hro_temporal_material_additive_sma_screen_20261127_r1",
+  "protocol_sha256": "69c88bd912ab50bf184024892cbdcd757ccb44502de6a376806b0e10f210a3b1",
+  "summary_sha256": "6b6225816f5dc5e8519e2480862c8d13620bb89dac1c1f2e1a4aecc5d45a8315",
+  "audit_source_sha256": "67ce999723b6f70df33cc7f298e1562c92f25f25350c3d20268fd7914f874ffe",
+  "experiment_source_sha256": {
+    "examples/hro_temporal_profile_ablation.py": "e21f30b249228ecd1c5fdeba9299d3e6da792f50239dd3282eb9f44df724a380",
+    "examples/hro_spatial_ablation.py": "1499b92fcc5b1d6ab3c0c88b65b60c9e5176788100b31ddb6fd9bd425e4fbef9",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977",
+    "examples/hro_temporal_material_time_gate_screen.py": "1b642a5037f9d19e39bcd519ab57ec46da5a15a765effa9471ddb2c846681e43"
+  },
+  "verification": {
+    "status": "verified_hro_temporal_profile_screening",
+    "checkpoint_replays": 9,
+    "scores_recomputed": true,
+    "fresh_solver_calls": 0,
+    "sealed_test_cases_opened": false
+  },
+  "selected_candidate": null,
+  "candidate_promoted": false,
+  "candidate_gates": {
+    "protected_state_control": {
+      "state_safe": true,
+      "entry_safe": true,
+      "material_field_safe": true,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": 0.0,
+      "late_sma_change_fraction": 0.0,
+      "passed": false
+    },
+    "protected_state_recas_additive_sma_light": {
+      "state_safe": true,
+      "entry_safe": false,
+      "material_field_safe": true,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": 0.011808261550726229,
+      "late_sma_change_fraction": -0.10120748534130486,
+      "passed": false
+    },
+    "protected_state_recas_additive_sma_moderate": {
+      "state_safe": true,
+      "entry_safe": false,
+      "material_field_safe": false,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": 0.016741577061222257,
+      "late_sma_change_fraction": -0.17267463455801635,
+      "passed": false
+    }
+  },
+  "candidate_metrics": {
+    "protected_state_control": {
+      "late_sma_rmse_K": 1.0513984726034178,
+      "sma_entry_rmse_K": 0.6717084244671859,
+      "htf_entry_rmse_K": 0.23053264632424483,
+      "recA_combined_future_rmse_K": 0.6610140797249229,
+      "recAS_combined_future_rmse_K": 1.0536412523159886
+    },
+    "protected_state_recas_additive_sma_light": {
+      "late_sma_rmse_K": 0.9449890770995371,
+      "sma_entry_rmse_K": 0.6780212597300533,
+      "htf_entry_rmse_K": 0.22889965147356883,
+      "recA_combined_future_rmse_K": 0.6595959569916766,
+      "recAS_combined_future_rmse_K": 1.0297041199155752
+    },
+    "protected_state_recas_additive_sma_moderate": {
+      "late_sma_rmse_K": 0.869848625571766,
+      "sma_entry_rmse_K": 0.6780104698664199,
+      "htf_entry_rmse_K": 0.2262774481093659,
+      "recA_combined_future_rmse_K": 0.6626512511630006,
+      "recAS_combined_future_rmse_K": 1.0066186997990516
+    }
+  },
+  "candidate_names": [
+    "protected_state_control",
+    "protected_state_recas_additive_sma_light",
+    "protected_state_recas_additive_sma_moderate"
+  ],
+  "fresh_training_calls": 9,
+  "updates_per_seed": 120,
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "validation_scope": "Two internal held-out cases from the two-cycle dataset; not a third-cycle evaluation.",
+  "decision_boundary": "Promotion requires state, both entry channels, both material field metrics, late-SMA improvement, and seed-wise late-SMA non-regression."
+}

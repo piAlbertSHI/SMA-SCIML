@@ -29,6 +29,8 @@ SEEDS = (20261121, 20261122, 20261123)
 EXCHANGE_STAGES = (2, 4)
 TIME_EDGES = np.asarray([0.0, 0.2, 0.4, 0.6, 0.8, 1.000001])
 RADIUS_EDGES = np.asarray([0.0, 0.2, 0.4, 0.6, 0.8, 1.000001])
+FIELD_CHANNELS = ("sma", "htf")
+HTF_CHANNEL_INDEX = FIELD_CHANNELS.index("htf")
 
 
 def _material(case_id: str) -> str:
@@ -76,6 +78,26 @@ def _profile(error: np.ndarray) -> dict[str, object]:
     }
 
 
+def _htf_field_error(
+    predicted_fields: np.ndarray,
+    truth_fields: np.ndarray,
+    field_index: int,
+) -> np.ndarray:
+    """Select the HTF error from matching [field, channel, time, radius] arrays."""
+    predicted_fields = np.asarray(predicted_fields)
+    truth_fields = np.asarray(truth_fields)
+    if predicted_fields.shape != truth_fields.shape or predicted_fields.ndim != 4:
+        raise ValueError("Expected matching [field, channel, time, radius] arrays")
+    if predicted_fields.shape[1] != len(FIELD_CHANNELS):
+        raise ValueError("Expected field channels ordered as SMA then HTF")
+    if not 0 <= field_index < predicted_fields.shape[0]:
+        raise IndexError("Field index is out of range")
+    return (
+        predicted_fields[field_index, HTF_CHANNEL_INDEX]
+        - truth_fields[field_index, HTF_CHANNEL_INDEX]
+    )
+
+
 def _lookup_keys(d: dict[str, np.ndarray]) -> tuple[dict[tuple[int, int, int], int], dict[tuple[int, int, int], int]]:
     test_case_rows = np.flatnonzero(d["split"][d["case_index"]] == "test")
     state_lookup = {
@@ -103,7 +125,7 @@ def _stage_row(
     case_id: str,
 ) -> dict[str, object]:
     field_index = field_lookup[(case_index, cycle, stage)]
-    field_error = prediction["field"][field_index, 1] - d["field_truth"][field_index, 1]
+    field_error = _htf_field_error(prediction["field"], d["field_truth"], field_index)
     state_index = state_lookup[(case_index, cycle, stage)]
     state_block = "htf2_K" if stage == 2 else "htf4_K"
     state_slice = BLOCKS[state_block]

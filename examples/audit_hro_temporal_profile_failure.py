@@ -89,14 +89,18 @@ def _checkpoint(source: Path, candidate: str, seed: int) -> Path:
     return source / candidate / f"s{seed}" / "model.pt"
 
 
-def _aggregate(rows: list[dict[str, object]]) -> dict[str, object]:
-    candidates: dict[str, object] = {}
-    for candidate in CANDIDATES:
-        candidates[candidate] = {}
+def _aggregate(
+    rows: list[dict[str, object]],
+    candidates: tuple[str, ...] = CANDIDATES,
+    seeds: tuple[int, ...] = SEEDS,
+) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for candidate in candidates:
+        result[candidate] = {}
         for material in ("recA", "recAS"):
-            candidates[candidate][material] = {}
+            result[candidate][material] = {}
             selected = [row for row in rows if row["candidate"] == candidate and row["material"] == material]
-            if len(selected) != len(SEEDS):
+            if len(selected) != len(seeds):
                 raise ValueError(f"Expected one row per seed for {candidate}/{material}")
             for channel in CHANNELS:
                 profiles = [row["channels"][channel] for row in selected]
@@ -108,14 +112,19 @@ def _aggregate(rows: list[dict[str, object]]) -> dict[str, object]:
                     key: [profile[key] for profile in profiles]
                     for key in profiles[0]
                 }
-                candidates[candidate][material][channel] = aggregate
-    return candidates
+                result[candidate][material][channel] = aggregate
+    return result
 
 
-def _comparison(aggregate: dict[str, object]) -> dict[str, object]:
+def _comparison(
+    aggregate: dict[str, object],
+    candidates: tuple[str, ...] = CANDIDATES,
+) -> dict[str, object]:
     control = aggregate["protected_state_control"]
     comparison: dict[str, object] = {}
-    for candidate in CANDIDATES[1:]:
+    for candidate in candidates:
+        if candidate == "protected_state_control":
+            continue
         comparison[candidate] = {}
         for material in ("recA", "recAS"):
             comparison[candidate][material] = {}
@@ -142,6 +151,10 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
     source_protocol = json.loads((source / "protocol.json").read_text(encoding="utf-8"))
     if tuple(source_protocol["validation_case_ids"]) != VALIDATION_CASE_IDS:
         raise ValueError("Validation split does not match the fixed internal split")
+    candidates = tuple(source_protocol["candidates"])
+    seeds = tuple(source_protocol["seeds"])
+    if "protected_state_control" not in candidates or not seeds:
+        raise ValueError("Source protocol must include the protected-state control and at least one seed")
     arrays, case_ids, hashes = training_data()
     if hashes != source_protocol["data_sha256"]:
         raise ValueError("Training snapshot checksum changed")
@@ -152,20 +165,21 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "source": str(source.relative_to(ROOT)).replace("\\", "/"),
         "source_protocol_sha256": sha(source / "protocol.json"),
         "source_summary_sha256": sha(source / "summary.json"),
-        "candidates": list(CANDIDATES),
-        "seeds": list(SEEDS),
+        "candidates": list(candidates),
+        "seeds": list(seeds),
         "validation_case_ids": list(VALIDATION_CASE_IDS),
         "stage_labels": list(STAGE_LABELS),
         "data_sha256": hashes,
         "fresh_training_calls": 0,
         "fresh_solver_calls": 0,
         "sealed_test_cases_opened": False,
+        "source_sha256": sha(Path(__file__)),
     }
     write(output / "protocol.json", protocol)
     rows: list[dict[str, object]] = []
     with threadpool_limits(limits=1):
-        for candidate in CANDIDATES:
-            for seed in SEEDS:
+        for candidate in candidates:
+            for seed in seeds:
                 model = HierarchicalStateOperator.load(_checkpoint(source, candidate, seed))
                 prediction = _predict(model, validation_arrays, VALIDATION_CASE_IDS)
                 truth = validation_arrays["fields"].numpy()
@@ -183,7 +197,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
                             for channel, channel_index in CHANNELS.items()
                         },
                     })
-    aggregate = _aggregate(rows)
+    aggregate = _aggregate(rows, candidates, seeds)
     report = {
         "status": "completed_hro_temporal_profile_failure_attribution",
         "source": protocol["source"],
@@ -191,7 +205,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "stage_labels": list(STAGE_LABELS),
         "rows": rows,
         "aggregate": aggregate,
-        "comparison_to_control": _comparison(aggregate),
+        "comparison_to_control": _comparison(aggregate, candidates),
         "fresh_training_calls": 0,
         "fresh_solver_calls": 0,
         "sealed_test_cases_opened": False,
@@ -218,6 +232,9 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         raise ValueError("Audit records unexpected fresh computation")
     if report["validation_case_ids"] != protocol["validation_case_ids"]:
         raise ValueError("Validation case provenance mismatch")
+    recorded_source_sha = protocol.get("source_sha256")
+    if recorded_source_sha is not None and sha(Path(__file__)) != recorded_source_sha:
+        raise ValueError("Failure-attribution implementation changed")
     arrays, case_ids, hashes = training_data()
     if hashes != protocol["data_sha256"]:
         raise ValueError("Training snapshot checksum changed")
@@ -227,8 +244,10 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
     validation_arrays = _case_subset(arrays, case_ids, protocol["validation_case_ids"])
     rows: list[dict[str, object]] = []
     with threadpool_limits(limits=1):
-        for candidate in protocol["candidates"]:
-            for seed in protocol["seeds"]:
+        candidates = tuple(protocol["candidates"])
+        seeds = tuple(protocol["seeds"])
+        for candidate in candidates:
+            for seed in seeds:
                 model = HierarchicalStateOperator.load(_checkpoint(source, candidate, seed))
                 prediction = _predict(model, validation_arrays, protocol["validation_case_ids"])
                 truth = validation_arrays["fields"].numpy()
@@ -245,8 +264,8 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
                             for channel, channel_index in CHANNELS.items()
                         },
                     })
-    aggregate = _aggregate(rows)
-    if rows != report["rows"] or aggregate != report["aggregate"] or _comparison(aggregate) != report["comparison_to_control"]:
+    aggregate = _aggregate(rows, candidates, seeds)
+    if rows != report["rows"] or aggregate != report["aggregate"] or _comparison(aggregate, candidates) != report["comparison_to_control"]:
         raise ValueError("Temporal-profile failure attribution replay mismatch")
     return {
         "status": "verified_hro_temporal_profile_failure_attribution",

@@ -380,6 +380,83 @@ class HierarchicalTests(unittest.TestCase):
                             late_time_channel_weights=[1.,0.])
         self.assertTrue(torch.isfinite(weighted['field']))
 
+    def test_late_time_start_preserves_default_and_gates_early_profile(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        truth=out['fields'].detach()+.25*self.times.view(1,1,1,-1,1)
+        common=dict(field_truth=truth,field_scale=torch.ones(2),positions=self.positions,
+                    times=self.times,late_time_weight=.5)
+        default=joint_loss(out,self.truth,self.model.feature_scale,**common)
+        explicit_zero=joint_loss(out,self.truth,self.model.feature_scale,**common,late_time_start=0.)
+        torch.testing.assert_close(default['field'],explicit_zero['field'],rtol=0,atol=0)
+        gated=joint_loss(out,self.truth,self.model.feature_scale,**common,late_time_start=.5)
+        self.assertTrue(torch.isfinite(gated['field']))
+        self.assertGreater(float((gated['field']-default['field']).abs().detach()),0.)
+
+    def test_late_time_start_rejects_invalid_values(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        with self.assertRaises(ValueError):
+            joint_loss(out,self.truth,self.model.feature_scale,field_truth=out['fields'].detach(),
+                       field_scale=torch.ones(2),positions=self.positions,times=self.times,
+                       late_time_weight=.5,late_time_start=1.)
+
+    def test_late_time_sample_weights_are_optional_and_finite(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        truth=out['fields'].detach()+.25*self.times.view(1,1,1,-1,1)
+        common=dict(field_truth=truth,field_scale=torch.ones(2),positions=self.positions,
+                    times=self.times,late_time_weight=.5,late_time_start=.5)
+        base=joint_loss(out,self.truth,self.model.feature_scale,**common)
+        weighted=joint_loss(out,self.truth,self.model.feature_scale,**common,
+                            late_time_sample_weights=[0.])
+        self.assertTrue(torch.isfinite(weighted['field']))
+        self.assertGreater(float((weighted['field']-base['field']).abs().detach()),0.)
+
+    def test_late_time_sample_weights_reject_negative_values(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        with self.assertRaises(ValueError):
+            joint_loss(out,self.truth,self.model.feature_scale,field_truth=out['fields'].detach(),
+                       field_scale=torch.ones(2),positions=self.positions,times=self.times,
+                       late_time_weight=.5,late_time_sample_weights=[-1.])
+
+    def test_additive_late_loss_preserves_base_objective_and_targets_rec_as_sma(self):
+        initial=self.initial.repeat(2,1)
+        control=self.control.repeat(2,1)
+        out=self.model(initial,control,2,times=self.times,positions=self.positions)
+        truth=out['fields'].detach().clone()
+        truth[0,0,0,2,:]+=.5
+        truth[1,0,0,1,:]+=.5
+        truth[1,0,0,2,:]+=.25
+        truth[1,0,1,2,:]+=.75
+        common=dict(field_truth=truth,field_scale=torch.ones(2),positions=self.positions,times=self.times)
+        base=joint_loss(out,self.truth.repeat(2,1,1),self.model.feature_scale,**common)
+        weighted=joint_loss(
+            out,self.truth.repeat(2,1,1),self.model.feature_scale,**common,
+            late_time_additive_weight=.1,late_time_additive_start=.5,
+            late_time_additive_channel_weights=[1.,0.],
+            late_time_additive_sample_weights=[0.,1.])
+        torch.testing.assert_close(weighted['field'],base['field'],rtol=0,atol=0)
+        torch.testing.assert_close(weighted['spatial_gradient'],base['spatial_gradient'],rtol=0,atol=0)
+        expected=.25**2/out['fields'].shape[1]
+        torch.testing.assert_close(weighted['late_time_additive'],torch.tensor(expected,dtype=torch.float64))
+        torch.testing.assert_close(weighted['total'],base['total']+.1*weighted['late_time_additive'],rtol=1e-12,atol=1e-12)
+
+    def test_additive_late_loss_zero_weight_preserves_total_exactly(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        truth=out['fields'].detach()+.2
+        common=dict(field_truth=truth,field_scale=torch.ones(2),positions=self.positions,times=self.times)
+        base=joint_loss(out,self.truth,self.model.feature_scale,**common)
+        disabled=joint_loss(out,self.truth,self.model.feature_scale,**common,late_time_additive_weight=0.)
+        torch.testing.assert_close(disabled['total'],base['total'],rtol=0,atol=0)
+        self.assertNotIn('late_time_additive',disabled)
+
+    def test_additive_late_loss_rejects_invalid_weights(self):
+        out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
+        common=dict(field_truth=out['fields'].detach(),field_scale=torch.ones(2),positions=self.positions,times=self.times)
+        with self.assertRaises(ValueError):
+            joint_loss(out,self.truth,self.model.feature_scale,**common,late_time_additive_weight=-.1)
+        with self.assertRaises(ValueError):
+            joint_loss(out,self.truth,self.model.feature_scale,**common,late_time_additive_weight=.1,
+                       late_time_additive_sample_weights=[0.,1.])
+
     def test_entry_time_channel_weights_can_restrict_profile(self):
         out=self.model(self.initial,self.control,2,times=self.times,positions=self.positions)
         truth=out['fields'].detach()+.25*self.times.view(1,1,1,-1,1)

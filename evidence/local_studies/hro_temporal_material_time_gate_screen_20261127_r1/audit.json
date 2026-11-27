@@ -1,0 +1,61 @@
+{
+  "status": "verified_hro_temporal_material_time_gate_screen",
+  "run": "evidence/experiments/hro_temporal_material_time_gate_screen_20261127_r1",
+  "protocol_sha256": "a0f201294a57b0f0eada212943e146c85ebd76d131726b42543803d84393741f",
+  "summary_sha256": "62fdc22aa9e7bb138372825d1485fec29bc1532fcc7689523acf1562f3a9411e",
+  "verification": {
+    "status": "verified_hro_temporal_profile_screening",
+    "checkpoint_replays": 9,
+    "scores_recomputed": true,
+    "fresh_solver_calls": 0,
+    "sealed_test_cases_opened": false
+  },
+  "selected_candidate": null,
+  "candidate_gates": {
+    "protected_state_control": {
+      "state_safe": true,
+      "entry_safe": true,
+      "material_field_safe": true,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": 0.0,
+      "late_sma_change_fraction": 0.0,
+      "passed": false
+    },
+    "protected_state_recas_time_gate_light": {
+      "state_safe": true,
+      "entry_safe": true,
+      "material_field_safe": false,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": -0.0014599696371446758,
+      "late_sma_change_fraction": -0.04157175602345431,
+      "passed": false
+    },
+    "protected_state_recas_time_gate_moderate": {
+      "state_safe": true,
+      "entry_safe": true,
+      "material_field_safe": false,
+      "late_sma_improved_or_preserved": true,
+      "three_seed_late_sma_non_regression": true,
+      "max_state_regression_fraction": -0.0016021197694261469,
+      "late_sma_change_fraction": -0.07525114533919319,
+      "passed": false
+    }
+  },
+  "candidate_names": [
+    "protected_state_control",
+    "protected_state_recas_time_gate_light",
+    "protected_state_recas_time_gate_moderate"
+  ],
+  "fresh_training_calls": 9,
+  "fresh_solver_calls": 0,
+  "updates_per_seed": 120,
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "sealed_test_cases_opened": false,
+  "decision_boundary": "A candidate can advance only if protected-state, entry, material-field, late-SMA and seed-wise gates all pass."
+}

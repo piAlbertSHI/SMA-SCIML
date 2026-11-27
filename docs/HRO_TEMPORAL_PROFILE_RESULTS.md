@@ -104,6 +104,30 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 
 一次低成本复试将 `late_time_weight = 0.10` 只作用于 HTF 通道，同时使用流体权重 `[1, 2]`、入口权重和空间抖动。复试使用相同的 6 工况拟合划分、3 个种子和每种子 120 次更新。候选检查点精确回放，但 c3s4 SMA 场 RMSE 从 **1.600 K** 增至 **1.841 K**，HTF 从 **0.775 K** 增至 **0.928 K**。HTF c3s4 状态块也退步 **12.7%**。该候选被拒绝，公共全通道默认继续使用状态保护参考。
 
+## Material-conditional time-gate screen / 材料条件时间门筛选
+
+The follow-up applied the late profile only to recAS samples, with recA samples assigned zero late-time emphasis. It used the fixed six-case fit split, two internal validation cases, three seeds and 120 updates per seed. Both candidates preserved the state, entry and seed-wise late-SMA gates. Late SMA RMSE fell by **4.2%** and **7.5%**. RecAS combined future-field RMSE fell from **1.054 K** to **1.045 K** and **1.037 K**, while recA rose from **0.661 K** to **0.662 K** and **0.664 K**. The strict material gate rejects both candidates because recA regressed. No candidate is promoted.
+
+后续筛选只对 recAS 样本应用后期时间权重，并将 recA 样本的后期强调设为零。协议使用固定的 6 个拟合工况、2 个内部验证工况、3 个种子和每种子 120 次更新。两个候选均通过状态、入口和逐种子后期 SMA 门。后期 SMA RMSE 分别下降 **4.2%** 和 **7.5%**。recAS 综合未来场 RMSE 从 **1.054 K** 降至 **1.045 K** 和 **1.037 K**，recA 则从 **0.661 K** 升至 **0.662 K** 和 **0.664 K**。严格材料门因 recA 退步而拒绝两个候选，没有方案晋级。
+
+The machine-readable audit is stored in [hro_temporal_material_time_gate_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_material_time_gate_screen_20261127_r1/audit.json). It records 9 fresh training calls, zero fresh solver calls and no sealed-test access.
+
+机器可读审计记录在 [hro_temporal_material_time_gate_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_material_time_gate_screen_20261127_r1/audit.json)，包含 9 次新增训练调用、0 次物理求解调用，且未访问封存测试集。
+
+## Additive late-SMA objective / 后段 SMA 加性辅助目标
+
+Unlike the preceding temporal reweighting, this experiment added a separately normalized SMA-only loss for recAS samples at normalized times above 0.5. The base field and spatial-gradient objectives were unchanged. It used the same six fit cases, two internal validation cases, three seeds and 120 updates per seed. The light and moderate auxiliary coefficients were 0.05 and 0.10.
+
+The late-SMA validation RMSE fell from **1.051 K** in the control to **0.945 K** (**10.1%**) and **0.870 K** (**17.3%**); both candidates improved all three seeds. State-block regression remained below **1.7%**. However, SMA entry RMSE rose from **0.6717 K** to **0.6780 K** for both candidates, so neither passed the no-regression entry gate. The moderate candidate also increased recA combined future-field RMSE from **0.6610 K** to **0.6627 K** (**0.25%**). Neither candidate is promoted. These are two-cycle internal-validation results, not evidence of third-cycle improvement.
+
+与前一轮时间重加权不同，本实验对 recAS 样本在归一化时间大于 0.5 的 SMA 场添加独立归一化损失，基础场损失和空间梯度损失保持不变。协议使用相同的 6 个拟合工况、2 个内部验证工况、3 个种子和每种子 120 次更新；轻量和中等辅助权重分别为 0.05 和 0.10。
+
+后段 SMA 验证 RMSE 从对照组的 **1.051 K** 降至 **0.945 K**（**10.1%**）和 **0.870 K**（**17.3%**），两个候选在 3 个种子上均有改善；状态块最大退步低于 **1.7%**。但 SMA 入口 RMSE 从 **0.6717 K** 升至 **0.6780 K**，两个候选均未通过入口不退步门。中等候选还使 recA 综合未来场 RMSE 从 **0.6610 K** 升至 **0.6627 K**（**0.25%**）。因此没有候选晋级。以上仅为两循环内部验证结果，不能作为第三循环改善的证据。
+
+The source-bound audit is [hro_temporal_material_additive_sma_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json); the run summary and checkpoints are in [the experiment directory](../evidence/experiments/hro_temporal_material_additive_sma_screen_20261127_r1/summary.json). The audit records 9 training calls, zero physical-solver calls, exact replay of all 9 checkpoints and no sealed-test access.
+
+带源码哈希的审计记录见 [hro_temporal_material_additive_sma_screen_20261127_r1/audit.json](../evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json)；运行汇总和检查点保存在[实验目录](../evidence/experiments/hro_temporal_material_additive_sma_screen_20261127_r1/summary.json)。审计记录 9 次训练、0 次物理求解、9 个检查点精确回放，且未访问封存测试集。
+
 ## Evidence / 证据
 
 - [Temporal-channel readiness](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/readiness.json)
@@ -116,3 +140,5 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 - [Sealed post-selection audit](../evidence/local_studies/hro_temporal_channel_postselection_20261125/summary.json)
 - [Late-time profile re-screen](../evidence/local_studies/hro_temporal_profile_screening_20261126_r1/audit.json)
 - [Material-balanced repair screen](../evidence/local_studies/hro_material_balanced_late_screen_20261126_r1/audit.json)
+- [Material-conditional time-gate screen](../evidence/local_studies/hro_temporal_material_time_gate_screen_20261127_r1/audit.json)
+- [Additive late-SMA objective screen](../evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json)

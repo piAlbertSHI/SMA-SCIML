@@ -152,6 +152,12 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'entry_time_channel_weights': settings.get('entry_time_channel_weights'),
             'late_time_weight': settings.get('late_time_weight', 0.0),
             'late_time_channel_weights': settings.get('late_time_channel_weights'),
+            'late_time_start': settings.get('late_time_start', 0.0),
+            'late_time_sample_weights': settings.get('late_time_sample_weights'),
+            'late_time_additive_weight': settings.get('late_time_additive_weight', 0.0),
+            'late_time_additive_start': settings.get('late_time_additive_start', 0.0),
+            'late_time_additive_channel_weights': settings.get('late_time_additive_channel_weights'),
+            'late_time_additive_sample_weights': settings.get('late_time_additive_sample_weights'),
             'entry_field_weight': settings.get('entry_field_weight', 0.0),
             'loss_schedule': settings.get('loss_schedule'),
             'state_block_weights': settings.get('state_block_weights'),
@@ -258,6 +264,18 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                     settings['material_field_channel_weights']['recAS' if '_recas_' in ids[i].lower() else 'recA']
                     for i in chosen
                 ], dtype=torch.float64)
+            sample_late_weights = None
+            if loss_settings.get('late_time_sample_weights') is not None:
+                sample_late_weights = torch.tensor([
+                    loss_settings['late_time_sample_weights']['recAS' if '_recas_' in ids[i].lower() else 'recA']
+                    for i in chosen
+                ], dtype=torch.float64)
+            sample_late_additive_weights = None
+            if loss_settings.get('late_time_additive_sample_weights') is not None:
+                sample_late_additive_weights = torch.tensor([
+                    loss_settings['late_time_additive_sample_weights']['recAS' if '_recas_' in ids[i].lower() else 'recA']
+                    for i in chosen
+                ], dtype=torch.float64)
             sample_field_stage_weights = None
             if settings.get('material_field_stage_weights') is not None:
                 sample_field_stage_weights = torch.tensor([
@@ -282,6 +300,12 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 entry_time_channel_weights=loss_settings.get('entry_time_channel_weights'),
                 late_time_weight=loss_settings.get('late_time_weight', 0.0),
                 late_time_channel_weights=loss_settings.get('late_time_channel_weights'),
+                late_time_start=loss_settings.get('late_time_start', 0.0),
+                late_time_sample_weights=sample_late_weights,
+                late_time_additive_weight=loss_settings.get('late_time_additive_weight', 0.0),
+                late_time_additive_start=loss_settings.get('late_time_additive_start', 0.0),
+                late_time_additive_channel_weights=loss_settings.get('late_time_additive_channel_weights'),
+                late_time_additive_sample_weights=sample_late_additive_weights,
                 entry_field_weight=loss_settings.get('entry_field_weight', 0.0),
                 state_block_weights=loss_settings.get('state_block_weights'),
                 state_stage_weights=loss_settings.get('state_stage_weights'),

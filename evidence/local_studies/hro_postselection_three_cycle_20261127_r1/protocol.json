@@ -1,0 +1,50 @@
+{
+  "status": "written_before_postselection_evaluation",
+  "experiment": "hro_postselection_three_cycle_20261127_r1",
+  "runs": {
+    "ordinary_continuation": "evidence/local_studies/hro_gradient_surgery_screen_20261127_r2/continuation_control",
+    "selected_multi_constraint": "evidence/local_studies/hro_multiconstraint_gradient_surgery_screen_20261127_r1/multi_constraint_projection_010"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "test_case_count": 4,
+  "post_selection_evaluation": true,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_checkpoint_sha256": {
+    "ordinary_continuation": {
+      "20261121": "12b50e675e4e6d8ac58acb41a12a1008b77e444ca9849d864828749685cc1967",
+      "20261122": "65b7ca2a62408fb19d23ffc58634f7291e2e718709561ee54b053a2ef9bc86fd",
+      "20261123": "852594ed6dce26a7e297e92513f07591fe3cdf9a0d99988d0945b39a64abcd7a"
+    },
+    "selected_multi_constraint": {
+      "20261121": "612225f41b14ce60752b527075c3578d90fda385a3c11852e08df7bc3795c40e",
+      "20261122": "68440edcf08de24cb4c69ee4f84b8183c8db866cb8a35878f88494c457bd8c79",
+      "20261123": "fab9145843ba47e933f4938a3b0045595e54395a03785969e357a21b7e3dde95"
+    }
+  },
+  "source_code_sha256": {
+    "examples/audit_hro_postselection_three_cycle.py": "621d9fdf186b3c256e4049a8dd54c1b3389715e3b0bc704bc12a738a40f18c06",
+    "examples/formal_hierarchical.py": "36b85119ef85c9129f7240ed4cd600503e619d544ec0fd7b9a939a408fb23fb0",
+    "examples/multicycle_multistep.py": "cc17a04c5f61241c7ed0b529fd6e16440921101bb2748089ecc270616ef07235",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "interpretation_limit": "This historical test cohort is a post-selection audit and was not used to select the candidate. It is not unseen-material or independent-FE validation.",
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}
