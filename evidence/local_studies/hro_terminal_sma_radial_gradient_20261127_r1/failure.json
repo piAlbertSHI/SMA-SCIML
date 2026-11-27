@@ -1,0 +1,12 @@
+{
+  "status": "failed_before_analysis",
+  "experiment": "hro_terminal_sma_radial_gradient_conflict_20261127_r1",
+  "error_type": "FileNotFoundError",
+  "error": "The first implementation looked for protocol.json inside the composite candidate seed directory.",
+  "diagnosis": "The composite screen stores its protocol at the parent screen directory and its loss settings under source_control_settings. No training, inference or physical-solver call ran before the failure.",
+  "repair": "The source checkpoint directory and parent protocol path were separated, and the control settings were read from source_control_settings. The repaired run is recorded under hro_terminal_sma_radial_gradient_20261127_r2.",
+  "fresh_training_calls": 0,
+  "fresh_inference_calls": 0,
+  "fresh_solver_calls": 0,
+  "candidate_promoted": false
+}

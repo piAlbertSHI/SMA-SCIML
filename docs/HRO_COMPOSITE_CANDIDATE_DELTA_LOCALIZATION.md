@@ -46,6 +46,18 @@ all seeds by 6.31%, 7.39% and 11.95%, while c3s4 improves by 2.19%, 2.44% and
 which is why it is retained as a monitored boundary rather than claimed as a
 uniform gain.
 
+## Gradient follow-up
+
+A checkpoint-only radial-window gradient audit tested the same terminal recAS
+SMA objective over an inner window (0.20–0.50), an outer-middle window
+(0.60–0.85), and their combined middle window (0.25–0.80). The auxiliary
+gradient opposes the time-zero entry-field gradient for all three seeds in all
+three windows. The mean cosine ranges from **−0.244 to −0.270**, with one
+negative base-joint cosine and two positive cosines in the three-seed set for
+each window. This supports retaining the active-set protection against the
+entry field in any future radial screen. A radial objective without that
+protection is not a safe follow-up.
+
 ## Decision boundary
 
 This audit supports retaining `composite_projection_010` as the strongest
@@ -60,3 +72,7 @@ Machine-readable evidence is in
 [analysis.json](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/analysis.json),
 with the reproducible audit in
 [`examples/audit_hro_composite_candidate_delta.py`](../examples/audit_hro_composite_candidate_delta.py).
+The gradient follow-up is recorded in
+[results.json](../evidence/local_studies/hro_terminal_sma_radial_gradient_20261127_r2/results.json)
+and replayed by
+[`examples/audit_hro_terminal_sma_radial_gradient_conflict.py`](../examples/audit_hro_terminal_sma_radial_gradient_conflict.py).

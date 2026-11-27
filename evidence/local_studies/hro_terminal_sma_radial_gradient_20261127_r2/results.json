@@ -1,0 +1,2283 @@
+{
+  "status": "completed_hro_terminal_sma_radial_gradient_conflict_audit",
+  "rows": [
+    {
+      "seed": 20261121,
+      "checkpoint_sha256": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "query": {
+        "time_indices": [
+          0,
+          25,
+          37,
+          44,
+          49
+        ],
+        "times": [
+          0.0,
+          0.5102040816326531,
+          0.7551020408163265,
+          0.8979591836734694,
+          1.0
+        ],
+        "position_indices": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          96,
+          98,
+          100
+        ],
+        "positions": [
+          0.0,
+          0.02,
+          0.04,
+          0.06,
+          0.08,
+          0.1,
+          0.12,
+          0.14,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4,
+          0.42,
+          0.44,
+          0.46,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.56,
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86,
+          0.88,
+          0.9,
+          0.92,
+          0.94,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "terminal_start": 0.9,
+        "radial_windows": {
+          "mid_radius": [
+            0.25,
+            0.8
+          ],
+          "inner_radius": [
+            0.2,
+            0.5
+          ],
+          "outer_mid_radius": [
+            0.6,
+            0.85
+          ]
+        }
+      },
+      "losses": {
+        "base_joint": 0.036865564921678494,
+        "entry_field": 0.008397924472778926,
+        "recAS_field": 0.05500719436348948,
+        "recAS_terminal_sma_mid_radius": 0.02911370449133302,
+        "recAS_terminal_sma_inner_radius": 0.02690464209687583,
+        "recAS_terminal_sma_outer_mid_radius": 0.02555003634401943
+      },
+      "relations": {
+        "base_joint_vs_mid_radius": {
+          "overall": {
+            "cosine": -0.26182605128747083,
+            "left_l2": 0.5583975659899871,
+            "right_l2": 2.4886146735045647,
+            "right_to_left_norm_ratio": 4.456707595228288
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5486319600791357,
+              "left_l2": 0.08259151075131428,
+              "right_l2": 0.39313154093904007,
+              "right_to_left_norm_ratio": 4.7599509606110955
+            },
+            "transport": {
+              "cosine": -0.6598033793424306,
+              "left_l2": 0.10234727231328307,
+              "right_l2": 0.43315145317269843,
+              "right_to_left_norm_ratio": 4.23217388585433
+            },
+            "condition": {
+              "cosine": -0.49960873700346026,
+              "left_l2": 0.06617584804427952,
+              "right_l2": 0.30068632433224546,
+              "right_to_left_norm_ratio": 4.543747201109542
+            },
+            "encoder": {
+              "cosine": -0.5020013560105352,
+              "left_l2": 0.2762805377699649,
+              "right_l2": 1.1627554385862764,
+              "right_to_left_norm_ratio": 4.208604225153214
+            },
+            "recurrence": {
+              "cosine": -0.5267093697713656,
+              "left_l2": 0.12081186250945676,
+              "right_l2": 0.5368482176860538,
+              "right_to_left_norm_ratio": 4.443671395629971
+            },
+            "memory_projection": {
+              "cosine": -0.8665514228960385,
+              "left_l2": 0.0047413340881179945,
+              "right_l2": 0.015334374777406512,
+              "right_to_left_norm_ratio": 3.234189890949717
+            },
+            "memory_film": {
+              "cosine": -0.436100397612286,
+              "left_l2": 0.1447869983999538,
+              "right_l2": 0.6062130602337517,
+              "right_to_left_norm_ratio": 4.1869302280801
+            },
+            "transitions": {
+              "cosine": -0.1394447766268516,
+              "left_l2": 0.03241417963955676,
+              "right_l2": 0.11236183808618108,
+              "right_to_left_norm_ratio": 3.466440901347381
+            },
+            "decoder": {
+              "cosine": -0.08914075759042236,
+              "left_l2": 0.4209149571721659,
+              "right_l2": 1.9339227799409935,
+              "right_to_left_norm_ratio": 4.5945689194170525
+            }
+          }
+        },
+        "entry_field_vs_mid_radius": {
+          "overall": {
+            "cosine": -0.20834449688608844,
+            "left_l2": 0.04054872152217431,
+            "right_l2": 2.4886146735045647,
+            "right_to_left_norm_ratio": 61.37344360274469
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.2707309326617931,
+              "left_l2": 0.007775619099603651,
+              "right_l2": 0.39313154093904007,
+              "right_to_left_norm_ratio": 50.559516342445235
+            },
+            "transport": {
+              "cosine": -0.3882299477061394,
+              "left_l2": 0.01229517868825607,
+              "right_l2": 0.43315145317269843,
+              "right_to_left_norm_ratio": 35.22937438773702
+            },
+            "condition": {
+              "cosine": -0.4690331956146694,
+              "left_l2": 0.008564424607626166,
+              "right_l2": 0.30068632433224546,
+              "right_to_left_norm_ratio": 35.1087595615589
+            },
+            "encoder": {
+              "cosine": -0.4055992200918644,
+              "left_l2": 0.022401800810357256,
+              "right_l2": 1.1627554385862764,
+              "right_to_left_norm_ratio": 51.90455215764117
+            },
+            "recurrence": {
+              "cosine": -0.38152082397879045,
+              "left_l2": 0.01116595449801634,
+              "right_l2": 0.5368482176860538,
+              "right_to_left_norm_ratio": 48.07902609503077
+            },
+            "memory_projection": {
+              "cosine": -0.9668633402141756,
+              "left_l2": 0.004770856085485025,
+              "right_l2": 0.015334374777406512,
+              "right_to_left_norm_ratio": 3.214176764639832
+            },
+            "memory_film": {
+              "cosine": -0.4607299495021309,
+              "left_l2": 0.008039883715989888,
+              "right_l2": 0.6062130602337517,
+              "right_to_left_norm_ratio": 75.40072489209048
+            },
+            "transitions": {
+              "cosine": -0.6140920460623617,
+              "left_l2": 0.02540271165665436,
+              "right_l2": 0.11236183808618108,
+              "right_to_left_norm_ratio": 4.423222197884821
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 1.9339227799409935,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_mid_radius": {
+          "overall": {
+            "cosine": -0.18430102349949415,
+            "left_l2": 0.8113696932163571,
+            "right_l2": 2.4886146735045647,
+            "right_to_left_norm_ratio": 3.067177261254888
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.444646578244601,
+              "left_l2": 0.11439520753781486,
+              "right_l2": 0.39313154093904007,
+              "right_to_left_norm_ratio": 3.4366084856228367
+            },
+            "transport": {
+              "cosine": -0.6602015306284005,
+              "left_l2": 0.13733779330287096,
+              "right_l2": 0.43315145317269843,
+              "right_to_left_norm_ratio": 3.153913010801548
+            },
+            "condition": {
+              "cosine": -0.59688495464606,
+              "left_l2": 0.1044978562024528,
+              "right_l2": 0.30068632433224546,
+              "right_to_left_norm_ratio": 2.877440124223215
+            },
+            "encoder": {
+              "cosine": -0.4497597813839227,
+              "left_l2": 0.39014729523512554,
+              "right_l2": 1.1627554385862764,
+              "right_to_left_norm_ratio": 2.9802986020588254
+            },
+            "recurrence": {
+              "cosine": -0.47175937456342654,
+              "left_l2": 0.1755479057728693,
+              "right_l2": 0.5368482176860538,
+              "right_to_left_norm_ratio": 3.0581294338005316
+            },
+            "memory_projection": {
+              "cosine": -0.885162150911026,
+              "left_l2": 0.007284129038340453,
+              "right_l2": 0.015334374777406512,
+              "right_to_left_norm_ratio": 2.10517615718957
+            },
+            "memory_film": {
+              "cosine": -0.37172380689639617,
+              "left_l2": 0.2141476574005074,
+              "right_l2": 0.6062130602337517,
+              "right_to_left_norm_ratio": 2.830818079415121
+            },
+            "transitions": {
+              "cosine": -0.1545579616341336,
+              "left_l2": 0.05399279702169412,
+              "right_l2": 0.11236183808618108,
+              "right_to_left_norm_ratio": 2.081052367800736
+            },
+            "decoder": {
+              "cosine": 0.003066042462124171,
+              "left_l2": 0.6193493078267518,
+              "right_l2": 1.9339227799409935,
+              "right_to_left_norm_ratio": 3.1225073726601504
+            }
+          }
+        },
+        "base_joint_vs_inner_radius": {
+          "overall": {
+            "cosine": -0.21847923077261658,
+            "left_l2": 0.5583975659899871,
+            "right_l2": 2.4444692069431277,
+            "right_to_left_norm_ratio": 4.377650183000548
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5126810149068567,
+              "left_l2": 0.08259151075131428,
+              "right_l2": 0.36351596989077817,
+              "right_to_left_norm_ratio": 4.401372085144883
+            },
+            "transport": {
+              "cosine": -0.5759635130774302,
+              "left_l2": 0.10234727231328307,
+              "right_l2": 0.42430597185420815,
+              "right_to_left_norm_ratio": 4.145747729899587
+            },
+            "condition": {
+              "cosine": -0.4141827545534615,
+              "left_l2": 0.06617584804427952,
+              "right_l2": 0.28593296528869877,
+              "right_to_left_norm_ratio": 4.320805456053628
+            },
+            "encoder": {
+              "cosine": -0.4452285102251684,
+              "left_l2": 0.2762805377699649,
+              "right_l2": 1.1115761145327974,
+              "right_to_left_norm_ratio": 4.02336018130351
+            },
+            "recurrence": {
+              "cosine": -0.42212888932433945,
+              "left_l2": 0.12081186250945676,
+              "right_l2": 0.5420937814089544,
+              "right_to_left_norm_ratio": 4.487090672627624
+            },
+            "memory_projection": {
+              "cosine": -0.8716799218039767,
+              "left_l2": 0.0047413340881179945,
+              "right_l2": 0.012952782946884185,
+              "right_to_left_norm_ratio": 2.7318857321918038
+            },
+            "memory_film": {
+              "cosine": -0.32661289807340527,
+              "left_l2": 0.1447869983999538,
+              "right_l2": 0.6277114209018285,
+              "right_to_left_norm_ratio": 4.335412901978006
+            },
+            "transitions": {
+              "cosine": -0.09130801316203635,
+              "left_l2": 0.03241417963955676,
+              "right_l2": 0.12623847375885439,
+              "right_to_left_norm_ratio": 3.894544769067634
+            },
+            "decoder": {
+              "cosine": -0.06908025838268608,
+              "left_l2": 0.4209149571721659,
+              "right_l2": 1.9083762584778794,
+              "right_to_left_norm_ratio": 4.533876085798729
+            }
+          }
+        },
+        "entry_field_vs_inner_radius": {
+          "overall": {
+            "cosine": -0.20427594557859527,
+            "left_l2": 0.04054872152217431,
+            "right_l2": 2.4444692069431277,
+            "right_to_left_norm_ratio": 60.28474179158412
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.3020902542423411,
+              "left_l2": 0.007775619099603651,
+              "right_l2": 0.36351596989077817,
+              "right_to_left_norm_ratio": 46.750742961329955
+            },
+            "transport": {
+              "cosine": -0.4038657952693415,
+              "left_l2": 0.01229517868825607,
+              "right_l2": 0.42430597185420815,
+              "right_to_left_norm_ratio": 34.509947566641756
+            },
+            "condition": {
+              "cosine": -0.4168866829752533,
+              "left_l2": 0.008564424607626166,
+              "right_l2": 0.28593296528869877,
+              "right_to_left_norm_ratio": 33.38612672637583
+            },
+            "encoder": {
+              "cosine": -0.392791968870169,
+              "left_l2": 0.022401800810357256,
+              "right_l2": 1.1115761145327974,
+              "right_to_left_norm_ratio": 49.619944572441284
+            },
+            "recurrence": {
+              "cosine": -0.37730514295653533,
+              "left_l2": 0.01116595449801634,
+              "right_l2": 0.5420937814089544,
+              "right_to_left_norm_ratio": 48.5488080311682
+            },
+            "memory_projection": {
+              "cosine": -0.9133182211316763,
+              "left_l2": 0.004770856085485025,
+              "right_l2": 0.012952782946884185,
+              "right_to_left_norm_ratio": 2.714980857689685
+            },
+            "memory_film": {
+              "cosine": -0.45522047739201354,
+              "left_l2": 0.008039883715989888,
+              "right_l2": 0.6277114209018285,
+              "right_to_left_norm_ratio": 78.07468902235775
+            },
+            "transitions": {
+              "cosine": -0.576111959921532,
+              "left_l2": 0.02540271165665436,
+              "right_l2": 0.12623847375885439,
+              "right_to_left_norm_ratio": 4.969488118634989
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 1.9083762584778794,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_inner_radius": {
+          "overall": {
+            "cosine": -0.13965574888249616,
+            "left_l2": 0.8113696932163571,
+            "right_l2": 2.4444692069431277,
+            "right_to_left_norm_ratio": 3.012768689021385
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.40914374038537593,
+              "left_l2": 0.11439520753781486,
+              "right_l2": 0.36351596989077817,
+              "right_to_left_norm_ratio": 3.1777202709354158
+            },
+            "transport": {
+              "cosine": -0.5920320467209114,
+              "left_l2": 0.13733779330287096,
+              "right_l2": 0.42430597185420815,
+              "right_to_left_norm_ratio": 3.089506257891347
+            },
+            "condition": {
+              "cosine": -0.5058702891779282,
+              "left_l2": 0.1044978562024528,
+              "right_l2": 0.28593296528869877,
+              "right_to_left_norm_ratio": 2.736256758557189
+            },
+            "encoder": {
+              "cosine": -0.38850292133206843,
+              "left_l2": 0.39014729523512554,
+              "right_l2": 1.1115761145327974,
+              "right_to_left_norm_ratio": 2.8491191099066744
+            },
+            "recurrence": {
+              "cosine": -0.36206878264906456,
+              "left_l2": 0.1755479057728693,
+              "right_l2": 0.5420937814089544,
+              "right_to_left_norm_ratio": 3.0880105292189377
+            },
+            "memory_projection": {
+              "cosine": -0.8810845380719903,
+              "left_l2": 0.007284129038340453,
+              "right_l2": 0.012952782946884185,
+              "right_to_left_norm_ratio": 1.7782198638583187
+            },
+            "memory_film": {
+              "cosine": -0.25283567003942814,
+              "left_l2": 0.2141476574005074,
+              "right_l2": 0.6277114209018285,
+              "right_to_left_norm_ratio": 2.9312084405754573
+            },
+            "transitions": {
+              "cosine": -0.1571249022162971,
+              "left_l2": 0.05399279702169412,
+              "right_l2": 0.12623847375885439,
+              "right_to_left_norm_ratio": 2.3380613845237948
+            },
+            "decoder": {
+              "cosine": 0.023454442896785905,
+              "left_l2": 0.6193493078267518,
+              "right_l2": 1.9083762584778794,
+              "right_to_left_norm_ratio": 3.0812600165393293
+            }
+          }
+        },
+        "base_joint_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": -0.24325186401779525,
+            "left_l2": 0.5583975659899871,
+            "right_l2": 2.005619866701483,
+            "right_to_left_norm_ratio": 3.5917417783612735
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5050476196119,
+              "left_l2": 0.08259151075131428,
+              "right_l2": 0.3048503962776255,
+              "right_to_left_norm_ratio": 3.691062114065693
+            },
+            "transport": {
+              "cosine": -0.6457797826095361,
+              "left_l2": 0.10234727231328307,
+              "right_l2": 0.3325256005867238,
+              "right_to_left_norm_ratio": 3.2489932860044304
+            },
+            "condition": {
+              "cosine": -0.510876424000595,
+              "left_l2": 0.06617584804427952,
+              "right_l2": 0.24482603316265494,
+              "right_to_left_norm_ratio": 3.69962819364003
+            },
+            "encoder": {
+              "cosine": -0.46986529461771576,
+              "left_l2": 0.2762805377699649,
+              "right_l2": 0.9128190267939386,
+              "right_to_left_norm_ratio": 3.303957036430719
+            },
+            "recurrence": {
+              "cosine": -0.5353052355560518,
+              "left_l2": 0.12081186250945676,
+              "right_l2": 0.4078966883874538,
+              "right_to_left_norm_ratio": 3.3762966642081604
+            },
+            "memory_projection": {
+              "cosine": -0.6939756487437533,
+              "left_l2": 0.0047413340881179945,
+              "right_l2": 0.011453489494637136,
+              "right_to_left_norm_ratio": 2.415668097158586
+            },
+            "memory_film": {
+              "cosine": -0.45895452843062656,
+              "left_l2": 0.1447869983999538,
+              "right_l2": 0.47036949731262095,
+              "right_to_left_norm_ratio": 3.2486998315504207
+            },
+            "transitions": {
+              "cosine": -0.06126089865138909,
+              "left_l2": 0.03241417963955676,
+              "right_l2": 0.14210619393715135,
+              "right_to_left_norm_ratio": 4.3840749794491645
+            },
+            "decoder": {
+              "cosine": -0.07935648842965362,
+              "left_l2": 0.4209149571721659,
+              "right_l2": 1.586780742000566,
+              "right_to_left_norm_ratio": 3.769836911144805
+            }
+          }
+        },
+        "entry_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": -0.155319974287269,
+            "left_l2": 0.04054872152217431,
+            "right_l2": 2.005619866701483,
+            "right_to_left_norm_ratio": 49.46197540666474
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.1979038122576974,
+              "left_l2": 0.007775619099603651,
+              "right_l2": 0.3048503962776255,
+              "right_to_left_norm_ratio": 39.20593233446385
+            },
+            "transport": {
+              "cosine": -0.2673464359197167,
+              "left_l2": 0.01229517868825607,
+              "right_l2": 0.3325256005867238,
+              "right_to_left_norm_ratio": 27.045202759382487
+            },
+            "condition": {
+              "cosine": -0.4560623502710257,
+              "left_l2": 0.008564424607626166,
+              "right_l2": 0.24482603316265494,
+              "right_to_left_norm_ratio": 28.586395978621887
+            },
+            "encoder": {
+              "cosine": -0.3307795792660071,
+              "left_l2": 0.022401800810357256,
+              "right_l2": 0.9128190267939386,
+              "right_to_left_norm_ratio": 40.74757357774137
+            },
+            "recurrence": {
+              "cosine": -0.2854311337968158,
+              "left_l2": 0.01116595449801634,
+              "right_l2": 0.4078966883874538,
+              "right_to_left_norm_ratio": 36.53039141973198
+            },
+            "memory_projection": {
+              "cosine": -0.8469813397989718,
+              "left_l2": 0.004770856085485025,
+              "right_l2": 0.011453489494637136,
+              "right_to_left_norm_ratio": 2.4007199733992244
+            },
+            "memory_film": {
+              "cosine": -0.35511696544782245,
+              "left_l2": 0.008039883715989888,
+              "right_l2": 0.47036949731262095,
+              "right_to_left_norm_ratio": 58.50451498162098
+            },
+            "transitions": {
+              "cosine": -0.1827604364544526,
+              "left_l2": 0.02540271165665436,
+              "right_l2": 0.14210619393715135,
+              "right_to_left_norm_ratio": 5.594134825363258
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 1.586780742000566,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": -0.1794379666841306,
+            "left_l2": 0.8113696932163571,
+            "right_l2": 2.005619866701483,
+            "right_to_left_norm_ratio": 2.471893987993302
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.4167148875833424,
+              "left_l2": 0.11439520753781486,
+              "right_l2": 0.3048503962776255,
+              "right_to_left_norm_ratio": 2.6648878291239004
+            },
+            "transport": {
+              "cosine": -0.6337053610784431,
+              "left_l2": 0.13733779330287096,
+              "right_l2": 0.3325256005867238,
+              "right_to_left_norm_ratio": 2.4212242864089513
+            },
+            "condition": {
+              "cosine": -0.6044866447614841,
+              "left_l2": 0.1044978562024528,
+              "right_l2": 0.24482603316265494,
+              "right_to_left_norm_ratio": 2.34288091698582
+            },
+            "encoder": {
+              "cosine": -0.4307501848890941,
+              "left_l2": 0.39014729523512554,
+              "right_l2": 0.9128190267939386,
+              "right_to_left_norm_ratio": 2.3396779573822766
+            },
+            "recurrence": {
+              "cosine": -0.49847821556225647,
+              "left_l2": 0.1755479057728693,
+              "right_l2": 0.4078966883874538,
+              "right_to_left_norm_ratio": 2.323563397647172
+            },
+            "memory_projection": {
+              "cosine": -0.7220068568268923,
+              "left_l2": 0.007284129038340453,
+              "right_l2": 0.011453489494637136,
+              "right_to_left_norm_ratio": 1.5723897029213791
+            },
+            "memory_film": {
+              "cosine": -0.4246590706081338,
+              "left_l2": 0.2141476574005074,
+              "right_l2": 0.47036949731262095,
+              "right_to_left_norm_ratio": 2.1964727656717598
+            },
+            "transitions": {
+              "cosine": 0.013459056793881204,
+              "left_l2": 0.05399279702169412,
+              "right_l2": 0.14210619393715135,
+              "right_to_left_norm_ratio": 2.6319472554839782
+            },
+            "decoder": {
+              "cosine": -0.0012525095022722888,
+              "left_l2": 0.6193493078267518,
+              "right_l2": 1.586780742000566,
+              "right_to_left_norm_ratio": 2.562012618644001
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261122,
+      "checkpoint_sha256": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "query": {
+        "time_indices": [
+          0,
+          25,
+          37,
+          44,
+          49
+        ],
+        "times": [
+          0.0,
+          0.5102040816326531,
+          0.7551020408163265,
+          0.8979591836734694,
+          1.0
+        ],
+        "position_indices": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          96,
+          98,
+          100
+        ],
+        "positions": [
+          0.0,
+          0.02,
+          0.04,
+          0.06,
+          0.08,
+          0.1,
+          0.12,
+          0.14,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4,
+          0.42,
+          0.44,
+          0.46,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.56,
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86,
+          0.88,
+          0.9,
+          0.92,
+          0.94,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "terminal_start": 0.9,
+        "radial_windows": {
+          "mid_radius": [
+            0.25,
+            0.8
+          ],
+          "inner_radius": [
+            0.2,
+            0.5
+          ],
+          "outer_mid_radius": [
+            0.6,
+            0.85
+          ]
+        }
+      },
+      "losses": {
+        "base_joint": 0.03662885350220777,
+        "entry_field": 0.00776912647683792,
+        "recAS_field": 0.05450400504509955,
+        "recAS_terminal_sma_mid_radius": 0.031868785966213134,
+        "recAS_terminal_sma_inner_radius": 0.030695631919491446,
+        "recAS_terminal_sma_outer_mid_radius": 0.026856053972142444
+      },
+      "relations": {
+        "base_joint_vs_mid_radius": {
+          "overall": {
+            "cosine": 0.40653256164659557,
+            "left_l2": 0.33601767597242044,
+            "right_l2": 2.9723446395014155,
+            "right_to_left_norm_ratio": 8.845798456582918
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.6482530910779826,
+              "left_l2": 0.03810241999384511,
+              "right_l2": 0.4179290357733971,
+              "right_to_left_norm_ratio": 10.968569341288754
+            },
+            "transport": {
+              "cosine": 0.4749915405686782,
+              "left_l2": 0.05622358110219499,
+              "right_l2": 0.5656614091351952,
+              "right_to_left_norm_ratio": 10.06092813808887
+            },
+            "condition": {
+              "cosine": 0.44481295390881903,
+              "left_l2": 0.028322496837691537,
+              "right_l2": 0.3563306176247773,
+              "right_to_left_norm_ratio": 12.581186597594497
+            },
+            "encoder": {
+              "cosine": 0.5073370842627221,
+              "left_l2": 0.1272399469806992,
+              "right_l2": 1.4220342071707068,
+              "right_to_left_norm_ratio": 11.176004398889074
+            },
+            "recurrence": {
+              "cosine": 0.4534166741204017,
+              "left_l2": 0.06945372865411828,
+              "right_l2": 0.6372882807141813,
+              "right_to_left_norm_ratio": 9.17572451563971
+            },
+            "memory_projection": {
+              "cosine": -0.26751506644624584,
+              "left_l2": 0.002473062781913718,
+              "right_l2": 0.014674314760112408,
+              "right_to_left_norm_ratio": 5.933660426023255
+            },
+            "memory_film": {
+              "cosine": 0.3646845264336328,
+              "left_l2": 0.08442412690370779,
+              "right_l2": 0.7598556383341792,
+              "right_to_left_norm_ratio": 9.00045598577351
+            },
+            "transitions": {
+              "cosine": 0.15282690919216285,
+              "left_l2": 0.03600782641598598,
+              "right_l2": 0.13629129761126296,
+              "right_to_left_norm_ratio": 3.785046507299182
+            },
+            "decoder": {
+              "cosine": 0.3773063151843136,
+              "left_l2": 0.2793723177404172,
+              "right_l2": 2.2778794425217397,
+              "right_to_left_norm_ratio": 8.153561744933741
+            }
+          }
+        },
+        "entry_field_vs_mid_radius": {
+          "overall": {
+            "cosine": -0.2922072928828144,
+            "left_l2": 0.03292088466550198,
+            "right_l2": 2.9723446395014155,
+            "right_to_left_norm_ratio": 90.28750805764815
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5670824048720641,
+              "left_l2": 0.005576175952551793,
+              "right_l2": 0.4179290357733971,
+              "right_to_left_norm_ratio": 74.9490402257021
+            },
+            "transport": {
+              "cosine": -0.6614212188083273,
+              "left_l2": 0.0086426664179362,
+              "right_l2": 0.5656614091351952,
+              "right_to_left_norm_ratio": 65.4498718082273
+            },
+            "condition": {
+              "cosine": -0.5351445023902265,
+              "left_l2": 0.008965738095657804,
+              "right_l2": 0.3563306176247773,
+              "right_to_left_norm_ratio": 39.743589855402064
+            },
+            "encoder": {
+              "cosine": -0.5567630597121002,
+              "left_l2": 0.01971709602673521,
+              "right_l2": 1.4220342071707068,
+              "right_to_left_norm_ratio": 72.12188880363077
+            },
+            "recurrence": {
+              "cosine": -0.4251482768818875,
+              "left_l2": 0.010255898254260012,
+              "right_l2": 0.6372882807141813,
+              "right_to_left_norm_ratio": 62.13870934703059
+            },
+            "memory_projection": {
+              "cosine": -0.9274848587728439,
+              "left_l2": 0.004225349897200481,
+              "right_l2": 0.014674314760112408,
+              "right_to_left_norm_ratio": 3.472922980848266
+            },
+            "memory_film": {
+              "cosine": -0.4254603665077222,
+              "left_l2": 0.006761249693193801,
+              "right_l2": 0.7598556383341792,
+              "right_to_left_norm_ratio": 112.38390428016383
+            },
+            "transitions": {
+              "cosine": -0.6745776280841149,
+              "left_l2": 0.01844167461477085,
+              "right_l2": 0.13629129761126296,
+              "right_to_left_norm_ratio": 7.390397046811601
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 2.2778794425217397,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_mid_radius": {
+          "overall": {
+            "cosine": 0.5105312606760852,
+            "left_l2": 0.47699252196311104,
+            "right_l2": 2.9723446395014155,
+            "right_to_left_norm_ratio": 6.231428172643945
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.6977357039238038,
+              "left_l2": 0.055067254574613485,
+              "right_l2": 0.4179290357733971,
+              "right_to_left_norm_ratio": 7.58942930788611
+            },
+            "transport": {
+              "cosine": 0.5251083854213164,
+              "left_l2": 0.07977650503788904,
+              "right_l2": 0.5656614091351952,
+              "right_to_left_norm_ratio": 7.090576465671693
+            },
+            "condition": {
+              "cosine": 0.5506933458736735,
+              "left_l2": 0.04400662884337712,
+              "right_l2": 0.3563306176247773,
+              "right_to_left_norm_ratio": 8.097203239379791
+            },
+            "encoder": {
+              "cosine": 0.5911881209238398,
+              "left_l2": 0.18499591607653537,
+              "right_l2": 1.4220342071707068,
+              "right_to_left_norm_ratio": 7.68684107914248
+            },
+            "recurrence": {
+              "cosine": 0.5309834356623946,
+              "left_l2": 0.10137972834950974,
+              "right_l2": 0.6372882807141813,
+              "right_to_left_norm_ratio": 6.286150999705881
+            },
+            "memory_projection": {
+              "cosine": -0.28451355642064463,
+              "left_l2": 0.004170934791246032,
+              "right_l2": 0.014674314760112408,
+              "right_to_left_norm_ratio": 3.518231642199465
+            },
+            "memory_film": {
+              "cosine": 0.43002829342176146,
+              "left_l2": 0.12299474740684536,
+              "right_l2": 0.7598556383341792,
+              "right_to_left_norm_ratio": 6.177951939855676
+            },
+            "transitions": {
+              "cosine": 0.15073813056772278,
+              "left_l2": 0.06448582039977026,
+              "right_l2": 0.13629129761126296,
+              "right_to_left_norm_ratio": 2.113508004803929
+            },
+            "decoder": {
+              "cosine": 0.49944553381828105,
+              "left_l2": 0.3903635810876513,
+              "right_l2": 2.2778794425217397,
+              "right_to_left_norm_ratio": 5.835276529062966
+            }
+          }
+        },
+        "base_joint_vs_inner_radius": {
+          "overall": {
+            "cosine": 0.361977241151574,
+            "left_l2": 0.33601767597242044,
+            "right_l2": 2.8806136694458573,
+            "right_to_left_norm_ratio": 8.572803978568947
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.6155975574271825,
+              "left_l2": 0.03810241999384511,
+              "right_l2": 0.39069192306864076,
+              "right_to_left_norm_ratio": 10.253729897779493
+            },
+            "transport": {
+              "cosine": 0.4288811843044864,
+              "left_l2": 0.05622358110219499,
+              "right_l2": 0.5343354513737933,
+              "right_to_left_norm_ratio": 9.503760537816982
+            },
+            "condition": {
+              "cosine": 0.41655385651825333,
+              "left_l2": 0.028322496837691537,
+              "right_l2": 0.3436054778487961,
+              "right_to_left_norm_ratio": 12.131892178076843
+            },
+            "encoder": {
+              "cosine": 0.46859807448345936,
+              "left_l2": 0.1272399469806992,
+              "right_l2": 1.3615509739431035,
+              "right_to_left_norm_ratio": 10.700656564637162
+            },
+            "recurrence": {
+              "cosine": 0.3729599831596856,
+              "left_l2": 0.06945372865411828,
+              "right_l2": 0.6163667923973083,
+              "right_to_left_norm_ratio": 8.874495355992103
+            },
+            "memory_projection": {
+              "cosine": -0.37317473712804744,
+              "left_l2": 0.002473062781913718,
+              "right_l2": 0.01333450936032849,
+              "right_to_left_norm_ratio": 5.391900867963373
+            },
+            "memory_film": {
+              "cosine": 0.28343899643237846,
+              "left_l2": 0.08442412690370779,
+              "right_l2": 0.7604091700985074,
+              "right_to_left_norm_ratio": 9.007012544717371
+            },
+            "transitions": {
+              "cosine": 0.11243614661939859,
+              "left_l2": 0.03600782641598598,
+              "right_l2": 0.12335047815196586,
+              "right_to_left_norm_ratio": 3.4256574314411647
+            },
+            "decoder": {
+              "cosine": 0.33655801944892216,
+              "left_l2": 0.2793723177404172,
+              "right_l2": 2.216838176741658,
+              "right_to_left_norm_ratio": 7.935067420679327
+            }
+          }
+        },
+        "entry_field_vs_inner_radius": {
+          "overall": {
+            "cosine": -0.2622488205052003,
+            "left_l2": 0.03292088466550198,
+            "right_l2": 2.8806136694458573,
+            "right_to_left_norm_ratio": 87.50110146537077
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5393548661502374,
+              "left_l2": 0.005576175952551793,
+              "right_l2": 0.39069192306864076,
+              "right_to_left_norm_ratio": 70.0644897853072
+            },
+            "transport": {
+              "cosine": -0.5896900175746591,
+              "left_l2": 0.0086426664179362,
+              "right_l2": 0.5343354513737933,
+              "right_to_left_norm_ratio": 61.82530084290681
+            },
+            "condition": {
+              "cosine": -0.46557549244678326,
+              "left_l2": 0.008965738095657804,
+              "right_l2": 0.3436054778487961,
+              "right_to_left_norm_ratio": 38.32428230478957
+            },
+            "encoder": {
+              "cosine": -0.5044019213924235,
+              "left_l2": 0.01971709602673521,
+              "right_l2": 1.3615509739431035,
+              "right_to_left_norm_ratio": 69.05433599841078
+            },
+            "recurrence": {
+              "cosine": -0.38100207758859955,
+              "left_l2": 0.010255898254260012,
+              "right_l2": 0.6163667923973083,
+              "right_to_left_norm_ratio": 60.09876240155628
+            },
+            "memory_projection": {
+              "cosine": -0.9399395501096305,
+              "left_l2": 0.004225349897200481,
+              "right_l2": 0.01333450936032849,
+              "right_to_left_norm_ratio": 3.155835536641193
+            },
+            "memory_film": {
+              "cosine": -0.40375821431157116,
+              "left_l2": 0.006761249693193801,
+              "right_l2": 0.7604091700985074,
+              "right_to_left_norm_ratio": 112.46577254260728
+            },
+            "transitions": {
+              "cosine": -0.6412747923332868,
+              "left_l2": 0.01844167461477085,
+              "right_l2": 0.12335047815196586,
+              "right_to_left_norm_ratio": 6.688680975488438
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 2.216838176741658,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_inner_radius": {
+          "overall": {
+            "cosine": 0.4555640940493846,
+            "left_l2": 0.47699252196311104,
+            "right_l2": 2.8806136694458573,
+            "right_to_left_norm_ratio": 6.039117044414868
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.6610357608564238,
+              "left_l2": 0.055067254574613485,
+              "right_l2": 0.39069192306864076,
+              "right_to_left_norm_ratio": 7.0948138977815205
+            },
+            "transport": {
+              "cosine": 0.47000324294991447,
+              "left_l2": 0.07977650503788904,
+              "right_l2": 0.5343354513737933,
+              "right_to_left_norm_ratio": 6.697904992453808
+            },
+            "condition": {
+              "cosine": 0.5206432103370046,
+              "left_l2": 0.04400662884337712,
+              "right_l2": 0.3436054778487961,
+              "right_to_left_norm_ratio": 7.808039081378255
+            },
+            "encoder": {
+              "cosine": 0.5459119782512868,
+              "left_l2": 0.18499591607653537,
+              "right_l2": 1.3615509739431035,
+              "right_to_left_norm_ratio": 7.359897465951686
+            },
+            "recurrence": {
+              "cosine": 0.43699675473661725,
+              "left_l2": 0.10137972834950974,
+              "right_l2": 0.6163667923973083,
+              "right_to_left_norm_ratio": 6.079783428422345
+            },
+            "memory_projection": {
+              "cosine": -0.3989967226365574,
+              "left_l2": 0.004170934791246032,
+              "right_l2": 0.01333450936032849,
+              "right_to_left_norm_ratio": 3.197007392279302
+            },
+            "memory_film": {
+              "cosine": 0.3369830231861188,
+              "left_l2": 0.12299474740684536,
+              "right_l2": 0.7604091700985074,
+              "right_to_left_norm_ratio": 6.182452390289524
+            },
+            "transitions": {
+              "cosine": 0.09420419330074757,
+              "left_l2": 0.06448582039977026,
+              "right_l2": 0.12335047815196586,
+              "right_to_left_norm_ratio": 1.9128310283915582
+            },
+            "decoder": {
+              "cosine": 0.44694519483547757,
+              "left_l2": 0.3903635810876513,
+              "right_l2": 2.216838176741658,
+              "right_to_left_norm_ratio": 5.678906240600079
+            }
+          }
+        },
+        "base_joint_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": 0.4348706605869317,
+            "left_l2": 0.33601767597242044,
+            "right_l2": 2.3343706170824876,
+            "right_to_left_norm_ratio": 6.94716612846905
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.6759029535127353,
+              "left_l2": 0.03810241999384511,
+              "right_l2": 0.33095396879001493,
+              "right_to_left_norm_ratio": 8.685904172057201
+            },
+            "transport": {
+              "cosine": 0.5136220880871807,
+              "left_l2": 0.05622358110219499,
+              "right_l2": 0.45735955482282764,
+              "right_to_left_norm_ratio": 8.134657128856777
+            },
+            "condition": {
+              "cosine": 0.46028959467023095,
+              "left_l2": 0.028322496837691537,
+              "right_l2": 0.2921670658918099,
+              "right_to_left_norm_ratio": 10.315724195014981
+            },
+            "encoder": {
+              "cosine": 0.5360245887156502,
+              "left_l2": 0.1272399469806992,
+              "right_l2": 1.0817288265584575,
+              "right_to_left_norm_ratio": 8.501487561312352
+            },
+            "recurrence": {
+              "cosine": 0.533992718363316,
+              "left_l2": 0.06945372865411828,
+              "right_l2": 0.4941007753277525,
+              "right_to_left_norm_ratio": 7.114100062048355
+            },
+            "memory_projection": {
+              "cosine": -0.2742559254862668,
+              "left_l2": 0.002473062781913718,
+              "right_l2": 0.007978828177148544,
+              "right_to_left_norm_ratio": 3.2262942273444133
+            },
+            "memory_film": {
+              "cosine": 0.4643623370163234,
+              "left_l2": 0.08442412690370779,
+              "right_l2": 0.5697933037616425,
+              "right_to_left_norm_ratio": 6.749176149746098
+            },
+            "transitions": {
+              "cosine": 0.1777304997567157,
+              "left_l2": 0.03600782641598598,
+              "right_l2": 0.13112126642047767,
+              "right_to_left_norm_ratio": 3.641465744299002
+            },
+            "decoder": {
+              "cosine": 0.395322012830476,
+              "left_l2": 0.2793723177404172,
+              "right_l2": 1.81356626679464,
+              "right_to_left_norm_ratio": 6.4915746895143025
+            }
+          }
+        },
+        "entry_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": -0.29316763964930154,
+            "left_l2": 0.03292088466550198,
+            "right_l2": 2.3343706170824876,
+            "right_to_left_norm_ratio": 70.9085020284613
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.5790280983541559,
+              "left_l2": 0.005576175952551793,
+              "right_l2": 0.33095396879001493,
+              "right_to_left_norm_ratio": 59.351421405302396
+            },
+            "transport": {
+              "cosine": -0.6973276003597461,
+              "left_l2": 0.0086426664179362,
+              "right_l2": 0.45735955482282764,
+              "right_to_left_norm_ratio": 52.91880221984103
+            },
+            "condition": {
+              "cosine": -0.5886255850901064,
+              "left_l2": 0.008965738095657804,
+              "right_l2": 0.2921670658918099,
+              "right_to_left_norm_ratio": 32.58706230034863
+            },
+            "encoder": {
+              "cosine": -0.5702435754167352,
+              "left_l2": 0.01971709602673521,
+              "right_l2": 1.0817288265584575,
+              "right_to_left_norm_ratio": 54.86248203547304
+            },
+            "recurrence": {
+              "cosine": -0.41682873850403823,
+              "left_l2": 0.010255898254260012,
+              "right_l2": 0.4941007753277525,
+              "right_to_left_norm_ratio": 48.177230611908314
+            },
+            "memory_projection": {
+              "cosine": -0.9260249933827538,
+              "left_l2": 0.004225349897200481,
+              "right_l2": 0.007978828177148544,
+              "right_to_left_norm_ratio": 1.8883236586950922
+            },
+            "memory_film": {
+              "cosine": -0.41598539004650664,
+              "left_l2": 0.006761249693193801,
+              "right_l2": 0.5697933037616425,
+              "right_to_left_norm_ratio": 84.27337099164136
+            },
+            "transitions": {
+              "cosine": -0.5187513370430699,
+              "left_l2": 0.01844167461477085,
+              "right_l2": 0.13112126642047767,
+              "right_to_left_norm_ratio": 7.1100520511004
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 1.81356626679464,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": 0.5445594072438206,
+            "left_l2": 0.47699252196311104,
+            "right_l2": 2.3343706170824876,
+            "right_to_left_norm_ratio": 4.893935459355104
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.7265548827310917,
+              "left_l2": 0.055067254574613485,
+              "right_l2": 0.33095396879001493,
+              "right_to_left_norm_ratio": 6.009995801435647
+            },
+            "transport": {
+              "cosine": 0.5651621539783465,
+              "left_l2": 0.07977650503788904,
+              "right_l2": 0.45735955482282764,
+              "right_to_left_norm_ratio": 5.733010672824153
+            },
+            "condition": {
+              "cosine": 0.5691307648934913,
+              "left_l2": 0.04400662884337712,
+              "right_l2": 0.2921670658918099,
+              "right_to_left_norm_ratio": 6.639160362218481
+            },
+            "encoder": {
+              "cosine": 0.6217866144603929,
+              "left_l2": 0.18499591607653537,
+              "right_l2": 1.0817288265584575,
+              "right_to_left_norm_ratio": 5.847311927204552
+            },
+            "recurrence": {
+              "cosine": 0.6199027285728241,
+              "left_l2": 0.10137972834950974,
+              "right_l2": 0.4941007753277525,
+              "right_to_left_norm_ratio": 4.873763062614696
+            },
+            "memory_projection": {
+              "cosine": -0.2931444133963768,
+              "left_l2": 0.004170934791246032,
+              "right_l2": 0.007978828177148544,
+              "right_to_left_norm_ratio": 1.9129592229287615
+            },
+            "memory_film": {
+              "cosine": 0.5385168333560101,
+              "left_l2": 0.12299474740684536,
+              "right_l2": 0.5697933037616425,
+              "right_to_left_norm_ratio": 4.632663717555879
+            },
+            "transitions": {
+              "cosine": 0.20083901178702904,
+              "left_l2": 0.06448582039977026,
+              "right_l2": 0.13112126642047767,
+              "right_to_left_norm_ratio": 2.03333485730058
+            },
+            "decoder": {
+              "cosine": 0.5230103890520211,
+              "left_l2": 0.3903635810876513,
+              "right_l2": 1.81356626679464,
+              "right_to_left_norm_ratio": 4.645838788909527
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261123,
+      "checkpoint_sha256": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a",
+      "query": {
+        "time_indices": [
+          0,
+          25,
+          37,
+          44,
+          49
+        ],
+        "times": [
+          0.0,
+          0.5102040816326531,
+          0.7551020408163265,
+          0.8979591836734694,
+          1.0
+        ],
+        "position_indices": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          96,
+          98,
+          100
+        ],
+        "positions": [
+          0.0,
+          0.02,
+          0.04,
+          0.06,
+          0.08,
+          0.1,
+          0.12,
+          0.14,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4,
+          0.42,
+          0.44,
+          0.46,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.56,
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86,
+          0.88,
+          0.9,
+          0.92,
+          0.94,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "terminal_start": 0.9,
+        "radial_windows": {
+          "mid_radius": [
+            0.25,
+            0.8
+          ],
+          "inner_radius": [
+            0.2,
+            0.5
+          ],
+          "outer_mid_radius": [
+            0.6,
+            0.85
+          ]
+        }
+      },
+      "losses": {
+        "base_joint": 0.038619652449373355,
+        "entry_field": 0.009282304653187435,
+        "recAS_field": 0.05843540184042176,
+        "recAS_terminal_sma_mid_radius": 0.055700884551542526,
+        "recAS_terminal_sma_inner_radius": 0.03868760448387375,
+        "recAS_terminal_sma_outer_mid_radius": 0.05661919541656007
+      },
+      "relations": {
+        "base_joint_vs_mid_radius": {
+          "overall": {
+            "cosine": 0.8451254039077349,
+            "left_l2": 0.4203196601637464,
+            "right_l2": 4.332201680360399,
+            "right_to_left_norm_ratio": 10.306921352840543
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9316564506806396,
+              "left_l2": 0.053848294554059935,
+              "right_l2": 0.5864111893602045,
+              "right_to_left_norm_ratio": 10.8900605713982
+            },
+            "transport": {
+              "cosine": 0.8949766200865795,
+              "left_l2": 0.07178992160455125,
+              "right_l2": 0.7937545268502644,
+              "right_to_left_norm_ratio": 11.056628968375177
+            },
+            "condition": {
+              "cosine": 0.8143224394749149,
+              "left_l2": 0.044564841763780665,
+              "right_l2": 0.5933275613960468,
+              "right_to_left_norm_ratio": 13.313803839830166
+            },
+            "encoder": {
+              "cosine": 0.9012476621931228,
+              "left_l2": 0.20024824522761975,
+              "right_l2": 2.1755480001311858,
+              "right_to_left_norm_ratio": 10.86425500337477
+            },
+            "recurrence": {
+              "cosine": 0.8956478270021303,
+              "left_l2": 0.10397536611438586,
+              "right_l2": 1.1107818246012886,
+              "right_to_left_norm_ratio": 10.683124918062708
+            },
+            "memory_projection": {
+              "cosine": -0.45199229708028044,
+              "left_l2": 0.0017956263047393549,
+              "right_l2": 0.02655304963886971,
+              "right_to_left_norm_ratio": 14.787625670656475
+            },
+            "memory_film": {
+              "cosine": 0.8910705056019234,
+              "left_l2": 0.11266339324549325,
+              "right_l2": 1.1978237999181855,
+              "right_to_left_norm_ratio": 10.631881087658442
+            },
+            "transitions": {
+              "cosine": 0.17997144211304636,
+              "left_l2": 0.042871748516294786,
+              "right_l2": 0.19762548156258627,
+              "right_to_left_norm_ratio": 4.6096902599499145
+            },
+            "decoder": {
+              "cosine": 0.8142881083800437,
+              "left_l2": 0.3180953822059563,
+              "right_l2": 3.1623759040484583,
+              "right_to_left_norm_ratio": 9.94159639199328
+            }
+          }
+        },
+        "entry_field_vs_mid_radius": {
+          "overall": {
+            "cosine": -0.31044017621065284,
+            "left_l2": 0.04608640417885288,
+            "right_l2": 4.332201680360399,
+            "right_to_left_norm_ratio": 94.00172909016547
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.4386113867864962,
+              "left_l2": 0.006691800380943613,
+              "right_l2": 0.5864111893602045,
+              "right_to_left_norm_ratio": 87.63130338288939
+            },
+            "transport": {
+              "cosine": -0.6336816120358978,
+              "left_l2": 0.011592571875195313,
+              "right_l2": 0.7937545268502644,
+              "right_to_left_norm_ratio": 68.47096014549327
+            },
+            "condition": {
+              "cosine": -0.5977387271202528,
+              "left_l2": 0.013212850538018338,
+              "right_l2": 0.5933275613960468,
+              "right_to_left_norm_ratio": 44.90534118196678
+            },
+            "encoder": {
+              "cosine": -0.5614965824635564,
+              "left_l2": 0.02649179857852373,
+              "right_l2": 2.1755480001311858,
+              "right_to_left_norm_ratio": 82.12156655512437
+            },
+            "recurrence": {
+              "cosine": -0.4540730556872781,
+              "left_l2": 0.01676636607250793,
+              "right_l2": 1.1107818246012886,
+              "right_to_left_norm_ratio": 66.25060074422774
+            },
+            "memory_projection": {
+              "cosine": -0.9777186237445644,
+              "left_l2": 0.005770096233181822,
+              "right_l2": 0.02655304963886971,
+              "right_to_left_norm_ratio": 4.601838265048741
+            },
+            "memory_film": {
+              "cosine": -0.4442758271431083,
+              "left_l2": 0.009211334056020776,
+              "right_l2": 1.1978237999181855,
+              "right_to_left_norm_ratio": 130.038037121806
+            },
+            "transitions": {
+              "cosine": -0.7576751889711169,
+              "left_l2": 0.025867744527546397,
+              "right_l2": 0.19762548156258627,
+              "right_to_left_norm_ratio": 7.639842018392294
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 3.1623759040484583,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_mid_radius": {
+          "overall": {
+            "cosine": 0.850340128864955,
+            "left_l2": 0.6109788184479009,
+            "right_l2": 4.332201680360399,
+            "right_to_left_norm_ratio": 7.09059225877208
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9526241452005044,
+              "left_l2": 0.07511413691408081,
+              "right_l2": 0.5864111893602045,
+              "right_to_left_norm_ratio": 7.806935065112578
+            },
+            "transport": {
+              "cosine": 0.9089566957751066,
+              "left_l2": 0.09975924191374051,
+              "right_l2": 0.7937545268502644,
+              "right_to_left_norm_ratio": 7.9567016711755425
+            },
+            "condition": {
+              "cosine": 0.8907530817998113,
+              "left_l2": 0.07396982586102413,
+              "right_l2": 0.5933275613960468,
+              "right_to_left_norm_ratio": 8.021210736805052
+            },
+            "encoder": {
+              "cosine": 0.9114298122518705,
+              "left_l2": 0.28412469107302807,
+              "right_l2": 2.1755480001311858,
+              "right_to_left_norm_ratio": 7.6570184446659315
+            },
+            "recurrence": {
+              "cosine": 0.8892857293084088,
+              "left_l2": 0.14858325261697236,
+              "right_l2": 1.1107818246012886,
+              "right_to_left_norm_ratio": 7.475821164480325
+            },
+            "memory_projection": {
+              "cosine": -0.5029076768193003,
+              "left_l2": 0.0031587691211435393,
+              "right_l2": 0.02655304963886971,
+              "right_to_left_norm_ratio": 8.406138157149314
+            },
+            "memory_film": {
+              "cosine": 0.8760637228598741,
+              "left_l2": 0.16555562645498853,
+              "right_l2": 1.1978237999181855,
+              "right_to_left_norm_ratio": 7.235174216467064
+            },
+            "transitions": {
+              "cosine": 0.17935746013153747,
+              "left_l2": 0.07180426428621905,
+              "right_l2": 0.19762548156258627,
+              "right_to_left_norm_ratio": 2.752280571733611
+            },
+            "decoder": {
+              "cosine": 0.8225671036078394,
+              "left_l2": 0.4656728710844306,
+              "right_l2": 3.1623759040484583,
+              "right_to_left_norm_ratio": 6.790981610511495
+            }
+          }
+        },
+        "base_joint_vs_inner_radius": {
+          "overall": {
+            "cosine": 0.8206158107871449,
+            "left_l2": 0.4203196601637464,
+            "right_l2": 3.6342194042776286,
+            "right_to_left_norm_ratio": 8.646322665139728
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9176215901785287,
+              "left_l2": 0.053848294554059935,
+              "right_l2": 0.45451037218477935,
+              "right_to_left_norm_ratio": 8.440571348614998
+            },
+            "transport": {
+              "cosine": 0.8638454108754492,
+              "left_l2": 0.07178992160455125,
+              "right_l2": 0.6552707335937186,
+              "right_to_left_norm_ratio": 9.12761455853403
+            },
+            "condition": {
+              "cosine": 0.7861466340960852,
+              "left_l2": 0.044564841763780665,
+              "right_l2": 0.4919522455508402,
+              "right_to_left_norm_ratio": 11.039021481518335
+            },
+            "encoder": {
+              "cosine": 0.8879148563560822,
+              "left_l2": 0.20024824522761975,
+              "right_l2": 1.8084538406466089,
+              "right_to_left_norm_ratio": 9.031059615982958
+            },
+            "recurrence": {
+              "cosine": 0.8838540349655236,
+              "left_l2": 0.10397536611438586,
+              "right_l2": 0.9676136756267756,
+              "right_to_left_norm_ratio": 9.306181952389377
+            },
+            "memory_projection": {
+              "cosine": -0.46069277686601995,
+              "left_l2": 0.0017956263047393549,
+              "right_l2": 0.02252438459073952,
+              "right_to_left_norm_ratio": 12.544026856417132
+            },
+            "memory_film": {
+              "cosine": 0.8648991913893129,
+              "left_l2": 0.11266339324549325,
+              "right_l2": 1.0580113472801211,
+              "right_to_left_norm_ratio": 9.39090610358874
+            },
+            "transitions": {
+              "cosine": 0.16774126120027205,
+              "left_l2": 0.042871748516294786,
+              "right_l2": 0.15760264273416275,
+              "right_to_left_norm_ratio": 3.676142172607231
+            },
+            "decoder": {
+              "cosine": 0.7836731325921447,
+              "left_l2": 0.3180953822059563,
+              "right_l2": 2.6416015564269033,
+              "right_to_left_norm_ratio": 8.304432268421154
+            }
+          }
+        },
+        "entry_field_vs_inner_radius": {
+          "overall": {
+            "cosine": -0.30584376519328266,
+            "left_l2": 0.04608640417885288,
+            "right_l2": 3.6342194042776286,
+            "right_to_left_norm_ratio": 78.85664913612895
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.4595087835500375,
+              "left_l2": 0.006691800380943613,
+              "right_l2": 0.45451037218477935,
+              "right_to_left_norm_ratio": 67.92049169295285
+            },
+            "transport": {
+              "cosine": -0.6311450177212409,
+              "left_l2": 0.011592571875195313,
+              "right_l2": 0.6552707335937186,
+              "right_to_left_norm_ratio": 56.52505247742348
+            },
+            "condition": {
+              "cosine": -0.5842201563854241,
+              "left_l2": 0.013212850538018338,
+              "right_l2": 0.4919522455508402,
+              "right_to_left_norm_ratio": 37.23286236647487
+            },
+            "encoder": {
+              "cosine": -0.5605868023124712,
+              "left_l2": 0.02649179857852373,
+              "right_l2": 1.8084538406466089,
+              "right_to_left_norm_ratio": 68.26466822500603
+            },
+            "recurrence": {
+              "cosine": -0.42341635344819645,
+              "left_l2": 0.01676636607250793,
+              "right_l2": 0.9676136756267756,
+              "right_to_left_norm_ratio": 57.711591852535456
+            },
+            "memory_projection": {
+              "cosine": -0.9758581684025665,
+              "left_l2": 0.005770096233181822,
+              "right_l2": 0.02252438459073952,
+              "right_to_left_norm_ratio": 3.9036410625544855
+            },
+            "memory_film": {
+              "cosine": -0.4314870313782436,
+              "left_l2": 0.009211334056020776,
+              "right_l2": 1.0580113472801211,
+              "right_to_left_norm_ratio": 114.85973050652488
+            },
+            "transitions": {
+              "cosine": -0.7793548862269628,
+              "left_l2": 0.025867744527546397,
+              "right_l2": 0.15760264273416275,
+              "right_to_left_norm_ratio": 6.0926317934805905
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 2.6416015564269033,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_inner_radius": {
+          "overall": {
+            "cosine": 0.8076258160355387,
+            "left_l2": 0.6109788184479009,
+            "right_l2": 3.6342194042776286,
+            "right_to_left_norm_ratio": 5.948192137838448
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9291728090933108,
+              "left_l2": 0.07511413691408081,
+              "right_l2": 0.45451037218477935,
+              "right_to_left_norm_ratio": 6.050929836345858
+            },
+            "transport": {
+              "cosine": 0.8622831795832537,
+              "left_l2": 0.09975924191374051,
+              "right_l2": 0.6552707335937186,
+              "right_to_left_norm_ratio": 6.568521582795466
+            },
+            "condition": {
+              "cosine": 0.8558093925816194,
+              "left_l2": 0.07396982586102413,
+              "right_l2": 0.4919522455508402,
+              "right_to_left_norm_ratio": 6.650715204807013
+            },
+            "encoder": {
+              "cosine": 0.8802145833071697,
+              "left_l2": 0.28412469107302807,
+              "right_l2": 1.8084538406466089,
+              "right_to_left_norm_ratio": 6.365000640446927
+            },
+            "recurrence": {
+              "cosine": 0.8614664022148368,
+              "left_l2": 0.14858325261697236,
+              "right_l2": 0.9676136756267756,
+              "right_to_left_norm_ratio": 6.5122660769928995
+            },
+            "memory_projection": {
+              "cosine": -0.5102910791393895,
+              "left_l2": 0.0031587691211435393,
+              "right_l2": 0.02252438459073952,
+              "right_to_left_norm_ratio": 7.130747366108616
+            },
+            "memory_film": {
+              "cosine": 0.8216649639317117,
+              "left_l2": 0.16555562645498853,
+              "right_l2": 1.0580113472801211,
+              "right_to_left_norm_ratio": 6.390669830649184
+            },
+            "transitions": {
+              "cosine": 0.14739419546509427,
+              "left_l2": 0.07180426428621905,
+              "right_l2": 0.15760264273416275,
+              "right_to_left_norm_ratio": 2.1948925220644653
+            },
+            "decoder": {
+              "cosine": 0.7741995927603044,
+              "left_l2": 0.4656728710844306,
+              "right_l2": 2.6416015564269033,
+              "right_to_left_norm_ratio": 5.6726550341558495
+            }
+          }
+        },
+        "base_joint_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": 0.828532539937938,
+            "left_l2": 0.4203196601637464,
+            "right_l2": 3.908370672931418,
+            "right_to_left_norm_ratio": 9.29856736039616
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9258516126660653,
+              "left_l2": 0.053848294554059935,
+              "right_l2": 0.549348368519336,
+              "right_to_left_norm_ratio": 10.201778404844902
+            },
+            "transport": {
+              "cosine": 0.8935740281446799,
+              "left_l2": 0.07178992160455125,
+              "right_l2": 0.7204626030263501,
+              "right_to_left_norm_ratio": 10.03570678061132
+            },
+            "condition": {
+              "cosine": 0.8075640792096254,
+              "left_l2": 0.044564841763780665,
+              "right_l2": 0.5400634873591017,
+              "right_to_left_norm_ratio": 12.118599909357904
+            },
+            "encoder": {
+              "cosine": 0.8847625175134549,
+              "left_l2": 0.20024824522761975,
+              "right_l2": 1.9398702655626987,
+              "right_to_left_norm_ratio": 9.687327164129062
+            },
+            "recurrence": {
+              "cosine": 0.8698019590960141,
+              "left_l2": 0.10397536611438586,
+              "right_l2": 0.9596680009520588,
+              "right_to_left_norm_ratio": 9.22976313347437
+            },
+            "memory_projection": {
+              "cosine": -0.4395605768989566,
+              "left_l2": 0.0017956263047393549,
+              "right_l2": 0.016959526491553332,
+              "right_to_left_norm_ratio": 9.444908691073726
+            },
+            "memory_film": {
+              "cosine": 0.8586339965812084,
+              "left_l2": 0.11266339324549325,
+              "right_l2": 1.0450838131720794,
+              "right_to_left_norm_ratio": 9.276161342796097
+            },
+            "transitions": {
+              "cosine": 0.23684563017489688,
+              "left_l2": 0.042871748516294786,
+              "right_l2": 0.2130028242110553,
+              "right_to_left_norm_ratio": 4.968372683239097
+            },
+            "decoder": {
+              "cosine": 0.7993135974972624,
+              "left_l2": 0.3180953822059563,
+              "right_l2": 2.8880660362632633,
+              "right_to_left_norm_ratio": 9.07924540191324
+            }
+          }
+        },
+        "entry_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": -0.2841759623734819,
+            "left_l2": 0.04608640417885288,
+            "right_l2": 3.908370672931418,
+            "right_to_left_norm_ratio": 84.80528569258188
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": -0.3995384105880594,
+              "left_l2": 0.006691800380943613,
+              "right_l2": 0.549348368519336,
+              "right_to_left_norm_ratio": 82.09276087848158
+            },
+            "transport": {
+              "cosine": -0.5981798403360974,
+              "left_l2": 0.011592571875195313,
+              "right_l2": 0.7204626030263501,
+              "right_to_left_norm_ratio": 62.14864231878758
+            },
+            "condition": {
+              "cosine": -0.5824143365144089,
+              "left_l2": 0.013212850538018338,
+              "right_l2": 0.5400634873591017,
+              "right_to_left_norm_ratio": 40.87410856613688
+            },
+            "encoder": {
+              "cosine": -0.5169229102903184,
+              "left_l2": 0.02649179857852373,
+              "right_l2": 1.9398702655626987,
+              "right_to_left_norm_ratio": 73.22531385752364
+            },
+            "recurrence": {
+              "cosine": -0.4377591952969793,
+              "left_l2": 0.01676636607250793,
+              "right_l2": 0.9596680009520588,
+              "right_to_left_norm_ratio": 57.237686258421924
+            },
+            "memory_projection": {
+              "cosine": -0.9655812345052727,
+              "left_l2": 0.005770096233181822,
+              "right_l2": 0.016959526491553332,
+              "right_to_left_norm_ratio": 2.9392103365668287
+            },
+            "memory_film": {
+              "cosine": -0.4109190847042789,
+              "left_l2": 0.009211334056020776,
+              "right_l2": 1.0450838131720794,
+              "right_to_left_norm_ratio": 113.45629273850778
+            },
+            "transitions": {
+              "cosine": -0.5275864650325797,
+              "left_l2": 0.025867744527546397,
+              "right_l2": 0.2130028242110553,
+              "right_to_left_norm_ratio": 8.234302143514288
+            },
+            "decoder": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 2.8880660362632633,
+              "right_to_left_norm_ratio": null
+            }
+          }
+        },
+        "recAS_field_vs_outer_mid_radius": {
+          "overall": {
+            "cosine": 0.8543858471357553,
+            "left_l2": 0.6109788184479009,
+            "right_l2": 3.908370672931418,
+            "right_to_left_norm_ratio": 6.396900440607812
+          },
+          "by_module": {
+            "mechanical": {
+              "cosine": 0.9553818680076281,
+              "left_l2": 0.07511413691408081,
+              "right_l2": 0.549348368519336,
+              "right_to_left_norm_ratio": 7.313515019785254
+            },
+            "transport": {
+              "cosine": 0.9254240288445393,
+              "left_l2": 0.09975924191374051,
+              "right_l2": 0.7204626030263501,
+              "right_to_left_norm_ratio": 7.222013612025213
+            },
+            "condition": {
+              "cosine": 0.892899460355093,
+              "left_l2": 0.07396982586102413,
+              "right_l2": 0.5400634873591017,
+              "right_to_left_norm_ratio": 7.301132334335664
+            },
+            "encoder": {
+              "cosine": 0.913316054588177,
+              "left_l2": 0.28412469107302807,
+              "right_l2": 1.9398702655626987,
+              "right_to_left_norm_ratio": 6.827531455420385
+            },
+            "recurrence": {
+              "cosine": 0.882166507006655,
+              "left_l2": 0.14858325261697236,
+              "right_l2": 0.9596680009520588,
+              "right_to_left_norm_ratio": 6.458789830277534
+            },
+            "memory_projection": {
+              "cosine": -0.5018693836604522,
+              "left_l2": 0.0031587691211435393,
+              "right_l2": 0.016959526491553332,
+              "right_to_left_norm_ratio": 5.369030100374552
+            },
+            "memory_film": {
+              "cosine": 0.8769823670102983,
+              "left_l2": 0.16555562645498853,
+              "right_l2": 1.0450838131720794,
+              "right_to_left_norm_ratio": 6.312584087598002
+            },
+            "transitions": {
+              "cosine": 0.2816130917379939,
+              "left_l2": 0.07180426428621905,
+              "right_l2": 0.2130028242110553,
+              "right_to_left_norm_ratio": 2.966436970400595
+            },
+            "decoder": {
+              "cosine": 0.8278851521372029,
+              "left_l2": 0.4656728710844306,
+              "right_l2": 2.8880660362632633,
+              "right_to_left_norm_ratio": 6.20192030842963
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "base_joint_vs_mid_radius": {
+      "values": [
+        -0.26182605128747083,
+        0.40653256164659557,
+        0.8451254039077349
+      ],
+      "mean": 0.32994397142228654,
+      "sd": 0.5574358619196528,
+      "negative_seed_count": 1
+    },
+    "entry_field_vs_mid_radius": {
+      "values": [
+        -0.20834449688608844,
+        -0.2922072928828144,
+        -0.31044017621065284
+      ],
+      "mean": -0.27033065532651857,
+      "sd": 0.05445018261919074,
+      "negative_seed_count": 3
+    },
+    "recAS_field_vs_mid_radius": {
+      "values": [
+        -0.18430102349949415,
+        0.5105312606760852,
+        0.850340128864955
+      ],
+      "mean": 0.3921901220138487,
+      "sd": 0.5273746745591931,
+      "negative_seed_count": 1
+    },
+    "base_joint_vs_inner_radius": {
+      "values": [
+        -0.21847923077261658,
+        0.361977241151574,
+        0.8206158107871449
+      ],
+      "mean": 0.32137127372203406,
+      "sd": 0.5207362670216923,
+      "negative_seed_count": 1
+    },
+    "entry_field_vs_inner_radius": {
+      "values": [
+        -0.20427594557859527,
+        -0.2622488205052003,
+        -0.30584376519328266
+      ],
+      "mean": -0.2574561770923594,
+      "sd": 0.050953239038184855,
+      "negative_seed_count": 3
+    },
+    "recAS_field_vs_inner_radius": {
+      "values": [
+        -0.13965574888249616,
+        0.4555640940493846,
+        0.8076258160355387
+      ],
+      "mean": 0.3745113870674757,
+      "sd": 0.4788138957781109,
+      "negative_seed_count": 1
+    },
+    "base_joint_vs_outer_mid_radius": {
+      "values": [
+        -0.24325186401779525,
+        0.4348706605869317,
+        0.828532539937938
+      ],
+      "mean": 0.34005044550235813,
+      "sd": 0.5421472189656608,
+      "negative_seed_count": 1
+    },
+    "entry_field_vs_outer_mid_radius": {
+      "values": [
+        -0.155319974287269,
+        -0.29316763964930154,
+        -0.2841759623734819
+      ],
+      "mean": -0.2442211921033508,
+      "sd": 0.07712186759891736,
+      "negative_seed_count": 3
+    },
+    "recAS_field_vs_outer_mid_radius": {
+      "values": [
+        -0.1794379666841306,
+        0.5445594072438206,
+        0.8543858471357553
+      ],
+      "mean": 0.4065024292318151,
+      "sd": 0.5305588717462267,
+      "negative_seed_count": 1
+    }
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "validation_scores_evaluated": false,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false
+}

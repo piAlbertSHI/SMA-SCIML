@@ -8,7 +8,7 @@ from .multicycle_multistep import ROOT, write
 from SciML.models.v12.multistep_historical import sha
 
 
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r3"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r4"
 
 EVIDENCE = {
     "single_constraint_screen": ROOT / "evidence/local_studies/hro_gradient_surgery_screen_20261127_r2/summary.json",
@@ -22,6 +22,7 @@ EVIDENCE = {
     "htf_gradient_audit": ROOT / "evidence/local_studies/hro_late_htf_gradient_conflict_20261127_r1/results.json",
     "terminal_sma_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_gradient_conflict_20261127_r1/results.json",
     "composite_delta_localization": ROOT / "evidence/local_studies/hro_composite_candidate_delta_20261127_r1/summary.json",
+    "composite_radial_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_radial_gradient_20261127_r2/audit.json",
 }
 
 EXPECTED_STATUS = {
@@ -36,6 +37,7 @@ EXPECTED_STATUS = {
     "htf_gradient_audit": "completed_hro_late_htf_gradient_conflict_analysis",
     "terminal_sma_gradient_audit": "completed_hro_terminal_sma_gradient_conflict_audit",
     "composite_delta_localization": "completed_hro_composite_candidate_delta_audit",
+    "composite_radial_gradient_audit": "completed_hro_terminal_sma_radial_gradient_conflict_audit",
 }
 
 
@@ -88,6 +90,7 @@ def _build_readiness() -> dict:
             "post-selection historical three-cycle replay for all retained candidates",
             "terminal-SMA and HTF local gradient-conflict diagnostics",
             "composite candidate third-cycle time and radial delta localization",
+            "composite candidate radial-window gradient conflict diagnostic",
             "twelve-cycle model-only rollout and cycle-6 restart replay for the composite candidate",
         ],
         "open_boundaries": [
