@@ -89,6 +89,12 @@ The uncertainty profile identifies recAS entry and outer-radius coverage as the 
 
 不确定性剖面将 recAS 入口和外侧径向带确定为主要校准目标。当前覆盖率仍属于描述性证据，在独立校准、能量闭合和未见域验证完成前，工程接受门继续关闭。边界记录在 [WP6 风险接受审计](docs/WP6_RISK_ACCEPTANCE_AUDIT.md)。
 
+![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
+
+The inverse-learning branch includes a controlled study of observation geometry and noise sensitivity. Interior observations yield the lowest reconstructed-field error in the current manufactured-equation screen, while near-boundary observations remain the most sensitive design. This module supports observation planning and identifiability analysis before material-specific calibration.
+
+逆问题分支包含观测几何与噪声敏感性的受控分析。在当前制造方程筛选中，内部观测得到最低重建场误差，近边界观测对设计位置最敏感。该模块用于材料特定校准前的观测规划与可辨识性分析。
+
 ## Research scope / 研究范围
 
 The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On a **separate 63-case single-cycle dataset**, the performance ensemble reduces COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
