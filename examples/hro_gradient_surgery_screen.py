@@ -110,8 +110,10 @@ def _saved_rng(training_state_path: Path) -> tuple[np.random.Generator, dict]:
     return rng, state
 
 
-def _late_sma_loss(prediction, field_truth, model, times, case_ids):
-    """Normalized recAS SMA error over all decoded stages after ``LATE_START``."""
+def _late_field_loss(prediction, field_truth, model, times, case_ids, channel: int):
+    """Normalized material-conditional field error after ``LATE_START``."""
+    if channel not in (0, 1):
+        raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
     use = torch.tensor(
         [_material(case_id) == "recAS" for case_id in case_ids],
         dtype=torch.bool,
@@ -121,13 +123,20 @@ def _late_sma_loss(prediction, field_truth, model, times, case_ids):
     if not bool(use.any()) or not bool(late.any()):
         # Keep a graph connection so autograd returns well-shaped zero grads.
         return prediction["fields"].sum() * 0.0
-    predicted = prediction["fields"][use][:, :, 0][:, :, late, :]
-    truth = field_truth[use][:, :, 0][:, :, late, :]
-    error = (predicted - truth) / model.decoder.field_scale[0]
+    predicted = prediction["fields"][use][:, :, channel][:, :, late, :]
+    truth = field_truth[use][:, :, channel][:, :, late, :]
+    error = (predicted - truth) / model.decoder.field_scale[channel]
     return error.square().mean()
 
 
-def _recas_late_sma_score(model, arrays, case_ids) -> float:
+def _late_sma_loss(prediction, field_truth, model, times, case_ids):
+    """Backward-compatible recAS late-SMA auxiliary objective."""
+    return _late_field_loss(prediction, field_truth, model, times, case_ids, 0)
+
+
+def _recas_late_field_score(model, arrays, case_ids, channel: int) -> float:
+    if channel not in (0, 1):
+        raise ValueError("Late field score channel must be 0 (SMA) or 1 (HTF)")
     prediction = _predict(model, arrays, case_ids)
     truth = arrays["fields"].numpy()
     use = np.asarray([_material(case_id) == "recAS" for case_id in case_ids])
@@ -136,9 +145,13 @@ def _recas_late_sma_score(model, arrays, case_ids) -> float:
     times = np.linspace(0.0, 1.0, truth.shape[3])
     late = times >= LATE_START
     return _rmse(
-        prediction["fields"][use, :, 0, late, :],
-        truth[use, :, 0, late, :],
+        prediction["fields"][use][:, :, channel][:, :, late, :],
+        truth[use][:, :, channel][:, :, late, :],
     )
+
+
+def _recas_late_sma_score(model, arrays, case_ids) -> float:
+    return _recas_late_field_score(model, arrays, case_ids, 0)
 
 
 def _aggregate_results(rows: dict[str, list[dict]], seeds: tuple[int, ...]) -> dict:
@@ -226,7 +239,7 @@ def _gate(aggregate: dict) -> dict:
 
 def _branch_protocol(candidate: str, strength: float, seed: int, source_model: Path,
                      source_state: Path, settings: dict, hashes: dict,
-                     protect_entry: bool = False) -> dict:
+                     protect_entry: bool = False, auxiliary_channel: int = 0) -> dict:
     return {
         "status": "written_before_continuation",
         "candidate": candidate,
@@ -241,14 +254,15 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
         "learning_rate": CONTINUATION_LR,
         "scheduler": "disabled during fixed-rate continuation",
         "batch_cases": BATCH_CASES,
-        "late_sma_objective": {
+        "late_field_objective": {
             "material": "recAS",
-            "field_channel": "SMA",
+            "field_channel": "SMA" if auxiliary_channel == 0 else "HTF",
             "decoded_stages": "cycle 1 and cycle 2 exchange fields",
             "start_fraction": LATE_START,
             "normalization": "saved decoder field scale",
         },
         "protected_objectives": ["base_joint"] + (["entry_field"] if protect_entry else []),
+        "auxiliary_field_channel": auxiliary_channel,
         "gradient_rule": (
             "base joint gradient plus weighted auxiliary gradient after removing "
             "the component opposing every active protected gradient"
@@ -278,11 +292,11 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
 def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 arrays: dict, ids: list[str], hashes: dict, settings: dict,
                 source_model: Path, source_state: Path,
-                protect_entry: bool = False) -> dict:
+                protect_entry: bool = False, auxiliary_channel: int = 0) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
-        protect_entry=protect_entry,
+        protect_entry=protect_entry, auxiliary_channel=auxiliary_channel,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
@@ -298,6 +312,10 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
     history = []
     projection_count = 0
     projection_cosines = []
+    auxiliary_history_key = (
+        "recAS_late_sma_auxiliary" if auxiliary_channel == 0
+        else "recAS_late_htf_auxiliary"
+    )
     started = time.perf_counter()
     model.train()
     for step in range(UPDATES):
@@ -348,7 +366,10 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
             state_block_weights=loss_settings.get("state_block_weights"),
             state_stage_weights=loss_settings.get("state_stage_weights"),
         )
-        auxiliary = _late_sma_loss(prediction, fields, model, times, [fit_ids[i] for i in chosen])
+        auxiliary = _late_field_loss(
+            prediction, fields, model, times,
+            [fit_ids[i] for i in chosen], auxiliary_channel,
+        )
         entry_scaled = (
             prediction["fields"][:, :, :, 0] - fields[:, :, :, 0]
         ) / model.decoder.field_scale[None, None, :, None]
@@ -411,7 +432,7 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
             "lr": float(optimizer.param_groups[0]["lr"]),
             "gradient_norm_before_clip": float(norm),
             "base_total": float(base_losses["total"].detach()),
-            "recAS_late_sma_auxiliary": float(auxiliary.detach()),
+            auxiliary_history_key: float(auxiliary.detach()),
             "projection_strength": strength,
             "projection_applied": bool(report["projected"]),
             "base_auxiliary_cosine": base_auxiliary_cosine,
@@ -485,13 +506,18 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
 
 
 def _branch_validation(model_path: Path, arrays: dict, validation_arrays: dict,
-                       validation_ids: list[str]) -> dict:
+                       validation_ids: list[str], auxiliary_channel: int = 0) -> dict:
     model = HierarchicalStateOperator.load(model_path)
-    return {
+    result = {
         "base": _score(model, validation_arrays, validation_ids),
         "temporal": _temporal_score(model, validation_arrays),
         "recAS_late_sma_K": _recas_late_sma_score(model, validation_arrays, validation_ids),
     }
+    if auxiliary_channel == 1:
+        result["recAS_late_htf_K"] = _recas_late_field_score(
+            model, validation_arrays, validation_ids, 1,
+        )
+    return result
 
 
 def run(output: Path = DEFAULT_OUTPUT, updates: int = UPDATES,
