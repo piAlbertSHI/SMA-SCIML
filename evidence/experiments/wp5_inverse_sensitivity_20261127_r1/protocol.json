@@ -1,0 +1,164 @@
+{
+  "status": "prepared_wp5_controlled_sensitivity",
+  "learning_only": true,
+  "manufactured_not_SMA": true,
+  "equation": "u_t = a u_xx",
+  "true_diffusivity_for_evaluation_only": 0.12,
+  "fit_seed": 410,
+  "initial_diffusivity": 0.25,
+  "noise_levels_sd": [
+    0.0,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "observation_schemes": {
+    "interior_grid": [
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.6,
+        0.2
+      ],
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.2,
+        0.5
+      ],
+      [
+        0.4,
+        0.5
+      ],
+      [
+        0.6,
+        0.5
+      ],
+      [
+        0.8,
+        0.5
+      ],
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.4,
+        0.8
+      ],
+      [
+        0.6,
+        0.8
+      ],
+      [
+        0.8,
+        0.8
+      ]
+    ],
+    "central_band": [
+      [
+        0.35,
+        0.2
+      ],
+      [
+        0.5,
+        0.2
+      ],
+      [
+        0.65,
+        0.2
+      ],
+      [
+        0.35,
+        0.5
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.65,
+        0.5
+      ],
+      [
+        0.35,
+        0.8
+      ],
+      [
+        0.5,
+        0.8
+      ],
+      [
+        0.65,
+        0.8
+      ]
+    ],
+    "near_boundary": [
+      [
+        0.05,
+        0.2
+      ],
+      [
+        0.15,
+        0.2
+      ],
+      [
+        0.85,
+        0.2
+      ],
+      [
+        0.95,
+        0.2
+      ],
+      [
+        0.05,
+        0.5
+      ],
+      [
+        0.15,
+        0.5
+      ],
+      [
+        0.85,
+        0.5
+      ],
+      [
+        0.95,
+        0.5
+      ],
+      [
+        0.05,
+        0.8
+      ],
+      [
+        0.15,
+        0.8
+      ],
+      [
+        0.85,
+        0.8
+      ],
+      [
+        0.95,
+        0.8
+      ]
+    ]
+  },
+  "adam_epochs": 100,
+  "lbfgs_max_iterations": 10,
+  "same_normalized_noise_direction_across_levels": true,
+  "evaluation_policy": "Dense truth is evaluation-only; no dense labels enter fit or model selection",
+  "fresh_solver_calls": 0,
+  "source_sha256": {
+    "SciML/models/v12/learning_pinn_inverse.py": "7e94eb2342786ab8647088a0b9f57ca88e63f2b5f93aeca7e40c6a4e6fa3771e",
+    "examples/wp5_inverse_sensitivity.py": "5732303fa442f6d601510b1486ebe8a9f94865ba5638bb3237abafade1275748"
+  }
+}

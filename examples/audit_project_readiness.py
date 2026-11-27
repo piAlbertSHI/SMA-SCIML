@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r63"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r64"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -64,7 +64,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r13.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/release_presentation_audit_20261126_r14.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -74,6 +74,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_profile_failure_attribution": ROOT / "evidence/local_studies/hro_temporal_profile_failure_attribution_20261127_r2/audit.json",
         "wp4_temporal_entry_anchor_screen": ROOT / "evidence/local_studies/hro_temporal_entry_anchor_screen_20261127_r1/audit.json",
         "wp4_temporal_staged_late_screen": ROOT / "evidence/local_studies/hro_temporal_staged_late_screen_20261127_r1/audit.json",
+        "wp5_inverse_sensitivity": ROOT / "evidence/local_studies/wp5_inverse_sensitivity_20261127_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -127,6 +128,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_profile_failure_attribution": "completed_hro_temporal_profile_failure_attribution",
         "wp4_temporal_entry_anchor_screen": "verified_hro_temporal_entry_anchor_screen",
         "wp4_temporal_staged_late_screen": "verified_hro_temporal_staged_late_screen",
+        "wp5_inverse_sensitivity": "verified_wp5_controlled_sensitivity",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -202,6 +204,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "global late-time profile failure attribution with material and spatiotemporal deltas",
             "exploratory HTF-entry anchor screen with strict state and material rejection",
             "exploratory staged late-time screen with strict entry-gate rejection",
+            "controlled WP5 manufactured-equation noise and observation-geometry sensitivity",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

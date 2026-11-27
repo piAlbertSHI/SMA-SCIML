@@ -1,0 +1,24 @@
+{
+  "status": "verified_wp5_controlled_sensitivity",
+  "source": "evidence/experiments/wp5_inverse_sensitivity_20261127_r1",
+  "protocol_sha256": "06a517250b6e3641fbc0ea857dc741c70b8ada63abc334ea0af8ec4e3a9d9ffa",
+  "summary_sha256": "b5476b80f313ba9656ca3bacf661d6bad40c5500d93aa066a7d4c574dceaa30f",
+  "records_sha256": "a43560d18d2c5ead0d339ae4a8e5644c1cce790d25cb567cc61b7a2113e35f58",
+  "record_count": 12,
+  "schemes": [
+    "interior_grid",
+    "central_band",
+    "near_boundary"
+  ],
+  "noise_levels_sd": [
+    0.0,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "learning_only": true,
+  "manufactured_not_SMA": true,
+  "fresh_training_calls": 12,
+  "fresh_solver_calls": 0,
+  "interpretation": "Controlled manufactured-equation sensitivity evidence with fixed noise direction and observation geometry. It remains descriptive and does not establish SMA parameter calibration."
+}
