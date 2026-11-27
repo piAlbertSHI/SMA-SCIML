@@ -124,6 +124,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
     source_protocol = _load_source_protocol()
     arrays, all_ids, hashes = training_data()
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
+    # The ordinary-continuation baseline is part of the aggregate gate.  Lock
+    # the reduction path before scoring it so the later replay uses the same
+    # floating-point execution contract.
+    torch.set_num_threads(1)
     rows = _baseline_rows(arrays, all_ids, validation_arrays)
     settings = source_protocol["candidates"]["protected_state_control"]
     output.mkdir(parents=True)
@@ -199,6 +203,68 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
             "sealed_test_cases_opened": False}
 
 
+def repair_summary(output: Path = DEFAULT_OUTPUT) -> dict:
+    """Rebuild only the aggregate from saved checkpoints under the replay contract.
+
+    This repair is for the first screen run, whose baseline aggregate was
+    computed before the single-thread contract was applied. It never trains or
+    changes model checkpoints.
+    """
+    output = Path(output)
+    summary_path = output / "summary.json"
+    protocol_path = output / "protocol.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    old_summary_sha = sha(summary_path)
+    arrays, all_ids, hashes = training_data()
+    if hashes != protocol["data_sha256"]:
+        raise ValueError("Training snapshot checksum changed")
+    validation_arrays = _case_subset(arrays, all_ids, protocol["validation_case_ids"])
+    torch.set_num_threads(1)
+    with threadpool_limits(limits=1):
+        rows = _baseline_rows(arrays, all_ids, validation_arrays)
+        for candidate in protocol["candidates"]:
+            if candidate == "ordinary_continuation":
+                continue
+            rows[candidate] = []
+            for seed in protocol["seeds"]:
+                destination = output / candidate / f"s{seed}"
+                rows[candidate].append(json.loads(
+                    (destination / "validation.json").read_text(encoding="utf-8")
+                ))
+        aggregate = _aggregate_htf(rows)
+        gates = _gate_htf(aggregate)
+    if summary["fresh_solver_calls"] != 0 or summary["sealed_test_cases_opened"]:
+        raise ValueError("Cannot repair a run with solver calls or sealed-test access")
+    summary["aggregate"] = aggregate
+    summary["gates"] = gates
+    summary["verification_repair"] = {
+        "reason": "baseline aggregate was first computed before single-thread replay lock",
+        "old_summary_sha256": old_summary_sha,
+        "single_threaded": True,
+        "fresh_training_calls": 0,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": False,
+    }
+    summary_path.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    repair = {
+        "status": "repaired_htf_screen_aggregate_determinism",
+        "summary_sha256_before": old_summary_sha,
+        "summary_sha256_after": sha(summary_path),
+        "reason": summary["verification_repair"]["reason"],
+        "single_threaded": True,
+        "fresh_training_calls": 0,
+        "fresh_solver_calls": 0,
+        "sealed_test_cases_opened": False,
+    }
+    write(output / "verification_repair.json", repair)
+    return repair
+
+
 def verify(output: Path = DEFAULT_OUTPUT) -> dict:
     torch.set_num_threads(1)
     protocol = json.loads((output / "protocol.json").read_text(encoding="utf-8"))
@@ -241,6 +307,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--repair-summary", action="store_true")
     args = parser.parse_args()
-    result = verify(args.output) if args.verify_only else run(args.output)
+    if args.repair_summary:
+        result = repair_summary(args.output)
+    else:
+        result = verify(args.output) if args.verify_only else run(args.output)
     print(json.dumps(result, indent=2, ensure_ascii=False))

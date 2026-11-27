@@ -1,0 +1,54 @@
+{
+  "status": "written_before_continuation",
+  "candidate": "htf_multi_constraint_projection_005",
+  "projection_strength": 0.05,
+  "seed": 20261122,
+  "source_checkpoint": "evidence/experiments/hro_temporal_material_time_gate_screen_20261127_r1/protected_state_control/s20261122/model.pt",
+  "source_training_state": "evidence/experiments/hro_temporal_material_time_gate_screen_20261127_r1/protected_state_control/s20261122/training_state.pt",
+  "source_checkpoint_sha256": "8c9d46079ad1f28d3eaec5393de6dd6765ea86ebdb3a7eb31e4e7ce41a91e3a7",
+  "source_training_state_sha256": "6d5bdceda501355f04bf1b261aa0ccc2ee8f2c1e004b73932ab89c57d555a8a8",
+  "appended_updates": 120,
+  "optimizer": "AdamW",
+  "learning_rate": 3e-05,
+  "scheduler": "disabled during fixed-rate continuation",
+  "batch_cases": 2,
+  "late_field_objective": {
+    "material": "recAS",
+    "field_channel": "HTF",
+    "decoded_stages": "cycle 1 and cycle 2 exchange fields",
+    "start_fraction": 0.5,
+    "normalization": "saved decoder field scale"
+  },
+  "protected_objectives": [
+    "base_joint",
+    "entry_field"
+  ],
+  "auxiliary_field_channel": 1,
+  "gradient_rule": "base joint gradient plus weighted auxiliary gradient after removing the component opposing every active protected gradient",
+  "training_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "training_cycles": [
+    1,
+    2
+  ],
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "source_code_sha256": {
+    "examples/hro_gradient_surgery_screen.py": "5cda7f1816128f2b460e5c7ea3a952237171124f8d99bebc35cb7bcdc6ea51ec",
+    "SciML/models/v13/gradient_surgery.py": "c72b6e9024ee66755ba061af3df62ed7fac4fe0027eec560a40324e980069158",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "source_run_protocol_sha256": "a0f201294a57b0f0eada212943e146c85ebd76d131726b42543803d84393741f",
+  "source_run_summary_sha256": "62fdc22aa9e7bb138372825d1485fec29bc1532fcc7689523acf1562f3a9411e",
+  "note": "This is a continuation from an archived checkpoint. It is not an exact reproduction of the historical source training run."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "repaired_htf_screen_aggregate_determinism",
+  "summary_sha256_before": "eba92f71b052df42ecaeff6014b92f3df4c577276ea96a1eeb4c226007c99375",
+  "summary_sha256_after": "f741b044a176cf508a8db505a7b69f84d5523efb8b52e1028ff12950fce021ab",
+  "reason": "baseline aggregate was first computed before single-thread replay lock",
+  "single_threaded": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false
+}
