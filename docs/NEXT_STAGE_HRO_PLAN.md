@@ -1,6 +1,8 @@
 # Next-stage HRO internal validation plan / 下一阶段 HRO 内部验证计划
 
-**Status / 状态:** Protocol prepared before fitting. No physical solver call and no GitHub push are part of this stage.  
+**Status / 状态:** This is the preserved 2026-11-23 pre-run protocol. The four-candidate screen described below was not executed as one batch. The subsequent HRO refinement work used the same historical snapshots and fixed material-stratified validation split, then moved to protected gradient, temporal-material and radial-window screens. The current evidence boundary is recorded in [HRO refinement readiness](HRO_REFINEMENT_READINESS.md). No physical solver call and no GitHub push are part of this stage.
+
+**状态说明:** 本文件保留 2026-11-23 的运行前协议。下面的四候选一次性筛选没有按整批协议执行。后续 HRO 优化继续使用相同历史快照和固定材料分层验证划分，并转入梯度保护、材料条件时间门和径向窗口筛选。当前证据边界见[HRO refinement readiness](HRO_REFINEMENT_READINESS.md)。本阶段不调用物理求解器，也不推送 GitHub。
 **Target window / 目标时长:** 4–8 hours wall time, with a hard stop at 8 hours.  
 **Data policy / 数据政策:** Reuse the sealed historical state snapshot and the archived training fields. Do not regenerate physical trajectories.
 
