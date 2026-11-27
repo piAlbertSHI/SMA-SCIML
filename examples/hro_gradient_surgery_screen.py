@@ -278,7 +278,7 @@ def _gate(aggregate: dict) -> dict:
 def _branch_protocol(candidate: str, strength: float, seed: int, source_model: Path,
                      source_state: Path, settings: dict, hashes: dict,
                      protect_entry: bool = False, auxiliary_channel: int = 0,
-                     auxiliary_objectives=None) -> dict:
+                     auxiliary_objectives=None, source_protocol_path: Path | None = None) -> dict:
     if auxiliary_objectives is None:
         objective_specs = ({
             "channel": auxiliary_channel,
@@ -290,6 +290,8 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
     for objective in objective_specs:
         if int(objective["channel"]) not in (0, 1):
             raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+    source_protocol = source_protocol_path or (SOURCE_RUN / "protocol.json")
+    source_summary = source_protocol.with_name("summary.json")
     protocol = {
         "status": "written_before_continuation",
         "candidate": candidate,
@@ -344,8 +346,10 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
             "SciML/models/v13/gradient_surgery.py": sha(ROOT / "SciML/models/v13/gradient_surgery.py"),
             "SciML/models/v13/hierarchical_operator.py": sha(ROOT / "SciML/models/v13/hierarchical_operator.py"),
         },
-        "source_run_protocol_sha256": sha(SOURCE_RUN / "protocol.json"),
-        "source_run_summary_sha256": sha(SOURCE_RUN / "summary.json"),
+        "source_run_protocol": source_protocol.relative_to(ROOT).as_posix(),
+        "source_run_protocol_sha256": sha(source_protocol),
+        "source_run_summary": source_summary.relative_to(ROOT).as_posix(),
+        "source_run_summary_sha256": sha(source_summary),
         "note": (
             "This is a continuation from an archived checkpoint. It is not an "
             "exact reproduction of the historical source training run."
@@ -358,12 +362,13 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 arrays: dict, ids: list[str], hashes: dict, settings: dict,
                 source_model: Path, source_state: Path,
                 protect_entry: bool = False, auxiliary_channel: int = 0,
-                auxiliary_objectives=None) -> dict:
+                auxiliary_objectives=None, source_protocol_path: Path | None = None) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
         protect_entry=protect_entry, auxiliary_channel=auxiliary_channel,
         auxiliary_objectives=auxiliary_objectives,
+        source_protocol_path=source_protocol_path,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
