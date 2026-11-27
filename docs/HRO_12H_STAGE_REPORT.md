@@ -58,7 +58,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r43/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r72/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -129,11 +129,15 @@ implemented with active-set protection against both the joint and entry-field
 gradients. Its checkpoint-only gradient audit shows entry-field conflict for
 all three seeds, so a future radial screen must retain that protection. The
 matched 9-branch training screen is prepared locally and awaits the separately
-reported CPU budget. The current project readiness audit records 55 evidence
-records and 10 open boundaries.
+reported CPU budget. Two material-conditional temporal screens were completed
+before that run. The late-SMA objective improved recAS late error, but strict
+recA and entry gates rejected every candidate, so no branch was promoted. The
+current project readiness audit records 59 evidence records and 10 open
+boundaries.
 
 后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。当前已
 实现带联合损失与入口场梯度主动集保护的径向辅助目标。检查点梯度审计显示三个
 种子均存在入口场冲突，因此后续径向筛选必须保留该保护。匹配控制的 9 分支训练
-筛选已在本地准备，等待单独报告的 CPU 预算确认。当前项目就绪审计包含 55 条
-证据和 10 个开放边界。
+筛选已在本地准备，等待单独报告的 CPU 预算确认。在此之前已完成两轮材料条件
+时间筛选。后期 SMA 目标改善了 recAS 后段误差，但严格 recA 和入口门拒绝了全部
+候选，因此没有方案晋级。当前项目就绪审计包含 59 条证据和 10 个开放边界。
