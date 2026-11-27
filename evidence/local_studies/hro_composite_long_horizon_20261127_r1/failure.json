@@ -1,0 +1,10 @@
+{
+  "status": "diagnosed_failed_hro_composite_long_horizon_audit",
+  "error": "The first audit compared the resumed suffix with a direct rollout starting at split_cycle * 5 instead of split_cycle * 5 - 1.",
+  "diagnosis": "The operator emits four states for cycle 1 and five states for each later cycle, so a twelve-cycle rollout has 59 state entries.",
+  "repair": "The replay index and per-cycle prefix lengths were corrected to the operator's four-plus-five-times-cycle contract. The repaired run is stored under hro_composite_long_horizon_20261127_r2.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false
+}
