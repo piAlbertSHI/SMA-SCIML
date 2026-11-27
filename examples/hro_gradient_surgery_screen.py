@@ -110,23 +110,42 @@ def _saved_rng(training_state_path: Path) -> tuple[np.random.Generator, dict]:
     return rng, state
 
 
-def _late_field_loss(prediction, field_truth, model, times, case_ids, channel: int):
-    """Normalized material-conditional field error after ``LATE_START``."""
-    if channel not in (0, 1):
-        raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, objectives):
+    """Weighted material-conditional late-field error for one or more channels."""
+    total = prediction["fields"].sum() * 0.0
     use = torch.tensor(
         [_material(case_id) == "recAS" for case_id in case_ids],
         dtype=torch.bool,
         device=prediction["fields"].device,
     )
-    late = times >= LATE_START
-    if not bool(use.any()) or not bool(late.any()):
-        # Keep a graph connection so autograd returns well-shaped zero grads.
-        return prediction["fields"].sum() * 0.0
-    predicted = prediction["fields"][use][:, :, channel][:, :, late, :]
-    truth = field_truth[use][:, :, channel][:, :, late, :]
-    error = (predicted - truth) / model.decoder.field_scale[channel]
-    return error.square().mean()
+    for objective in objectives:
+        channel = int(objective["channel"])
+        start_fraction = float(objective.get("start_fraction", LATE_START))
+        weight = float(objective.get("weight", 1.0))
+        if channel not in (0, 1):
+            raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+        if start_fraction < 0.0 or start_fraction > 1.0:
+            raise ValueError("Auxiliary field start fraction must be within [0, 1]")
+        if weight < 0.0:
+            raise ValueError("Auxiliary field objective weight must be non-negative")
+        late = times >= start_fraction
+        if not bool(use.any()) or not bool(late.any()):
+            continue
+        predicted = prediction["fields"][use][:, :, channel][:, :, late, :]
+        truth = field_truth[use][:, :, channel][:, :, late, :]
+        error = (predicted - truth) / model.decoder.field_scale[channel]
+        total = total + weight * error.square().mean()
+    return total
+
+
+def _late_field_loss(prediction, field_truth, model, times, case_ids, channel: int):
+    """Normalized material-conditional field error after ``LATE_START``."""
+    if channel not in (0, 1):
+        raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+    return _late_field_combo_loss(
+        prediction, field_truth, model, times, case_ids,
+        ({"channel": channel, "start_fraction": LATE_START, "weight": 1.0},),
+    )
 
 
 def _late_sma_loss(prediction, field_truth, model, times, case_ids):
@@ -239,8 +258,20 @@ def _gate(aggregate: dict) -> dict:
 
 def _branch_protocol(candidate: str, strength: float, seed: int, source_model: Path,
                      source_state: Path, settings: dict, hashes: dict,
-                     protect_entry: bool = False, auxiliary_channel: int = 0) -> dict:
-    return {
+                     protect_entry: bool = False, auxiliary_channel: int = 0,
+                     auxiliary_objectives=None) -> dict:
+    if auxiliary_objectives is None:
+        objective_specs = ({
+            "channel": auxiliary_channel,
+            "start_fraction": LATE_START,
+            "weight": 1.0,
+        },)
+    else:
+        objective_specs = tuple(auxiliary_objectives)
+    for objective in objective_specs:
+        if int(objective["channel"]) not in (0, 1):
+            raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+    protocol = {
         "status": "written_before_continuation",
         "candidate": candidate,
         "projection_strength": strength,
@@ -260,9 +291,21 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
             "decoded_stages": "cycle 1 and cycle 2 exchange fields",
             "start_fraction": LATE_START,
             "normalization": "saved decoder field scale",
-        },
+        } if auxiliary_objectives is None else None,
+        "late_field_objectives": [
+            {
+                "material": "recAS",
+                "field_channel": "SMA" if int(objective["channel"]) == 0 else "HTF",
+                "decoded_stages": "cycle 1 and cycle 2 exchange fields",
+                "start_fraction": float(objective.get("start_fraction", LATE_START)),
+                "weight": float(objective.get("weight", 1.0)),
+                "normalization": "saved decoder field scale",
+            }
+            for objective in objective_specs
+        ],
         "protected_objectives": ["base_joint"] + (["entry_field"] if protect_entry else []),
         "auxiliary_field_channel": auxiliary_channel,
+        "auxiliary_field_channels": [int(objective["channel"]) for objective in objective_specs],
         "gradient_rule": (
             "base joint gradient plus weighted auxiliary gradient after removing "
             "the component opposing every active protected gradient"
@@ -287,16 +330,19 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
             "exact reproduction of the historical source training run."
         ),
     }
+    return protocol
 
 
 def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 arrays: dict, ids: list[str], hashes: dict, settings: dict,
                 source_model: Path, source_state: Path,
-                protect_entry: bool = False, auxiliary_channel: int = 0) -> dict:
+                protect_entry: bool = False, auxiliary_channel: int = 0,
+                auxiliary_objectives=None) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
         protect_entry=protect_entry, auxiliary_channel=auxiliary_channel,
+        auxiliary_objectives=auxiliary_objectives,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
@@ -313,8 +359,8 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
     projection_count = 0
     projection_cosines = []
     auxiliary_history_key = (
-        "recAS_late_sma_auxiliary" if auxiliary_channel == 0
-        else "recAS_late_htf_auxiliary"
+        "recAS_late_composite_auxiliary" if auxiliary_objectives is not None else
+        ("recAS_late_sma_auxiliary" if auxiliary_channel == 0 else "recAS_late_htf_auxiliary")
     )
     started = time.perf_counter()
     model.train()
@@ -366,9 +412,14 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
             state_block_weights=loss_settings.get("state_block_weights"),
             state_stage_weights=loss_settings.get("state_stage_weights"),
         )
-        auxiliary = _late_field_loss(
+        auxiliary = _late_field_combo_loss(
             prediction, fields, model, times,
-            [fit_ids[i] for i in chosen], auxiliary_channel,
+            [fit_ids[i] for i in chosen],
+            auxiliary_objectives or ({
+                "channel": auxiliary_channel,
+                "start_fraction": LATE_START,
+                "weight": 1.0,
+            },),
         )
         entry_scaled = (
             prediction["fields"][:, :, :, 0] - fields[:, :, :, 0]
