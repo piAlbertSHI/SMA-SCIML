@@ -228,7 +228,7 @@
     "docs/GRAPH_OPERATOR_RESEARCH_BRANCH.md": "20c036039968be45ab0d4a41baffa79ad8d0100f904720670d6e0b86049fadc5",
     "docs/HIERARCHICAL_OPERATOR.md": "7fd02fb2bb9f4f37cb360ee3a0bcb8cde7f742c2a1bf71809f1c38e551f7673e",
     "docs/HRO_12H_DEVELOPMENT_PLAN.md": "d10b18c6ccdca463c11c6e78db96b9ee9cdd1b5df43c1c62995b3b0b18edd5cd",
-    "docs/HRO_12H_STAGE_REPORT.md": "55562a089422d7ee5c82adcb80e740783de08bd2dc7fc19fadc8f2105b0c04ce",
+    "docs/HRO_12H_STAGE_REPORT.md": "be8057bd3e507d0bc6505c108e2e0ea5cffe290c642d8769886650d8c6fff3ef",
     "docs/HRO_COORDINATE_GRID_TRANSFER.md": "327d8f4f18caf9438aa0d8c6123276e9ad686a67398454441d5e63ca6cb2fd88",
     "docs/HRO_COUPLED_THERMAL_RESPONSE.md": "5b77e67f3f95d0d7d935809f634311f7bd2d8425366a4e28d0b941f465c43b96",
     "docs/HRO_ENERGY_BOUNDARY_AUDIT.md": "9591a87ef7c6aea0e28cae9d940212831a28b2c3ea4a73c249f4f600f9d664b7",
@@ -266,7 +266,7 @@
     "docs/NOMENCLATURE.md": "d433b60bf124d83239bd16afa0d1fdd8f38db4c2017de58a55d84efd4c0b47fa",
     "docs/OPERATOR_MATERIAL_STRATIFIED_AUDIT.md": "39b0c9447a6c9f7797981c562428fe1123ca36db07c3c01fe86d1accf49cba42",
     "docs/PROJECT_READINESS_20261124.md": "9008ce6ff6504dcb27e1b0d75bfc732341c06cb946dbd679f9af018c2d92b277",
-    "docs/PROJECT_STATUS.md": "5ce3d1f012184c6b5487fa7e0bd710a5d715617841852ec435fb52783ec4f02c",
+    "docs/PROJECT_STATUS.md": "ff3170db287bf0b109347e7c8b2d6838ea1e450b05a18f815c3caaf87a18aaeb",
     "docs/WP2_WP4_REPLAY_REPORT.md": "8fbe2d2477185e51b37ff602cf56bf8adab836f08a46f244ea51f524932d6850",
     "docs/PUBLIC_RELEASE_CHECKLIST.md": "1a5fbdc5c775a80338787a78b7dfea311a17c369d919a316af828202f1688ee5",
     "docs/QUICKSTART.md": "331e7e223fddd74ab014bfb9cd3853a5c7d458d27b154d62434b0b08b4dc4568",
@@ -2346,7 +2346,7 @@
     "evidence/experiments/wp5_inverse_sensitivity_20261127_r1/records.json": "308ee91877e7bb3ff3c5ba317a47e2213a9aec25f239d8d11b53cd5c0e08d1d5",
     "evidence/experiments/wp5_inverse_sensitivity_20261127_r1/summary.json": "f6f0eb6a6c28723880d10be44693144082bfdf15bf6b73e6a54f571acc5e8136",
     "README.md": "42772e7365a58e76782b161389f4a5ebac7fcbd0e79c31d39f8f9cd1bb3f0fe3",
-    "examples/audit_project_readiness.py": "e2d183924c526ec85abd1803ecc754e0ddd00044a6dcaee5e0d061069bcab85d",
+    "examples/audit_project_readiness.py": "853a925a63d30dafad80c3890e21a826dd9ecb6b6a187b4249a418180ef05406",
     "evidence/local_studies/release_presentation_audit_20261126_r15.json": "8015d71f5c953502ed40a042d2ec32562cb7f2e09e07a3bf45fe8bf55bbd93bc",
     "evidence/local_studies/project_readiness_20261125_r65/readiness.json": "b26e9952fe999f3415e3b895062bace6f5aac32f4416b3121a0bb504df1a77fb",
     "evidence/local_studies/project_readiness_20261125_r65/manifest.json": "c11fe72f2f3e0ac3bc0ea8e92f164820cb305bb21e81ff87d53865cf1d558921",
@@ -2397,6 +2397,12 @@
     "evidence/local_studies/hro_energy_contract_manifest_20261127_r1/audit.json": "a54befc707024eebeed4600fc5f346c4fa6e4f5283378df76a02eb1090068556",
     "evidence/local_studies/hro_energy_contract_manifest_20261127_r1/protocol.json": "7a070572c981f345357eff3aaeff5733f1b6e825c74b15943b4b63a38227a071",
     "evidence/local_studies/project_readiness_20261127_r84/readiness.json": "7cf97111553baeb14efa2c4e828486e40f1eee57e64e8dbc5708f0162060a0a9",
-    "evidence/local_studies/project_readiness_20261127_r84/manifest.json": "1c2ee5d317af9d2338f0f76edd5a95375c17bcbc5245bdeab07bc226c9c778c6"
+    "evidence/local_studies/project_readiness_20261127_r84/manifest.json": "1c2ee5d317af9d2338f0f76edd5a95375c17bcbc5245bdeab07bc226c9c778c6",
+    "docs/HRO_COMPOSITE_LONG_HORIZON.md": "33600ee512f18a23a1dbffc7d57ded8007e5bee7470d552715d138396edb8a8c",
+    "examples/audit_hro_composite_long_horizon.py": "ddc086680cddd7b8313fbf7dc2e7a2dc33b709e5c2377033fb036b5538adf19d",
+    "evidence/local_studies/hro_composite_long_horizon_20261127_r2/protocol.json": "5e4dd705f5057802ed6ff4b469bde58d5407cb8c49a6e9993e32f8fe6d81b060",
+    "evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json": "d1a4c414dfe96b82db9c272c21090d78093e58ddd96254e2a3ea224a3a87b5e3",
+    "evidence/local_studies/project_readiness_20261127_r85/readiness.json": "63e22801d0fd5989991dd47a4bf387d4af5a494125001757765bf15e16f47c72",
+    "evidence/local_studies/project_readiness_20261127_r85/manifest.json": "44b228b05465e7b665a37624e210ea147807a78108bec0f77b86bd7825a8ad5a"
   }
 }
