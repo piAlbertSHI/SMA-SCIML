@@ -174,6 +174,26 @@ HTF 目标的三种子平均余弦为 **0.680**，相对于入口目标的余弦
 分数，训练和物理求解均为 0 次。详见[中段代理梯度报告](HRO_HTF_MID_PROXY_GRADIENT.md)
 和 `hro_htf_mid_proxy_gradient_20261128_r1`。
 
+The proposed matched mid-time HTF screen has passed its source preflight. The
+preflight confirms three seeds, six registered branches, 120 updates per branch,
+the fixed fit/internal-validation split, saved checkpoints and optimizer states,
+and zero physical-solver calls. The screen will use the identical random
+sampling sequence for ordinary continuation and the auxiliary branch, protect
+the joint and entry-field objectives, and apply per-seed, per-material
+mid-window and future-field gates. The estimated foreground CPU budget is
+**20–25 minutes**. No candidate is promoted automatically and the historical
+test cohort remains sealed during screening. See the
+[preflight record](../evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/preflight.json)
+and [registered protocol](../evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json).
+
+拟议的中段 HTF 匹配筛选已完成来源预检。预检确认三种子、六个拟议分支、每支 120
+次更新、固定拟合/内部验证划分、保存的检查点与优化器状态，以及零物理求解调用。筛选
+会使用与普通续训完全相同的随机采样序列，保护联合损失和入口场，并设置逐种子、逐材料
+中段与 future 场门禁。预计前台 CPU 时间为 **20–25 分钟**；候选不会自动晋级，历史
+测试集也不会在筛选阶段打开。来源记录见
+[preflight.json](../evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/preflight.json)
+和 [next_stage_protocol.json](../evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json)。
+
 Before any approved radial-window continuation, the source bundle passes the read-only preflight command `python -m examples.hro_radial_composite_screen --preflight-only`. The preflight binds the three source checkpoints to the archived composite summary and reports one historical runner hash drift in `examples/hro_gradient_surgery_screen.py`. The current runner contains the committed radial-window extension, and a future run will record both the current source hash and the historical checkpoint binding.
 
 在批准径向窗口续训前，来源包可通过只读预检命令 `python -m examples.hro_radial_composite_screen --preflight-only`。预检将三个来源检查点绑定到复合实验汇总，并报告 `examples/hro_gradient_surgery_screen.py` 存在一处历史运行器哈希漂移。当前运行器包含已提交的径向窗口扩展，后续运行协议会同时记录当前源码哈希和历史检查点绑定。
