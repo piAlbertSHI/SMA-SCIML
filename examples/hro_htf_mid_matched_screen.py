@@ -252,6 +252,7 @@ def preflight() -> dict:
     expected_ids = set(FIT_CASE_IDS + VALIDATION_CASE_IDS)
     if set(all_ids) != expected_ids:
         raise ValueError("Training snapshot split changed")
+    validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
     if source_protocol.get("sealed_test_cases_opened") is not False:
         raise ValueError("Source bundle opened historical test cases")
     if source_protocol.get("fresh_solver_calls") != 0:
@@ -264,6 +265,7 @@ def preflight() -> dict:
         model_path, state_path = _source_paths_checked(seed)
         source_checkpoint_sha256[str(seed)] = sha(model_path)
         source_training_state_sha256[str(seed)] = sha(state_path)
+    source_validation = _source_rows(arrays, validation_arrays)
     return {
         "status": "preflight_hro_htf_mid_matched_screen",
         "source_run": SOURCE_ROOT.relative_to(ROOT).as_posix(),
@@ -277,6 +279,7 @@ def preflight() -> dict:
         "data_sha256": hashes,
         "source_checkpoint_sha256": source_checkpoint_sha256,
         "source_training_state_sha256": source_training_state_sha256,
+        "source_validation": source_validation,
         "auxiliary_objectives": list(AUXILIARY_OBJECTIVES),
         "protected_objectives": ["base_joint", "entry_field"],
         "fresh_training_calls": 0,
