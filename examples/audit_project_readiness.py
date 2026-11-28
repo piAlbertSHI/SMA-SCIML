@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261125_r65"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261127_r87"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -89,6 +89,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_existing_replay": ROOT / "evidence/local_studies/wp2_wp4_existing_replay_20261127_r1/failure.json",
         "wp2_wp4_archive_components": ROOT / "evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json",
         "wp2_wp4_replay_recovery": ROOT / "evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json",
+        "wp4_fno2d_resolution_transfer": ROOT / "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -157,6 +158,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_existing_replay": "failed_before_replay",
         "wp2_wp4_archive_components": "verified_legacy_components_current_replay_missing",
         "wp2_wp4_replay_recovery": "passed_learning_integrity_audit",
+        "wp4_fno2d_resolution_transfer": "completed_fno2d_resolution_transfer_diagnostic",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -245,6 +247,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "radial-window continuation source preflight with explicit historical source drift",
             "legacy WP2-WP4 component inventory with current replay incompatibility recorded",
             "current WP2-WP4 existing-data replay recovered from the adjacent archived dataset",
+            "three-seed FNO2D 51/101/201 point uniform-grid resolution diagnostic with interpolation boundary",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

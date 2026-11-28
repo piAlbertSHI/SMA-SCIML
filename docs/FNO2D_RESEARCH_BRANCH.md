@@ -42,3 +42,13 @@ The branch still requires a larger case-level training protocol, held-out field 
 A read-only material-stratified audit of the saved observed-entry checkpoints gives FNO2D future-field RMSE of **2.652 K** for recA and **4.883 K** for recAS. Both improve on the corresponding persistence baselines of **3.887 K** and **6.331 K**, while recAS SMA remains the limiting channel. This is evidence on the recorded test materials and does not establish unseen-material transfer. The evidence is in [operator material stratification](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md).
 
 对保存的入口观测检查点进行只读材料分层审计，FNO2D 的 recA 和 recAS 未来场 RMSE 分别为 **2.652 K** 和 **4.883 K**。两者均优于对应持久化基线 **3.887 K** 和 **6.331 K**，但 recAS SMA 仍是主要限制通道。该结果只覆盖已记录测试材料，不能建立未见材料迁移结论。证据见[算子材料分层审计](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md)。
+
+## Uniform-grid resolution diagnostic / 均匀网格分辨率诊断
+
+The three saved checkpoints were reloaded without fitting and evaluated on 51-, 101- and 201-point uniform spatial grids. Entry fields and labels were linearly interpolated from the recorded 101-point grid, so this is a numerical-resolution diagnostic rather than an independent mesh test. Full-field RMSE is **3.883 ± 0.414 K**, **3.892 ± 0.414 K** and **3.900 ± 0.414 K** for 51, 101 and 201 points. Relative to 101 points, the changes are **−0.22%** and **+0.20%**. The exact entry contract remains zero at all three resolutions.
+
+三份已保存 checkpoint 在不重新拟合的条件下，分别使用 51、101 和 201 个均匀空间点回放。入口场和标签均由记录的 101 点网格线性插值得到，因此这是数值分辨率诊断，不是独立网格测试。三种分辨率的全场 RMSE 分别为 **3.883 ± 0.414 K**、**3.892 ± 0.414 K** 和 **3.900 ± 0.414 K**。相对于 101 点，变化为 **−0.22%** 和 **+0.20%**。三种分辨率的精确入口契约均保持为零。
+
+The machine-readable record is [fno2d resolution transfer](../evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json), and the read-only audit entry point is [audit_fno2d_resolution_transfer.py](../examples/audit_fno2d_resolution_transfer.py). It uses 32 training fields and 20 historical held-out fields, with zero training calls and zero physical-solver calls. Independent mesh truth, unseen-material transfer and autonomous rollout accuracy remain open.
+
+机器可读记录见 [FNO2D 分辨率诊断](../evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json)，只读审计入口见 [audit_fno2d_resolution_transfer.py](../examples/audit_fno2d_resolution_transfer.py)。该审计使用 32 段训练场和 20 段历史留出场，新增训练调用为 0，物理求解器调用为 0。独立网格真值、未见材料迁移和自主滚动精度仍未闭合。
