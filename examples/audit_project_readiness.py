@@ -85,6 +85,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_time_gate_screen_20261127_r1/audit.json",
         "hro_radial_composite_preflight": ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r2/preflight.json",
         "wp2_wp4_existing_replay": ROOT / "evidence/local_studies/wp2_wp4_existing_replay_20261127_r1/failure.json",
+        "wp2_wp4_archive_components": ROOT / "evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -149,6 +150,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_time_gate_screen": "verified_hro_temporal_time_gate_screen",
         "hro_radial_composite_preflight": "completed_hro_radial_composite_preflight",
         "wp2_wp4_existing_replay": "failed_before_replay",
+        "wp2_wp4_archive_components": "verified_legacy_components_current_replay_missing",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -233,6 +235,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "additive recAS late-SMA objective screen with entry-gate rejection",
             "single-seed temporal time-gate screen with exact checkpoint replay",
             "radial-window continuation source preflight with explicit historical source drift",
+            "legacy WP2-WP4 component inventory with current replay incompatibility recorded",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

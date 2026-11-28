@@ -1,0 +1,360 @@
+{
+  "status": "verified_legacy_components_current_replay_missing",
+  "scope": "read-only WP2-WP4 archive and replay-contract inventory",
+  "current_replay_contract": {
+    "result_root": "SciML/results/learning-closed-loop-20260910",
+    "required_files": [
+      "summary.json",
+      "protocol.json",
+      "wp2.json",
+      "wp3.json",
+      "wp4.json",
+      "wp2_checkpoint.pkl",
+      "wp3_checkpoint.pkl",
+      "wp4_checkpoint.pkl",
+      "wp2_predictions.npz",
+      "wp3_predictions.npz",
+      "wp4_predictions.npz"
+    ],
+    "missing_files": [
+      "summary.json",
+      "protocol.json",
+      "wp2.json",
+      "wp3.json",
+      "wp4.json",
+      "wp2_checkpoint.pkl",
+      "wp3_checkpoint.pkl",
+      "wp4_checkpoint.pkl",
+      "wp2_predictions.npz",
+      "wp3_predictions.npz",
+      "wp4_predictions.npz"
+    ],
+    "available": false,
+    "audit_entrypoint": "SciML/evaluation/audit_learning_existing.py"
+  },
+  "current_dataset_contract": {
+    "dataset_root": "SciML/datasets/v12-learning-existing63-20260910",
+    "required_files": [
+      "artifact_manifest.json",
+      "case_index.parquet",
+      "fields.h5",
+      "quality_report.json"
+    ],
+    "missing_files": [
+      "artifact_manifest.json",
+      "case_index.parquet",
+      "fields.h5",
+      "quality_report.json"
+    ],
+    "available": false
+  },
+  "legacy_components": {
+    "wp2": {
+      "archive_root": "evidence/archive/wp2-strong-r1",
+      "archive_present": true,
+      "archive_file_count": 5,
+      "archive_files": [
+        "protocol.json",
+        "s20260910/report.json",
+        "s20260911/report.json",
+        "s20260912/report.json",
+        "summary.json"
+      ],
+      "summary_hash_check": {
+        "summary_present": true,
+        "declared_artifacts": 16,
+        "missing": [
+          "s20260910\\classical.pkl",
+          "s20260910\\ensemble5.pt",
+          "s20260910\\predictions.npz",
+          "s20260910\\raw_targets.pt",
+          "s20260911\\classical.pkl",
+          "s20260911\\ensemble5.pt",
+          "s20260911\\predictions.npz",
+          "s20260911\\raw_targets.pt",
+          "s20260912\\classical.pkl",
+          "s20260912\\ensemble5.pt",
+          "s20260912\\predictions.npz",
+          "s20260912\\raw_targets.pt"
+        ],
+        "mismatched": [
+          "protocol.json",
+          "s20260910\\report.json",
+          "s20260911\\report.json",
+          "s20260912\\report.json"
+        ]
+      },
+      "expected_payload_presence": {
+        "classical.pkl": false,
+        "ensemble5.pt": false,
+        "predictions.npz": false,
+        "raw_targets.pt": false
+      },
+      "payload_files_found": [],
+      "checkpoint_root": "checkpoints/wp2-strong-r1",
+      "checkpoint_files": [
+        {
+          "path": "checkpoints\\wp2-strong-r1\\s20260910\\ensemble5.pt",
+          "sha256": "78e1f18c53d2faded25c8203c46fe7e753d2fcc78015c47f99c39309fbe855d0",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "history",
+            "input_dim",
+            "learning_only",
+            "members",
+            "output_dim",
+            "seed",
+            "state_dicts",
+            "training_ids",
+            "x_mean",
+            "x_scale",
+            "y_mean",
+            "y_scale"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp2-strong-r1\\s20260911\\ensemble5.pt",
+          "sha256": "8475036fe0a4c97700b9e1c85c7d0343875d0537efa97fde3c560e39b53bcd45",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "history",
+            "input_dim",
+            "learning_only",
+            "members",
+            "output_dim",
+            "seed",
+            "state_dicts",
+            "training_ids",
+            "x_mean",
+            "x_scale",
+            "y_mean",
+            "y_scale"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp2-strong-r1\\s20260912\\ensemble5.pt",
+          "sha256": "2abd4229c2bedbc5702cd131f4adb6512afde77042f0e896c7ce0e840d967398",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "history",
+            "input_dim",
+            "learning_only",
+            "members",
+            "output_dim",
+            "seed",
+            "state_dicts",
+            "training_ids",
+            "x_mean",
+            "x_scale",
+            "y_mean",
+            "y_scale"
+          ]
+        }
+      ],
+      "checkpoint_count": 3,
+      "legacy_checkpoint_family": ".pt dictionary checkpoint",
+      "current_replay_family": "pickle checkpoints plus NPZ predictions",
+      "replay_compatible": false
+    },
+    "wp3": {
+      "archive_root": "evidence/archive/wp3-boundary-r2",
+      "archive_present": true,
+      "archive_file_count": 6,
+      "archive_files": [
+        "boundary_source_checks.json",
+        "protocol.json",
+        "s20260910/report.json",
+        "s20260911/report.json",
+        "s20260912/report.json",
+        "summary.json"
+      ],
+      "summary_hash_check": {
+        "summary_present": true,
+        "declared_artifacts": 11,
+        "missing": [
+          "s20260910\\model.pt",
+          "s20260910\\predictions.npz",
+          "s20260911\\model.pt",
+          "s20260911\\predictions.npz",
+          "s20260912\\model.pt",
+          "s20260912\\predictions.npz"
+        ],
+        "mismatched": [
+          "boundary_source_checks.json",
+          "protocol.json",
+          "s20260910\\report.json",
+          "s20260911\\report.json",
+          "s20260912\\report.json"
+        ]
+      },
+      "expected_payload_presence": {
+        "model.pt": false,
+        "predictions.npz": false
+      },
+      "payload_files_found": [],
+      "checkpoint_root": "checkpoints/wp3-boundary-r2",
+      "checkpoint_files": [
+        {
+          "path": "checkpoints\\wp3-boundary-r2\\s20260910\\model.pt",
+          "sha256": "f1ba60ad4cb31af49283008d63e41edce196810ab12b105b8203d176dc8a9dbd",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "hidden",
+            "history",
+            "linear",
+            "networks",
+            "residual_scale",
+            "schema",
+            "seed",
+            "training_ids",
+            "x_mean",
+            "x_scale"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp3-boundary-r2\\s20260911\\model.pt",
+          "sha256": "d2183c48bf02782460b5c4b0a8fc999f83c09fd0bc471a239b5f742fd52e133b",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "hidden",
+            "history",
+            "linear",
+            "networks",
+            "residual_scale",
+            "schema",
+            "seed",
+            "training_ids",
+            "x_mean",
+            "x_scale"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp3-boundary-r2\\s20260912\\model.pt",
+          "sha256": "b8d2a25aae8a623d5b68078aec79eb8fe337e94623c938f3b8f7530a99162d4b",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "epochs",
+            "hidden",
+            "history",
+            "linear",
+            "networks",
+            "residual_scale",
+            "schema",
+            "seed",
+            "training_ids",
+            "x_mean",
+            "x_scale"
+          ]
+        }
+      ],
+      "checkpoint_count": 3,
+      "legacy_checkpoint_family": ".pt dictionary checkpoint",
+      "current_replay_family": "pickle checkpoints plus NPZ predictions",
+      "replay_compatible": false
+    },
+    "wp4": {
+      "archive_root": "evidence/archive/wp4-repeat-s20260912",
+      "archive_present": true,
+      "archive_file_count": 10,
+      "archive_files": [
+        "deeponet/protocol.json",
+        "deeponet/summary.json",
+        "deeponet_no_ic/protocol.json",
+        "deeponet_no_ic/summary.json",
+        "deeponet_no_stage/protocol.json",
+        "deeponet_no_stage/summary.json",
+        "fourier/protocol.json",
+        "fourier/summary.json",
+        "protocol.json",
+        "summary.json"
+      ],
+      "summary_hash_check": {
+        "summary_present": true,
+        "declared_artifacts": 1,
+        "missing": [],
+        "mismatched": [
+          "protocol.json"
+        ]
+      },
+      "expected_payload_presence": {
+        "model.pt": false,
+        "predictions.npz": false
+      },
+      "payload_files_found": [],
+      "checkpoint_root": "checkpoints/wp4-repeat-s20260912",
+      "checkpoint_files": [
+        {
+          "path": "checkpoints\\wp4-repeat-s20260912\\deeponet\\model.pt",
+          "sha256": "f258636ea359467273747654c2b0ff5944906221b6bd32ff9fe367d895f6d6fb",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "history",
+            "kind",
+            "schema",
+            "seed",
+            "state_dict",
+            "steps",
+            "training_ids"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp4-repeat-s20260912\\deeponet_no_ic\\model.pt",
+          "sha256": "099cf19b13babfa61b4ba95cf628af06c013d50b0a199b8a2af315ef244b702c",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "history",
+            "kind",
+            "schema",
+            "seed",
+            "state_dict",
+            "steps",
+            "training_ids"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp4-repeat-s20260912\\deeponet_no_stage\\model.pt",
+          "sha256": "c22aa795e1b2b6514e1d22084705a16e740a9c054346c29b05002ba37409e022",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "history",
+            "kind",
+            "schema",
+            "seed",
+            "state_dict",
+            "steps",
+            "training_ids"
+          ]
+        },
+        {
+          "path": "checkpoints\\wp4-repeat-s20260912\\fourier\\model.pt",
+          "sha256": "7dfce1717d9b62dd67f3e774403bdea0c8f9da42ff1c8a0ec082c6340d860385",
+          "payload_type": "dict",
+          "top_level_keys": [
+            "history",
+            "kind",
+            "schema",
+            "seed",
+            "state_dict",
+            "steps",
+            "training_ids"
+          ]
+        }
+      ],
+      "checkpoint_count": 4,
+      "legacy_checkpoint_family": ".pt dictionary checkpoint",
+      "current_replay_family": "pickle checkpoints plus NPZ predictions",
+      "replay_compatible": false
+    }
+  },
+  "interpretation": "Legacy WP2-WP4 summaries and historical .pt model weights are present, but the current replay result root, current dataset bundle, and saved prediction/checkpoint contract are incomplete. Legacy weights therefore remain historical components and cannot be claimed as a current local replay.",
+  "fresh_training_calls": 0,
+  "fresh_inference_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "source_sha256": "a8d77b5af3292eb6b915ec5ef3ab7cea17a24d3e0426f609680135f271ff3252"
+}
