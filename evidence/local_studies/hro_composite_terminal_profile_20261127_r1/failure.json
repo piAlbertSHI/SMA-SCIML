@@ -1,0 +1,10 @@
+{
+  "status": "failed_hro_terminal_memory_profile_audit",
+  "error_type": "IndexError",
+  "error": "index 59 is out of bounds for axis 1 with size 59",
+  "diagnosis": "The first HRO cycle stores four states and each later cycle stores five states. The first implementation incorrectly assumed five states in every cycle when selecting terminal indices.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "physical_solver_restarted": false,
+  "preserved_for_traceability": true
+}

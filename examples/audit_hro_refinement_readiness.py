@@ -8,7 +8,7 @@ from .multicycle_multistep import ROOT, write
 from SciML.models.v12.multistep_historical import sha
 
 
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r5"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r6"
 
 EVIDENCE = {
     "single_constraint_screen": ROOT / "evidence/local_studies/hro_gradient_surgery_screen_20261127_r2/summary.json",
@@ -19,6 +19,7 @@ EVIDENCE = {
     "htf_three_cycle": ROOT / "evidence/local_studies/hro_htf_postselection_three_cycle_20261127_r1/summary.json",
     "composite_three_cycle": ROOT / "evidence/local_studies/hro_composite_postselection_three_cycle_20261127_r1/summary.json",
     "composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json",
+    "composite_terminal_memory_profile": ROOT / "evidence/local_studies/hro_composite_terminal_profile_20261127_r3/summary.json",
     "htf_gradient_audit": ROOT / "evidence/local_studies/hro_late_htf_gradient_conflict_20261127_r1/results.json",
     "terminal_sma_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_gradient_conflict_20261127_r1/results.json",
     "composite_delta_localization": ROOT / "evidence/local_studies/hro_composite_candidate_delta_20261127_r1/summary.json",
@@ -34,6 +35,7 @@ EXPECTED_STATUS = {
     "htf_three_cycle": "completed_hro_htf_postselection_three_cycle_audit",
     "composite_three_cycle": "completed_hro_composite_postselection_three_cycle_audit",
     "composite_long_horizon": "completed_hro_composite_long_horizon_audit",
+    "composite_terminal_memory_profile": "completed_hro_terminal_memory_profile_audit",
     "htf_gradient_audit": "completed_hro_late_htf_gradient_conflict_analysis",
     "terminal_sma_gradient_audit": "completed_hro_terminal_sma_gradient_conflict_audit",
     "composite_delta_localization": "completed_hro_composite_candidate_delta_audit",
@@ -82,6 +84,7 @@ def _build_readiness() -> dict:
             "sma_three_cycle_max_difference": records["sma_three_cycle"].get("comparison_selected_vs_continuation") is not None,
             "htf_three_cycle_max_difference": records["htf_three_cycle"].get("comparison_selected_htf_vs_continuation") is not None,
             "composite_three_cycle_max_difference": records["composite_three_cycle"].get("comparison_selected_composite_vs_continuation") is not None,
+            "composite_terminal_memory_profile_restart_exact": records["composite_terminal_memory_profile"].get("restart_exact_for_all_cases", False),
         },
         "closed_scopes": [
             "three-seed protected SMA continuation screen",
@@ -92,6 +95,7 @@ def _build_readiness() -> dict:
             "composite candidate third-cycle time and radial delta localization",
             "composite candidate radial-window gradient conflict diagnostic",
             "twelve-cycle model-only rollout and cycle-6 restart replay for the composite candidate",
+            "terminal stage-4 hidden-memory profile with explicit four-state-first-cycle indexing",
         ],
         "open_boundaries": [
             "unseen-material and independent-grid generalization",

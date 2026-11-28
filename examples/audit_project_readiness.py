@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261127_r87"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261127_r88"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -44,6 +44,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
         "wp3_ensemble_12cycle": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json",
         "hro_composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json",
+        "hro_composite_terminal_memory_profile": ROOT / "evidence/local_studies/hro_composite_terminal_profile_20261127_r3/summary.json",
         "wp6_valid_only_conformal": ROOT / "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json",
         "wp5_local_thermal_tail": ROOT / "evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json",
         "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",
@@ -78,7 +79,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_staged_late_screen": ROOT / "evidence/local_studies/hro_temporal_staged_late_screen_20261127_r1/audit.json",
         "wp5_inverse_sensitivity": ROOT / "evidence/local_studies/wp5_inverse_sensitivity_20261127_r1/audit.json",
         "wp2_wp4_readiness_current": ROOT / "evidence/local_studies/wp2_wp4_readiness_20261127_r1/readiness.json",
-        "hro_refinement_readiness_current": ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r4/readiness.json",
+        "hro_refinement_readiness_current": ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r6/readiness.json",
         "hro_composite_delta_localization": ROOT / "evidence/local_studies/hro_composite_candidate_delta_20261127_r1/summary.json",
         "hro_radial_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_radial_gradient_20261127_r2/audit.json",
         "wp4_temporal_material_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_material_time_gate_screen_20261127_r1/audit.json",
@@ -113,6 +114,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp3_ensemble_long_horizon": "completed_hro_ensemble_long_horizon_audit",
         "wp3_ensemble_12cycle": "completed_hro_ensemble_long_horizon_audit",
         "hro_composite_long_horizon": "completed_hro_composite_long_horizon_audit",
+        "hro_composite_terminal_memory_profile": "completed_hro_terminal_memory_profile_audit",
         "wp6_valid_only_conformal": "completed_wp6_valid_only_conformal_audit",
         "wp5_local_thermal_tail": "completed_wp5_local_thermal_tail_audit",
         "wp3_hro_case_validity": "verified_hro_multicycle_case_validity",
@@ -205,6 +207,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "three-seed six-cycle model-only ensemble stability diagnostic",
             "three-seed 12-cycle model-only ensemble stability diagnostic",
             "three-seed 12-cycle composite-candidate finite rollout and exact cycle-6 restart replay",
+            "terminal stage-4 hidden-memory profile with explicit four-state-first-cycle indexing",
             "valid-only historical conformal interval diagnostic",
             "six-stage local thermal held-tail stability audit",
             "12-case HRO multicycle source-validity and physics-label audit",

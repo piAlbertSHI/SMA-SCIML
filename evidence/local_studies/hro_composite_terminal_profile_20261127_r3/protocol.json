@@ -1,0 +1,28 @@
+{
+  "status": "written_before_terminal_memory_profile",
+  "source": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "cycles": 12,
+  "split_cycle": 6,
+  "case_count": 8,
+  "training_data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "checkpoint_sha256": {
+    "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+    "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+    "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+  },
+  "source_code_sha256": "e7a73c6299697be65b1e63833de9d325cab6295b1ac9f24ba9875b3aefd81385",
+  "model_only": true,
+  "accuracy_claim": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false
+}

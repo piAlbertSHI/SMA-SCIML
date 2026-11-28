@@ -57,9 +57,10 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Energy boundary / 能量边界 | [HRO_ENERGY_BOUNDARY_AUDIT.md](HRO_ENERGY_BOUNDARY_AUDIT.md) |
 | 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
 | Composite-candidate 12-cycle audit / 复合候选 12 循环审计 | [summary.json](../evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json) |
+| Composite terminal-memory profile / 复合候选终端记忆剖面 | [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r3/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261127_r85/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261127_r88/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -122,6 +123,19 @@ checkpoint.
 SMA 场 RMSE 在 c3s2、c3s4 分别降低 **7.68%** 和 **2.43%**，对应 HTF 变化为
 **−0.11%** 和 **−0.18%**。十二循环模型内推演保持有限，并在第六循环重启后
 精确复现。该候选继续作为本地研究检查点。
+
+A terminal-memory replay corrected the cumulative-average ambiguity in the
+earlier long-horizon summary. With the actual four-state first cycle and
+five-state later-cycle layout, terminal stage-4 memory grows from **5.25** to
+**7.75** over twelve cycles, a **47.7%** increase across the three seeds. The
+terminal norm is monotone for every seed and the cycle-6 restart remains exact.
+This is a model-only stability risk signal, so no default checkpoint promotion
+or physical long-horizon claim follows.
+
+终端记忆回放修正了此前长时摘要中的累计平均歧义。按照首循环 4 个状态、后续循环
+5 个状态的实际布局，三种子在十二循环中 stage-4 终端记忆范数从 **5.25** 增至
+**7.75**，增长 **47.7%**。每个种子的终端范数均单调不减，第六循环重启仍逐点一致。
+这只是模型内稳定性风险信号，不触发默认 checkpoint 晋级，也不能形成物理长时精度结论。
 
 The follow-up localization places the recAS SMA gain near terminal normalized
 time and intermediate radial positions. The six-branch multi-constraint screen

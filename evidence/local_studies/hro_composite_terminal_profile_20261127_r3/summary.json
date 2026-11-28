@@ -1,0 +1,839 @@
+{
+  "status": "completed_hro_terminal_memory_profile_audit",
+  "model_only": true,
+  "accuracy_claim": false,
+  "reports": [
+    {
+      "seed": 20261121,
+      "checkpoint_sha256": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 1.0,
+      "per_cycle": {
+        "1": {
+          "terminal_sma_state_rms_K": 291.98226480082496,
+          "terminal_htf4_state_rms_K": 291.43837656283563,
+          "terminal_memory_mean_l2": 5.173942961335382,
+          "cycle_memory_mean_l2": 4.630164376546798
+        },
+        "2": {
+          "terminal_sma_state_rms_K": 291.89996885420186,
+          "terminal_htf4_state_rms_K": 291.36516994109957,
+          "terminal_memory_mean_l2": 5.323359165621365,
+          "cycle_memory_mean_l2": 5.803078504163524
+        },
+        "3": {
+          "terminal_sma_state_rms_K": 291.2807225903937,
+          "terminal_htf4_state_rms_K": 291.5191363251914,
+          "terminal_memory_mean_l2": 5.544353087960397,
+          "cycle_memory_mean_l2": 6.002515323797567
+        },
+        "4": {
+          "terminal_sma_state_rms_K": 290.72752057930245,
+          "terminal_htf4_state_rms_K": 291.6402615579453,
+          "terminal_memory_mean_l2": 5.798533346920578,
+          "cycle_memory_mean_l2": 6.203195415795042
+        },
+        "5": {
+          "terminal_sma_state_rms_K": 290.1867062502965,
+          "terminal_htf4_state_rms_K": 291.7319629112915,
+          "terminal_memory_mean_l2": 6.084511801408108,
+          "cycle_memory_mean_l2": 6.432831358046601
+        },
+        "6": {
+          "terminal_sma_state_rms_K": 289.6400541693383,
+          "terminal_htf4_state_rms_K": 291.8009475944808,
+          "terminal_memory_mean_l2": 6.370800095448448,
+          "cycle_memory_mean_l2": 6.671886897059023
+        },
+        "7": {
+          "terminal_sma_state_rms_K": 289.0872018009449,
+          "terminal_htf4_state_rms_K": 291.85237484012,
+          "terminal_memory_mean_l2": 6.642580856318278,
+          "cycle_memory_mean_l2": 6.904607830826734
+        },
+        "8": {
+          "terminal_sma_state_rms_K": 288.53703039750405,
+          "terminal_htf4_state_rms_K": 291.8896682461318,
+          "terminal_memory_mean_l2": 6.8987971910161985,
+          "cycle_memory_mean_l2": 7.124068707158926
+        },
+        "9": {
+          "terminal_sma_state_rms_K": 287.9954371308554,
+          "terminal_htf4_state_rms_K": 291.91545596572274,
+          "terminal_memory_mean_l2": 7.145100638068021,
+          "cycle_memory_mean_l2": 7.334005205173904
+        },
+        "10": {
+          "terminal_sma_state_rms_K": 287.4683105880251,
+          "terminal_htf4_state_rms_K": 291.9309804187455,
+          "terminal_memory_mean_l2": 7.387070672489646,
+          "cycle_memory_mean_l2": 7.540537967859793
+        },
+        "11": {
+          "terminal_sma_state_rms_K": 286.961188976835,
+          "terminal_htf4_state_rms_K": 291.93776497078073,
+          "terminal_memory_mean_l2": 7.627817957945763,
+          "cycle_memory_mean_l2": 7.74756511917357
+        },
+        "12": {
+          "terminal_sma_state_rms_K": 286.4758367212534,
+          "terminal_htf4_state_rms_K": 291.93623454838195,
+          "terminal_memory_mean_l2": 7.867736646520582,
+          "cycle_memory_mean_l2": 7.956367068981396
+        }
+      },
+      "terminal_memory_values": [
+        5.173942961335382,
+        5.323359165621365,
+        5.544353087960397,
+        5.798533346920578,
+        6.084511801408108,
+        6.370800095448448,
+        6.642580856318278,
+        6.8987971910161985,
+        7.145100638068021,
+        7.387070672489646,
+        7.627817957945763,
+        7.867736646520582
+      ],
+      "terminal_memory_differences": [
+        0.14941620428598235,
+        0.2209939223390327,
+        0.25418025896018115,
+        0.28597845448752945,
+        0.2862882940403404,
+        0.27178076086982994,
+        0.25621633469792027,
+        0.2463034470518224,
+        0.2419700344216249,
+        0.24074728545611723,
+        0.2399186885748188
+      ],
+      "terminal_memory_growth_ratio": 0.5206461890507463,
+      "terminal_memory_slope_per_cycle": 0.2542599865213033,
+      "terminal_memory_monotone_non_decreasing": true,
+      "restart_state_max_abs_difference": 0.0,
+      "restart_memory_max_abs_difference": 0.0,
+      "restart_exact_for_all_cases": true
+    },
+    {
+      "seed": 20261122,
+      "checkpoint_sha256": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 1.0,
+      "per_cycle": {
+        "1": {
+          "terminal_sma_state_rms_K": 292.0804830959066,
+          "terminal_htf4_state_rms_K": 291.4280853567807,
+          "terminal_memory_mean_l2": 5.331148754384754,
+          "cycle_memory_mean_l2": 4.584649668354955
+        },
+        "2": {
+          "terminal_sma_state_rms_K": 292.03182308593097,
+          "terminal_htf4_state_rms_K": 291.35315430963925,
+          "terminal_memory_mean_l2": 5.636489325576033,
+          "cycle_memory_mean_l2": 5.8851586041512585
+        },
+        "3": {
+          "terminal_sma_state_rms_K": 291.41413780415076,
+          "terminal_htf4_state_rms_K": 291.511030132557,
+          "terminal_memory_mean_l2": 5.737806738301955,
+          "cycle_memory_mean_l2": 6.027033591084477
+        },
+        "4": {
+          "terminal_sma_state_rms_K": 290.8596541693703,
+          "terminal_htf4_state_rms_K": 291.63167972246373,
+          "terminal_memory_mean_l2": 5.829665646407398,
+          "cycle_memory_mean_l2": 6.1366197152576785
+        },
+        "5": {
+          "terminal_sma_state_rms_K": 290.31880570947,
+          "terminal_htf4_state_rms_K": 291.7239454606504,
+          "terminal_memory_mean_l2": 5.986210505839638,
+          "cycle_memory_mean_l2": 6.29344095081116
+        },
+        "6": {
+          "terminal_sma_state_rms_K": 289.78159255485946,
+          "terminal_htf4_state_rms_K": 291.79244754024774,
+          "terminal_memory_mean_l2": 6.186102421359549,
+          "cycle_memory_mean_l2": 6.489251629981915
+        },
+        "7": {
+          "terminal_sma_state_rms_K": 289.25467404601653,
+          "terminal_htf4_state_rms_K": 291.843598390763,
+          "terminal_memory_mean_l2": 6.4103465359047815,
+          "cycle_memory_mean_l2": 6.705297880332461
+        },
+        "8": {
+          "terminal_sma_state_rms_K": 288.7466259364821,
+          "terminal_htf4_state_rms_K": 291.8803551805648,
+          "terminal_memory_mean_l2": 6.645039230788234,
+          "cycle_memory_mean_l2": 6.925920416027171
+        },
+        "9": {
+          "terminal_sma_state_rms_K": 288.26007670186493,
+          "terminal_htf4_state_rms_K": 291.90427681921767,
+          "terminal_memory_mean_l2": 6.88252150126003,
+          "cycle_memory_mean_l2": 7.141264265585301
+        },
+        "10": {
+          "terminal_sma_state_rms_K": 287.79579050780444,
+          "terminal_htf4_state_rms_K": 291.9168653042351,
+          "terminal_memory_mean_l2": 7.117982331626302,
+          "cycle_memory_mean_l2": 7.347713680232806
+        },
+        "11": {
+          "terminal_sma_state_rms_K": 287.3525179728221,
+          "terminal_htf4_state_rms_K": 291.9186952040613,
+          "terminal_memory_mean_l2": 7.346779968638806,
+          "cycle_memory_mean_l2": 7.5445241651065045
+        },
+        "12": {
+          "terminal_sma_state_rms_K": 286.9305759864963,
+          "terminal_htf4_state_rms_K": 291.91078850961526,
+          "terminal_memory_mean_l2": 7.565524308084472,
+          "cycle_memory_mean_l2": 7.732263563105141
+        }
+      },
+      "terminal_memory_values": [
+        5.331148754384754,
+        5.636489325576033,
+        5.737806738301955,
+        5.829665646407398,
+        5.986210505839638,
+        6.186102421359549,
+        6.4103465359047815,
+        6.645039230788234,
+        6.88252150126003,
+        7.117982331626302,
+        7.346779968638806,
+        7.565524308084472
+      ],
+      "terminal_memory_differences": [
+        0.30534057119127844,
+        0.10131741272592176,
+        0.0918589081054435,
+        0.15654485943224028,
+        0.1998919155199106,
+        0.22424411454523252,
+        0.2346926948834529,
+        0.23748227047179515,
+        0.2354608303662724,
+        0.22879763701250422,
+        0.2187443394456654
+      ],
+      "terminal_memory_growth_ratio": 0.4191170902635182,
+      "terminal_memory_slope_per_cycle": 0.19963980977337914,
+      "terminal_memory_monotone_non_decreasing": true,
+      "restart_state_max_abs_difference": 0.0,
+      "restart_memory_max_abs_difference": 0.0,
+      "restart_exact_for_all_cases": true
+    },
+    {
+      "seed": 20261123,
+      "checkpoint_sha256": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a",
+      "finite_states": true,
+      "finite_memories": true,
+      "phase_min": 0.0,
+      "phase_max": 1.0,
+      "per_cycle": {
+        "1": {
+          "terminal_sma_state_rms_K": 292.11575728551986,
+          "terminal_htf4_state_rms_K": 291.43549205704113,
+          "terminal_memory_mean_l2": 5.254244394357736,
+          "cycle_memory_mean_l2": 4.49596244333941
+        },
+        "2": {
+          "terminal_sma_state_rms_K": 291.98809399599156,
+          "terminal_htf4_state_rms_K": 291.36431936967034,
+          "terminal_memory_mean_l2": 5.66737881901788,
+          "cycle_memory_mean_l2": 5.910043558360328
+        },
+        "3": {
+          "terminal_sma_state_rms_K": 291.3937258496794,
+          "terminal_htf4_state_rms_K": 291.52873070584786,
+          "terminal_memory_mean_l2": 5.825328611590569,
+          "cycle_memory_mean_l2": 6.089540350630361
+        },
+        "4": {
+          "terminal_sma_state_rms_K": 290.87225872432543,
+          "terminal_htf4_state_rms_K": 291.6572323846642,
+          "terminal_memory_mean_l2": 6.035467904209588,
+          "cycle_memory_mean_l2": 6.259268089763456
+        },
+        "5": {
+          "terminal_sma_state_rms_K": 290.3655349414049,
+          "terminal_htf4_state_rms_K": 291.75363341469637,
+          "terminal_memory_mean_l2": 6.274985997467477,
+          "cycle_memory_mean_l2": 6.465605987415036
+        },
+        "6": {
+          "terminal_sma_state_rms_K": 289.8471907877044,
+          "terminal_htf4_state_rms_K": 291.8223232896493,
+          "terminal_memory_mean_l2": 6.5138907940407496,
+          "cycle_memory_mean_l2": 6.679378439753995
+        },
+        "7": {
+          "terminal_sma_state_rms_K": 289.32287496063464,
+          "terminal_htf4_state_rms_K": 291.87277782156065,
+          "terminal_memory_mean_l2": 6.744305824537438,
+          "cycle_memory_mean_l2": 6.8925121254987145
+        },
+        "8": {
+          "terminal_sma_state_rms_K": 288.8047231562651,
+          "terminal_htf4_state_rms_K": 291.90890825653787,
+          "terminal_memory_mean_l2": 6.966566203385778,
+          "cycle_memory_mean_l2": 7.101332013619381
+        },
+        "9": {
+          "terminal_sma_state_rms_K": 288.3011062939241,
+          "terminal_htf4_state_rms_K": 291.93272940248653,
+          "terminal_memory_mean_l2": 7.184883136540169,
+          "cycle_memory_mean_l2": 7.3071354011528316
+        },
+        "10": {
+          "terminal_sma_state_rms_K": 287.81795667453315,
+          "terminal_htf4_state_rms_K": 291.9460443675703,
+          "terminal_memory_mean_l2": 7.4020594642670465,
+          "cycle_memory_mean_l2": 7.512469249637744
+        },
+        "11": {
+          "terminal_sma_state_rms_K": 287.35911632185406,
+          "terminal_htf4_state_rms_K": 291.94990894603615,
+          "terminal_memory_mean_l2": 7.617960466957731,
+          "cycle_memory_mean_l2": 7.71780035625072
+        },
+        "12": {
+          "terminal_sma_state_rms_K": 286.9256572506921,
+          "terminal_htf4_state_rms_K": 291.9445555987034,
+          "terminal_memory_mean_l2": 7.8310110609921795,
+          "cycle_memory_mean_l2": 7.9218965760665085
+        }
+      },
+      "terminal_memory_values": [
+        5.254244394357736,
+        5.66737881901788,
+        5.825328611590569,
+        6.035467904209588,
+        6.274985997467477,
+        6.5138907940407496,
+        6.744305824537438,
+        6.966566203385778,
+        7.184883136540169,
+        7.4020594642670465,
+        7.617960466957731,
+        7.8310110609921795
+      ],
+      "terminal_memory_differences": [
+        0.4131344246601447,
+        0.1579497925726887,
+        0.21013929261901865,
+        0.23951809325788886,
+        0.2389047965732729,
+        0.23041503049668854,
+        0.2222603788483397,
+        0.21831693315439082,
+        0.2171763277268779,
+        0.21590100269068468,
+        0.21305059403444826
+      ],
+      "terminal_memory_growth_ratio": 0.4904162184388494,
+      "terminal_memory_slope_per_cycle": 0.22723432147929107,
+      "terminal_memory_monotone_non_decreasing": true,
+      "restart_state_max_abs_difference": 0.0,
+      "restart_memory_max_abs_difference": 0.0,
+      "restart_exact_for_all_cases": true
+    }
+  ],
+  "cycle_summary": {
+    "1": {
+      "terminal_sma_state_rms_K": {
+        "mean": 292.0595017274171,
+        "sd": 0.06917531521627944,
+        "values": [
+          291.98226480082496,
+          292.0804830959066,
+          292.11575728551986
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.4339846588858,
+        "sd": 0.005308617279039671,
+        "values": [
+          291.43837656283563,
+          291.4280853567807,
+          291.43549205704113
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 5.253112036692625,
+        "sd": 0.07860901358929404,
+        "values": [
+          5.173942961335382,
+          5.331148754384754,
+          5.254244394357736
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 4.570258829413722,
+        "sd": 0.06824853041073083,
+        "values": [
+          4.630164376546798,
+          4.584649668354955,
+          4.49596244333941
+        ]
+      }
+    },
+    "2": {
+      "terminal_sma_state_rms_K": {
+        "mean": 291.97329531204144,
+        "sd": 0.0671612640679842,
+        "values": [
+          291.89996885420186,
+          292.03182308593097,
+          291.98809399599156
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.360881206803,
+        "sd": 0.006705189987914336,
+        "values": [
+          291.36516994109957,
+          291.35315430963925,
+          291.36431936967034
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 5.542409103405093,
+        "sd": 0.19033049317848372,
+        "values": [
+          5.323359165621365,
+          5.636489325576033,
+          5.66737881901788
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 5.866093555558371,
+        "sd": 0.05597309856724172,
+        "values": [
+          5.803078504163524,
+          5.8851586041512585,
+          5.910043558360328
+        ]
+      }
+    },
+    "3": {
+      "terminal_sma_state_rms_K": {
+        "mean": 291.36286208140797,
+        "sd": 0.07186330050448206,
+        "values": [
+          291.2807225903937,
+          291.41413780415076,
+          291.3937258496794
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.51963238786544,
+        "sd": 0.008860707214374227,
+        "values": [
+          291.5191363251914,
+          291.511030132557,
+          291.52873070584786
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 5.702496145950974,
+        "sd": 0.1437773962378829,
+        "values": [
+          5.544353087960397,
+          5.737806738301955,
+          5.825328611590569
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 6.039696421837468,
+        "sd": 0.044873146600403285,
+        "values": [
+          6.002515323797567,
+          6.027033591084477,
+          6.089540350630361
+        ]
+      }
+    },
+    "4": {
+      "terminal_sma_state_rms_K": {
+        "mean": 290.81981115766604,
+        "sd": 0.08017407213321011,
+        "values": [
+          290.72752057930245,
+          290.8596541693703,
+          290.87225872432543
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.64305788835776,
+        "sd": 0.013003816140453843,
+        "values": [
+          291.6402615579453,
+          291.63167972246373,
+          291.6572323846642
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 5.887888965845856,
+        "sd": 0.1287515526285378,
+        "values": [
+          5.798533346920578,
+          5.829665646407398,
+          6.035467904209588
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 6.199694406938725,
+        "sd": 0.061399093963073754,
+        "values": [
+          6.203195415795042,
+          6.1366197152576785,
+          6.259268089763456
+        ]
+      }
+    },
+    "5": {
+      "terminal_sma_state_rms_K": {
+        "mean": 290.2903489670571,
+        "sd": 0.09274839530931425,
+        "values": [
+          290.1867062502965,
+          290.31880570947,
+          290.3655349414049
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.73651392887945,
+        "sd": 0.01535830311829253,
+        "values": [
+          291.7319629112915,
+          291.7239454606504,
+          291.75363341469637
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 6.115236101571742,
+        "sd": 0.14681896371597808,
+        "values": [
+          6.084511801408108,
+          5.986210505839638,
+          6.274985997467477
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 6.3972927654242655,
+        "sd": 0.09141905507817126,
+        "values": [
+          6.432831358046601,
+          6.29344095081116,
+          6.465605987415036
+        ]
+      }
+    },
+    "6": {
+      "terminal_sma_state_rms_K": {
+        "mean": 289.75627917063406,
+        "sd": 0.10586297857484998,
+        "values": [
+          289.6400541693383,
+          289.78159255485946,
+          289.8471907877044
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.80523947479264,
+        "sd": 0.015393351747904117,
+        "values": [
+          291.8009475944808,
+          291.79244754024774,
+          291.8223232896493
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 6.35693110361625,
+        "sd": 0.16433370322936988,
+        "values": [
+          6.370800095448448,
+          6.186102421359549,
+          6.5138907940407496
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 6.613505655598311,
+        "sd": 0.10767231753982846,
+        "values": [
+          6.671886897059023,
+          6.489251629981915,
+          6.679378439753995
+        ]
+      }
+    },
+    "7": {
+      "terminal_sma_state_rms_K": {
+        "mean": 289.221583602532,
+        "sd": 0.1212711533590557,
+        "values": [
+          289.0872018009449,
+          289.25467404601653,
+          289.32287496063464
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.8562503508146,
+        "sd": 0.014970787647153287,
+        "values": [
+          291.85237484012,
+          291.843598390763,
+          291.87277782156065
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 6.599077738920165,
+        "sd": 0.171177079463119,
+        "values": [
+          6.642580856318278,
+          6.4103465359047815,
+          6.744305824537438
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 6.83413927888597,
+        "sd": 0.11174370679265859,
+        "values": [
+          6.904607830826734,
+          6.705297880332461,
+          6.8925121254987145
+        ]
+      }
+    },
+    "8": {
+      "terminal_sma_state_rms_K": {
+        "mean": 288.69612649675037,
+        "sd": 0.14081014996505822,
+        "values": [
+          288.53703039750405,
+          288.7466259364821,
+          288.8047231562651
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.8929772277448,
+        "sd": 0.014561303388356032,
+        "values": [
+          291.8896682461318,
+          291.8803551805648,
+          291.90890825653787
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 6.836800875063403,
+        "sd": 0.16949205267718137,
+        "values": [
+          6.8987971910161985,
+          6.645039230788234,
+          6.966566203385778
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 7.05044037893516,
+        "sd": 0.10843502745991718,
+        "values": [
+          7.124068707158926,
+          6.925920416027171,
+          7.101332013619381
+        ]
+      }
+    },
+    "9": {
+      "terminal_sma_state_rms_K": {
+        "mean": 288.1855400422148,
+        "sd": 0.1659071865128951,
+        "values": [
+          287.9954371308554,
+          288.26007670186493,
+          288.3011062939241
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.917487395809,
+        "sd": 0.01433465747111841,
+        "values": [
+          291.91545596572274,
+          291.90427681921767,
+          291.93272940248653
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 7.070835091956073,
+        "sd": 0.16429293389187297,
+        "values": [
+          7.145100638068021,
+          6.88252150126003,
+          7.184883136540169
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 7.2608016239706785,
+        "sd": 0.10439052461477726,
+        "values": [
+          7.334005205173904,
+          7.141264265585301,
+          7.3071354011528316
+        ]
+      }
+    },
+    "10": {
+      "terminal_sma_state_rms_K": {
+        "mean": 287.6940192567876,
+        "sd": 0.1957833933273176,
+        "values": [
+          287.4683105880251,
+          287.79579050780444,
+          287.81795667453315
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.93129669685027,
+        "sd": 0.014592102595578669,
+        "values": [
+          291.9309804187455,
+          291.9168653042351,
+          291.9460443675703
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 7.302370822794331,
+        "sd": 0.15986088554162778,
+        "values": [
+          7.387070672489646,
+          7.117982331626302,
+          7.4020594642670465
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 7.4669069659101135,
+        "sd": 0.10417409826137934,
+        "values": [
+          7.540537967859793,
+          7.347713680232806,
+          7.512469249637744
+        ]
+      }
+    },
+    "11": {
+      "terminal_sma_state_rms_K": {
+        "mean": 287.224274423837,
+        "sd": 0.22786256575114303,
+        "values": [
+          286.961188976835,
+          287.3525179728221,
+          287.35911632185406
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.93545637362604,
+        "sd": 0.015734409351326105,
+        "values": [
+          291.93776497078073,
+          291.9186952040613,
+          291.94990894603615
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 7.530852797847433,
+        "sd": 0.1594879223383267,
+        "values": [
+          7.627817957945763,
+          7.346779968638806,
+          7.617960466957731
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 7.669963213510265,
+        "sd": 0.10964807990245018,
+        "values": [
+          7.74756511917357,
+          7.5445241651065045,
+          7.71780035625072
+        ]
+      }
+    },
+    "12": {
+      "terminal_sma_state_rms_K": {
+        "mean": 286.7773566528139,
+        "sd": 0.2611355018695765,
+        "values": [
+          286.4758367212534,
+          286.9305759864963,
+          286.9256572506921
+        ]
+      },
+      "terminal_htf4_state_rms_K": {
+        "mean": 291.9305262189002,
+        "sd": 0.01759240874569984,
+        "values": [
+          291.93623454838195,
+          291.91078850961526,
+          291.9445555987034
+        ]
+      },
+      "terminal_memory_mean_l2": {
+        "mean": 7.754757338532411,
+        "sd": 0.1649061764079322,
+        "values": [
+          7.867736646520582,
+          7.565524308084472,
+          7.8310110609921795
+        ]
+      },
+      "cycle_memory_mean_l2": {
+        "mean": 7.8701757360510145,
+        "sd": 0.12067261207680213,
+        "values": [
+          7.956367068981396,
+          7.732263563105141,
+          7.9218965760665085
+        ]
+      }
+    }
+  },
+  "terminal_memory_growth_ratio": {
+    "mean": 0.476726499251038,
+    "sd": 0.05213056477458817,
+    "values": [
+      0.5206461890507463,
+      0.4191170902635182,
+      0.4904162184388494
+    ],
+    "interpretation": "Terminal stage-4 hidden-state growth from cycle 1 to cycle 12. This is a model-only stability signal without a physical-accuracy threshold."
+  },
+  "terminal_memory_slope_per_cycle": {
+    "mean": 0.22704470592465786,
+    "sd": 0.027310582061492915,
+    "values": [
+      0.2542599865213033,
+      0.19963980977337914,
+      0.22723432147929107
+    ]
+  },
+  "all_states_finite": true,
+  "all_memories_finite": true,
+  "phase_range_valid": true,
+  "terminal_memory_monotone_non_decreasing": true,
+  "restart_exact_for_all_cases": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "interpretation": "Terminal-memory profiling corrects the cumulative-average ambiguity in the earlier long-horizon diagnostic. It does not establish long-horizon physical accuracy, hidden-storage ownership or unseen-cycle generalization."
+}
