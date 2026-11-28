@@ -1,0 +1,62 @@
+{
+  "status": "written_before_postselection_evaluation",
+  "experiment": "hro_htf_early_outer_postselection_20261128_r1",
+  "runs": {
+    "composite_source": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+    "selected_early_outer": "evidence/local_studies/hro_htf_early_outer_screen_20261128_r1/early_outer_htf_projection_005"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "post_selection_evaluation": true,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "sealed_test_cases_opened": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "screen_summary_sha256": "b200551c0325f5daa1bf23e61b66ee6122857aa82feaa1ce81887080b8e8d745",
+  "source_checkpoint_sha256": {
+    "composite_source": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "selected_early_outer": {
+      "20261121": "65bb7ea069bb7b0df0c6d6d7b255c682054152e3c4f18ce32ac82fb58eb201e6",
+      "20261122": "7735e5a27915cff18d2c68418eba498a1fb669343d205c226095450a7ceb216d",
+      "20261123": "5a118cc29f41449185104dcaa8aa738e9e0e2afb5884b2d542dd449901e61efb"
+    }
+  },
+  "source_code_sha256": {
+    "examples/audit_hro_htf_early_outer_postselection.py": "0170c9a35dcd215f95bc2edadb914b12ea5f9fe33042fd38b43fdab4d362756d",
+    "examples/formal_hierarchical.py": "36b85119ef85c9129f7240ed4cd600503e619d544ec0fd7b9a939a408fb23fb0",
+    "examples/multicycle_multistep.py": "cc17a04c5f61241c7ed0b529fd6e16440921101bb2748089ecc270616ef07235",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "localized_metric": {
+    "field": "c3s4",
+    "channel": "HTF",
+    "time_interval": [
+      0.02040816326530612,
+      0.2
+    ],
+    "radial_interval": [
+      0.8,
+      1.0
+    ]
+  },
+  "interpretation_limit": "This is a post-selection historical replay. It is not unseen-material, independent-grid, experimental, FE, or energy-closure validation.",
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}

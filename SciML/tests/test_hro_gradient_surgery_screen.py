@@ -89,6 +89,81 @@ class GradientSurgeryScreenTests(unittest.TestCase):
         )
         self.assertAlmostEqual(float(loss), 4.0)
 
+    def test_time_window_and_all_materials_select_only_requested_region(self):
+        fields = torch.zeros((2, 1, 2, 5, 3), dtype=torch.float64)
+        fields[0, 0, 1, 1, 2] = 2.0
+        fields[1, 0, 1, 2, 2] = 4.0
+        fields[0, 0, 1, 0, 2] = 100.0
+        fields[0, 0, 1, 3, 2] = 100.0
+        fields[0, 0, 1, 1, 0] = 100.0
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        loss = _late_field_combo_loss(
+            {"fields": fields},
+            torch.zeros_like(fields),
+            model,
+            torch.tensor([0.0, 0.04, 0.10, 0.21, 1.0], dtype=torch.float64),
+            ["x_recas_x", "x_reca_x"],
+            ({
+                "material": "all",
+                "channel": 1,
+                "start_fraction": 0.02,
+                "end_fraction": 0.20,
+                "position_window": [0.8, 1.0],
+            },),
+            positions=torch.tensor([0.0, 0.5, 1.0], dtype=torch.float64),
+        )
+        self.assertAlmostEqual(float(loss), 5.0)
+
+    def test_field_key_selects_only_requested_training_stage(self):
+        fields = torch.zeros((1, 4, 2, 2, 3), dtype=torch.float64)
+        fields[0, 0, 1, 1, 2] = 100.0
+        fields[0, 3, 1, 1, 2] = 2.0
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        loss = _late_field_combo_loss(
+            {"fields": fields},
+            torch.zeros_like(fields),
+            model,
+            torch.tensor([0.0, 0.1], dtype=torch.float64),
+            ["x_recas_x"],
+            ({"channel": 1, "field_keys": ["c2s4"], "start_fraction": 0.1},),
+            positions=torch.tensor([0.0, 0.5, 1.0], dtype=torch.float64),
+        )
+        self.assertAlmostEqual(float(loss), 4.0 / 3.0)
+
+    def test_unknown_training_field_key_is_rejected(self):
+        fields = torch.zeros((1, 4, 2, 2, 2), dtype=torch.float64)
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        with self.assertRaises(ValueError):
+            _late_field_combo_loss(
+                {"fields": fields},
+                fields.clone(),
+                model,
+                torch.tensor([0.0, 1.0], dtype=torch.float64),
+                ["x_recas_x"],
+                ({"channel": 1, "field_keys": ["c3s4"]},),
+            )
+
+    def test_time_window_must_be_ordered(self):
+        fields = torch.zeros((1, 1, 2, 2, 2), dtype=torch.float64)
+        model = SimpleNamespace(
+            decoder=SimpleNamespace(field_scale=torch.ones(2, dtype=torch.float64)),
+        )
+        with self.assertRaises(ValueError):
+            _late_field_combo_loss(
+                {"fields": fields},
+                fields.clone(),
+                model,
+                torch.tensor([0.0, 1.0], dtype=torch.float64),
+                ["x_recas_x"],
+                ({"channel": 1, "start_fraction": 0.8, "end_fraction": 0.2},),
+            )
+
     def test_position_window_requires_a_selected_query(self):
         prediction = {"fields": torch.zeros((1, 1, 2, 1, 2), dtype=torch.float64)}
         model = SimpleNamespace(

@@ -70,6 +70,7 @@ CANDIDATES = {
     "gradient_projection_010": 0.10,
     "gradient_projection_020": 0.20,
 }
+TRAIN_FIELD_KEYS = ("c1s2", "c1s4", "c2s2", "c2s4")
 
 
 def _material(case_id: str) -> str:
@@ -112,27 +113,30 @@ def _saved_rng(training_state_path: Path) -> tuple[np.random.Generator, dict]:
 
 def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, objectives,
                            positions=None):
-    """Weighted material-conditional late-field error for one or more channels.
+    """Weighted time-, material-, and position-conditional field error.
 
-    An objective may optionally provide ``position_window`` as a two-element
-    normalized radial interval. Omitting it retains the full spatial field.
+    Objectives default to recAS and have no upper time or position bound.
     """
     total = prediction["fields"].sum() * 0.0
-    use = torch.tensor(
-        [_material(case_id) == "recAS" for case_id in case_ids],
-        dtype=torch.bool,
-        device=prediction["fields"].device,
-    )
     for objective in objectives:
         channel = int(objective["channel"])
         start_fraction = float(objective.get("start_fraction", LATE_START))
+        end_fraction = float(objective.get("end_fraction", 1.0))
         weight = float(objective.get("weight", 1.0))
+        material = str(objective.get("material", "recAS"))
         if channel not in (0, 1):
             raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
-        if start_fraction < 0.0 or start_fraction > 1.0:
-            raise ValueError("Auxiliary field start fraction must be within [0, 1]")
+        if start_fraction < 0.0 or end_fraction > 1.0 or start_fraction > end_fraction:
+            raise ValueError("Auxiliary field time interval must be ordered within [0, 1]")
         if weight < 0.0:
             raise ValueError("Auxiliary field objective weight must be non-negative")
+        if material not in ("recA", "recAS", "all"):
+            raise ValueError("Auxiliary field material must be recA, recAS, or all")
+        use = torch.tensor(
+            [material == "all" or _material(case_id) == material for case_id in case_ids],
+            dtype=torch.bool,
+            device=prediction["fields"].device,
+        )
         position_window = objective.get("position_window")
         if position_window is None:
             radial = slice(None)
@@ -147,11 +151,24 @@ def _late_field_combo_loss(prediction, field_truth, model, times, case_ids, obje
             radial = (positions >= lower) & (positions <= upper)
             if not bool(radial.any()):
                 raise ValueError("position_window selects no query positions")
-        late = times >= start_fraction
-        if not bool(use.any()) or not bool(late.any()):
+        field_keys = objective.get("field_keys")
+        if field_keys is None:
+            field_indices = slice(None)
+        else:
+            if (not isinstance(field_keys, (list, tuple)) or not field_keys or
+                    len(set(field_keys)) != len(field_keys)):
+                raise ValueError("field_keys must be a nonempty list of unique training keys")
+            unknown = [key for key in field_keys if key not in TRAIN_FIELD_KEYS]
+            if unknown:
+                raise ValueError(f"Unknown training field keys: {unknown}")
+            field_indices = [TRAIN_FIELD_KEYS.index(key) for key in field_keys]
+        selected_times = (times >= start_fraction) & (times <= end_fraction)
+        if not bool(use.any()) or not bool(selected_times.any()):
             continue
-        predicted = prediction["fields"][use][:, :, channel][:, :, late, :][..., radial]
-        truth = field_truth[use][:, :, channel][:, :, late, :][..., radial]
+        predicted = prediction["fields"][use][:, :, channel][:, field_indices]
+        truth = field_truth[use][:, :, channel][:, field_indices]
+        predicted = predicted[:, :, selected_times, :][..., radial]
+        truth = truth[:, :, selected_times, :][..., radial]
         error = (predicted - truth) / model.decoder.field_scale[channel]
         total = total + weight * error.square().mean()
     return total
@@ -315,13 +332,16 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
         } if auxiliary_objectives is None else None,
         "late_field_objectives": [
             {
-                "material": "recAS",
+                "material": str(objective.get("material", "recAS")),
                 "field_channel": "SMA" if int(objective["channel"]) == 0 else "HTF",
-                "decoded_stages": "cycle 1 and cycle 2 exchange fields",
+                "decoded_stages": list(objective.get("field_keys", TRAIN_FIELD_KEYS)),
                 "start_fraction": float(objective.get("start_fraction", LATE_START)),
+                "end_fraction": float(objective.get("end_fraction", 1.0)),
                 "weight": float(objective.get("weight", 1.0)),
                 **({"position_window": list(objective["position_window"])}
                    if "position_window" in objective else {}),
+                **({"field_keys": list(objective["field_keys"])}
+                   if "field_keys" in objective else {}),
                 "normalization": "saved decoder field scale",
             }
             for objective in objective_specs
@@ -362,7 +382,8 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 arrays: dict, ids: list[str], hashes: dict, settings: dict,
                 source_model: Path, source_state: Path,
                 protect_entry: bool = False, auxiliary_channel: int = 0,
-                auxiliary_objectives=None, source_protocol_path: Path | None = None) -> dict:
+                auxiliary_objectives=None, source_protocol_path: Path | None = None,
+                auxiliary_history_key: str | None = None) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
@@ -384,7 +405,7 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
     history = []
     projection_count = 0
     projection_cosines = []
-    auxiliary_history_key = (
+    auxiliary_history_key = auxiliary_history_key or (
         "recAS_late_composite_auxiliary" if auxiliary_objectives is not None else
         ("recAS_late_sma_auxiliary" if auxiliary_channel == 0 else "recAS_late_htf_auxiliary")
     )

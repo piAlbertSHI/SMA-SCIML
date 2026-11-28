@@ -41,6 +41,25 @@ The corresponding machine-readable records are
 [the HTF stage propagation audit](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json),
 and [the HTF memory diagnostic](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json).
 
+## Early outer-radial HTF follow-up
+
+A six-branch continuation started from `composite_projection_010` and targeted
+the `c2s4` HTF proxy over normalized time `1/49..0.20` and radius
+`0.80..1.00`. Strength **0.05** passed the internal state, entry, material and
+three-seed gates, reducing the proxy validation error by **27.85%** with a
+maximum state-block change of **+4.86%**. Strength **0.10** reduced the proxy
+error by **33.50%** but exceeded the state gate at **+5.67%** and was rejected.
+
+The selected 0.05 branch was then replayed on the historical fixed
+three-cycle cohort. It reduced the targeted c3s4 early-outer HTF window by
+**22.89%**, but increased full c3s4 HTF future RMSE by **2.43%** and entry RMSE
+by **3.44%**. This is a local diagnostic branch, not a global improvement or a
+default-model promotion. The complete record is
+[HRO_HTF_EARLY_OUTER_RESULTS.md](HRO_HTF_EARLY_OUTER_RESULTS.md), with the
+machine-readable screen and post-selection evidence in
+`hro_htf_early_outer_screen_20261128_r1` and
+`hro_htf_early_outer_postselection_20261128_r1`.
+
 ## HTF 误差传播诊断
 
 复合续训候选在固定历史第三循环回放中的 HTF 分组均值小幅改善：c3s2 为
@@ -60,6 +79,21 @@ RMSE 为 **1.118 K**，后段场 RMSE 为 **1.057 K**；时间剖面峰值位于
 [复合候选差分审计](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/analysis.json)、
 [HTF 阶段传播审计](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json)
 和 [HTF 记忆诊断](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json)。
+
+## 早段外侧 HTF 后续筛选
+
+从 `composite_projection_010` 出发的六分支续训将代理目标限定为 `c2s4` 的
+HTF、归一化时间 `1/49..0.20` 和半径 `0.80..1.00`。强度 **0.05** 通过状态、
+入口、材料和三种子门禁，代理验证误差下降 **27.85%**，最大状态块变化为
+**+4.86%**。强度 **0.10** 虽下降 **33.50%**，但状态块退步 **+5.67%**，超过
+5% 门限而拒绝。
+
+获选分支的历史固定三循环回放显示，目标 `c3s4` 早段外侧 HTF 窗口下降
+**22.89%**，但完整 `c3s4` HTF future RMSE 上升 **2.43%**，入口 RMSE 上升
+**3.44%**。该分支只能作为局部诊断检查点，不能作为全局提升或默认模型。完整
+记录见 [HRO_HTF_EARLY_OUTER_RESULTS.md](HRO_HTF_EARLY_OUTER_RESULTS.md)，机器
+可读证据位于 `hro_htf_early_outer_screen_20261128_r1` 和
+`hro_htf_early_outer_postselection_20261128_r1`。
 
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r7/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 

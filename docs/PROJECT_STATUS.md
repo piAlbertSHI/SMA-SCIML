@@ -12,7 +12,18 @@ The latest strict matrix is [readiness.json](../evidence/local_studies/project_r
 
 The historical WP2, WP3 and WP4 summaries and legacy `.pt` weights are retained. The [archive-component audit](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json) records their legacy format boundary. A current v12 WP2–WP4 replay was recovered from the adjacent archived dataset and passed the integrity audit with exact checkpoint round-trips. The [recovery record](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json) records one existing-data training run, 63 cases with a 37/13/13 split and zero physical-solver calls. The [technical replay report](WP2_WP4_REPLAY_REPORT.md) records the architecture, parameter counts and same-split metrics.
 
+The latest low-cost HRO follow-up targeted the third-cycle HTF entrance spike with a
+`c2s4` early-time, outer-radial proxy. The selected 0.05 continuation improved the
+targeted historical `c3s4` window by 22.89%, but increased full `c3s4` HTF future
+RMSE by 2.43% and entry RMSE by 3.44%; it remains a diagnostic branch and was not
+promoted. See [the early-outer HTF result](HRO_HTF_EARLY_OUTER_RESULTS.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
+
+最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
+代理目标。获选 0.05 分支使历史 `c3s4` 目标窗口下降 22.89%，但完整 `c3s4`
+HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断分支保留，
+没有升级为默认模型。详见[早段外侧 HTF 结果](HRO_HTF_EARLY_OUTER_RESULTS.md)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
