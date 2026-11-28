@@ -99,11 +99,15 @@ def render(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=190, facecolor=fig.get_facecolor(), bbox_inches="tight")
+    vector_output = output.with_suffix(".svg")
+    fig.savefig(vector_output, facecolor=fig.get_facecolor(), bbox_inches="tight")
     plt.close(fig)
     manifest = output.with_name(f"{output.stem}_manifest.json")
     manifest.write_text(json.dumps({
         "figure": output.relative_to(ROOT).as_posix(),
         "figure_sha256": _sha256(output),
+        "vector_figure": vector_output.relative_to(ROOT).as_posix(),
+        "vector_figure_sha256": _sha256(vector_output),
         "generator": Path(__file__).relative_to(ROOT).as_posix(),
         "generator_sha256": _sha256(Path(__file__)),
         "input_sha256": {
@@ -113,6 +117,7 @@ def render(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
     }, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {
         "output": str(output.relative_to(ROOT)).replace("\\", "/"),
+        "vector_output": str(vector_output.relative_to(ROOT)).replace("\\", "/"),
         "manifest": str(manifest.relative_to(ROOT)).replace("\\", "/"),
         "gradient_results": str(GRADIENT_RESULTS.relative_to(ROOT)).replace("\\", "/"),
         "proxy_results": str(PROXY_RESULTS.relative_to(ROOT)).replace("\\", "/"),
