@@ -245,6 +245,47 @@ def _source_rows(arrays: dict, validation_arrays: dict) -> dict[str, list[dict]]
     return {"source_checkpoint": rows}
 
 
+def preflight() -> dict:
+    """Validate the fixed source bundle without creating an experiment output."""
+    source_protocol = _source_protocol()
+    arrays, all_ids, hashes = training_data()
+    expected_ids = set(FIT_CASE_IDS + VALIDATION_CASE_IDS)
+    if set(all_ids) != expected_ids:
+        raise ValueError("Training snapshot split changed")
+    if source_protocol.get("sealed_test_cases_opened") is not False:
+        raise ValueError("Source bundle opened historical test cases")
+    if source_protocol.get("fresh_solver_calls") != 0:
+        raise ValueError("Source bundle records physical solver calls")
+    if source_protocol.get("data_sha256") != hashes:
+        raise ValueError("Source bundle data checksum changed")
+    source_checkpoint_sha256 = {}
+    source_training_state_sha256 = {}
+    for seed in SEEDS:
+        model_path, state_path = _source_paths_checked(seed)
+        source_checkpoint_sha256[str(seed)] = sha(model_path)
+        source_training_state_sha256[str(seed)] = sha(state_path)
+    return {
+        "status": "preflight_hro_htf_mid_matched_screen",
+        "source_run": SOURCE_ROOT.relative_to(ROOT).as_posix(),
+        "source_candidate": SOURCE_CANDIDATE,
+        "seeds": list(SEEDS),
+        "appended_updates_per_branch": UPDATES,
+        "batch_cases": BATCH_CASES,
+        "learning_rate": CONTINUATION_LR,
+        "fit_case_ids": list(FIT_CASE_IDS),
+        "validation_case_ids": list(VALIDATION_CASE_IDS),
+        "data_sha256": hashes,
+        "source_checkpoint_sha256": source_checkpoint_sha256,
+        "source_training_state_sha256": source_training_state_sha256,
+        "auxiliary_objectives": list(AUXILIARY_OBJECTIVES),
+        "protected_objectives": ["base_joint", "entry_field"],
+        "fresh_training_calls": 0,
+        "fresh_solver_calls": 0,
+        "historical_test_cases_opened": False,
+        "candidate_promoted": False,
+    }
+
+
 def _assert_matched_branch_provenance(root: Path, seed: int) -> None:
     control = root / "matched_continuation_control" / f"s{seed}"
     candidate = root / "matched_mid_htf_projection_002" / f"s{seed}"
@@ -544,8 +585,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--recover-from", type=Path)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
-    if args.verify_only:
+    if args.preflight_only:
+        result = preflight()
+    elif args.verify_only:
         result = verify(args.output)
     elif args.recover_from is not None:
         result = recover(args.recover_from, args.output)
