@@ -27,7 +27,7 @@ from SciML.models.v13.hierarchical_operator import HierarchicalStateOperator
 
 
 DEFAULT_SOURCE = ROOT / "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010"
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_composite_terminal_profile_20261127_r3"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_composite_terminal_profile_20261127_r4"
 SEEDS = (20261121, 20261122, 20261123)
 CYCLES = 12
 SPLIT_CYCLE = 6
@@ -67,8 +67,7 @@ def _member_report(model: HierarchicalStateOperator, arrays: dict[str, object], 
         # The operator stores four states in the first cycle and five in each
         # later cycle because later cycles begin with an explicit stage-5
         # transition.  Keep the offset explicit instead of assuming 5×cycle.
-        start = 0 if cycle == 1 else 4 + 5 * (cycle - 2)
-        terminal_index = 3 if cycle == 1 else start + 4
+        start, terminal_index = _cycle_bounds(cycle)
         terminal_state = state_array[:, terminal_index]
         terminal_memory = memory_array[:, terminal_index]
         cycle_memory = memory_array[:, start:terminal_index + 1]
@@ -106,6 +105,15 @@ def _member_report(model: HierarchicalStateOperator, arrays: dict[str, object], 
 
 def _paths(source: Path) -> dict[int, Path]:
     return {seed: source / f"s{seed}/model.pt" for seed in SEEDS}
+
+
+def _cycle_bounds(cycle: int) -> tuple[int, int]:
+    """Return the first and terminal-state indices for one stored cycle."""
+    if cycle < 1:
+        raise ValueError("cycle numbers start at one")
+    start = 0 if cycle == 1 else 4 + 5 * (cycle - 2)
+    terminal = 3 if cycle == 1 else start + 4
+    return start, terminal
 
 
 def _build_report(source: Path, output: Path) -> dict[str, object]:
