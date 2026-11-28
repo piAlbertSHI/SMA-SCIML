@@ -64,11 +64,11 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 
 ## Local Git record / 本地 Git 记录
 
-The stage contains separate local commits for the plan, protected-state objective, confirmation/readiness, material diagnostics, material-conditioned audit and temporal diagnosis.
+The stage contains separate local commits for the plan, protected-state objective, confirmation/readiness, material diagnostics, material-conditioned audit, temporal diagnosis and the current WP2–WP4 replay recovery.
 
 本阶段按计划、状态保护目标、确认与 readiness、材料诊断、材料条件审计和时间误差诊断分别形成本地提交。
 
-`3a35868` · `e05fbbe` · `dec356d` · `2b0d352` · `3dc66d3` · `b906f9c`
+`3a35868` · `e05fbbe` · `dec356d` · `2b0d352` · `3dc66d3` · `b906f9c` · `bf9db8a`
 
 ## Remaining work / 尚未完成
 
@@ -124,20 +124,49 @@ SMA 场 RMSE 在 c3s2、c3s4 分别降低 **7.68%** 和 **2.43%**，对应 HTF �
 精确复现。该候选继续作为本地研究检查点。
 
 The follow-up localization places the recAS SMA gain near terminal normalized
-time and intermediate radial positions. A radial-window auxiliary objective is
-implemented with active-set protection against both the joint and entry-field
-gradients. Its checkpoint-only gradient audit shows entry-field conflict for
-all three seeds, so a future radial screen must retain that protection. The
-matched 9-branch training screen is prepared locally and awaits the separately
-reported CPU budget. Two material-conditional temporal screens were completed
-before that run. The late-SMA objective improved recAS late error, but strict
-recA and entry gates rejected every candidate, so no branch was promoted. The
-current project readiness audit records 61 evidence records and 10 open
-boundaries.
+time and intermediate radial positions. The six-branch multi-constraint screen
+protected both the joint objective and the entry-field objective while adding
+the late-SMA auxiliary gradient. The strength-0.10 candidate reduced the
+three-seed recAS late-SMA validation error from **1.085 K** to **0.995 K**
+(**8.27%**) with a maximum mandatory state-block regression of **0.088%**.
+All state, entry, material and three-seed replay gates passed. A separate
+protected HTF screen reduced recAS late-HTF error from **0.578 K** to **0.546 K**
+(**5.52%**) with a maximum state regression of **0.275%**. The composite screen
+that protects both auxiliaries selected `composite_projection_010`, and its
+historical three-cycle replay remains the strongest retained continuation.
+Each selected branch remains a local research checkpoint. No default model was
+replaced and no physical solver was called.
 
-后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。当前已
-实现带联合损失与入口场梯度主动集保护的径向辅助目标。检查点梯度审计显示三个
-种子均存在入口场冲突，因此后续径向筛选必须保留该保护。匹配控制的 9 分支训练
-筛选已在本地准备，等待单独报告的 CPU 预算确认。在此之前已完成两轮材料条件
-时间筛选。后期 SMA 目标改善了 recAS 后段误差，但严格 recA 和入口门拒绝了全部
-候选，因此没有方案晋级。当前项目就绪审计包含 59 条证据和 10 个开放边界。
+后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。六分支
+多约束筛选同时保护联合目标与入口场目标，并加入后段 SMA 辅助梯度。强度 0.10
+候选将三种子 recAS 后段 SMA 验证误差从 **1.085 K** 降至 **0.995 K**，改善
+**8.27%**，最大强制状态块回归为 **0.088%**。状态、入口、材料和三种子精确
+回放门全部通过。独立的受保护 HTF 筛选将 recAS 后段 HTF 误差从 **0.578 K**
+降至 **0.546 K**，改善 **5.52%**，最大状态回归 **0.275%**。同时保护两个
+辅助目标的复合筛选选出 `composite_projection_010`，其历史第三循环回放仍是
+当前保留的最强续训方案。所有候选都只作为本地研究检查点，不替换默认模型，
+也没有调用物理求解器。
+
+## WP2–WP4 replay recovery / WP2–WP4 回放恢复
+
+The current v12 scalar, state-space and operator contracts were recovered from
+the adjacent archived 63-case dataset. One existing-data training run used a
+37/13/13 train, calibration and test split, produced exact checkpoint
+round-trips for WP2, WP3 and WP4, and passed the independent learning-integrity
+audit. The run made zero physical-solver calls. All 13 test cases are recA, so
+the result is a reliable local replay baseline rather than an unseen-material
+or paper-grade generalization claim.
+
+当前 v12 标量代理、状态空间和神经算子契约已从相邻归档的 63 工况数据集恢复。
+一次既有数据训练使用 37/13/13 的训练、校准和测试划分，WP2、WP3、WP4 的
+checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过程调用物理求解器
+为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
+为未见材料泛化或论文级结论。
+
+The current project readiness matrix contains **63** reconciled evidence records
+and **9** open scientific or release boundaries. The energy contract, unseen
+material and grid coverage, independent long-horizon truth, and public-release
+review remain open.
+
+当前项目就绪矩阵包含 **63** 条已核对证据，仍有 **9** 项科学或发布边界开放。
+能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。
