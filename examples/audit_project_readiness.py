@@ -84,6 +84,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_material_additive_sma_screen": ROOT / "evidence/local_studies/hro_temporal_material_additive_sma_screen_20261127_r1/audit.json",
         "wp4_temporal_time_gate_screen": ROOT / "evidence/local_studies/hro_temporal_time_gate_screen_20261127_r1/audit.json",
         "hro_radial_composite_preflight": ROOT / "evidence/local_studies/hro_radial_composite_preflight_20261127_r2/preflight.json",
+        "wp2_wp4_existing_replay": ROOT / "evidence/local_studies/wp2_wp4_existing_replay_20261127_r1/failure.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -147,6 +148,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_temporal_material_additive_sma_screen": "verified_hro_temporal_material_additive_sma_screen",
         "wp4_temporal_time_gate_screen": "verified_hro_temporal_time_gate_screen",
         "hro_radial_composite_preflight": "completed_hro_radial_composite_preflight",
+        "wp2_wp4_existing_replay": "failed_before_replay",
     }
     status_checks = {
         name: records[name].get("status") == status

@@ -58,7 +58,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r74/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r75/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -132,7 +132,7 @@ matched 9-branch training screen is prepared locally and awaits the separately
 reported CPU budget. Two material-conditional temporal screens were completed
 before that run. The late-SMA objective improved recAS late error, but strict
 recA and entry gates rejected every candidate, so no branch was promoted. The
-current project readiness audit records 60 evidence records and 10 open
+current project readiness audit records 61 evidence records and 10 open
 boundaries.
 
 后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。当前已
