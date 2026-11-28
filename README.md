@@ -83,6 +83,21 @@ The late-time diagnostic separates SMA and HTF error by material, normalized tim
 
 后期时间诊断按材料、归一化时间和归一化半径拆分 SMA 与 HTF 误差。全局后期加权改善了 SMA 后段剖面，同时增加了 HTF 早期误差和 recA 后续场误差。分阶段目标把 SMA 强调延迟到训练后段，并将状态退步控制在 5% 安全范围内，但入口场仍未通过严格晋级门，因此当前公共基线继续使用状态保护方案。完整回放和决策边界见 [HRO 后期时间剖面结果](docs/HRO_TEMPORAL_PROFILE_RESULTS.md)。
 
+The matched HTF refinement audit shows that a localized early-outer objective
+reduces its target window while degrading the middle-time and entry windows.
+The branch remains a diagnostic checkpoint. A fitting-split gradient audit
+finds the all-radius mid-time HTF objective aligned with the complete future
+HTF objective across all three seeds, while its entry alignment is mixed. The
+next refinement protocol therefore protects the joint and entry objectives and
+keeps per-material and per-seed gates. See [HTF gradient localization](docs/HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)
+and [mid-time proxy audit](docs/HRO_HTF_MID_PROXY_GRADIENT.md).
+
+匹配 HTF 优化审计显示，局部早段外侧目标虽然降低了目标窗口误差，却使中段和入口
+窗口退步，因此继续作为诊断检查点保存。拟合集梯度审计显示，全半径中段 HTF 目标在
+三个种子上都与完整 future HTF 目标对齐，而与入口目标的方向存在混合。下一轮优化协
+议会保护联合目标和入口目标，并保留逐材料、逐种子门禁。详见[HTF 梯度定位](docs/HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)
+和[中段代理审计](docs/HRO_HTF_MID_PROXY_GRADIENT.md)。
+
 ![Ensemble coverage by normalized time and radius / 按归一化时间与半径展示的集成覆盖率](assets/research_v1/wp6_hro_uncertainty_profile.png)
 
 The uncertainty profile identifies recAS entry and outer-radius coverage as the main calibration targets. Coverage remains descriptive, and engineering acceptance stays closed until independent calibration, energy closure and unseen-domain validation are available. The boundary is recorded in [WP6 risk acceptance audit](docs/WP6_RISK_ACCEPTANCE_AUDIT.md).
