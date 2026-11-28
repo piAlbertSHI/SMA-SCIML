@@ -241,7 +241,9 @@ def _source_rows(arrays: dict, validation_arrays: dict) -> dict[str, list[dict]]
     rows = []
     for seed in SEEDS:
         model_path, _ = _source_paths_checked(seed)
-        rows.append(_validation(model_path, arrays, validation_arrays, list(VALIDATION_CASE_IDS)))
+        validation = _validation(model_path, arrays, validation_arrays, list(VALIDATION_CASE_IDS))
+        validation["seed"] = int(seed)
+        rows.append(validation)
     return {"source_checkpoint": rows}
 
 
