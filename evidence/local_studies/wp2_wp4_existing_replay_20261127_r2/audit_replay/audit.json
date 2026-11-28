@@ -1,0 +1,47 @@
+{
+  "status": "passed_learning_integrity_audit",
+  "learning_workflow_verified": true,
+  "paper_grade_ready": false,
+  "case_count": 63,
+  "split_sizes": {
+    "train": 37,
+    "calibration": 13,
+    "test": 13
+  },
+  "material_counts": {
+    "train": {
+      "recA": 31,
+      "recAs": 6
+    },
+    "calibration": {
+      "recA": 12,
+      "recAs": 1
+    },
+    "test": {
+      "recA": 13
+    }
+  },
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "experiment_summary_sha256": "75c5fc7a82a1046d767a30cbd5d986ea6ed94bd09822a37df2f80fba6e5474f1",
+  "checks": [
+    "dataset and experiment artifact hashes",
+    "current implementation hashes",
+    "strict-valid same-profile data",
+    "deterministic disjoint condition splits",
+    "WP3/WP4 training IDs contain only training conditions",
+    "train-only scalar scaler count",
+    "observed targets and prediction row IDs",
+    "saved prediction RMSE independently recomputed",
+    "WP3/WP4 checkpoint prediction replay",
+    "finite numeric predictions"
+  ],
+  "limitations": [
+    "No new MATLAB, Confirm50 or Temporal12 run",
+    "All 13 test conditions are recA: no held-out recAs claim",
+    "No invalid class: no demonstrated failure classifier",
+    "WP3 record-derived initialization, not fully causal multicycle evidence",
+    "WP3 neural correction is worse than affine in some stages",
+    "63 selected conditions, not 252 independent transition conditions or 126 independent field conditions",
+    "13 calibration cases: observed interval coverage is not population reliability"
+  ]
+}

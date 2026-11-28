@@ -1,0 +1,29 @@
+{
+  "status": "learning_experiment_completed",
+  "paper_grade_ready": false,
+  "case_count": 63,
+  "split_sizes": {
+    "train": 37,
+    "calibration": 13,
+    "test": 13
+  },
+  "observed_transition_count": 252,
+  "operator_stage_count": 126,
+  "elapsed_seconds": 5.9689999999827705,
+  "finished_utc": "2026-11-28T00:41:41.851467+00:00",
+  "all_checkpoint_roundtrips_exact": true,
+  "publication_confirmation": "not executed; excluded by revised user scope",
+  "positive_skill_required_for_learning_completion": false,
+  "artifacts": {
+    "protocol.json": "b046e4964316cff2375649026e2db6e01272ea86c6baa235578ac361ed5ff6f3",
+    "wp2.json": "7b285f56dc646395348d43e4d7da36429a5a28a0cd948357dd03ea0620e120c0",
+    "wp2_checkpoint.pkl": "976ab5941763020df6cd0e0bb806db8cbfe3dfa461eb8aaa6d0c6194a75a3c03",
+    "wp2_predictions.npz": "953bcaf2ff0f895ca6913d4bbbfaf2a9d3970d0840ceb2dbaba34a3b97efe115",
+    "wp3.json": "a221d3b458f1b3ebb83888beafb30476fe0c45485825706afc6df3b472277130",
+    "wp3_checkpoint.pkl": "36c2aeaad406126faf740479170aaf0cfcff51c568e7fcfb6f9cba994741037b",
+    "wp3_predictions.npz": "6e7c4198bde348c715185df5d9aae32b5d075e87d7c9ba0674f8aa48e5706949",
+    "wp4.json": "79e3380aaf0c1dc0509d2c62fb71d191a185e5c1bc57f639fff37bc6c90dfe3d",
+    "wp4_checkpoint.pkl": "d8edb22f1f3c520c8abffe20ca4ccbddd8b91f163fcafa4cdc3b47776d3ffa2d",
+    "wp4_predictions.npz": "a877a8c2dcd7a4257aaaf1dae7d4ebe4c34d043d98c0621680c3e99d0a80b6d1"
+  }
+}

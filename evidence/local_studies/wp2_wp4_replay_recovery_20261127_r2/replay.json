@@ -1,0 +1,96 @@
+{
+  "status": "passed_learning_integrity_audit",
+  "scope": "current v12 WP2-WP4 existing-data replay",
+  "result_root_relative": "evidence/local_studies/wp2_wp4_existing_replay_20261127_r2",
+  "dataset_root_relative": "../../gx101r1/SciML/datasets/v12-learning-existing63-20260910",
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "dataset_artifact_manifest_sha256": "368d0c2cbb3345debad966a164a9f0ec00da574b683e6cb9f599b9b9d5593447",
+  "experiment_summary_sha256": "75c5fc7a82a1046d767a30cbd5d986ea6ed94bd09822a37df2f80fba6e5474f1",
+  "integrity_audit_sha256": "94907774867f3849bd795bcf1751bf9ac460f898c7ac1da34c9acbcba3b990bc",
+  "result_files_sha256": {
+    "protocol.json": "b046e4964316cff2375649026e2db6e01272ea86c6baa235578ac361ed5ff6f3",
+    "summary.json": "75c5fc7a82a1046d767a30cbd5d986ea6ed94bd09822a37df2f80fba6e5474f1",
+    "wp2.json": "7b285f56dc646395348d43e4d7da36429a5a28a0cd948357dd03ea0620e120c0",
+    "wp3.json": "a221d3b458f1b3ebb83888beafb30476fe0c45485825706afc6df3b472277130",
+    "wp4.json": "79e3380aaf0c1dc0509d2c62fb71d191a185e5c1bc57f639fff37bc6c90dfe3d",
+    "wp2_checkpoint.pkl": "976ab5941763020df6cd0e0bb806db8cbfe3dfa461eb8aaa6d0c6194a75a3c03",
+    "wp3_checkpoint.pkl": "36c2aeaad406126faf740479170aaf0cfcff51c568e7fcfb6f9cba994741037b",
+    "wp4_checkpoint.pkl": "d8edb22f1f3c520c8abffe20ca4ccbddd8b91f163fcafa4cdc3b47776d3ffa2d",
+    "wp2_predictions.npz": "953bcaf2ff0f895ca6913d4bbbfaf2a9d3970d0840ceb2dbaba34a3b97efe115",
+    "wp3_predictions.npz": "6e7c4198bde348c715185df5d9aae32b5d075e87d7c9ba0674f8aa48e5706949",
+    "wp4_predictions.npz": "a877a8c2dcd7a4257aaaf1dae7d4ebe4c34d043d98c0621680c3e99d0a80b6d1"
+  },
+  "case_count": 63,
+  "split_sizes": {
+    "train": 37,
+    "calibration": 13,
+    "test": 13
+  },
+  "observed_transition_count": 252,
+  "operator_stage_count": 126,
+  "epochs": 300,
+  "seed": 20260910,
+  "elapsed_seconds": 5.9689999999827705,
+  "checkpoint_roundtrips_exact": true,
+  "material_counts": {
+    "train": {
+      "recA": 31,
+      "recAs": 6
+    },
+    "calibration": {
+      "recA": 12,
+      "recAs": 1
+    },
+    "test": {
+      "recA": 13
+    }
+  },
+  "test_metrics": {
+    "wp2_neural_rmse": {
+      "Qcool_J": 0.2832141456858582,
+      "Wpump_J": 4.312906343140367e-05,
+      "COP": 0.026452934167408043,
+      "SCP_W_per_kg": 23.431567940496393,
+      "deltaT_hot_cold_max_K": 0.02756184518846879
+    },
+    "wp2_ridge_rmse": {
+      "Qcool_J": 0.5141907185105599,
+      "Wpump_J": 9.591955079329e-05,
+      "COP": 0.06273530874232111,
+      "SCP_W_per_kg": 23.59370173355299,
+      "deltaT_hot_cold_max_K": 0.06216326793018645
+    },
+    "wp3_neural_sma_rmse_by_stage": {
+      "1": 0.10886621495748597,
+      "2": 0.11559080840921913,
+      "3": 0.28790473560560165,
+      "4": 0.16006063848946542
+    },
+    "wp4_neural_field_rmse_by_stage": {
+      "sma": {
+        "2": 0.1655196860376724,
+        "4": 0.1483564124626447
+      },
+      "htf": {
+        "2": 0.12890525204854064,
+        "4": 0.11635712306467971
+      }
+    }
+  },
+  "fresh_training_calls": 1,
+  "fresh_inference_calls": 1,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "paper_grade_ready": false,
+  "limitations": [
+    "No new MATLAB, Confirm50 or Temporal12 run",
+    "All 13 test conditions are recA: no held-out recAs claim",
+    "No invalid class: no demonstrated failure classifier",
+    "WP3 record-derived initialization, not fully causal multicycle evidence",
+    "WP3 neural correction is worse than affine in some stages",
+    "63 selected conditions, not 252 independent transition conditions or 126 independent field conditions",
+    "13 calibration cases: observed interval coverage is not population reliability"
+  ],
+  "interpretation": "The current v12 replay is verified using the archived dataset copy in the adjacent gx101r1 workspace. It is a learning-only existing-data result. The source dataset is not copied into this repository and no physics solver or new trajectory was run.",
+  "source_sha256": "fac603b6123bfa9713ddd2450c277a2f2a1af1adf475923de9686f4593f4d06b"
+}
