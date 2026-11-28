@@ -91,6 +91,12 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_archive_components": ROOT / "evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json",
         "wp2_wp4_replay_recovery": ROOT / "evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json",
         "wp4_fno2d_resolution_transfer": ROOT / "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json",
+        "hro_c3s4_htf_gradient_localization": ROOT / "evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/audit.json",
+        "hro_htf_mid_proxy_gradient": ROOT / "evidence/local_studies/hro_htf_mid_proxy_gradient_20261128_r1/audit.json",
+        "hro_htf_early_outer_tradeoff": ROOT / "evidence/local_studies/hro_htf_early_outer_tradeoff_20261128_r1/summary.json",
+        "hro_htf_early_outer_matched_screen": ROOT / "evidence/local_studies/hro_htf_early_outer_matched_20261128_r6/summary.json",
+        "hro_htf_early_outer_postselection": ROOT / "evidence/local_studies/hro_htf_early_outer_postselection_20261128_r1/summary.json",
+        "hro_htf_mid_matched_preflight": ROOT / "evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/preflight.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -161,6 +167,12 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_archive_components": "verified_legacy_components_current_replay_missing",
         "wp2_wp4_replay_recovery": "passed_learning_integrity_audit",
         "wp4_fno2d_resolution_transfer": "completed_fno2d_resolution_transfer_diagnostic",
+        "hro_c3s4_htf_gradient_localization": "completed_hro_c3s4_htf_gradient_localization",
+        "hro_htf_mid_proxy_gradient": "completed_hro_htf_mid_proxy_gradient",
+        "hro_htf_early_outer_tradeoff": "completed_hro_htf_early_outer_tradeoff_audit",
+        "hro_htf_early_outer_matched_screen": "completed_hro_htf_early_outer_matched_screening_recovered",
+        "hro_htf_early_outer_postselection": "completed_hro_htf_early_outer_postselection",
+        "hro_htf_mid_matched_preflight": "preflight_hro_htf_mid_matched_screen",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -250,6 +262,12 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "radial-window continuation source preflight with explicit historical source drift",
             "legacy WP2-WP4 component inventory with current replay incompatibility recorded",
             "current WP2-WP4 existing-data replay recovered from the adjacent archived dataset",
+            "checkpoint-only c3s4 HTF gradient localization with no selection or promotion",
+            "all-radius mid-time HTF proxy gradient alignment audit on the fitting split",
+            "early-outer HTF time-radius trade-off audit with material-stratified rejection evidence",
+            "matched early-outer HTF continuation gate rejection with exact sampling alignment",
+            "historical early-outer HTF post-selection replay with promotion boundary preserved",
+            "matched mid-time HTF source preflight with sealed historical test cohort",
             "three-seed FNO2D 51/101/201 point uniform-grid resolution diagnostic with interpolation boundary",
         ],
         "open_boundaries": [
