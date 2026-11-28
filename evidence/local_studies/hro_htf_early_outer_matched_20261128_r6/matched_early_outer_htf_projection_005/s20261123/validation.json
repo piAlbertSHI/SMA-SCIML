@@ -1,0 +1,75 @@
+{
+  "base": {
+    "case_ids": [
+      "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+      "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+    ],
+    "state": {
+      "sma_K": 0.4944966776670855,
+      "htf2_K": 0.17276655060483317,
+      "htf4_K": 0.18025377107126667,
+      "side_K": 0.09735290878087002,
+      "xi": 0.028255393370078288,
+      "u_m": 1.0177747661011484e-05,
+      "w_m": 0.00012406354254183995,
+      "memory_K": 0.07535443544503556
+    },
+    "field": {
+      "sma_entry_K": 0.6285794518106927,
+      "htf_entry_K": 0.21642410303393722,
+      "sma_future_K": 0.7435355981018898,
+      "htf_future_K": 0.7549158692962455,
+      "combined_future_K": 0.7492257336990678
+    },
+    "per_material": {
+      "recA": {
+        "case_count": 1,
+        "state_sma_K": 0.3419558119258575,
+        "state_htf2_K": 0.07725629850302163,
+        "sma_future_K": 0.5205909367606117,
+        "htf_future_K": 0.6034407002876166,
+        "combined_future_K": 0.5620158185241142
+      },
+      "recAS": {
+        "case_count": 1,
+        "state_sma_K": 0.6100165171023638,
+        "state_htf2_K": 0.23179306796666027,
+        "sma_future_K": 0.9136057398310163,
+        "htf_future_K": 0.880712927500785,
+        "combined_future_K": 0.8971593336659007
+      }
+    }
+  },
+  "temporal": {
+    "sma_late_K": 0.9482155030275833,
+    "sma_midlate_K": 0.8119740372640539,
+    "htf_late_K": 0.325653063262106
+  },
+  "recAS_late_sma_K": 1.0293753133230656,
+  "recAS_late_htf_K": 0.5179461730768274,
+  "window_metrics": {
+    "all": {
+      "entry_sma_K": 0.5137639161565385,
+      "entry_htf_K": 0.23138933049978155,
+      "early_outer_htf_K": 1.547099576823606,
+      "mid_htf_all_K": 0.2802755593510088,
+      "mid_htf_outer_K": 0.4257702686617741
+    },
+    "by_material": {
+      "recA": {
+        "entry_sma_K": 0.2733162808357589,
+        "entry_htf_K": 0.039684375302310934,
+        "early_outer_htf_K": 1.1387635664969589,
+        "mid_htf_all_K": 0.2420545596780099,
+        "mid_htf_outer_K": 0.3829474569551155
+      },
+      "recAS": {
+        "entry_sma_K": 0.673204971549612,
+        "entry_htf_K": 0.32481871081441666,
+        "early_outer_htf_K": 1.8682215449016446,
+        "mid_htf_all_K": 0.3138763585842783,
+        "mid_htf_outer_K": 0.46466319906384723
+      }
+    }
+  }
+}

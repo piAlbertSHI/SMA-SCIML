@@ -18,12 +18,25 @@ targeted historical `c3s4` window by 22.89%, but increased full `c3s4` HTF futur
 RMSE by 2.43% and entry RMSE by 3.44%; it remains a diagnostic branch and was not
 promoted. See [the early-outer HTF result](HRO_HTF_EARLY_OUTER_RESULTS.md).
 
+A matched-control internal screen then separated auxiliary-gradient effects from
+ordinary continuation. The same-seed, same-RNG 0.05 branch reduced the internal
+early-outer HTF metric by 18.87%, but increased mid-time HTF RMSE by 53.60% over
+all radii and 77.03% over the outer radius; HTF entry increased 12.14%. The
+candidate failed the per-material and per-seed gates and was rejected without
+opening the historical test cohort. See
+[the matched-control report](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
 最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
 代理目标。获选 0.05 分支使历史 `c3s4` 目标窗口下降 22.89%，但完整 `c3s4`
 HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断分支保留，
 没有升级为默认模型。详见[早段外侧 HTF 结果](HRO_HTF_EARLY_OUTER_RESULTS.md)。
+
+随后增加匹配普通续训对照，在相同种子和随机采样序列下分离辅助梯度的作用。强度
+0.05 分支使内部早段外侧 HTF 指标下降 18.87%，但中段 HTF 全半径和外侧 RMSE
+分别增加 53.60% 和 77.03%，HTF 入口增加 12.14%。候选未通过逐材料、逐种子门禁，
+没有打开历史测试集即被拒绝。详见[匹配对照报告](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 

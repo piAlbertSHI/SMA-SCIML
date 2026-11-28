@@ -115,6 +115,25 @@ recAS 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性
 
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r7/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
+The matched-control early-outer HTF continuation is now audited on the internal
+split. The auxiliary branch used exactly the same per-seed checkpoint, optimizer
+state, RNG state, and 120-step case/time/position sampling sequence as ordinary
+continuation. It reduced early-outer HTF RMSE by **18.87%**, but increased
+mid-time full-radius and outer-radius HTF RMSE by **53.60%** and **77.03%**;
+HTF entry increased **12.14%** and recA/recAS future-field errors increased
+**0.35%**/**0.26%**. The candidate failed the stricter per-seed and per-material
+gates and was rejected without opening the historical test cohort. See
+[the matched-control result](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md) and
+`hro_htf_early_outer_matched_20261128_r6`.
+
+带匹配对照的早段外侧 HTF 续训已在内部验证集完成审计。辅助分支与普通续训逐种子
+使用完全相同的检查点、优化器状态、随机状态和 120 次 case/time/position 采样序列。
+早段外侧 HTF RMSE 下降 **18.87%**，但中段全半径和外侧 HTF RMSE 分别增加
+**53.60%**、**77.03%**；HTF 入口增加 **12.14%**，recA/recAS future 场分别
+增加 **0.35%**/**0.26%**。候选未通过更严格的逐种子、逐材料门禁，在不打开历史
+测试集的情况下拒绝。详见[匹配对照结果](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md)
+和 `hro_htf_early_outer_matched_20261128_r6`。
+
 Before any approved radial-window continuation, the source bundle passes the read-only preflight command `python -m examples.hro_radial_composite_screen --preflight-only`. The preflight binds the three source checkpoints to the archived composite summary and reports one historical runner hash drift in `examples/hro_gradient_surgery_screen.py`. The current runner contains the committed radial-window extension, and a future run will record both the current source hash and the historical checkpoint binding.
 
 在批准径向窗口续训前，来源包可通过只读预检命令 `python -m examples.hro_radial_composite_screen --preflight-only`。预检将三个来源检查点绑定到复合实验汇总，并报告 `examples/hro_gradient_surgery_screen.py` 存在一处历史运行器哈希漂移。当前运行器包含已提交的径向窗口扩展，后续运行协议会同时记录当前源码哈希和历史检查点绑定。
