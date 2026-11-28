@@ -20,6 +20,6 @@ Current checks cover distribution hashes, known sensitive-text patterns, model c
 
 现有检查覆盖分发哈希、已知敏感文本模式、模型接口、权重回放及展示术语，不替代权属审查、完整历史安全审计或独立实验验证。
 
-The current static readiness result is recorded in [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) and its [audit.json](../evidence/local_studies/release_readiness_20261124_r2/audit.json). The repository remains private while the unchecked items above remain open.
+The current static readiness result is recorded in [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) and its [audit.json](../evidence/local_studies/release_readiness_20261126_r12/audit.json). The repository remains private while the unchecked items above remain open.
 
-当前静态准备结果记录在 [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) 及其 [audit.json](../evidence/local_studies/release_readiness_20261124_r2/audit.json) 中。在上述未完成项关闭前，仓库继续保持私有。
+当前静态准备结果记录在 [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) 及其 [audit.json](../evidence/local_studies/release_readiness_20261126_r12/audit.json) 中。在上述未完成项关闭前，仓库继续保持私有。
