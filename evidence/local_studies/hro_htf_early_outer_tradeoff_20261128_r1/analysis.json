@@ -1,0 +1,1964 @@
+{
+  "rows": {
+    "internal_validation": [
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "material": "recA",
+        "seed": 20261121,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.07783192790474051,
+            "candidate_RMSE_K": 0.0761611541073606,
+            "relative_change_percent": -2.1466432123135815
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.9415680890230455,
+            "candidate_RMSE_K": 0.8036585256814008,
+            "relative_change_percent": -14.646796652246064
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 0.8785489919285555,
+            "candidate_RMSE_K": 0.8012864012856067,
+            "relative_change_percent": -8.794340594864847
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.7393595409783371,
+            "candidate_RMSE_K": 0.6639920620781231,
+            "relative_change_percent": -10.193616870147649
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.3986436085419303,
+            "candidate_RMSE_K": 1.1070567957574533,
+            "relative_change_percent": -20.84782792440262
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.22583913060274488,
+            "candidate_RMSE_K": 0.32657888326601003,
+            "relative_change_percent": 44.60686347596165
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.19084118949643092,
+            "candidate_RMSE_K": 0.25062502193039515,
+            "relative_change_percent": 31.326482816269753
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.20734279800764213,
+            "candidate_RMSE_K": 0.2742532084358364,
+            "relative_change_percent": 32.270429005076
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.29681130249164067,
+            "candidate_RMSE_K": 0.4886952996864978,
+            "relative_change_percent": 64.64848056123513
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.20362730938614168,
+            "candidate_RMSE_K": 0.18201178538581558,
+            "relative_change_percent": -10.615238233755885
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.12851147689330528,
+            "candidate_RMSE_K": 0.15159138713324527,
+            "relative_change_percent": 17.959415608538798
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.1901921110642139,
+            "candidate_RMSE_K": 0.16074772921272215,
+            "relative_change_percent": -15.481389678434432
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.28509344272660286,
+            "candidate_RMSE_K": 0.25249500286089477,
+            "relative_change_percent": -11.43430012066926
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.4478588989982304,
+            "candidate_RMSE_K": 0.4191450085979391,
+            "relative_change_percent": -6.411369845395165
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.4041960063774463,
+            "candidate_RMSE_K": 0.3910842092465769,
+            "relative_change_percent": -3.243920504901121
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.3643040409243098,
+            "candidate_RMSE_K": 0.3496080085424176,
+            "relative_change_percent": -4.0340020233115
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 0.6545498515631626,
+            "candidate_RMSE_K": 0.5904289203518174,
+            "relative_change_percent": -9.796187571995452
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "material": "recAS",
+        "seed": 20261121,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.28996284871547073,
+            "candidate_RMSE_K": 0.32590404528343103,
+            "relative_change_percent": 12.39510396838044
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.7391326042440365,
+            "candidate_RMSE_K": 1.378629900905464,
+            "relative_change_percent": -20.728879583927718
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.416824654838644,
+            "candidate_RMSE_K": 1.3559808656157208,
+            "relative_change_percent": -4.294376796389987
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.614233710330362,
+            "candidate_RMSE_K": 1.3094619725271266,
+            "relative_change_percent": -18.880273398630866
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.2844014716105874,
+            "candidate_RMSE_K": 1.576366311554958,
+            "relative_change_percent": -30.994340042883906
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.4264456475274601,
+            "candidate_RMSE_K": 0.6288321849102689,
+            "relative_change_percent": 47.45892907015226
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.3013422117294134,
+            "candidate_RMSE_K": 0.2153567409109062,
+            "relative_change_percent": -28.534160655765284
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.31107328362936554,
+            "candidate_RMSE_K": 0.39109881073820624,
+            "relative_change_percent": 25.725618791547756
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.7155173466449939,
+            "candidate_RMSE_K": 1.1940314673571544,
+            "relative_change_percent": 66.87666245352075
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.4417551839521642,
+            "candidate_RMSE_K": 0.4612923834296839,
+            "relative_change_percent": 4.422630494730173
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.2211915331644116,
+            "candidate_RMSE_K": 0.14050093911696485,
+            "relative_change_percent": -36.47996507509601
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.29040782147501404,
+            "candidate_RMSE_K": 0.256744756728204,
+            "relative_change_percent": -11.591652241262484
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.8078957633299346,
+            "candidate_RMSE_K": 0.9047007354697149,
+            "relative_change_percent": 11.982359177225476
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.8422674764595611,
+            "candidate_RMSE_K": 0.7728821652778024,
+            "relative_change_percent": -8.237918846566084
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.6524863808305752,
+            "candidate_RMSE_K": 0.6039079833647785,
+            "relative_change_percent": -7.445120525574711
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.7433215588861067,
+            "candidate_RMSE_K": 0.6358304695566839,
+            "relative_change_percent": -14.460913724943214
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.1974430539618834,
+            "candidate_RMSE_K": 1.1715005905545985,
+            "relative_change_percent": -2.16648827862429
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "material": "recA",
+        "seed": 20261122,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.050711249916957954,
+            "candidate_RMSE_K": 0.04518303502337191,
+            "relative_change_percent": -10.90135798789963
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.9650701871297875,
+            "candidate_RMSE_K": 0.8052611860241444,
+            "relative_change_percent": -16.559313844408617
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 0.941866427792168,
+            "candidate_RMSE_K": 0.8214955861073099,
+            "relative_change_percent": -12.780033148332915
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.7497728020755342,
+            "candidate_RMSE_K": 0.6645257397398465,
+            "relative_change_percent": -11.369719213567798
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.4187628970962827,
+            "candidate_RMSE_K": 1.096899859207496,
+            "relative_change_percent": -22.686175297333257
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.21573274623488467,
+            "candidate_RMSE_K": 0.3171079474478894,
+            "relative_change_percent": 46.99110495846088
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.3673910344689266,
+            "candidate_RMSE_K": 0.209546294567824,
+            "relative_change_percent": -42.963688574837256
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.14555262551384335,
+            "candidate_RMSE_K": 0.2756608677779466,
+            "relative_change_percent": 89.38914142206858
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.17129122241251352,
+            "candidate_RMSE_K": 0.47563761292783135,
+            "relative_change_percent": 177.67775034168017
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.14627277058784857,
+            "candidate_RMSE_K": 0.17561849648036817,
+            "relative_change_percent": 20.062329970631907
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.1674346467862648,
+            "candidate_RMSE_K": 0.16498150708128975,
+            "relative_change_percent": -1.4651326664227082
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.11947778134583094,
+            "candidate_RMSE_K": 0.1424339280704051,
+            "relative_change_percent": 19.213737036283863
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.18644864111455006,
+            "candidate_RMSE_K": 0.25321481822894704,
+            "relative_change_percent": 35.8094200715452
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.44586469575353715,
+            "candidate_RMSE_K": 0.41561354528676536,
+            "relative_change_percent": -6.784827494728107
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.47903435975076836,
+            "candidate_RMSE_K": 0.3911329938979342,
+            "relative_change_percent": -18.34969957031212
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.34311429145925343,
+            "candidate_RMSE_K": 0.34699517395880103,
+            "relative_change_percent": 1.1310757366131075
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 0.6291891282545782,
+            "candidate_RMSE_K": 0.5826694615585378,
+            "relative_change_percent": -7.393590354157853
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "material": "recAS",
+        "seed": 20261122,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.26148828705675664,
+            "candidate_RMSE_K": 0.28106918203626086,
+            "relative_change_percent": 7.488249359044574
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.7771977316427237,
+            "candidate_RMSE_K": 1.3939044430477203,
+            "relative_change_percent": -21.56728436968646
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.5317716696262464,
+            "candidate_RMSE_K": 1.3654589844437914,
+            "relative_change_percent": -10.857537613490098
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.6173107718707165,
+            "candidate_RMSE_K": 1.327414437485764,
+            "relative_change_percent": -17.924590587474675
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.344221286807656,
+            "candidate_RMSE_K": 1.590540039871287,
+            "relative_change_percent": -32.15060161674101
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.3852447631835381,
+            "candidate_RMSE_K": 0.5932786979336379,
+            "relative_change_percent": 54.00045753535352
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.654474293355142,
+            "candidate_RMSE_K": 0.3891163518274735,
+            "relative_change_percent": -40.54520463551277
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.2530867405186817,
+            "candidate_RMSE_K": 0.445817955221273,
+            "relative_change_percent": 76.1522370976858
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.3248132558227407,
+            "candidate_RMSE_K": 0.9914835784364523,
+            "relative_change_percent": 205.24726459363825
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.2875544244690778,
+            "candidate_RMSE_K": 0.43597319810826934,
+            "relative_change_percent": 51.61415057800711
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.2337145998023357,
+            "candidate_RMSE_K": 0.22556043624625924,
+            "relative_change_percent": -3.488940598051149
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.22445094677123711,
+            "candidate_RMSE_K": 0.3263867837444403,
+            "relative_change_percent": 45.41564134148979
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.44891689919002536,
+            "candidate_RMSE_K": 0.7509909718046187,
+            "relative_change_percent": 67.2895302359126
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.8212472779819586,
+            "candidate_RMSE_K": 0.7603405684960681,
+            "relative_change_percent": -7.4163666801497214
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.7925173316497375,
+            "candidate_RMSE_K": 0.6519372239868907,
+            "relative_change_percent": -17.738426914930592
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.7260442122639779,
+            "candidate_RMSE_K": 0.6695094371562882,
+            "relative_change_percent": -7.786684908815788
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.0652101607762805,
+            "candidate_RMSE_K": 1.0469479558116144,
+            "relative_change_percent": -1.7144227155472702
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "material": "recA",
+        "seed": 20261123,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.052187485172205034,
+            "candidate_RMSE_K": 0.039684375302310934,
+            "relative_change_percent": -23.958061647609785
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.9775767983726352,
+            "candidate_RMSE_K": 0.8328079231231827,
+            "relative_change_percent": -14.80895163330882
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 0.905190356751652,
+            "candidate_RMSE_K": 0.8199360052316573,
+            "relative_change_percent": -9.418389279569528
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.7775254089971555,
+            "candidate_RMSE_K": 0.6974511093285403,
+            "relative_change_percent": -10.298608732529303
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.441664628307126,
+            "candidate_RMSE_K": 1.1387635664969589,
+            "relative_change_percent": -21.010507982418115
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.21102656820305196,
+            "candidate_RMSE_K": 0.2420545596780099,
+            "relative_change_percent": 14.703357846914567
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.22097086871905583,
+            "candidate_RMSE_K": 0.12973748289590445,
+            "relative_change_percent": -41.287517378205294
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.18646909959820532,
+            "candidate_RMSE_K": 0.20520925415931762,
+            "relative_change_percent": 10.050005390433414
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.2601181104237434,
+            "candidate_RMSE_K": 0.3829474569551155,
+            "relative_change_percent": 47.22060541316324
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.1662004991933887,
+            "candidate_RMSE_K": 0.20036717561161552,
+            "relative_change_percent": 20.55750529273135
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.1281569406561744,
+            "candidate_RMSE_K": 0.14967985208935053,
+            "relative_change_percent": 16.794183227983606
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.17480081091242694,
+            "candidate_RMSE_K": 0.22767124284391893,
+            "relative_change_percent": 30.246102209433936
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.17487558607370488,
+            "candidate_RMSE_K": 0.1582861779155385,
+            "relative_change_percent": -9.4864060390765
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.4527468080740819,
+            "candidate_RMSE_K": 0.4095011806272523,
+            "relative_change_percent": -9.551834861252829
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.42086821736039537,
+            "candidate_RMSE_K": 0.37349351620933796,
+            "relative_change_percent": -11.256421653358018
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.37108315880642306,
+            "candidate_RMSE_K": 0.35733832094994195,
+            "relative_change_percent": -3.7039778093651443
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 0.6494963534501667,
+            "candidate_RMSE_K": 0.5552184258833314,
+            "relative_change_percent": -14.515543784968898
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "material": "recAS",
+        "seed": 20261123,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.2906544326807584,
+            "candidate_RMSE_K": 0.32481871081441666,
+            "relative_change_percent": 11.754260142725137
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.8858602192807588,
+            "candidate_RMSE_K": 1.5326475895426503,
+            "relative_change_percent": -18.72952332982658
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.3098636628280818,
+            "candidate_RMSE_K": 1.2227432015685742,
+            "relative_change_percent": -6.651109098744579
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.759485433846035,
+            "candidate_RMSE_K": 1.4989118413073192,
+            "relative_change_percent": -14.809647612093702
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.586790581755348,
+            "candidate_RMSE_K": 1.8682215449016446,
+            "relative_change_percent": -27.778400073116693
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.29593713911842323,
+            "candidate_RMSE_K": 0.3138763585842783,
+            "relative_change_percent": 6.061834455551884
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.2158036528713912,
+            "candidate_RMSE_K": 0.1609901650894254,
+            "relative_change_percent": -25.399703412171636
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.2722128011102732,
+            "candidate_RMSE_K": 0.2873588395704017,
+            "relative_change_percent": 5.5640434242447245
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.40799005220215007,
+            "candidate_RMSE_K": 0.46466319906384723,
+            "relative_change_percent": 13.890815855877015
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.20250699992412677,
+            "candidate_RMSE_K": 0.234619046266232,
+            "relative_change_percent": 15.857252516770615
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.15468362547604617,
+            "candidate_RMSE_K": 0.16055261341876265,
+            "relative_change_percent": 3.7941882501489
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.15399262002704817,
+            "candidate_RMSE_K": 0.17390352704050485,
+            "relative_change_percent": 12.92978001800309
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.3266234316895423,
+            "candidate_RMSE_K": 0.3924302814914415,
+            "relative_change_percent": 20.147620598282458
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.8400677378731273,
+            "candidate_RMSE_K": 0.7029437665923087,
+            "relative_change_percent": -16.322966006049377
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.5864394491498115,
+            "candidate_RMSE_K": 0.5437925762165203,
+            "relative_change_percent": -7.2721698710955245
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.7800885827442572,
+            "candidate_RMSE_K": 0.6772842100810307,
+            "relative_change_percent": -13.178551120639803
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.1578141315816193,
+            "candidate_RMSE_K": 0.8899728722697365,
+            "relative_change_percent": -23.133355519335485
+          }
+        }
+      }
+    ],
+    "historical_three_cycle_descriptive": [
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "material": "recA",
+        "seed": 20261121,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.5948358223551466,
+            "candidate_RMSE_K": 0.6167422980153453,
+            "relative_change_percent": 3.6827767993971694
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.8119786631145745,
+            "candidate_RMSE_K": 0.7623857006456807,
+            "relative_change_percent": -6.107668184120241
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 0.984176417280882,
+            "candidate_RMSE_K": 0.9088889995981856,
+            "relative_change_percent": -7.649788834678972
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.6300844744558821,
+            "candidate_RMSE_K": 0.6033871657666708,
+            "relative_change_percent": -4.23709990827279
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.0425745698041307,
+            "candidate_RMSE_K": 0.9728768308755354,
+            "relative_change_percent": -6.685156241791834
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.6696158332664995,
+            "candidate_RMSE_K": 0.8774335575153265,
+            "relative_change_percent": 31.035365940356698
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.4921965045246486,
+            "candidate_RMSE_K": 0.6200781211360993,
+            "relative_change_percent": 25.981821373346747
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.5026911064389072,
+            "candidate_RMSE_K": 0.5957831642267563,
+            "relative_change_percent": 18.518739757963587
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 1.0974063326731662,
+            "candidate_RMSE_K": 1.52349727495845,
+            "relative_change_percent": 38.82708980249561
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.5838543422500923,
+            "candidate_RMSE_K": 0.5600961202530111,
+            "relative_change_percent": -4.069203614298777
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.43498345852572823,
+            "candidate_RMSE_K": 0.42633718843276563,
+            "relative_change_percent": -1.9877238831717992
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.4140188769132725,
+            "candidate_RMSE_K": 0.3534662806608652,
+            "relative_change_percent": -14.62556410564141
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.984227185358932,
+            "candidate_RMSE_K": 0.9879289643545773,
+            "relative_change_percent": 0.37611021629069263
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.6657696066328896,
+            "candidate_RMSE_K": 0.7409733510930148,
+            "relative_change_percent": 11.295761132813787
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.5949925252168492,
+            "candidate_RMSE_K": 0.6187531638898937,
+            "relative_change_percent": 3.993434819098729
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.49600974281122273,
+            "candidate_RMSE_K": 0.5125885578662134,
+            "relative_change_percent": 3.3424373805698515
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.0423945336974616,
+            "candidate_RMSE_K": 1.232711923750038,
+            "relative_change_percent": 18.25771182601126
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "material": "recAS",
+        "seed": 20261121,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 1.1008760124806007,
+            "candidate_RMSE_K": 1.1638310105603826,
+            "relative_change_percent": 5.71862747176457
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.6569735375829457,
+            "candidate_RMSE_K": 1.4121488519456893,
+            "relative_change_percent": -14.775413130277638
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 2.0799962401620586,
+            "candidate_RMSE_K": 1.9757999530073505,
+            "relative_change_percent": -5.009445937584478
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.262788558965951,
+            "candidate_RMSE_K": 1.0785783454164752,
+            "relative_change_percent": -14.587573845325185
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.097210828625068,
+            "candidate_RMSE_K": 1.5552455671960825,
+            "relative_change_percent": -25.84219259368874
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 1.0450816365272595,
+            "candidate_RMSE_K": 1.2478229491211736,
+            "relative_change_percent": 19.39956702976915
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.5511383554090399,
+            "candidate_RMSE_K": 0.41630338869557665,
+            "relative_change_percent": -24.46481276255803
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.8044711243696171,
+            "candidate_RMSE_K": 0.8226569865009592,
+            "relative_change_percent": 2.260598495140842
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 1.769445453862216,
+            "candidate_RMSE_K": 2.3268074191145875,
+            "relative_change_percent": 31.499245372938887
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 1.0624586924297366,
+            "candidate_RMSE_K": 1.0986076523400095,
+            "relative_change_percent": 3.402387327417289
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.34061920860638534,
+            "candidate_RMSE_K": 0.2736002230993142,
+            "relative_change_percent": -19.675633027647986
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.7998734959947837,
+            "candidate_RMSE_K": 0.8246644951144961,
+            "relative_change_percent": 3.09936499257053
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 1.8749750026049932,
+            "candidate_RMSE_K": 1.9542943823119687,
+            "relative_change_percent": 4.230423317472143
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 1.18778076157461,
+            "candidate_RMSE_K": 1.2224723789136536,
+            "relative_change_percent": 2.9207088093474054
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.9828421704973289,
+            "candidate_RMSE_K": 0.9046070401699058,
+            "relative_change_percent": -7.9600909154961546
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.9045366667434747,
+            "candidate_RMSE_K": 0.8760614805053701,
+            "relative_change_percent": -3.1480411226027183
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.876351261820672,
+            "candidate_RMSE_K": 2.052549857388459,
+            "relative_change_percent": 9.390490957264408
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "material": "recA",
+        "seed": 20261122,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.5621925716104985,
+            "candidate_RMSE_K": 0.5643076043512582,
+            "relative_change_percent": 0.3762114349360246
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.9014751839578934,
+            "candidate_RMSE_K": 0.7942700500118738,
+            "relative_change_percent": -11.892189142172437
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.2360279621274113,
+            "candidate_RMSE_K": 1.092188144847517,
+            "relative_change_percent": -11.637262399171123
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.6410485296919901,
+            "candidate_RMSE_K": 0.6019718702695026,
+            "relative_change_percent": -6.095741213424666
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.1073282049344533,
+            "candidate_RMSE_K": 0.9073022414758105,
+            "relative_change_percent": -18.063837132233353
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.5476550494412488,
+            "candidate_RMSE_K": 0.7123879648658944,
+            "relative_change_percent": 30.079685304228686
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.5680829575900535,
+            "candidate_RMSE_K": 0.370924966555974,
+            "relative_change_percent": -34.705845053066156
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.44709869920324546,
+            "candidate_RMSE_K": 0.560814298018207,
+            "relative_change_percent": 25.434115334625005
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.7471058644725191,
+            "candidate_RMSE_K": 1.1914700399710252,
+            "relative_change_percent": 59.47807354078816
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.49857322978540447,
+            "candidate_RMSE_K": 0.5582725796568042,
+            "relative_change_percent": 11.974038376889084
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.30954767772649977,
+            "candidate_RMSE_K": 0.31134441323698175,
+            "relative_change_percent": 0.580439021115664
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.390236312463465,
+            "candidate_RMSE_K": 0.4344245783362902,
+            "relative_change_percent": 11.32346336348753
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.8196720702143914,
+            "candidate_RMSE_K": 0.933709836508168,
+            "relative_change_percent": 13.912608522082405
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.6108532663643234,
+            "candidate_RMSE_K": 0.6709889430756856,
+            "relative_change_percent": 9.844537145438824
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.6718941598236333,
+            "candidate_RMSE_K": 0.5610901921583382,
+            "relative_change_percent": -16.491283045886306
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.46821679708749403,
+            "candidate_RMSE_K": 0.5214986061743603,
+            "relative_change_percent": 11.379730376676278
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 0.8528005639208917,
+            "candidate_RMSE_K": 1.0423391523278018,
+            "relative_change_percent": 22.22542953483464
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "material": "recAS",
+        "seed": 20261122,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 1.0491739385957342,
+            "candidate_RMSE_K": 1.0707251411865055,
+            "relative_change_percent": 2.0541115060117354
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.6918528868843536,
+            "candidate_RMSE_K": 1.4780574459254245,
+            "relative_change_percent": -12.636763078889556
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 2.3644304209323015,
+            "candidate_RMSE_K": 2.18554782572361,
+            "relative_change_percent": -7.565568164960313
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.1908028987986201,
+            "candidate_RMSE_K": 1.0779301929632144,
+            "relative_change_percent": -9.478706001579361
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.0474740380850047,
+            "candidate_RMSE_K": 1.5703647337449114,
+            "relative_change_percent": -23.30233719526583
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.8717820877671054,
+            "candidate_RMSE_K": 1.108687999315332,
+            "relative_change_percent": 27.17490011236794
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 1.0523684715807529,
+            "candidate_RMSE_K": 0.8016967055575274,
+            "relative_change_percent": -23.81977157170946
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.6367504517706916,
+            "candidate_RMSE_K": 0.7744740227454986,
+            "relative_change_percent": 21.629128113191264
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 1.1868670309485845,
+            "candidate_RMSE_K": 1.8931233526852047,
+            "relative_change_percent": 59.50593481159858
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.9194172275360004,
+            "candidate_RMSE_K": 1.0584692829371278,
+            "relative_change_percent": 15.123934078740419
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.5761914407612209,
+            "candidate_RMSE_K": 0.5905188474049061,
+            "relative_change_percent": 2.4865705441158514
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.7784713389554038,
+            "candidate_RMSE_K": 0.8852148311247642,
+            "relative_change_percent": 13.711936050541663
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 1.4251343103592544,
+            "candidate_RMSE_K": 1.6846704395217276,
+            "relative_change_percent": 18.211345223808983
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 1.0867282544742651,
+            "candidate_RMSE_K": 1.1663024634484107,
+            "relative_change_percent": 7.322364965346528
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 1.2705799773761115,
+            "candidate_RMSE_K": 1.1322559747326468,
+            "relative_change_percent": -10.88668207483633
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.8205458507029896,
+            "candidate_RMSE_K": 0.8820859749287273,
+            "relative_change_percent": 7.499900727426034
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.47442532882674,
+            "candidate_RMSE_K": 1.7533351248320173,
+            "relative_change_percent": 18.91650872731665
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "material": "recA",
+        "seed": 20261123,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 0.5889506574591947,
+            "candidate_RMSE_K": 0.6082532891907381,
+            "relative_change_percent": 3.277461615344368
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 0.8645781299687854,
+            "candidate_RMSE_K": 0.7624446303752119,
+            "relative_change_percent": -11.813102373669903
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.058198936511996,
+            "candidate_RMSE_K": 0.9601838402758047,
+            "relative_change_percent": -9.2624451654871
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 0.654809424712606,
+            "candidate_RMSE_K": 0.5985374789529251,
+            "relative_change_percent": -8.5936371157728
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 1.127234231628568,
+            "candidate_RMSE_K": 0.9313561641513397,
+            "relative_change_percent": -17.376873588573872
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.4961456720546879,
+            "candidate_RMSE_K": 0.5758629284327947,
+            "relative_change_percent": 16.067308628930242
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.17825107635020793,
+            "candidate_RMSE_K": 0.2112064267348945,
+            "relative_change_percent": 18.4881634711364
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.3851844392230406,
+            "candidate_RMSE_K": 0.34480924713386607,
+            "relative_change_percent": -10.482041323012869
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.8574967684565986,
+            "candidate_RMSE_K": 1.1028522868853603,
+            "relative_change_percent": 28.612996276402903
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.4214795314569389,
+            "candidate_RMSE_K": 0.38310843561823776,
+            "relative_change_percent": -9.103904928920937
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.12109341453085623,
+            "candidate_RMSE_K": 0.13972892749940133,
+            "relative_change_percent": 15.389369472108271
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.261139970552157,
+            "candidate_RMSE_K": 0.20429360926665305,
+            "relative_change_percent": -21.76854089602117
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 0.8050660326149165,
+            "candidate_RMSE_K": 0.7544015266737015,
+            "relative_change_percent": -6.293211225997542
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.5570250526022068,
+            "candidate_RMSE_K": 0.5495768324810053,
+            "relative_change_percent": -1.337142752629572
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.4739500991637924,
+            "candidate_RMSE_K": 0.4421705189045178,
+            "relative_change_percent": -6.705258700302929
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.4088361074009446,
+            "candidate_RMSE_K": 0.36244098569105004,
+            "relative_change_percent": -11.348097897917564
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 0.8933376262848225,
+            "candidate_RMSE_K": 0.9423690873542355,
+            "relative_change_percent": 5.488570012809513
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "material": "recAS",
+        "seed": 20261123,
+        "metrics": {
+          "entry_all_K": {
+            "reference_RMSE_K": 1.1397737217129025,
+            "candidate_RMSE_K": 1.177308913887792,
+            "relative_change_percent": 3.293214386315202
+          },
+          "early_all_K": {
+            "reference_RMSE_K": 1.7927167689173598,
+            "candidate_RMSE_K": 1.5202260553066276,
+            "relative_change_percent": -15.199875314118483
+          },
+          "early_inner_K": {
+            "reference_RMSE_K": 1.895133763974812,
+            "candidate_RMSE_K": 1.822623189798761,
+            "relative_change_percent": -3.8261454444233456
+          },
+          "early_middle_K": {
+            "reference_RMSE_K": 1.438632186835822,
+            "candidate_RMSE_K": 1.2660812529176293,
+            "relative_change_percent": -11.994096579870583
+          },
+          "early_outer_K": {
+            "reference_RMSE_K": 2.459819114021366,
+            "candidate_RMSE_K": 1.8137570773756142,
+            "relative_change_percent": -26.26461567694527
+          },
+          "mid_all_K": {
+            "reference_RMSE_K": 0.4951936653804223,
+            "candidate_RMSE_K": 0.5876781911949639,
+            "relative_change_percent": 18.676435560517966
+          },
+          "mid_inner_K": {
+            "reference_RMSE_K": 0.34836135784902816,
+            "candidate_RMSE_K": 0.3397380545319652,
+            "relative_change_percent": -2.4753903160522506
+          },
+          "mid_middle_K": {
+            "reference_RMSE_K": 0.42285456838400703,
+            "candidate_RMSE_K": 0.4358624863316993,
+            "relative_change_percent": 3.0762155408190717
+          },
+          "mid_outer_K": {
+            "reference_RMSE_K": 0.7454264317071774,
+            "candidate_RMSE_K": 1.0059224651769327,
+            "relative_change_percent": 34.94590779041289
+          },
+          "late_all_K": {
+            "reference_RMSE_K": 0.6873589759302885,
+            "candidate_RMSE_K": 0.6344165332386482,
+            "relative_change_percent": -7.7022988781061175
+          },
+          "late_inner_K": {
+            "reference_RMSE_K": 0.40273220075453403,
+            "candidate_RMSE_K": 0.4216207815961014,
+            "relative_change_percent": 4.690109409225007
+          },
+          "late_middle_K": {
+            "reference_RMSE_K": 0.579787978842303,
+            "candidate_RMSE_K": 0.4508631817146499,
+            "relative_change_percent": -22.23654194850416
+          },
+          "late_outer_K": {
+            "reference_RMSE_K": 1.0796725447312718,
+            "candidate_RMSE_K": 1.0894405169720656,
+            "relative_change_percent": 0.9047161834818018
+          },
+          "future_all_K": {
+            "reference_RMSE_K": 0.9398011435612662,
+            "candidate_RMSE_K": 0.8542425361060623,
+            "relative_change_percent": -9.103905442271499
+          },
+          "future_inner_K": {
+            "reference_RMSE_K": 0.8805699113915297,
+            "candidate_RMSE_K": 0.854296681861601,
+            "relative_change_percent": -2.9836619659659003
+          },
+          "future_middle_K": {
+            "reference_RMSE_K": 0.7683292880549133,
+            "candidate_RMSE_K": 0.6744874087453894,
+            "relative_change_percent": -12.213757924950652
+          },
+          "future_outer_K": {
+            "reference_RMSE_K": 1.3468289138961511,
+            "candidate_RMSE_K": 1.2254332473425356,
+            "relative_change_percent": -9.013443749320626
+          }
+        }
+      }
+    ]
+  },
+  "aggregates": {
+    "internal_validation": [
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+        "material": "recA",
+        "seed_count": 3,
+        "metrics": {
+          "entry_all_K": {
+            "reference_mean_RMSE_K": 0.060243554331301165,
+            "candidate_mean_RMSE_K": 0.05367618814434782,
+            "relative_change_percent": -10.901359091193418,
+            "per_seed_relative_change_percent": [
+              -2.1466432123135815,
+              -10.90135798789963,
+              -23.958061647609785
+            ]
+          },
+          "early_all_K": {
+            "reference_mean_RMSE_K": 0.9614050248418228,
+            "candidate_mean_RMSE_K": 0.813909211609576,
+            "relative_change_percent": -15.341693606866047,
+            "per_seed_relative_change_percent": [
+              -14.646796652246064,
+              -16.559313844408617,
+              -14.80895163330882
+            ]
+          },
+          "early_inner_K": {
+            "reference_mean_RMSE_K": 0.9085352588241252,
+            "candidate_mean_RMSE_K": 0.8142393308748579,
+            "relative_change_percent": -10.37889581427034,
+            "per_seed_relative_change_percent": [
+              -8.794340594864847,
+              -12.780033148332915,
+              -9.418389279569528
+            ]
+          },
+          "early_middle_K": {
+            "reference_mean_RMSE_K": 0.7555525840170089,
+            "candidate_mean_RMSE_K": 0.67532297038217,
+            "relative_change_percent": -10.6186670963768,
+            "per_seed_relative_change_percent": [
+              -10.193616870147649,
+              -11.369719213567798,
+              -10.298608732529303
+            ]
+          },
+          "early_outer_K": {
+            "reference_mean_RMSE_K": 1.4196903779817795,
+            "candidate_mean_RMSE_K": 1.1142400738206362,
+            "relative_change_percent": -21.515276069939215,
+            "per_seed_relative_change_percent": [
+              -20.84782792440262,
+              -22.686175297333257,
+              -21.010507982418115
+            ]
+          },
+          "mid_all_K": {
+            "reference_mean_RMSE_K": 0.2175328150135605,
+            "candidate_mean_RMSE_K": 0.29524713013063647,
+            "relative_change_percent": 35.725329584059054,
+            "per_seed_relative_change_percent": [
+              44.60686347596165,
+              46.99110495846088,
+              14.703357846914567
+            ]
+          },
+          "mid_inner_K": {
+            "reference_mean_RMSE_K": 0.2597343642281378,
+            "candidate_mean_RMSE_K": 0.1966362664647079,
+            "relative_change_percent": -24.29331904191455,
+            "per_seed_relative_change_percent": [
+              31.326482816269753,
+              -42.963688574837256,
+              -41.287517378205294
+            ]
+          },
+          "mid_middle_K": {
+            "reference_mean_RMSE_K": 0.17978817437323028,
+            "candidate_mean_RMSE_K": 0.25170777679103357,
+            "relative_change_percent": 40.0024098740233,
+            "per_seed_relative_change_percent": [
+              32.270429005076,
+              89.38914142206858,
+              10.050005390433414
+            ]
+          },
+          "mid_outer_K": {
+            "reference_mean_RMSE_K": 0.24274021177596583,
+            "candidate_mean_RMSE_K": 0.4490934565231482,
+            "relative_change_percent": 85.00991378290203,
+            "per_seed_relative_change_percent": [
+              64.64848056123513,
+              177.67775034168017,
+              47.22060541316324
+            ]
+          },
+          "late_all_K": {
+            "reference_mean_RMSE_K": 0.1720335263891263,
+            "candidate_mean_RMSE_K": 0.18599915249259977,
+            "relative_change_percent": 8.11796769885673,
+            "per_seed_relative_change_percent": [
+              -10.615238233755885,
+              20.062329970631907,
+              20.55750529273135
+            ]
+          },
+          "late_inner_K": {
+            "reference_mean_RMSE_K": 0.14136768811191483,
+            "candidate_mean_RMSE_K": 0.1554175821012952,
+            "relative_change_percent": 9.938546903488765,
+            "per_seed_relative_change_percent": [
+              17.959415608538798,
+              -1.4651326664227082,
+              16.794183227983606
+            ]
+          },
+          "late_middle_K": {
+            "reference_mean_RMSE_K": 0.16149023444082392,
+            "candidate_mean_RMSE_K": 0.17695096670901542,
+            "relative_change_percent": 9.573787741237627,
+            "per_seed_relative_change_percent": [
+              -15.481389678434432,
+              19.213737036283863,
+              30.246102209433936
+            ]
+          },
+          "late_outer_K": {
+            "reference_mean_RMSE_K": 0.21547255663828593,
+            "candidate_mean_RMSE_K": 0.2213319996684601,
+            "relative_change_percent": 2.719345387454797,
+            "per_seed_relative_change_percent": [
+              -11.43430012066926,
+              35.8094200715452,
+              -9.4864060390765
+            ]
+          },
+          "future_all_K": {
+            "reference_mean_RMSE_K": 0.44882346760861647,
+            "candidate_mean_RMSE_K": 0.41475324483731896,
+            "relative_change_percent": -7.591007429452745,
+            "per_seed_relative_change_percent": [
+              -6.411369845395165,
+              -6.784827494728107,
+              -9.551834861252829
+            ]
+          },
+          "future_inner_K": {
+            "reference_mean_RMSE_K": 0.4346995278295367,
+            "candidate_mean_RMSE_K": 0.38523690645128306,
+            "relative_change_percent": -11.378577203711604,
+            "per_seed_relative_change_percent": [
+              -3.243920504901121,
+              -18.34969957031212,
+              -11.256421653358018
+            ]
+          },
+          "future_middle_K": {
+            "reference_mean_RMSE_K": 0.3595004970633287,
+            "candidate_mean_RMSE_K": 0.35131383448372017,
+            "relative_change_percent": -2.277232617613434,
+            "per_seed_relative_change_percent": [
+              -4.0340020233115,
+              1.1310757366131075,
+              -3.7039778093651443
+            ]
+          },
+          "future_outer_K": {
+            "reference_mean_RMSE_K": 0.6444117777559691,
+            "candidate_mean_RMSE_K": 0.5761056025978956,
+            "relative_change_percent": -10.599771375367428,
+            "per_seed_relative_change_percent": [
+              -9.796187571995452,
+              -7.393590354157853,
+              -14.515543784968898
+            ]
+          }
+        }
+      },
+      {
+        "cohort": "internal_validation_c2s4",
+        "case_id": "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c",
+        "material": "recAS",
+        "seed_count": 3,
+        "metrics": {
+          "entry_all_K": {
+            "reference_mean_RMSE_K": 0.28070185615099524,
+            "candidate_mean_RMSE_K": 0.31059731271136953,
+            "relative_change_percent": 10.650252538512927,
+            "per_seed_relative_change_percent": [
+              12.39510396838044,
+              7.488249359044574,
+              11.754260142725137
+            ]
+          },
+          "early_all_K": {
+            "reference_mean_RMSE_K": 1.8007301850558397,
+            "candidate_mean_RMSE_K": 1.4350606444986116,
+            "relative_change_percent": -20.306736877734345,
+            "per_seed_relative_change_percent": [
+              -20.728879583927718,
+              -21.56728436968646,
+              -18.72952332982658
+            ]
+          },
+          "early_inner_K": {
+            "reference_mean_RMSE_K": 1.419486662430991,
+            "candidate_mean_RMSE_K": 1.314727683876029,
+            "relative_change_percent": -7.380060787295706,
+            "per_seed_relative_change_percent": [
+              -4.294376796389987,
+              -10.857537613490098,
+              -6.651109098744579
+            ]
+          },
+          "early_middle_K": {
+            "reference_mean_RMSE_K": 1.6636766386823714,
+            "candidate_mean_RMSE_K": 1.3785960837734033,
+            "relative_change_percent": -17.135574803451668,
+            "per_seed_relative_change_percent": [
+              -18.880273398630866,
+              -17.924590587474675,
+              -14.809647612093702
+            ]
+          },
+          "early_outer_K": {
+            "reference_mean_RMSE_K": 2.405137780057864,
+            "candidate_mean_RMSE_K": 1.6783759654426298,
+            "relative_change_percent": -30.217055365441446,
+            "per_seed_relative_change_percent": [
+              -30.994340042883906,
+              -32.15060161674101,
+              -27.778400073116693
+            ]
+          },
+          "mid_all_K": {
+            "reference_mean_RMSE_K": 0.36920918327647384,
+            "candidate_mean_RMSE_K": 0.5119957471427283,
+            "relative_change_percent": 38.6736219828346,
+            "per_seed_relative_change_percent": [
+              47.45892907015226,
+              54.00045753535352,
+              6.061834455551884
+            ]
+          },
+          "mid_inner_K": {
+            "reference_mean_RMSE_K": 0.39054005265198216,
+            "candidate_mean_RMSE_K": 0.255154419275935,
+            "relative_change_percent": -34.66626084999582,
+            "per_seed_relative_change_percent": [
+              -28.534160655765284,
+              -40.54520463551277,
+              -25.399703412171636
+            ]
+          },
+          "mid_middle_K": {
+            "reference_mean_RMSE_K": 0.27879094175277347,
+            "candidate_mean_RMSE_K": 0.37475853517662694,
+            "relative_change_percent": 34.422780317215505,
+            "per_seed_relative_change_percent": [
+              25.725618791547756,
+              76.1522370976858,
+              5.5640434242447245
+            ]
+          },
+          "mid_outer_K": {
+            "reference_mean_RMSE_K": 0.4827735515566282,
+            "candidate_mean_RMSE_K": 0.8833927482858179,
+            "relative_change_percent": 82.98283852490582,
+            "per_seed_relative_change_percent": [
+              66.87666245352075,
+              205.24726459363825,
+              13.890815855877015
+            ]
+          },
+          "late_all_K": {
+            "reference_mean_RMSE_K": 0.3106055361151229,
+            "candidate_mean_RMSE_K": 0.3772948759347285,
+            "relative_change_percent": 21.470750539001273,
+            "per_seed_relative_change_percent": [
+              4.422630494730173,
+              51.61415057800711,
+              15.857252516770615
+            ]
+          },
+          "late_inner_K": {
+            "reference_mean_RMSE_K": 0.20319658614759784,
+            "candidate_mean_RMSE_K": 0.17553799626066224,
+            "relative_change_percent": -13.611739454542294,
+            "per_seed_relative_change_percent": [
+              -36.47996507509601,
+              -3.488940598051149,
+              3.7941882501489
+            ]
+          },
+          "late_middle_K": {
+            "reference_mean_RMSE_K": 0.22295046275776642,
+            "candidate_mean_RMSE_K": 0.252345022504383,
+            "relative_change_percent": 13.184345698601895,
+            "per_seed_relative_change_percent": [
+              -11.591652241262484,
+              45.41564134148979,
+              12.92978001800309
+            ]
+          },
+          "late_outer_K": {
+            "reference_mean_RMSE_K": 0.5278120314031675,
+            "candidate_mean_RMSE_K": 0.6827073295885917,
+            "relative_change_percent": 29.34667816753651,
+            "per_seed_relative_change_percent": [
+              11.982359177225476,
+              67.2895302359126,
+              20.147620598282458
+            ]
+          },
+          "future_all_K": {
+            "reference_mean_RMSE_K": 0.8345274974382156,
+            "candidate_mean_RMSE_K": 0.745388833455393,
+            "relative_change_percent": -10.681333360069667,
+            "per_seed_relative_change_percent": [
+              -8.237918846566084,
+              -7.4163666801497214,
+              -16.322966006049377
+            ]
+          },
+          "future_inner_K": {
+            "reference_mean_RMSE_K": 0.6771477205433748,
+            "candidate_mean_RMSE_K": 0.5998792611893965,
+            "relative_change_percent": -11.41087195744741,
+            "per_seed_relative_change_percent": [
+              -7.445120525574711,
+              -17.738426914930592,
+              -7.2721698710955245
+            ]
+          },
+          "future_middle_K": {
+            "reference_mean_RMSE_K": 0.7498181179647805,
+            "candidate_mean_RMSE_K": 0.660874705598001,
+            "relative_change_percent": -11.861998294759424,
+            "per_seed_relative_change_percent": [
+              -14.460913724943214,
+              -7.786684908815788,
+              -13.178551120639803
+            ]
+          },
+          "future_outer_K": {
+            "reference_mean_RMSE_K": 1.1401557821065944,
+            "candidate_mean_RMSE_K": 1.0361404728786499,
+            "relative_change_percent": -9.122903278687232,
+            "per_seed_relative_change_percent": [
+              -2.16648827862429,
+              -1.7144227155472702,
+              -23.133355519335485
+            ]
+          }
+        }
+      }
+    ],
+    "historical_three_cycle_descriptive": [
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+        "material": "recA",
+        "seed_count": 3,
+        "metrics": {
+          "entry_all_K": {
+            "reference_mean_RMSE_K": 0.5819930171416133,
+            "candidate_mean_RMSE_K": 0.5964343971857805,
+            "relative_change_percent": 2.4813665488796044,
+            "per_seed_relative_change_percent": [
+              3.6827767993971694,
+              0.3762114349360246,
+              3.277461615344368
+            ]
+          },
+          "early_all_K": {
+            "reference_mean_RMSE_K": 0.8593439923470845,
+            "candidate_mean_RMSE_K": 0.7730334603442555,
+            "relative_change_percent": -10.043769755938282,
+            "per_seed_relative_change_percent": [
+              -6.107668184120241,
+              -11.892189142172437,
+              -11.813102373669903
+            ]
+          },
+          "early_inner_K": {
+            "reference_mean_RMSE_K": 1.092801105306763,
+            "candidate_mean_RMSE_K": 0.9870869949071691,
+            "relative_change_percent": -9.6736826020979,
+            "per_seed_relative_change_percent": [
+              -7.649788834678972,
+              -11.637262399171123,
+              -9.2624451654871
+            ]
+          },
+          "early_middle_K": {
+            "reference_mean_RMSE_K": 0.6419808096201594,
+            "candidate_mean_RMSE_K": 0.6012988383296994,
+            "relative_change_percent": -6.336945073876931,
+            "per_seed_relative_change_percent": [
+              -4.23709990827279,
+              -6.095741213424666,
+              -8.5936371157728
+            ]
+          },
+          "early_outer_K": {
+            "reference_mean_RMSE_K": 1.092379002122384,
+            "candidate_mean_RMSE_K": 0.9371784121675618,
+            "relative_change_percent": -14.207577191916254,
+            "per_seed_relative_change_percent": [
+              -6.685156241791834,
+              -18.063837132233353,
+              -17.376873588573872
+            ]
+          },
+          "mid_all_K": {
+            "reference_mean_RMSE_K": 0.5711388515874788,
+            "candidate_mean_RMSE_K": 0.7218948169380052,
+            "relative_change_percent": 26.395676801096712,
+            "per_seed_relative_change_percent": [
+              31.035365940356698,
+              30.079685304228686,
+              16.067308628930242
+            ]
+          },
+          "mid_inner_K": {
+            "reference_mean_RMSE_K": 0.4128435128216366,
+            "candidate_mean_RMSE_K": 0.40073650480898926,
+            "relative_change_percent": -2.9325901065758164,
+            "per_seed_relative_change_percent": [
+              25.981821373346747,
+              -34.705845053066156,
+              18.4881634711364
+            ]
+          },
+          "mid_middle_K": {
+            "reference_mean_RMSE_K": 0.44499141495506445,
+            "candidate_mean_RMSE_K": 0.5004689031262765,
+            "relative_change_percent": 12.467091792504403,
+            "per_seed_relative_change_percent": [
+              18.518739757963587,
+              25.434115334625005,
+              -10.482041323012869
+            ]
+          },
+          "mid_outer_K": {
+            "reference_mean_RMSE_K": 0.9006696552007614,
+            "candidate_mean_RMSE_K": 1.2726065339382784,
+            "relative_change_percent": 41.29559340539917,
+            "per_seed_relative_change_percent": [
+              38.82708980249561,
+              59.47807354078816,
+              28.612996276402903
+            ]
+          },
+          "late_all_K": {
+            "reference_mean_RMSE_K": 0.5013023678308118,
+            "candidate_mean_RMSE_K": 0.500492378509351,
+            "relative_change_percent": -0.16157699892097588,
+            "per_seed_relative_change_percent": [
+              -4.069203614298777,
+              11.974038376889084,
+              -9.103904928920937
+            ]
+          },
+          "late_inner_K": {
+            "reference_mean_RMSE_K": 0.28854151692769475,
+            "candidate_mean_RMSE_K": 0.29247017638971623,
+            "relative_change_percent": 1.3615577764519715,
+            "per_seed_relative_change_percent": [
+              -1.9877238831717992,
+              0.580439021115664,
+              15.389369472108271
+            ]
+          },
+          "late_middle_K": {
+            "reference_mean_RMSE_K": 0.3551317199762982,
+            "candidate_mean_RMSE_K": 0.33072815608793615,
+            "relative_change_percent": -6.871693660591848,
+            "per_seed_relative_change_percent": [
+              -14.62556410564141,
+              11.32346336348753,
+              -21.76854089602117
+            ]
+          },
+          "late_outer_K": {
+            "reference_mean_RMSE_K": 0.8696550960627466,
+            "candidate_mean_RMSE_K": 0.892013442512149,
+            "relative_change_percent": 2.570944107684414,
+            "per_seed_relative_change_percent": [
+              0.37611021629069263,
+              13.912608522082405,
+              -6.293211225997542
+            ]
+          },
+          "future_all_K": {
+            "reference_mean_RMSE_K": 0.6112159751998066,
+            "candidate_mean_RMSE_K": 0.6538463755499019,
+            "relative_change_percent": 6.974686866808311,
+            "per_seed_relative_change_percent": [
+              11.295761132813787,
+              9.844537145438824,
+              -1.337142752629572
+            ]
+          },
+          "future_inner_K": {
+            "reference_mean_RMSE_K": 0.5802789280680917,
+            "candidate_mean_RMSE_K": 0.5406712916509165,
+            "relative_change_percent": -6.825620318325165,
+            "per_seed_relative_change_percent": [
+              3.993434819098729,
+              -16.491283045886306,
+              -6.705258700302929
+            ]
+          },
+          "future_middle_K": {
+            "reference_mean_RMSE_K": 0.4576875490998871,
+            "candidate_mean_RMSE_K": 0.46550938324387453,
+            "relative_change_percent": 1.7089899341527381,
+            "per_seed_relative_change_percent": [
+              3.3424373805698515,
+              11.379730376676278,
+              -11.348097897917564
+            ]
+          },
+          "future_outer_K": {
+            "reference_mean_RMSE_K": 0.9295109079677252,
+            "candidate_mean_RMSE_K": 1.0724733878106918,
+            "relative_change_percent": 15.380398295221575,
+            "per_seed_relative_change_percent": [
+              18.25771182601126,
+              22.22542953483464,
+              5.488570012809513
+            ]
+          }
+        }
+      },
+      {
+        "cohort": "historical_c3s4_descriptive_only",
+        "case_id": "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c",
+        "material": "recAS",
+        "seed_count": 3,
+        "metrics": {
+          "entry_all_K": {
+            "reference_mean_RMSE_K": 1.0966078909297459,
+            "candidate_mean_RMSE_K": 1.1372883552115602,
+            "relative_change_percent": 3.7096636471696254,
+            "per_seed_relative_change_percent": [
+              5.71862747176457,
+              2.0541115060117354,
+              3.293214386315202
+            ]
+          },
+          "early_all_K": {
+            "reference_mean_RMSE_K": 1.7138477311282196,
+            "candidate_mean_RMSE_K": 1.4701441177259138,
+            "relative_change_percent": -14.219677102928896,
+            "per_seed_relative_change_percent": [
+              -14.775413130277638,
+              -12.636763078889556,
+              -15.199875314118483
+            ]
+          },
+          "early_inner_K": {
+            "reference_mean_RMSE_K": 2.1131868083563905,
+            "candidate_mean_RMSE_K": 1.994656989509907,
+            "relative_change_percent": -5.609055402852636,
+            "per_seed_relative_change_percent": [
+              -5.009445937584478,
+              -7.565568164960313,
+              -3.8261454444233456
+            ]
+          },
+          "early_middle_K": {
+            "reference_mean_RMSE_K": 1.2974078815334644,
+            "candidate_mean_RMSE_K": 1.140863263765773,
+            "relative_change_percent": -12.06595242682389,
+            "per_seed_relative_change_percent": [
+              -14.587573845325185,
+              -9.478706001579361,
+              -11.994096579870583
+            ]
+          },
+          "early_outer_K": {
+            "reference_mean_RMSE_K": 2.2015013269104795,
+            "candidate_mean_RMSE_K": 1.6464557927722028,
+            "relative_change_percent": -25.21213716083519,
+            "per_seed_relative_change_percent": [
+              -25.84219259368874,
+              -23.30233719526583,
+              -26.26461567694527
+            ]
+          },
+          "mid_all_K": {
+            "reference_mean_RMSE_K": 0.8040191298915959,
+            "candidate_mean_RMSE_K": 0.9813963798771564,
+            "relative_change_percent": 22.06132209932319,
+            "per_seed_relative_change_percent": [
+              19.39956702976915,
+              27.17490011236794,
+              18.676435560517966
+            ]
+          },
+          "mid_inner_K": {
+            "reference_mean_RMSE_K": 0.650622728279607,
+            "candidate_mean_RMSE_K": 0.5192460495950231,
+            "relative_change_percent": -20.192451473678673,
+            "per_seed_relative_change_percent": [
+              -24.46481276255803,
+              -23.81977157170946,
+              -2.4753903160522506
+            ]
+          },
+          "mid_middle_K": {
+            "reference_mean_RMSE_K": 0.6213587148414386,
+            "candidate_mean_RMSE_K": 0.6776644985260524,
+            "relative_change_percent": 9.061719476966257,
+            "per_seed_relative_change_percent": [
+              2.260598495140842,
+              21.629128113191264,
+              3.0762155408190717
+            ]
+          },
+          "mid_outer_K": {
+            "reference_mean_RMSE_K": 1.2339129721726592,
+            "candidate_mean_RMSE_K": 1.7419510789922414,
+            "relative_change_percent": 41.172928583855864,
+            "per_seed_relative_change_percent": [
+              31.499245372938887,
+              59.50593481159858,
+              34.94590779041289
+            ]
+          },
+          "late_all_K": {
+            "reference_mean_RMSE_K": 0.8897449652986751,
+            "candidate_mean_RMSE_K": 0.9304978228385953,
+            "relative_change_percent": 4.580285264805073,
+            "per_seed_relative_change_percent": [
+              3.402387327417289,
+              15.123934078740419,
+              -7.7022988781061175
+            ]
+          },
+          "late_inner_K": {
+            "reference_mean_RMSE_K": 0.4398476167073801,
+            "candidate_mean_RMSE_K": 0.4285799507001073,
+            "relative_change_percent": -2.561720372982923,
+            "per_seed_relative_change_percent": [
+              -19.675633027647986,
+              2.4865705441158514,
+              4.690109409225007
+            ]
+          },
+          "late_middle_K": {
+            "reference_mean_RMSE_K": 0.7193776045974968,
+            "candidate_mean_RMSE_K": 0.7202475026513034,
+            "relative_change_percent": 0.12092370519283246,
+            "per_seed_relative_change_percent": [
+              3.09936499257053,
+              13.711936050541663,
+              -22.23654194850416
+            ]
+          },
+          "late_outer_K": {
+            "reference_mean_RMSE_K": 1.4599272858985064,
+            "candidate_mean_RMSE_K": 1.5761351129352539,
+            "relative_change_percent": 7.959836641126117,
+            "per_seed_relative_change_percent": [
+              4.230423317472143,
+              18.211345223808983,
+              0.9047161834818018
+            ]
+          },
+          "future_all_K": {
+            "reference_mean_RMSE_K": 1.0714367198700472,
+            "candidate_mean_RMSE_K": 1.0810057928227088,
+            "relative_change_percent": 0.8931066833160584,
+            "per_seed_relative_change_percent": [
+              2.9207088093474054,
+              7.322364965346528,
+              -9.103905442271499
+            ]
+          },
+          "future_inner_K": {
+            "reference_mean_RMSE_K": 1.04466401975499,
+            "candidate_mean_RMSE_K": 0.9637198989213845,
+            "relative_change_percent": -7.748340069431081,
+            "per_seed_relative_change_percent": [
+              -7.9600909154961546,
+              -10.88668207483633,
+              -2.9836619659659003
+            ]
+          },
+          "future_middle_K": {
+            "reference_mean_RMSE_K": 0.8311372685004592,
+            "candidate_mean_RMSE_K": 0.810878288059829,
+            "relative_change_percent": -2.437501145530574,
+            "per_seed_relative_change_percent": [
+              -3.1480411226027183,
+              7.499900727426034,
+              -12.213757924950652
+            ]
+          },
+          "future_outer_K": {
+            "reference_mean_RMSE_K": 1.5658685015145208,
+            "candidate_mean_RMSE_K": 1.677106076521004,
+            "relative_change_percent": 7.103889943433517,
+            "per_seed_relative_change_percent": [
+              9.390490957264408,
+              18.91650872731665,
+              -9.013443749320626
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "parameter_delta_by_seed": {
+    "20261121": {
+      "condition": {
+        "relative_parameter_delta_l2": 0.005233198392529774,
+        "parameter_count": 19456
+      },
+      "decoder": {
+        "relative_parameter_delta_l2": 0.010681852742958065,
+        "parameter_count": 102018
+      },
+      "encoder": {
+        "relative_parameter_delta_l2": 0.0031028499012483025,
+        "parameter_count": 663424
+      },
+      "mechanical": {
+        "relative_parameter_delta_l2": 0.0021106183074868245,
+        "parameter_count": 200960
+      },
+      "memory_film": {
+        "relative_parameter_delta_l2": 0.0076723642574629035,
+        "parameter_count": 65792
+      },
+      "memory_projection": {
+        "relative_parameter_delta_l2": 0.016116496237641616,
+        "parameter_count": 32896
+      },
+      "recurrence": {
+        "relative_parameter_delta_l2": 0.009956387766251793,
+        "parameter_count": 394752
+      },
+      "transitions": {
+        "relative_parameter_delta_l2": 0.026540914458014535,
+        "parameter_count": 1426859
+      },
+      "transport": {
+        "relative_parameter_delta_l2": 0.002592904676306773,
+        "parameter_count": 200832
+      }
+    },
+    "20261122": {
+      "condition": {
+        "relative_parameter_delta_l2": 0.004944466626810981,
+        "parameter_count": 19456
+      },
+      "decoder": {
+        "relative_parameter_delta_l2": 0.01195587476685917,
+        "parameter_count": 102018
+      },
+      "encoder": {
+        "relative_parameter_delta_l2": 0.003169147094859396,
+        "parameter_count": 663424
+      },
+      "mechanical": {
+        "relative_parameter_delta_l2": 0.0020538541199205964,
+        "parameter_count": 200960
+      },
+      "memory_film": {
+        "relative_parameter_delta_l2": 0.008138363414547257,
+        "parameter_count": 65792
+      },
+      "memory_projection": {
+        "relative_parameter_delta_l2": 0.02050989986517671,
+        "parameter_count": 32896
+      },
+      "recurrence": {
+        "relative_parameter_delta_l2": 0.010231100828401965,
+        "parameter_count": 394752
+      },
+      "transitions": {
+        "relative_parameter_delta_l2": 0.029527903431728796,
+        "parameter_count": 1426859
+      },
+      "transport": {
+        "relative_parameter_delta_l2": 0.0021461897115770544,
+        "parameter_count": 200832
+      }
+    },
+    "20261123": {
+      "condition": {
+        "relative_parameter_delta_l2": 0.0042825394193230235,
+        "parameter_count": 19456
+      },
+      "decoder": {
+        "relative_parameter_delta_l2": 0.010594054566431834,
+        "parameter_count": 102018
+      },
+      "encoder": {
+        "relative_parameter_delta_l2": 0.002722205935924922,
+        "parameter_count": 663424
+      },
+      "mechanical": {
+        "relative_parameter_delta_l2": 0.001882524124314511,
+        "parameter_count": 200960
+      },
+      "memory_film": {
+        "relative_parameter_delta_l2": 0.007459196088332624,
+        "parameter_count": 65792
+      },
+      "memory_projection": {
+        "relative_parameter_delta_l2": 0.015544129204935996,
+        "parameter_count": 32896
+      },
+      "recurrence": {
+        "relative_parameter_delta_l2": 0.009793571298798308,
+        "parameter_count": 394752
+      },
+      "transitions": {
+        "relative_parameter_delta_l2": 0.026967762073973632,
+        "parameter_count": 1426859
+      },
+      "transport": {
+        "relative_parameter_delta_l2": 0.002433819073008718,
+        "parameter_count": 200832
+      }
+    }
+  },
+  "training_data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "historical_data_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "historical_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f"
+}

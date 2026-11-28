@@ -60,6 +60,16 @@ machine-readable screen and post-selection evidence in
 `hro_htf_early_outer_screen_20261128_r1` and
 `hro_htf_early_outer_postselection_20261128_r1`.
 
+A time/radius audit then found that internal c2s4 mid-time full-radius HTF RMSE
+increased by **35.7%** for recA and **38.7%** for recAS while full-future RMSE
+fell; the descriptive historical c3s4 mid-time increase was **26.4%** and
+**22.1%**, respectively. Mid-time regression occurred in all six seed-by-
+material comparisons in both cohorts. The aggregate entry gate also concealed a
+material-specific c2s4 HTF entry change of **−10.9%** for recA versus **+10.7%**
+for recAS. Future screens therefore need per-material entry and mid-time gates.
+Historical test results are not used for future selection. The machine-readable audit is in
+`hro_htf_early_outer_tradeoff_20261128_r1`.
+
 ## HTF 误差传播诊断
 
 复合续训候选在固定历史第三循环回放中的 HTF 分组均值小幅改善：c3s2 为
@@ -94,6 +104,14 @@ HTF、归一化时间 `1/49..0.20` 和半径 `0.80..1.00`。强度 **0.05** 通�
 记录见 [HRO_HTF_EARLY_OUTER_RESULTS.md](HRO_HTF_EARLY_OUTER_RESULTS.md)，机器
 可读证据位于 `hro_htf_early_outer_screen_20261128_r1` 和
 `hro_htf_early_outer_postselection_20261128_r1`。
+
+时间—径向审计进一步发现：内部验证 `c2s4` 的中段全半径 HTF RMSE 在 recA、
+recAS 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性历史
+`c3s4` 中段分别增加 **26.4%**、**22.1%**。两组数据中，六个材料—种子比较
+的中段误差均上升。历史测试集只用于描述，不用于后续候选选择。机器可读时间
+窗记录位于 `hro_htf_early_outer_tradeoff_20261128_r1`。整体入口门禁还掩盖了
+材料差异：内部 `c2s4` HTF 入口 recA 下降 **10.9%**，recAS 却上升 **10.7%**。
+下一轮应同时设置逐材料入口和中段门禁。
 
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r7/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 

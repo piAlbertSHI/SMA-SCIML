@@ -1,0 +1,101 @@
+{
+  "status": "written_before_tradeoff_audit",
+  "experiment": "hro_htf_early_outer_tradeoff_20261128_r1",
+  "analysis_only": true,
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "source_run": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+  "candidate_run": "evidence/local_studies/hro_htf_early_outer_screen_20261128_r1/early_outer_htf_projection_005",
+  "postselection_archive": "evidence/local_studies/hro_htf_early_outer_postselection_20261128_r1",
+  "internal_validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "internal_validation_field": "c2s4",
+  "historical_rows": "fixed third-cycle stage-4 rows from the two previously opened test cases",
+  "historical_test_role": "descriptive audit only; excluded from candidate selection and training",
+  "time_windows": {
+    "entry": [
+      0.0,
+      0.0
+    ],
+    "early": [
+      0.02040816326530612,
+      0.2
+    ],
+    "mid": [
+      0.2,
+      0.6
+    ],
+    "late": [
+      0.6,
+      1.0
+    ],
+    "future": [
+      0.0,
+      1.0
+    ]
+  },
+  "radial_windows": {
+    "inner": [
+      0.0,
+      0.2
+    ],
+    "middle": [
+      0.2,
+      0.8
+    ],
+    "outer": [
+      0.8,
+      1.0
+    ]
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "candidate_promoted": false,
+  "screen_protocol_sha256": "cf117d7503e59e53c7f64b0576c7d3586e2c2eb16fb385ff9127dd9b54606c52",
+  "screen_summary_sha256": "b200551c0325f5daa1bf23e61b66ee6122857aa82feaa1ce81887080b8e8d745",
+  "postselection_protocol_sha256": "758e5acfb6c02ae78ec56dbb1ec4607eccab673a3960521b5acf402bdec799a2",
+  "postselection_summary_sha256": "c6b8ae060f5d19e952575e07d3c6b99fdce63f38904602d92b341746ad8b1e2a",
+  "historical_data_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_checkpoint_sha256": {
+    "composite_source": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "selected_early_outer": {
+      "20261121": "65bb7ea069bb7b0df0c6d6d7b255c682054152e3c4f18ce32ac82fb58eb201e6",
+      "20261122": "7735e5a27915cff18d2c68418eba498a1fb669343d205c226095450a7ceb216d",
+      "20261123": "5a118cc29f41449185104dcaa8aa738e9e0e2afb5884b2d542dd449901e61efb"
+    }
+  },
+  "postselection_prediction_sha256": {
+    "composite_source": {
+      "20261121": "390b823d98d1e56e2fd132d68ab67ade513bf525119ffde3538c7b9014fc0067",
+      "20261122": "1d763fbd595092c75e28de668f57f31975ead22d2ee99aba5456118f8434353d",
+      "20261123": "d0d04547d9b668947fb82d9f9bb512b33a1ed6f6c3d27af9b0db178c2509fece"
+    },
+    "selected_early_outer": {
+      "20261121": "238b8282f71f0de63e84ad18c82e25a671633494cf6e3bbd7cfc299903381e46",
+      "20261122": "e3e80c9e27c7d79dd8c31d26886bdd31769b67fb26ceb9353149c176d6e7cc93",
+      "20261123": "a555ed4a532742716f5870a981789d43121431186396b5c4011f75ee11d651bf"
+    }
+  },
+  "source_code_sha256": {
+    "examples/audit_hro_htf_early_outer_tradeoff.py": "2ee26146977ddbed10ee7fb46a303126d8eff2689296287efd1c3e6147fb3002",
+    "examples/audit_hro_htf_early_outer_postselection.py": "0170c9a35dcd215f95bc2edadb914b12ea5f9fe33042fd38b43fdab4d362756d",
+    "examples/hro_internal_validation.py": "b4f809e37402b996f5215d8f52fe5b31774d7250ca3e89294d65f0c102acbaae",
+    "examples/train_hierarchical.py": "54b757afdd43e1697c36e187f659bc53b1e44ac60d8b1650a22f1b2fe7ed325d",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "interpretation_limit": "Seed-wise comparisons reuse the same two validation cases. They are not independent-case confidence intervals. The historical third-cycle test cohort was opened in the prior post-selection audit and is descriptive only."
+}
