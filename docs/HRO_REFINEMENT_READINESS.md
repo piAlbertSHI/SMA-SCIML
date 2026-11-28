@@ -157,6 +157,23 @@ RMSE 上升 **24.57%**。参数变化主要集中在 `transitions`、`memory_pro
 [c3s4 HTF 梯度报告](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md) 和
 `hro_c3s4_htf_gradient_localization_20261128_r1`。
 
+The proposed `c2s4` all-radius mid-time HTF proxy was then audited on the
+training split. Its gradient had mean cosine **0.680** against the complete
+future HTF objective for all three seeds, while its cosine against the entry
+objective was weak and mixed at **−0.046**. The early-outer and mid-time
+objectives had negative cosine for all seeds with mean **−0.491**. This supports
+the 0.02 mid-time candidate with joint and entry protection. The audit used no
+validation or historical test scores and records zero training and solver calls.
+See [the mid-proxy gradient report](HRO_HTF_MID_PROXY_GRADIENT.md) and
+`hro_htf_mid_proxy_gradient_20261128_r1`.
+
+随后在拟合集上审计了拟议的 `c2s4` 全半径中段 HTF 代理。该目标相对于完整 future
+HTF 目标的三种子平均余弦为 **0.680**，相对于入口目标的余弦较弱且方向混合，为
+**−0.046**。早段外侧与中段目标在三个种子上均为负余弦，平均为 **−0.491**。这
+支持使用强度 0.02 的中段候选，同时保护联合和入口目标。审计没有使用验证或历史测试
+分数，训练和物理求解均为 0 次。详见[中段代理梯度报告](HRO_HTF_MID_PROXY_GRADIENT.md)
+和 `hro_htf_mid_proxy_gradient_20261128_r1`。
+
 Before any approved radial-window continuation, the source bundle passes the read-only preflight command `python -m examples.hro_radial_composite_screen --preflight-only`. The preflight binds the three source checkpoints to the archived composite summary and reports one historical runner hash drift in `examples/hro_gradient_surgery_screen.py`. The current runner contains the committed radial-window extension, and a future run will record both the current source hash and the historical checkpoint binding.
 
 在批准径向窗口续训前，来源包可通过只读预检命令 `python -m examples.hro_radial_composite_screen --preflight-only`。预检将三个来源检查点绑定到复合实验汇总，并报告 `examples/hro_gradient_surgery_screen.py` 存在一处历史运行器哈希漂移。当前运行器包含已提交的径向窗口扩展，后续运行协议会同时记录当前源码哈希和历史检查点绑定。

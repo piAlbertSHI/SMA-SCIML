@@ -36,6 +36,13 @@ on the transition and memory paths. This evidence supports a future matched
 screen using an all-radius mid-time HTF proxy. The diagnostic report is
 [HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md).
 
+A fitting-split proxy audit then measured mean cosine **0.680** between the
+proposed `c2s4` mid-time HTF objective and complete future HTF across all three
+seeds. The entry cosine was weak and mixed at **−0.046**, so the prepared
+screen protects the entry objective. The early-outer and mid-time objectives
+were opposed for all seeds. See
+[HRO_HTF_MID_PROXY_GRADIENT.md](HRO_HTF_MID_PROXY_GRADIENT.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
 最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
@@ -54,6 +61,10 @@ HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断�
 但 future、入口和中段 RMSE 分别上升 **7.98%**、**4.61%** 和 **24.57%**。
 参数变化集中在状态转移和记忆路径。下一轮匹配筛选应优先采用全半径中段 HTF
 代理目标。详见[HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)。
+
+随后在拟合集上审计拟议的 `c2s4` 中段全半径 HTF 代理。它与完整 future HTF 的三种子
+平均余弦为 **0.680**，与入口目标的余弦为 **−0.046**，因此下一轮继续保护入口目标。
+早段外侧和中段目标在三个种子上均为反向。详见[HRO_HTF_MID_PROXY_GRADIENT.md](HRO_HTF_MID_PROXY_GRADIENT.md)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
