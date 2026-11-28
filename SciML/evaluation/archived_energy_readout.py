@@ -97,7 +97,11 @@ class ArchivedStageReadout:
         """Refuse an autonomous claim until the semantic manifest is complete."""
 
         if manifest is None or not manifest.complete:
-            missing = "manifest unavailable" if manifest is None else ", ".join(manifest.missing_fields())
+            if manifest is None:
+                missing = "manifest unavailable"
+            else:
+                blocking = list(dict.fromkeys(manifest.missing_fields() + list(manifest.schema_issues)))
+                missing = ", ".join(blocking) or "schema issues"
             raise EnergyContractIncomplete(
                 "Archived readout requires a complete semantic energy manifest before an autonomous claim. "
                 f"Missing: {missing}"

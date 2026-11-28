@@ -34,6 +34,10 @@ The blank manifest gate is recorded in [hro_energy_contract_manifest_20261124/au
 
 空白 manifest 门状态记录在 [hro_energy_contract_manifest_20261124/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261124/audit.json)。当前仍有 11 个语义字段未解决，自主能量接受继续关闭。
 
+The manifest loader now treats non-string semantic declarations and non-object port groups as schema issues. They remain blocking even when a value would be truthy after string conversion. The template-level audit in [hro_energy_contract_manifest_20261127_r1/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261127_r1/audit.json) verifies the structural gate with zero training and zero solver calls.
+
+manifest 加载器现在会把非字符串语义声明和非对象端口分组标记为 schema issue。即使这些值转换成字符串后非空，它们仍然阻断能量门。模板级审计见 [hro_energy_contract_manifest_20261127_r1/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261127_r1/audit.json)，该审计在 0 次训练和 0 次求解器调用下核验了结构门禁。
+
 The current field-level contract matrix is verified by [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json). It checks 63 cases, 126 exchange stages, the stored work identities, the nine unresolved semantic fields and the absence of archived energy channels from the compact HRO snapshots. The matrix is a verification record and does not open the energy gate.
 
 当前字段级能量契约矩阵由 [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json) 核验。它检查 63 个工况、126 个换热阶段、存储功恒等关系、9 个未解决语义字段，以及紧凑 HRO 快照中不存在归档能量通道。该矩阵属于核验记录，不会打开能量门。

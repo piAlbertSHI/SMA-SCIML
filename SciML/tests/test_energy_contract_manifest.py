@@ -37,6 +37,22 @@ class EnergyContractManifestTests(unittest.TestCase):
         self.assertFalse(manifest.complete)
         self.assertIn("flow_sign_convention", manifest.missing_fields())
 
+    def test_non_string_semantics_keep_gate_closed(self):
+        value = self.complete()
+        value["pressure_command_convention"] = 1
+        manifest = EnergyContractManifest.from_dict(value)
+        self.assertFalse(manifest.complete)
+        self.assertIn("pressure_command_convention", manifest.missing_fields())
+        self.assertIn("pressure_command_convention", manifest.status()["schema_issues"])
+
+    def test_non_object_port_group_keeps_gate_closed(self):
+        value = self.complete()
+        value["port_owners"]["stage4_cooldown_exchange"] = []
+        manifest = EnergyContractManifest.from_dict(value)
+        self.assertFalse(manifest.complete)
+        self.assertIn("port_owners.stage4_cooldown_exchange.inlet", manifest.missing_fields())
+        self.assertIn("port_owners.stage4_cooldown_exchange", manifest.status()["schema_issues"])
+
 
 if __name__ == "__main__":
     unittest.main()

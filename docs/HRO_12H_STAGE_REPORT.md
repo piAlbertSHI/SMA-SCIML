@@ -58,7 +58,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261125_r83/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261127_r84/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -83,7 +83,6 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but recA combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
 
-阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。
 阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 
 The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with c3s4 HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
@@ -163,10 +162,10 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
-The current project readiness matrix contains **63** reconciled evidence records
+The current project readiness matrix contains **64** reconciled evidence records
 and **9** open scientific or release boundaries. The energy contract, unseen
 material and grid coverage, independent long-horizon truth, and public-release
 review remain open.
 
-当前项目就绪矩阵包含 **63** 条已核对证据，仍有 **9** 项科学或发布边界开放。
+当前项目就绪矩阵包含 **64** 条已核对证据，仍有 **9** 项科学或发布边界开放。
 能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。

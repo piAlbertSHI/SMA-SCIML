@@ -57,6 +57,24 @@ class ArchivedEnergyReadoutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             readout.validate()
 
+    def test_schema_issue_is_reported_before_autonomous_claim(self):
+        manifest = EnergyContractManifest.from_dict({
+            "version": "v1",
+            "flow_sign_convention": "positive inlet to outlet",
+            "pressure_command_convention": 3,
+            "restart_storage_ownership": "stage end belongs to next stage",
+            "environment_heat_method": "independent boundary integral",
+            "internal_pipe_fluid_method": "declared carryover method",
+            "independent_residual_source": "independent exported terms",
+            "independent_residual_formula": "external - storage",
+            "port_owners": {
+                "stage2_hold_exchange": {"inlet": "cold", "outlet": "hot"},
+                "stage4_cooldown_exchange": {"inlet": "hot", "outlet": "chip"},
+            },
+        })
+        with self.assertRaisesRegex(EnergyContractIncomplete, "pressure_command_convention"):
+            self.make_readout().require_autonomous_energy_contract(manifest)
+
 
 if __name__ == "__main__":
     unittest.main()

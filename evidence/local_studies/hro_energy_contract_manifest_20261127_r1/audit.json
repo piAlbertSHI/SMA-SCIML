@@ -1,0 +1,26 @@
+{
+  "status": "verified_energy_contract_manifest_gate_closed",
+  "template": "docs/ENERGY_CONTRACT_MANIFEST_TEMPLATE.json",
+  "template_sha256": "e308b9b1c96055efa940a476668eee430f324a82a934fb394c2f0f1eeb7da062",
+  "manifest_status": {
+    "manifest_complete": false,
+    "missing_fields": [
+      "flow_sign_convention",
+      "pressure_command_convention",
+      "restart_storage_ownership",
+      "environment_heat_method",
+      "internal_pipe_fluid_method",
+      "independent_residual_source",
+      "independent_residual_formula",
+      "port_owners.stage2_hold_exchange.inlet",
+      "port_owners.stage2_hold_exchange.outlet",
+      "port_owners.stage4_cooldown_exchange.inlet",
+      "port_owners.stage4_cooldown_exchange.outlet"
+    ],
+    "schema_issues": [],
+    "autonomous_energy_claim_allowed": false
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The template is structurally valid but unresolved semantic declarations keep autonomous energy acceptance closed."
+}
