@@ -1,8 +1,8 @@
 # Private release-readiness audit / 私有仓库发布准备审计
 
-The machine-readable [audit](../evidence/local_studies/release_readiness_20261126_r12/audit.json) checks the private repository's public-facing inventory. It verifies the bilingual README markers, required documentation, known sensitive-text patterns, working-tree state and license-file presence.
+The machine-readable [audit](../evidence/local_studies/release_readiness_20261128_r13/audit.json) checks the private repository's public-facing inventory. It verifies the bilingual README markers, required documentation, known sensitive-text patterns, working-tree state and license-file presence.
 
-机器可读[审计](../evidence/local_studies/release_readiness_20261126_r12/audit.json) 检查私有仓库的公开展示清单，包括双语 README 标记、必需文档、已知敏感文本模式、工作树状态和许可证文件。
+机器可读[审计](../evidence/local_studies/release_readiness_20261128_r13/audit.json) 检查私有仓库的公开展示清单，包括双语 README 标记、必需文档、已知敏感文本模式、工作树状态和许可证文件。
 
 The audit deliberately leaves public release closed while clean-environment installation, real-browser rendering, ownership and redistribution permission, license selection and independent scientific validation remain pending. It does not change GitHub visibility.
 
@@ -12,9 +12,9 @@ The clean-environment installation and offline replay are now verified in [relea
 
 干净环境安装和离线回放现已在 [release_clean_environment_20261124/audit.json](../evidence/local_studies/release_clean_environment_20261124/audit.json) 中验证。真实 Microsoft Edge 本地 smoke 渲染已在 [release_browser_render_smoke_20261125/audit.json](../evidence/local_studies/release_browser_render_smoke_20261125/audit.json) 中核验双语 explorer 外壳、控件、场图像和指标标签。托管交互验收、许可证选择、权属审查和独立科学验证仍开放。
 
-The reachable Git-history known-pattern scan is recorded in [git_history_safety_20261124/audit.json](../evidence/local_studies/git_history_safety_20261124/audit.json). It supplements the current-tree scan and does not replace ownership or unpublished-material review.
+The reachable Git-history known-pattern scan is recorded in [git_history_safety_20261128_r1/audit.json](../evidence/local_studies/git_history_safety_20261128_r1/audit.json). It found one historical absolute-path hit in `examples/audit_archived_energy_readout_v12.py`, while the current-tree scan reports zero known-pattern hits. The historical blob is retained for provenance, and a public release requires an explicit decision on history cleanup or distribution scope. Ownership and unpublished-material review remain open.
 
-可达 Git 历史的已知模式扫描记录在 [git_history_safety_20261124/audit.json](../evidence/local_studies/git_history_safety_20261124/audit.json)。该结果补充当前工作树扫描，但不替代所有权或未发表材料审查。
+可达 Git 历史的已知模式扫描记录在 [git_history_safety_20261128_r1/audit.json](../evidence/local_studies/git_history_safety_20261128_r1/audit.json) 中。扫描在 `examples/audit_archived_energy_readout_v12.py` 的历史 blob 中发现一处绝对路径，当前工作树扫描为零个已知模式命中。该历史 blob 为溯源保留，公开发布前需要明确历史清理或分发范围。所有权和未发表材料审查仍开放。
 
 The offline explorer's mock DOM/canvas contract passes all interaction checks in [release_browser_logic_20261124/audit.json](../evidence/local_studies/release_browser_logic_20261124/audit.json). The local Edge smoke render now supplies real-window visual and accessibility evidence. Its interaction action list is intentionally empty, so hosted interaction acceptance remains open.
 

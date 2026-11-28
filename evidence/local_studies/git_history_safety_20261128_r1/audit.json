@@ -1,0 +1,23 @@
+{
+  "status": "completed_git_history_safety_scan",
+  "reachable_object_path_entries": 5719,
+  "unique_text_blobs_considered": 2832,
+  "text_blobs_scanned": 2832,
+  "large_blobs_skipped": 0,
+  "sensitive_pattern_hit_count": 1,
+  "hits": [
+    {
+      "object_id": "6b75f1174dfc22f6ed89532e184b8e07761a49b5",
+      "paths": [
+        "examples/audit_archived_energy_readout_v12.py"
+      ],
+      "patterns": [
+        "absolute_user_path"
+      ]
+    }
+  ],
+  "scope": "known pattern scan over reachable Git text blobs; not an exhaustive security review",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "A zero hit count means the listed patterns were absent from scanned text blobs. Ownership, unpublished material and semantic security review remain separate release requirements."
+}
