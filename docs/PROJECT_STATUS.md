@@ -26,6 +26,16 @@ candidate failed the per-material and per-seed gates and was rejected without
 opening the historical test cohort. See
 [the matched-control report](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md).
 
+The subsequent checkpoint-only c3s4 HTF gradient audit found a mean cosine of
+**−0.728** between the early-outer and complete-future objectives at the
+composite source, while the mid-time objective aligned at **0.929**. Relative
+to matched ordinary continuation, the early-outer branch lowered historical
+early-outer normalized RMSE by **15.31%** and raised future, entry, and mid-time
+RMSE by **7.98%**, **4.61%**, and **24.57%**. Parameter movement was centered
+on the transition and memory paths. This evidence supports a future matched
+screen using an all-radius mid-time HTF proxy. The diagnostic report is
+[HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
 最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
@@ -37,6 +47,13 @@ HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断�
 0.05 分支使内部早段外侧 HTF 指标下降 18.87%，但中段 HTF 全半径和外侧 RMSE
 分别增加 53.60% 和 77.03%，HTF 入口增加 12.14%。候选未通过逐材料、逐种子门禁，
 没有打开历史测试集即被拒绝。详见[匹配对照报告](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md)。
+
+随后进行的 c3s4 HTF 检查点梯度审计显示，复合来源处早段外侧目标与完整 future
+目标的平均余弦为 **−0.728**，而中段目标与 future 的平均余弦为 **0.929**。
+相对于匹配普通续训，早段外侧分支使历史早段外侧归一化 RMSE 下降 **15.31%**，
+但 future、入口和中段 RMSE 分别上升 **7.98%**、**4.61%** 和 **24.57%**。
+参数变化集中在状态转移和记忆路径。下一轮匹配筛选应优先采用全半径中段 HTF
+代理目标。详见[HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 

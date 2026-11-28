@@ -1,0 +1,161 @@
+# c3s4 HTF gradient and parameter localization
+
+This checkpoint-only audit examines the historical three-cycle `c3s4` HTF
+future and entry objectives at nine saved HRO checkpoints. The three groups are
+the `composite_projection_010` source, its matched ordinary continuation, and
+the matched early-outer HTF continuation. The audit uses autograd for local
+gradient measurements and compares parameter movement against the composite
+source.
+
+The historical c3s4 cohort contains one recA and one recAS case. The audit
+opens that cohort for diagnosis after the matched internal screen. It does not
+recompute selection, train a checkpoint, or call a physical solver. The
+checkpoint and data hashes, objective definitions, and replay checks are in
+`evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`.
+
+## Historical error windows
+
+The values below are RMSE after the model's HTF field normalization. They are
+diagnostic values across the two fixed c3s4 cases. The matched control provides
+the correct continuation reference for the early-outer branch.
+
+| Checkpoint group | HTF future | HTF entry | Early outer | Mid all-radius | Late all-radius |
+|---|---:|---:|---:|---:|---:|
+| Composite source | 0.2553 | 0.2569 | 0.5088 | 0.2050 | 0.2114 |
+| Matched continuation control | 0.2422 | 0.2540 | 0.4632 | 0.2030 | 0.1983 |
+| Matched early-outer HTF | 0.2615 | 0.2658 | 0.3923 | 0.2529 | 0.2187 |
+
+Relative to the matched control, the early-outer branch reduces the historical
+early-outer window by **15.31%**, while increasing full future RMSE by **7.98%**,
+entry RMSE by **4.61%**, and mid-window RMSE by **24.57%**. This reproduces the
+internal trade-off at the objective level and explains why the branch failed
+the continuation gate.
+
+## Gradient alignment
+
+Cosines are measured at each saved checkpoint and then averaged over the three
+seeds. Positive values indicate locally aligned descent directions. Negative
+values indicate a local trade-off between the two objectives.
+
+| Relation | Composite source | Matched control | Early-outer branch |
+|---|---:|---:|---:|
+| Fit joint vs c3s4 future | 0.073 | 0.103 | 0.163 |
+| Fit joint vs c3s4 entry | 0.427 | 0.388 | 0.483 |
+| c3s4 entry vs future | 0.110 | 0.125 | 0.169 |
+| c3s4 early outer vs future | **−0.728** | **−0.735** | **−0.199** |
+| c3s4 mid vs future | **0.929** | **0.925** | **0.921** |
+| c3s4 recA future vs recAS future | 0.787 | 0.798 | 0.798 |
+
+The early-outer objective is locally opposed to the complete future objective
+at the source and control checkpoints for all three seeds. The mid-time HTF
+objective is strongly aligned with the complete future objective. The branch
+changes the alignment of the early-outer objective for one seed, but two seeds
+remain negative and the historical mid-window error still rises.
+
+## Parameter localization
+
+Relative parameter movement from the composite source is concentrated in the
+`transitions` module, followed by `memory_projection`, `decoder`, and
+`recurrence`. The early-outer branch increases the mean relative movement in
+these modules to approximately 0.0277, 0.0174, 0.0111, and 0.0100,
+respectively. The matched control reaches approximately 0.0226, 0.0130,
+0.0096, and 0.0085. This localizes the trade-off to the transition, memory,
+and field-decoding paths rather than to the mechanical encoder alone.
+
+## Decision and next protocol
+
+The audit supports a mid-time HTF continuation objective as the next low-cost
+candidate family. A future matched screen should use the same source,
+optimizer state, RNG state, three seeds, and per-step sampling sequence. It
+should protect the joint and entry objectives, target the `c2s4` HTF window
+from normalized time `0.20` to `0.60` over all radii, and keep the existing
+per-material entry, mid-time, state, and future-field gates. Suggested
+strengths are 0.02 and 0.05. This recommendation is a protocol proposal only.
+
+The draft protocol is
+`evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json`.
+It specifies one 0.02 candidate plus its matched control across three seeds and
+120 updates per branch. The estimated CPU budget is 20–25 minutes with six
+new training branches, zero physical simulations, and no historical test
+opening. Launch requires explicit approval.
+
+## Exact replay
+
+`examples/audit_hro_c3s4_htf_gradient_localization.py` reproduces all nine
+checkpoint analyses exactly. Verification reports nine checkpoint replays,
+zero training calls, zero solver calls, no selection recomputation, and no
+candidate promotion. The historical cohort is retained as a diagnostic
+boundary, while internal validation remains the selection boundary.
+
+---
+
+# c3s4 HTF 梯度与参数定位
+
+本审计在九个已保存 HRO 检查点上分析历史三循环 `c3s4` 的 HTF future 与入口
+目标。三个检查点组分别为 `composite_projection_010` 来源、匹配的普通续训和匹配
+的早段外侧 HTF 续训。审计只用 autograd 测量局部梯度，并把参数变化相对于复合
+来源检查点进行定位。
+
+历史 `c3s4` 队列包含一个 recA 工况和一个 recAS 工况。匹配内部筛选完成后，本审计
+打开该队列用于诊断，不重新计算筛选、不训练检查点、不调用物理求解器。检查点、数据
+哈希、目标定义和回放证据位于
+`evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`。
+
+## 历史误差窗口
+
+下表为经过模型 HTF 场归一化后的 RMSE，覆盖两个固定 `c3s4` 工况。匹配普通续训
+作为早段外侧分支的正确续训对照。
+
+| 检查点组 | HTF future | HTF 入口 | 早段外侧 | 中段全半径 | 后段全半径 |
+|---|---:|---:|---:|---:|---:|
+| 复合来源 | 0.2553 | 0.2569 | 0.5088 | 0.2050 | 0.2114 |
+| 匹配普通续训 | 0.2422 | 0.2540 | 0.4632 | 0.2030 | 0.1983 |
+| 匹配早段外侧 HTF | 0.2615 | 0.2658 | 0.3923 | 0.2529 | 0.2187 |
+
+相对于匹配普通续训，早段外侧分支使历史早段外侧窗口下降 **15.31%**，同时使
+完整 future RMSE 上升 **7.98%**、入口 RMSE 上升 **4.61%**、中段 RMSE 上升
+**24.57%**。这在目标层面复现了内部筛选的取舍，也解释了分支未通过续训门禁的原因。
+
+## 梯度对齐
+
+余弦值在每个保存检查点上计算，再对三个种子取均值。正值表示局部下降方向一致，
+负值表示两个目标在局部存在取舍。
+
+| 关系 | 复合来源 | 匹配普通续训 | 早段外侧分支 |
+|---|---:|---:|---:|
+| 拟合联合目标 vs c3s4 future | 0.073 | 0.103 | 0.163 |
+| 拟合联合目标 vs c3s4 入口 | 0.427 | 0.388 | 0.483 |
+| c3s4 入口 vs future | 0.110 | 0.125 | 0.169 |
+| c3s4 早段外侧 vs future | **−0.728** | **−0.735** | **−0.199** |
+| c3s4 中段 vs future | **0.929** | **0.925** | **0.921** |
+| c3s4 recA future vs recAS future | 0.787 | 0.798 | 0.798 |
+
+在来源和普通续训检查点上，早段外侧目标与完整 future 目标对三个种子均呈局部反向。
+中段 HTF 目标与完整 future 目标高度一致。早段外侧分支使一个种子的局部对齐改变，
+但另外两个种子仍为负，历史中段误差仍然上升。
+
+## 参数定位
+
+相对于复合来源的参数变化主要集中在 `transitions`，随后是
+`memory_projection`、`decoder` 和 `recurrence`。早段外侧分支的平均相对变化约为
+0.0277、0.0174、0.0111 和 0.0100。匹配普通续训约为 0.0226、0.0130、0.0096
+和 0.0085。取舍集中在状态转移、记忆和场解码路径，而不是机械编码器单一路径。
+
+## 决策与下一协议
+
+本审计支持把中段 HTF 续训目标作为下一轮低成本候选族。后续匹配筛选应复用同一来源、
+优化器状态、随机状态、三个种子和逐步采样序列。目标可采用 `c2s4` 归一化时间
+`0.20–0.60` 的全半径 HTF 窗口，保护联合目标和入口目标，并保留逐材料入口、
+中段、状态和 future 场门禁。建议强度为 0.02 和 0.05。本建议只形成协议草案。
+
+协议草案位于
+`evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json`。
+当前草案只包含一个 0.02 候选及其匹配对照，三个种子、每个分支 120 次更新。预计
+CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，不打开历史测试集。启动前
+需要明确批准。
+
+## 精确回放
+
+`examples/audit_hro_c3s4_htf_gradient_localization.py` 可以逐点复现九个检查点分析。
+验证结果为九个检查点回放、0 次训练、0 次物理求解、未重算筛选且无候选晋级。历史
+队列作为诊断边界保存，内部验证集仍是候选筛选边界。

@@ -1,0 +1,51 @@
+{
+  "status": "draft_pending_approval",
+  "experiment": "hro_htf_mid_matched_screen_20261128_r1",
+  "purpose": "Test whether an all-radius mid-time HTF proxy preserves the full future objective after the early-outer trade-off was rejected.",
+  "source": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+  "branches": {
+    "matched_continuation_control": {
+      "auxiliary_strength": 0.0,
+      "role": "matched ordinary continuation"
+    },
+    "matched_mid_htf_projection_002": {
+      "auxiliary_strength": 0.02,
+      "role": "candidate",
+      "objective": {
+        "material": "all",
+        "channel": "HTF",
+        "field_keys": ["c2s4"],
+        "normalized_time_interval": [0.2, 0.6],
+        "radial_interval": [0.0, 1.0]
+      }
+    }
+  },
+  "seeds": [20261121, 20261122, 20261123],
+  "updates_per_branch": 120,
+  "total_branches": 6,
+  "optimizer": "reuse saved AdamW state with fixed continuation learning rate",
+  "protected_objectives": ["base_joint", "entry_field"],
+  "selection_gates": {
+    "state_block_regression_fraction_mean_max": 0.05,
+    "state_block_regression_fraction_each_seed_max": 0.05,
+    "per_material_entry_sma_and_htf_each_seed_non_regression": true,
+    "mid_htf_all_and_outer_each_material_each_seed_non_regression": true,
+    "recA_and_recAS_future_field_each_seed_non_regression": true,
+    "exact_checkpoint_replay": true
+  },
+  "data_boundary": {
+    "fit_case_ids": "existing six-case fit split",
+    "validation_case_ids": "existing two-case internal split",
+    "historical_test_cases_opened": false,
+    "physical_solver_calls": 0,
+    "candidate_promotion": false
+  },
+  "estimated_budget": {
+    "cpu_wall_time_minutes": [20, 25],
+    "new_training_calls": 6,
+    "physical_simulation_calls": 0,
+    "checkpoint_replay_calls": 6
+  },
+  "approval_required_before_launch": true,
+  "interpretation_boundary": "A passing branch would remain an internal checkpoint until an independent post-selection replay is separately approved and completed."
+}
