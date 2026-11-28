@@ -1,11 +1,11 @@
 # WP2–WP4 existing-data replay report / WP2–WP4 既有数据回放报告
 
-This report describes the current v12 learning contracts recovered from the
+This report describes the current learning contracts recovered from the
 archived 63-condition corpus. It is a local research baseline. The source
 dataset remains in the adjacent `gx101r1` workspace and was not copied into
 this repository.
 
-本报告说明从归档 63 工况数据集中恢复的 v12 学习契约。它是本地研究基线，
+本报告说明从归档 63 工况数据集中恢复的学习契约。它是本地研究基线，
 源数据仍保存在相邻的 `gx101r1` 工作区，没有复制到本仓库。
 
 ## Data and protocol / 数据与协议

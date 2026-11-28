@@ -163,7 +163,7 @@ replaced and no physical solver was called.
 
 ## WP2–WP4 replay recovery / WP2–WP4 回放恢复
 
-The current v12 scalar, state-space and operator contracts were recovered from
+The current scalar, state-space and operator contracts were recovered from
 the adjacent archived 63-case dataset. One existing-data training run used a
 37/13/13 train, calibration and test split, produced exact checkpoint
 round-trips for WP2, WP3 and WP4, and passed the independent learning-integrity
@@ -171,7 +171,7 @@ audit. The run made zero physical-solver calls. All 13 test cases are recA, so
 the result is a reliable local replay baseline rather than an unseen-material
 or paper-grade generalization claim.
 
-当前 v12 标量代理、状态空间和神经算子契约已从相邻归档的 63 工况数据集恢复。
+当前标量代理、状态空间和神经算子契约已从相邻归档的 63 工况数据集恢复。
 一次既有数据训练使用 37/13/13 的训练、校准和测试划分，WP2、WP3、WP4 的
 checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过程调用物理求解器
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
