@@ -79,6 +79,12 @@ It specifies one 0.02 candidate plus its matched control across three seeds and
 new training branches, zero physical simulations, and no historical test
 opening. Launch requires explicit approval.
 
+The prepared runner is
+`examples/hro_htf_mid_matched_screen.py`. Its source preflight passed with the
+registered three checkpoints, three optimizer states, data hashes, six/two
+case split, zero solver calls, and no historical-test access. The experiment
+output directory remains absent until launch approval.
+
 ## Exact replay
 
 `examples/audit_hro_c3s4_htf_gradient_localization.py` reproduces all nine
@@ -153,6 +159,10 @@ boundary, while internal validation remains the selection boundary.
 当前草案只包含一个 0.02 候选及其匹配对照，三个种子、每个分支 120 次更新。预计
 CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，不打开历史测试集。启动前
 需要明确批准。
+
+待运行脚本为 `examples/hro_htf_mid_matched_screen.py`。来源预检已通过，登记的三个
+检查点、三个优化器状态、数据哈希、6/2 工况切分、0 次求解器调用和历史测试隔离均已
+核对。获得批准前不会创建实验输出目录。
 
 ## 精确回放
 
