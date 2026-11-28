@@ -98,6 +98,12 @@ and [mid-time proxy audit](docs/HRO_HTF_MID_PROXY_GRADIENT.md).
 议会保护联合目标和入口目标，并保留逐材料、逐种子门禁。详见[HTF 梯度定位](docs/HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)
 和[中段代理审计](docs/HRO_HTF_MID_PROXY_GRADIENT.md)。
 
+![HTF objective trade-off map / HTF 目标取舍图](assets/research_v1/hro_htf_gradient_tradeoff_heatmap.png)
+
+The heatmap summarizes the local objective geometry used to design the next screen. Deep blue cells identify opposing descent directions, while the red mid-time/future cell shows the aligned proxy used for the proposed refinement.
+
+该热图汇总下一轮筛选所依据的局部目标几何关系。深蓝色表示下降方向相反，红色的中段／future 单元表示拟议优化所采用的对齐代理目标。
+
 ![Ensemble coverage by normalized time and radius / 按归一化时间与半径展示的集成覆盖率](assets/research_v1/wp6_hro_uncertainty_profile.png)
 
 The uncertainty profile identifies recAS entry and outer-radius coverage as the main calibration targets. Coverage remains descriptive, and engineering acceptance stays closed until independent calibration, energy closure and unseen-domain validation are available. The boundary is recorded in [WP6 risk acceptance audit](docs/WP6_RISK_ACCEPTANCE_AUDIT.md).
