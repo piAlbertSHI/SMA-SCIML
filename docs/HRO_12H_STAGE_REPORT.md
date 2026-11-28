@@ -56,7 +56,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Material-conditioned negative result / 材料条件负面结果 | [HRO_MATERIAL_CONDITIONED_HTF.md](HRO_MATERIAL_CONDITIONED_HTF.md) |
 | Energy boundary / 能量边界 | [HRO_ENERGY_BOUNDARY_AUDIT.md](HRO_ENERGY_BOUNDARY_AUDIT.md) |
 | 12-cycle stability / 12 循环稳定性 | [summary.json](../evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json) |
-| Composite-candidate 12-cycle audit / 复合候选 12 循环审计 | [summary.json](../evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json) |
+| Composite-candidate 12-cycle audit / 复合候选 12 循环审计 | [summary.json](../evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
 | Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261127_r85/readiness.json) |

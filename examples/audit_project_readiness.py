@@ -43,7 +43,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_coordinate_grid_transfer": ROOT / "evidence/local_studies/hro_coordinate_grid_transfer_20261126/summary.json",
         "wp3_ensemble_long_horizon": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r2/summary.json",
         "wp3_ensemble_12cycle": ROOT / "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json",
-        "hro_composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json",
+        "hro_composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json",
         "wp6_valid_only_conformal": ROOT / "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json",
         "wp5_local_thermal_tail": ROOT / "evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json",
         "wp3_hro_case_validity": ROOT / "evidence/local_studies/hro_case_validity_20261126/audit.json",

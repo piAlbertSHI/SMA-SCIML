@@ -8,7 +8,7 @@ The current WP2-WP4 archive and low-cost model evidence has been reconciled in a
 
 The strict WP0–WP6 review is maintained in the [project readiness matrix](PROJECT_READINESS_20261124.md).
 
-The latest strict matrix is [readiness.json](../evidence/local_studies/project_readiness_20261127_r85/readiness.json). It records 65 reconciled evidence records, zero fresh solver calls for the current audit bundle and nine open scientific or release boundaries. The hook-to-export energy audit, strict semantic manifest gate and composite long-horizon replay are included, while independent energy closure remains unresolved.
+The latest strict matrix is [readiness.json](../evidence/local_studies/project_readiness_20261127_r86/readiness.json). It records 65 reconciled evidence records, zero fresh solver calls for the current audit bundle and nine open scientific or release boundaries. The hook-to-export energy audit, strict semantic manifest gate and versioned composite long-horizon replay are included, while independent energy closure remains unresolved.
 
 The historical WP2, WP3 and WP4 summaries and legacy `.pt` weights are retained. The [archive-component audit](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json) records their legacy format boundary. A current v12 WP2–WP4 replay was recovered from the adjacent archived dataset and passed the integrity audit with exact checkpoint round-trips. The [recovery record](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json) records one existing-data training run, 63 cases with a 37/13/13 split and zero physical-solver calls. The [technical replay report](WP2_WP4_REPLAY_REPORT.md) records the architecture, parameter counts and same-split metrics.
 
@@ -16,7 +16,7 @@ The historical WP2, WP3 and WP4 summaries and legacy `.pt` weights are retained.
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261127_r85/readiness.json)。当前矩阵整合 65 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁和复合候选长时回放均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261127_r86/readiness.json)。当前矩阵整合 65 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁和版本化复合候选长时回放均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 v12 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
@@ -68,7 +68,7 @@ WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)�
 
 | 扩展 | 当前状态 |
 |---|---|
-| C1 多步训练与第三循环漂移 | 已做匹配预算对照及 HRO 后续优化。[复合候选 12 循环审计](../evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json)显示三种子保持有限、相分数有界并能在第 6 循环精确重启。隐藏状态范数从 4.57 增至 6.69，长期物理精度仍待独立真值。 |
+| C1 多步训练与第三循环漂移 | 已做匹配预算对照及 HRO 后续优化。[复合候选 12 循环审计](../evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json)显示三种子保持有限、相分数有界并能在第 6 循环精确重启。隐藏状态范数从 4.57 增至 6.69，版本化审计给出增长比 **0.464 ± 0.030**，长期物理精度仍待独立真值。 |
 | C2 Fourier 跨分辨率 | 已做五种查询网格在同一数值真值上的对照，独立求解网格与完整二维算子的比较仍待做。 |
 | C3 主动选样多样性 | 已有三种子、四策略、相同预算的离线结果。下一步固定主目标后验证选样收益。 |
 | C4 材料迁移 | 已审计类别留出的退化。仍需比较仅类别、物性输入及少量适配，真正未见材料需要独立覆盖。 |

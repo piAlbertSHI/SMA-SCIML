@@ -1,0 +1,221 @@
+{
+  "status": "verified_hro_refinement_readiness_boundary",
+  "evidence_records": {
+    "single_constraint_screen": {
+      "status": "completed_hro_gradient_surgery_screening",
+      "sha256": "8c0a7a4cc6807a00233ddfe9c54022f454a46de02a12fe4a4136517e6b611851"
+    },
+    "sma_protected_screen": {
+      "status": "completed_hro_multiconstraint_gradient_surgery_screening",
+      "sha256": "e79e04ef93d35a384eb803e8961cb7e563d15e8cd2f2be3d637f4e1134e07561"
+    },
+    "htf_protected_screen": {
+      "status": "completed_hro_htf_multiconstraint_screening",
+      "sha256": "f741b044a176cf508a8db505a7b69f84d5523efb8b52e1028ff12950fce021ab"
+    },
+    "composite_screen": {
+      "status": "completed_hro_composite_late_field_screening",
+      "sha256": "92d5ee8f53c0dd4360720e5898baa3e5456a6556f514e5341af53d5b7976b86e"
+    },
+    "sma_three_cycle": {
+      "status": "completed_hro_postselection_three_cycle_audit",
+      "sha256": "10b441e15f622f0118d49ebca765898bf875d2a9dbdbcab175e45fe04d4ace2b"
+    },
+    "htf_three_cycle": {
+      "status": "completed_hro_htf_postselection_three_cycle_audit",
+      "sha256": "3d6bfef5f28d8d9662b3394c2bf256858d446e4e9172acf2b2e7ed4616629692"
+    },
+    "composite_three_cycle": {
+      "status": "completed_hro_composite_postselection_three_cycle_audit",
+      "sha256": "63aae065050177bd4f2d3950a1308f4dcb80f323f1af1b2ed54cdf353d5f90aa"
+    },
+    "composite_long_horizon": {
+      "status": "completed_hro_composite_long_horizon_audit",
+      "sha256": "32e4e5901744a2cd34051ff5080e60a416d6527af4debaf7abdf7a5ea179c627"
+    },
+    "htf_gradient_audit": {
+      "status": "completed_hro_late_htf_gradient_conflict_analysis",
+      "sha256": "dd184ee76503d4a72a0aefa303e65122da9fb41c7b9636facdf244b394a1dabd"
+    },
+    "terminal_sma_gradient_audit": {
+      "status": "completed_hro_terminal_sma_gradient_conflict_audit",
+      "sha256": "4c5cae296088e97a92fcb914a2b9722981219779baa323fca8e57794b9c99f45"
+    },
+    "composite_delta_localization": {
+      "status": "completed_hro_composite_candidate_delta_audit",
+      "sha256": "4aea7db0663973910465c52c335dc586106a469452a0da68a5077f822c44a5c4"
+    },
+    "composite_radial_gradient_audit": {
+      "status": "completed_hro_terminal_sma_radial_gradient_conflict_audit",
+      "sha256": "af9577b5031aafde3deb0145ae70a1a1f78a7e9d6d91779fb2660c0b67b18dd8"
+    }
+  },
+  "screen_gate_records": {
+    "sma_protected_screen": {
+      "candidates": {
+        "continuation_control": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "three_seed_recAS_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "recAS_late_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "multi_constraint_projection_005": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "three_seed_recAS_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0008672297382881222,
+          "recAS_late_sma_change_fraction": -0.042418977434609095,
+          "passed": true
+        },
+        "multi_constraint_projection_010": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "three_seed_recAS_late_sma_non_regression": true,
+          "max_state_regression_fraction": 0.0008771738180632926,
+          "recAS_late_sma_change_fraction": -0.0826888816114143,
+          "passed": true
+        }
+      },
+      "selected_candidate": "multi_constraint_projection_010"
+    },
+    "htf_protected_screen": {
+      "candidates": {
+        "ordinary_continuation": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "three_seed_recAS_late_htf_non_regression": true,
+          "max_state_regression_fraction": 0.0,
+          "recAS_late_htf_change_fraction": 0.0,
+          "passed": false
+        },
+        "htf_multi_constraint_projection_005": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "three_seed_recAS_late_htf_non_regression": true,
+          "max_state_regression_fraction": 0.0015459570270011103,
+          "recAS_late_htf_change_fraction": -0.030361595473653025,
+          "passed": true
+        },
+        "htf_multi_constraint_projection_010": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "three_seed_recAS_late_htf_non_regression": true,
+          "max_state_regression_fraction": 0.002752738251038167,
+          "recAS_late_htf_change_fraction": -0.05524204011657197,
+          "passed": true
+        }
+      },
+      "selected_candidate": "htf_multi_constraint_projection_010"
+    },
+    "composite_screen": {
+      "candidates": {
+        "ordinary_continuation": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "recAS_terminal_sma_improved_or_preserved": true,
+          "three_seed_non_regression": {
+            "recAS_late_sma_K": true,
+            "recAS_late_htf_K": true,
+            "recAS_terminal_sma_K": true
+          },
+          "max_state_regression_fraction": 0.0,
+          "late_sma_change_fraction": 0.0,
+          "late_htf_change_fraction": 0.0,
+          "terminal_sma_change_fraction": 0.0,
+          "passed": false
+        },
+        "composite_projection_005": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "recAS_terminal_sma_improved_or_preserved": true,
+          "three_seed_non_regression": {
+            "recAS_late_sma_K": false,
+            "recAS_late_htf_K": true,
+            "recAS_terminal_sma_K": true
+          },
+          "max_state_regression_fraction": 5.270361930787004e-05,
+          "late_sma_change_fraction": -0.02888292550102256,
+          "late_htf_change_fraction": -0.023775367410051818,
+          "terminal_sma_change_fraction": -0.05294815820986354,
+          "passed": false
+        },
+        "composite_projection_010": {
+          "state_safe": true,
+          "entry_safe": true,
+          "material_field_safe": true,
+          "recAS_late_sma_improved_or_preserved": true,
+          "recAS_late_htf_improved_or_preserved": true,
+          "recAS_terminal_sma_improved_or_preserved": true,
+          "three_seed_non_regression": {
+            "recAS_late_sma_K": true,
+            "recAS_late_htf_K": true,
+            "recAS_terminal_sma_K": true
+          },
+          "max_state_regression_fraction": 0.0008837875604221779,
+          "late_sma_change_fraction": -0.056490222858271544,
+          "late_htf_change_fraction": -0.04303649780847163,
+          "terminal_sma_change_fraction": -0.0960302077766485,
+          "passed": true
+        }
+      },
+      "selected_candidate": "composite_projection_010"
+    }
+  },
+  "selected_candidates": {
+    "sma_protected_screen": "multi_constraint_projection_010",
+    "htf_protected_screen": "htf_multi_constraint_projection_010",
+    "composite_screen": "composite_projection_010"
+  },
+  "exact_replay": {
+    "sma_screen": true,
+    "htf_screen": true,
+    "composite_screen": true,
+    "sma_three_cycle_max_difference": true,
+    "htf_three_cycle_max_difference": true,
+    "composite_three_cycle_max_difference": true
+  },
+  "closed_scopes": [
+    "three-seed protected SMA continuation screen",
+    "three-seed protected HTF continuation screen",
+    "three-seed composite late-HTF plus terminal-SMA screen",
+    "post-selection historical three-cycle replay for all retained candidates",
+    "terminal-SMA and HTF local gradient-conflict diagnostics",
+    "composite candidate third-cycle time and radial delta localization",
+    "composite candidate radial-window gradient conflict diagnostic",
+    "twelve-cycle model-only rollout and cycle-6 restart replay for the composite candidate"
+  ],
+  "open_boundaries": [
+    "unseen-material and independent-grid generalization",
+    "long-horizon truth beyond the archived multi-cycle cohort",
+    "physical hidden-state ownership and restart storage",
+    "port-level energy closure and COP/performance prediction",
+    "new-design frozen solver confirmation",
+    "independent experiment or FE validation",
+    "default-model promotion and public release audit"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "candidate_promoted": false,
+  "interpretation": "The composite candidate is the strongest local HRO refinement under the registered gates, but it remains a screened continuation checkpoint with explicit physical and generalization boundaries."
+}

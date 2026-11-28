@@ -17,10 +17,11 @@ from SciML.models.v13.hierarchical_operator import HierarchicalStateOperator
 
 
 DEFAULT_SOURCE = ROOT / "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010"
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r2"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r3"
 SEEDS = (20261121, 20261122, 20261123)
 CYCLES = 12
 SPLIT_CYCLE = 6
+SUMMARY_SCHEMA_VERSION = 2
 
 
 def _continue_from_cycle(model, state, hidden, control, start_cycle: int, cycles: int):
@@ -35,7 +36,7 @@ def _continue_from_cycle(model, state, hidden, control, start_cycle: int, cycles
     return torch.stack(states, dim=1), torch.stack(memories, dim=1)
 
 
-def _member_report(model, arrays: dict, cycles: int) -> dict:
+def _member_report(model, arrays: dict, cycles: int, *, include_growth_ratio: bool = False) -> dict:
     states = []
     memories = []
     split_diffs = []
@@ -71,7 +72,7 @@ def _member_report(model, arrays: dict, cycles: int) -> dict:
             "htf4_state_rms_K": float(np.sqrt(np.mean(np.square(prefix[..., BLOCKS["htf4_K"]])))),
             "memory_mean_l2": float(np.linalg.norm(memory_prefix, axis=-1).mean()),
         }
-    return {
+    report = {
         "finite_states": bool(np.isfinite(state_array).all()),
         "finite_memories": bool(np.isfinite(memory_array).all()),
         "phase_min": float(phase.min()),
@@ -84,6 +85,11 @@ def _member_report(model, arrays: dict, cycles: int) -> dict:
             item["state"] == 0.0 and item["memory"] == 0.0 for item in split_diffs
         ),
     }
+    if include_growth_ratio:
+        report["memory_growth_ratio"] = (
+            per_cycle[str(cycles)]["memory_mean_l2"] / per_cycle["1"]["memory_mean_l2"] - 1.0
+        )
+    return report
 
 
 def _paths(source: Path) -> dict[int, Path]:
@@ -109,6 +115,8 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
         "case_count": len(case_ids),
         "training_data_sha256": hashes,
         "checkpoint_sha256": {str(seed): sha(path) for seed, path in paths.items()},
+        "source_code_sha256": sha(Path(__file__)),
+        "summary_schema_version": SUMMARY_SCHEMA_VERSION,
         "model_only": True,
         "accuracy_claim": False,
         "fresh_training_calls": 0,
@@ -124,7 +132,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
             reports.append({
                 "seed": seed,
                 "checkpoint_sha256": sha(path),
-                **_member_report(HierarchicalStateOperator.load(path), arrays, CYCLES),
+                **_member_report(HierarchicalStateOperator.load(path), arrays, CYCLES, include_growth_ratio=True),
             })
     cycle_summary = {}
     for cycle in range(1, CYCLES + 1):
@@ -142,6 +150,12 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
         "accuracy_claim": False,
         "reports": reports,
         "cycle_summary": cycle_summary,
+        "memory_growth_ratio": {
+            "mean": float(np.mean([row["memory_growth_ratio"] for row in reports])),
+            "sd": float(np.std([row["memory_growth_ratio"] for row in reports], ddof=1)),
+            "values": [row["memory_growth_ratio"] for row in reports],
+            "interpretation": "Descriptive hidden-state growth from cycle 1 to cycle 12. It is a stability-risk signal and has no physical-accuracy threshold.",
+        },
         "all_states_finite": all(row["finite_states"] for row in reports),
         "all_memories_finite": all(row["finite_memories"] for row in reports),
         "phase_range_valid": all(0.0 <= row["phase_min"] and row["phase_max"] <= 1.0 for row in reports),
@@ -178,9 +192,12 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
         raise ValueError("Training snapshot changed")
     source = ROOT / protocol["source"]
     paths = _paths(source)
+    include_growth_ratio = int(protocol.get("summary_schema_version", 1)) >= 2
+    if protocol.get("source_code_sha256") and sha(Path(__file__)) != protocol["source_code_sha256"]:
+        raise ValueError("Long-horizon audit source code changed")
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
-        replay = [{"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays, protocol["cycles"])} for seed, path in paths.items()]
+        replay = [{"seed": seed, "checkpoint_sha256": sha(path), **_member_report(HierarchicalStateOperator.load(path), arrays, protocol["cycles"], include_growth_ratio=include_growth_ratio)} for seed, path in paths.items()]
     if replay != summary["reports"]:
         raise ValueError("Composite long-horizon replay mismatch")
     return {

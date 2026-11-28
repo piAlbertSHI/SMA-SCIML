@@ -8,7 +8,7 @@ from .multicycle_multistep import ROOT, write
 from SciML.models.v12.multistep_historical import sha
 
 
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r4"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_refinement_readiness_20261127_r5"
 
 EVIDENCE = {
     "single_constraint_screen": ROOT / "evidence/local_studies/hro_gradient_surgery_screen_20261127_r2/summary.json",
@@ -18,7 +18,7 @@ EVIDENCE = {
     "sma_three_cycle": ROOT / "evidence/local_studies/hro_postselection_three_cycle_20261127_r1/summary.json",
     "htf_three_cycle": ROOT / "evidence/local_studies/hro_htf_postselection_three_cycle_20261127_r1/summary.json",
     "composite_three_cycle": ROOT / "evidence/local_studies/hro_composite_postselection_three_cycle_20261127_r1/summary.json",
-    "composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r2/summary.json",
+    "composite_long_horizon": ROOT / "evidence/local_studies/hro_composite_long_horizon_20261127_r3/summary.json",
     "htf_gradient_audit": ROOT / "evidence/local_studies/hro_late_htf_gradient_conflict_20261127_r1/results.json",
     "terminal_sma_gradient_audit": ROOT / "evidence/local_studies/hro_terminal_sma_gradient_conflict_20261127_r1/results.json",
     "composite_delta_localization": ROOT / "evidence/local_studies/hro_composite_candidate_delta_20261127_r1/summary.json",
