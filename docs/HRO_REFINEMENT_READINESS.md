@@ -15,6 +15,52 @@ monitored boundary for the next candidate rather than a closed claim. The
 machine-readable localization is recorded in
 [HRO_COMPOSITE_CANDIDATE_DELTA_LOCALIZATION.md](HRO_COMPOSITE_CANDIDATE_DELTA_LOCALIZATION.md).
 
+## HTF propagation diagnosis
+
+The selected composite continuation's fixed historical three-cycle replay has
+small pooled HTF improvements: **0.11%** on c3s2 and **0.18%** on c3s4.
+Material-stratified changes are mixed: recA regresses **0.56%** and **0.30%**,
+while recAS improves **0.23%** and **0.38%**, respectively. The time-resolved
+deltas place the largest residual regressions near normalized time **0.10–0.14**;
+the strongest improvements are near the end of the stage. The largest radial
+regressions are small (**0.01–0.02 K**) near the center-side boundary, while
+improvements tend toward the outer boundary. Thus this candidate does not show
+a broad late-time HTF regression, but its held-out material effects are not
+uniform and do not establish generalization.
+
+A separate propagation audit of the earlier `fluid_separated_balanced`
+checkpoint localizes the large absolute c3s4 recAS error to a distinct pattern:
+HTF4 boundary-state RMSE **2.613 K**, entry-field RMSE **1.118 K**, late-field
+RMSE **1.057 K**, with its time-profile peak at normalized time **0.041** and
+radial position **0.98**. This is a historical diagnostic for that checkpoint,
+not a causal attribution to the composite candidate. The six-row state-memory
+correlations are descriptive only; exact cycle-6 restart replay excludes a
+replay mismatch but does not resolve the physical ownership of hidden memory.
+The corresponding machine-readable records are
+[the composite candidate delta audit](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/analysis.json),
+[the HTF stage propagation audit](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json),
+and [the HTF memory diagnostic](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json).
+
+## HTF 误差传播诊断
+
+复合续训候选在固定历史第三循环回放中的 HTF 分组均值小幅改善：c3s2 为
+**0.11%**，c3s4 为 **0.18%**。按材料分层后方向并不一致：recA 分别退步
+**0.56%**、**0.30%**，recAS 分别改善 **0.23%**、**0.38%**。按时间分解，
+较大的残余退步位于归一化时间 **0.10–0.14** 附近，最强改善位于阶段末端。
+径向退步很小（**0.01–0.02 K**），集中在中心侧边界；改善则更多出现在外侧。
+因此，当前候选没有显示广泛的后段 HTF 回归，但封存历史材料上的表现并不
+一致，不能据此宣称泛化。
+
+对较早 `fluid_separated_balanced` 检查点的另一项传播审计显示，较大的绝对
+c3s4 recAS 误差呈现不同形态：HTF4 边界状态 RMSE 为 **2.613 K**，入口场
+RMSE 为 **1.118 K**，后段场 RMSE 为 **1.057 K**；时间剖面峰值位于归一化
+时间 **0.041**、径向位置 **0.98**。这是旧检查点的历史诊断，不是对复合候选
+的因果归因。六行状态—记忆相关仅为描述性结果；第六循环重启的精确回放可以
+排除实现层回放不一致，但不能确定隐藏记忆的物理归属。机器可读记录见
+[复合候选差分审计](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/analysis.json)、
+[HTF 阶段传播审计](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json)
+和 [HTF 记忆诊断](../evidence/local_studies/hro_temporal_channel_confirmation_20261123/htf_propagation_diagnostic.json)。
+
 The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r7/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
 Before any approved radial-window continuation, the source bundle passes the read-only preflight command `python -m examples.hro_radial_composite_screen --preflight-only`. The preflight binds the three source checkpoints to the archived composite summary and reports one historical runner hash drift in `examples/hro_gradient_surgery_screen.py`. The current runner contains the committed radial-window extension, and a future run will record both the current source hash and the historical checkpoint binding.
