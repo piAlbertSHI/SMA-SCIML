@@ -64,7 +64,8 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | recAS-entry-protected HTF continuation / recAS 入口保护 HTF 续训 | [HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md) |
 | recAS-entry weight screen / recAS 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
 | Material-stratified HTF screens / 材料分层 HTF 筛选 | [HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r108/readiness.json) |
+| Stage-4 HTF adapter screens / 阶段 4 HTF 适配器筛选 | [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r114/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -88,6 +89,28 @@ The stage contains separate local commits for the plan, protected-state objectiv
 ## Continuation after the stage report / 阶段报告后的继续推进
 
 The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but recA combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
+
+## Stage-4 frozen HTF readout follow-up / 阶段 4 冻结 HTF 读出后续
+
+The next low-cost follow-up isolated a zero-initialized stage-4 fluid residual
+head while freezing the state and transition dynamics. The shared adapter reduced
+internal c2s4 mid-time HTF error by **32.43%** and **33.32%** at scales 0.10 and
+0.20, but failed the material-future and seed-wise mid-time gates. A
+material-conditioned two-head adapter reduced the same metric by **32.67%** and
+**33.58%**. State and entry remained safe, yet the material-future gate failed
+for individual material–seed pairs, so no branch was promoted. Six branches per
+screen used 120 updates, zero physical-solver calls and exact checkpoint replay.
+The architecture is optional and disabled by default.
+
+下一项低成本后续把辅助更新限制到零初始化的阶段 4 流体残差头，同时冻结状态和转移动力学。共享适配器在
+强度 0.10 和 0.20 下使 c2s4 中段 HTF 内部误差分别降低 **32.43%** 和 **33.32%**，但没有通过
+逐材料 future 和逐种子中段门禁。材料条件双头适配器使同一指标降低 **32.67%** 和 **33.58%**。
+状态和入口保持安全，但个别材料—种子组合出现 future 退步，因此没有分支晋级。每项筛选均为 6 个分支、
+每支 120 次更新、0 次物理求解器调用，并完成 checkpoint 精确回放。新增架构为可选项，默认关闭。
+
+See [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) for the protocol, material-wise diagnostics and preserved failed-run evidence.
+
+详见[HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)，其中记录协议、逐材料诊断和保留的失败运行证据。
 
 阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 

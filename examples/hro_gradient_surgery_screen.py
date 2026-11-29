@@ -714,7 +714,7 @@ def _branch_validation(model_path: Path, arrays: dict, validation_arrays: dict,
     model = HierarchicalStateOperator.load(model_path)
     result = {
         "base": _score(model, validation_arrays, validation_ids),
-        "temporal": _temporal_score(model, validation_arrays),
+        "temporal": _temporal_score(model, validation_arrays, validation_ids),
         "recAS_late_sma_K": _recas_late_sma_score(model, validation_arrays, validation_ids),
     }
     if auxiliary_channel == 1:

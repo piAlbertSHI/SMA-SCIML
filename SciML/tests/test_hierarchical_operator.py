@@ -213,6 +213,29 @@ class HierarchicalTests(unittest.TestCase):
         self.assertEqual(tuple(result['field'].shape),
                          (1, 2, len(self.times), len(self.positions)))
 
+    def test_material_fluid_stage_residual_heads_require_material_and_start_at_shared_path(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, decoder_material_fluid_stage_residual_head=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(44)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        for head in model.decoder.material_fluid_stage_residual_outputs:
+            self.assertTrue(torch.equal(head[-1].weight, torch.zeros_like(head[-1].weight)))
+            self.assertTrue(torch.equal(head[-1].bias, torch.zeros_like(head[-1].bias)))
+        material_features = torch.tensor([[1., 0.]], dtype=torch.float64)
+        with self.assertRaises(ValueError):
+            model.step(self.before[3:4], self.control, 4,
+                       times=self.times, positions=self.positions)
+        with torch.no_grad():
+            result = model.step(self.before[3:4], self.control, 4,
+                                times=self.times, positions=self.positions,
+                                material_features=material_features)
+        self.assertEqual(tuple(result['field'].shape),
+                         (1, 2, len(self.times), len(self.positions)))
+
     def test_fluid_time_residual_head_is_zero_at_entry_and_replayable(self):
         base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
         config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,

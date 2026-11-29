@@ -1,0 +1,87 @@
+# Stage-4 HTF frozen readout adapters / 阶段 4 HTF 冻结读出适配器
+
+**Date / 日期:** 2026-11-29
+**Scope / 范围:** existing data and protected-state checkpoints only. No physical-solver calls and no candidate promotion.
+
+## Purpose / 目的
+
+The preceding HTF mid-time screens showed a useful local improvement but failed
+the seed-wise and material-wise gates. This study isolates the stage-4 fluid
+readout from the coupled state and transition dynamics. It asks whether a
+bounded readout-only correction can reduce the c2s4 mid-time HTF error without
+changing state, entry, or the remaining field path.
+
+前序 HTF 中段筛选能够改善局部指标，但没有同时通过逐种子和逐材料门禁。本研究把阶段 4
+流体读出与状态和转移动力学隔离，检查受界定的读出修正是否能降低 c2s4 中段 HTF 误差，
+同时保持状态、入口和其余场路径不变。
+
+## Protocol / 协议
+
+- Six fitting cases and two internal validation cases were fixed before screening. Four historical cases remained sealed.
+- Three seeds and two scales were used. Each branch ran 120 updates.
+- The base state and all transition parameters were frozen. Only a zero-initialized stage-4 fluid residual head was trainable.
+- The material-conditioned variant used a two-class one-hot material feature and separate stage-4 residual heads for recA and recAS.
+- The shared and material-conditioned screens used the same split, optimizer budget and strict state, entry, material-future and seed-wise mid-time gates.
+
+| Screen | Internal mid HTF change | Future HTF change | Gate result |
+|---|---:|---:|---|
+| Shared frozen adapter, scale 0.10 | −32.43% | +0.05% | Rejected |
+| Shared frozen adapter, scale 0.20 | −33.32% | +0.03% | Rejected |
+| Material-conditioned adapter, scale 0.10 | −32.67% | −0.03% | Rejected |
+| Material-conditioned adapter, scale 0.20 | −33.58% | −0.02% | Rejected |
+
+The material-conditioned adapter kept state and entry gates safe and changed
+the protected state only at floating-point scale. Its material-future gate
+still failed because the improvement was not non-regressive for every
+material–seed pair. At scale 0.10, recA future HTF changed by
+`+0.224%`, `+0.602%`, and `−1.004%` across the three seeds, while recAS changed
+by `−0.567%`, `+0.083%`, and `+0.345%`. At scale 0.20, recA regressed in all
+three seeds and recAS regressed in the third seed. The seed-wise mid-time gate
+also failed, despite the aggregate reduction.
+
+材料条件适配器保持状态和入口门禁安全，受保护状态只出现浮点尺度变化。其逐材料未来场门禁仍未通过，
+因为改善没有在每个材料—种子组合上保持不退步。强度 0.10 下，三种子 recA future HTF 变化为
+`+0.224%`、`+0.602%` 和 `−1.004%`，recAS 变化为 `−0.567%`、`+0.083%` 和 `+0.345%`。
+强度 0.20 下，recA 三个种子均退步，recAS 第三个种子退步。虽然聚合中段误差下降，逐种子中段门禁仍失败。
+
+## Architecture / 架构
+
+The new optional configuration flag
+`decoder_material_fluid_stage_residual_head` adds two zero-initialized
+material-conditioned stage heads to `CoordinateDecoder`. The default remains
+disabled, so existing checkpoints and the public benchmark path retain their
+original architecture. The implementation is in
+[`SciML/models/v13/hierarchical_operator.py`](../SciML/models/v13/hierarchical_operator.py).
+The screen scripts are
+[`hro_htf_stage4_frozen_adapter_screen.py`](../examples/hro_htf_stage4_frozen_adapter_screen.py)
+and
+[`hro_htf_stage4_material_adapter_screen.py`](../examples/hro_htf_stage4_material_adapter_screen.py).
+
+新增可选配置 `decoder_material_fluid_stage_residual_head`，在 `CoordinateDecoder` 中加入两个
+零初始化的材料条件阶段头。默认配置保持关闭，因此既有 checkpoint 和公共基准路径的架构不变。
+实现位于 [`hierarchical_operator.py`](../SciML/models/v13/hierarchical_operator.py)，筛选脚本见
+[`hro_htf_stage4_frozen_adapter_screen.py`](../examples/hro_htf_stage4_frozen_adapter_screen.py)
+和 [`hro_htf_stage4_material_adapter_screen.py`](../examples/hro_htf_stage4_material_adapter_screen.py)。
+
+## Reproducibility and decision / 可复核性与决策
+
+- Material screen: [summary.json](../evidence/local_studies/hro_htf_stage4_material_adapter_20261129_r1/summary.json), [protocol.json](../evidence/local_studies/hro_htf_stage4_material_adapter_20261129_r1/protocol.json).
+- Shared adapter: [summary.json](../evidence/local_studies/hro_htf_stage4_frozen_adapter_20261129_r5/summary.json), [protocol.json](../evidence/local_studies/hro_htf_stage4_frozen_adapter_20261129_r5/protocol.json).
+- The material screen completed six fresh branches, used zero physical-solver calls and passed six checkpoint replays in verify-only mode.
+- The shared adapter was assembled from six completed branches after a post-run aggregation repair. Its recovery used zero fresh training calls, and its six checkpoint replays passed.
+- Failed intermediate runs `r1`–`r4` are preserved. They document the tolerance, stage-slice, aggregation and recovery defects instead of being overwritten.
+- No branch passed the strict gates. The protected-state reference remains the default and no historical sealed test cohort was opened.
+
+材料条件筛选完成 6 个新分支，物理求解器调用为 0，verify-only 完成 6 个 checkpoint 回放。
+共享适配器在聚合代码修复后由 6 个已完成分支组装，恢复阶段没有新的训练调用，6 个 checkpoint 回放通过。
+中间失败运行 `r1`–`r4` 均被保留，分别记录容差、阶段切片、聚合和恢复缺陷，没有覆盖失败证据。
+没有分支通过严格门禁，状态保护参考继续作为默认模型，也没有打开历史封存测试集。
+
+The result supports the next diagnostic direction: the remaining trade-off is
+not solved by a frozen stage-4 readout alone. Further work should use a
+representation-level or transition-aware design and retain the same
+material-wise, seed-wise and future-field gates. Independent material, grid,
+long-horizon truth and the energy contract remain open.
+
+该结果表明，仅冻结状态后增加阶段 4 读出头不能解决剩余取舍。后续若继续，应采用表示级或转移感知方案，
+并保留相同的逐材料、逐种子和 future 场门禁。独立材料、独立网格、长时真值和能量契约仍未闭合。

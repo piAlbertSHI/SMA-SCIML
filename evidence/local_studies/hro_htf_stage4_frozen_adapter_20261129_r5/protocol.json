@@ -1,0 +1,120 @@
+{
+  "status": "recovered_after_aggregation_repair",
+  "experiment": "hro_htf_stage4_frozen_adapter_20261129_r1",
+  "source_root": "evidence/experiments/hro_protected_state_confirmation_20261123",
+  "source_checkpoint_sha256": {
+    "20261121": "ee859fdeda024e89fd379154672af7e630686e13c61ef01542c8f683e77a3cec",
+    "20261122": "e742a90549177f57b66a1788c01b5efa6db71c4edfcf877777ba5f9dbc17cea1",
+    "20261123": "79ea325f6d8c370fef6364653b87f6c1b403b6e1941087b29e126321a95dd722"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "updates_per_seed": 120,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "adapter": {
+    "new_head": "decoder.fluid_stage_residual_outputs.1",
+    "zero_initialized": true,
+    "frozen_parameter_scope": "all parameters except stage-4 fluid residual head",
+    "scales": {
+      "stage4_htf_adapter_scale_010": 0.1,
+      "stage4_htf_adapter_scale_020": 0.2
+    },
+    "loss_field": "c2s4 HTF mid-time, recAS weight 2 and recA weight 1",
+    "time_indices": [
+      0,
+      10,
+      15,
+      20,
+      25,
+      30,
+      49
+    ],
+    "position_indices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70,
+      72,
+      74,
+      76,
+      78,
+      80,
+      82,
+      84,
+      86,
+      88,
+      90,
+      92,
+      94,
+      96,
+      98,
+      100
+    ]
+  },
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "source_code_sha256": {
+    "examples/hro_htf_stage4_frozen_adapter_screen.py": "610505fa0d6ac74ac74c58d85e7b3429fe15bf12cb86f1e806c96f84b3ba97aa"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "interpretation_limit": "Internal fixed-split adapter screen. Historical test evaluation is allowed only after an internal gate and cannot promote the adapter automatically.",
+  "recovered_from_partial_directory": true,
+  "recovery_reused_completed_training": true
+}
