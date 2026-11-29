@@ -295,7 +295,8 @@ def _gate(aggregate: dict) -> dict:
 def _branch_protocol(candidate: str, strength: float, seed: int, source_model: Path,
                      source_state: Path, settings: dict, hashes: dict,
                      protect_entry: bool = False, auxiliary_channel: int = 0,
-                     auxiliary_objectives=None, source_protocol_path: Path | None = None) -> dict:
+                     auxiliary_objectives=None, source_protocol_path: Path | None = None,
+                     protected_auxiliary_objectives=None) -> dict:
     if auxiliary_objectives is None:
         objective_specs = ({
             "channel": auxiliary_channel,
@@ -304,9 +305,13 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
         },)
     else:
         objective_specs = tuple(auxiliary_objectives)
+    protected_specs = tuple(protected_auxiliary_objectives or ())
     for objective in objective_specs:
         if int(objective["channel"]) not in (0, 1):
             raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
+    for objective in protected_specs:
+        if int(objective["channel"]) not in (0, 1):
+            raise ValueError("Protected field channel must be 0 (SMA) or 1 (HTF)")
     source_protocol = source_protocol_path or (SOURCE_RUN / "protocol.json")
     source_summary = source_protocol.with_name("summary.json")
     protocol = {
@@ -346,13 +351,18 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
             }
             for objective in objective_specs
         ],
-        "protected_objectives": ["base_joint"] + (["entry_field"] if protect_entry else []),
+        "protected_objectives": (
+            ["base_joint"]
+            + (["entry_field"] if protect_entry else [])
+            + [f"protected_field_{index}" for index in range(len(protected_specs))]
+        ),
+        "protected_field_objectives": [dict(objective) for objective in protected_specs],
         "auxiliary_field_channel": auxiliary_channel,
         "auxiliary_field_channels": [int(objective["channel"]) for objective in objective_specs],
         "gradient_rule": (
             "base joint gradient plus weighted auxiliary gradient after removing "
             "the component opposing every active protected gradient"
-            if protect_entry else
+            if protect_entry or protected_specs else
             "base joint gradient plus weighted auxiliary gradient after removing "
             "the component opposing the base gradient"
         ),
@@ -383,13 +393,15 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 source_model: Path, source_state: Path,
                 protect_entry: bool = False, auxiliary_channel: int = 0,
                 auxiliary_objectives=None, source_protocol_path: Path | None = None,
-                auxiliary_history_key: str | None = None) -> dict:
+                auxiliary_history_key: str | None = None,
+                protected_auxiliary_objectives=None) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
         protect_entry=protect_entry, auxiliary_channel=auxiliary_channel,
         auxiliary_objectives=auxiliary_objectives,
         source_protocol_path=source_protocol_path,
+        protected_auxiliary_objectives=protected_auxiliary_objectives,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
@@ -491,6 +503,16 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 protected_gradients.append(torch.autograd.grad(
                     entry_objective, params, retain_graph=True, allow_unused=True,
                 ))
+            for index, protected_objective in enumerate(tuple(protected_auxiliary_objectives or ())):
+                protected_value = _late_field_combo_loss(
+                    prediction, fields, model, times,
+                    [fit_ids[i] for i in chosen],
+                    (protected_objective,),
+                    positions=positions,
+                )
+                protected_gradients.append(torch.autograd.grad(
+                    protected_value, params, retain_graph=True, allow_unused=True,
+                ))
             auxiliary_gradients = torch.autograd.grad(
                 auxiliary, params, retain_graph=False, allow_unused=True,
             )
@@ -539,6 +561,10 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
             "entry_auxiliary_cosine": (
                 report.get("protected_auxiliary_cosines_before", [None, None])[1]
                 if protect_entry and strength != 0.0 else None
+            ),
+            "protected_auxiliary_cosines": (
+                report.get("protected_auxiliary_cosines_before", [])[2:]
+                if protected_auxiliary_objectives and strength != 0.0 else None
             ),
             "loss_schedule_phase": loss_schedule_phase,
         })

@@ -29,16 +29,21 @@ CANDIDATES = {
     "matched_continuation_control": 0.0,
     "matched_mid_htf_projection_005": 0.05,
 }
+PROTECTED_AUXILIARY_OBJECTIVES = ()
 
 
-def _protocol(source_protocol: dict, hashes: dict) -> dict:
+def _protocol(source_protocol: dict, hashes: dict, candidates: dict,
+              protected_auxiliary_objectives: tuple[dict, ...],
+              experiment_name: str, runner_path: Path | None = None) -> dict:
+    runner_path = Path(runner_path or Path(__file__)).resolve()
     return {
         "status": "written_before_matched_continuation",
-        "experiment": "hro_htf_mid_strength_005_20261128_r1",
+        "experiment": experiment_name,
         "source_run": base.SOURCE_ROOT.relative_to(ROOT).as_posix(),
         "source_candidate": base.SOURCE_CANDIDATE,
-        "candidates": CANDIDATES,
+        "candidates": candidates,
         "auxiliary_objectives": list(base.AUXILIARY_OBJECTIVES),
+        "protected_field_objectives": [dict(objective) for objective in protected_auxiliary_objectives],
         "matched_control": {
             "same_source_checkpoint_per_seed": True,
             "same_saved_optimizer_state_per_seed": True,
@@ -49,7 +54,10 @@ def _protocol(source_protocol: dict, hashes: dict) -> dict:
             "required_keys": ["train_case_ids", "time_indices", "position_indices"],
             "exact_per_seed_equality": True,
         },
-        "protected_objectives": ["base_joint", "entry_field"],
+        "protected_objectives": (
+            ["base_joint", "entry_field"]
+            + [f"protected_field_{index}" for index in range(len(protected_auxiliary_objectives))]
+        ),
         "seeds": list(base.SEEDS),
         "appended_updates_per_branch": base.UPDATES,
         "batch_cases": base.BATCH_CASES,
@@ -72,6 +80,7 @@ def _protocol(source_protocol: dict, hashes: dict) -> dict:
             "exact_checkpoint_replay": True,
         },
         "source_code_sha256": {
+            runner_path.relative_to(ROOT).as_posix(): sha(runner_path),
             "examples/hro_htf_mid_strength_screen.py": sha(Path(__file__)),
             "examples/hro_htf_mid_matched_screen.py": sha(ROOT / "examples/hro_htf_mid_matched_screen.py"),
             "examples/hro_gradient_surgery_screen.py": sha(ROOT / "examples/hro_gradient_surgery_screen.py"),
@@ -100,9 +109,11 @@ def _protocol(source_protocol: dict, hashes: dict) -> dict:
     }
 
 
-def _assert_matched_branch_provenance(root: Path, seed: int) -> None:
+def _assert_matched_branch_provenance(
+    root: Path, seed: int, candidate_name: str = "matched_mid_htf_projection_005",
+) -> None:
     control = root / "matched_continuation_control" / f"s{seed}"
-    candidate = root / "matched_mid_htf_projection_005" / f"s{seed}"
+    candidate = root / candidate_name / f"s{seed}"
     control_protocol = json.loads((control / "protocol.json").read_text(encoding="utf-8"))
     candidate_protocol = json.loads((candidate / "protocol.json").read_text(encoding="utf-8"))
     for key in (
@@ -124,8 +135,16 @@ def _assert_matched_branch_provenance(root: Path, seed: int) -> None:
                 raise ValueError(f"Matched sampling mismatch for seed {seed}, key {key}")
 
 
-def run(output: Path = DEFAULT_OUTPUT) -> dict:
+def run(
+    output: Path = DEFAULT_OUTPUT,
+    candidates: dict | None = None,
+    protected_auxiliary_objectives: tuple[dict, ...] = PROTECTED_AUXILIARY_OBJECTIVES,
+    experiment_name: str = "hro_htf_mid_strength_005_20261128_r1",
+    runner_path: Path | None = None,
+) -> dict:
     output = Path(output).resolve()
+    candidates = dict(CANDIDATES if candidates is None else candidates)
+    protected_auxiliary_objectives = tuple(protected_auxiliary_objectives)
     if output.exists():
         raise FileExistsError("Use a new mid-strength screen directory")
     source_protocol = base._source_protocol()
@@ -134,13 +153,16 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
         raise ValueError("Training snapshot split changed")
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
     output.mkdir(parents=True)
-    write(output / "protocol.json", _protocol(source_protocol, hashes))
+    write(output / "protocol.json", _protocol(
+        source_protocol, hashes, candidates, protected_auxiliary_objectives,
+        experiment_name, runner_path=runner_path,
+    ))
     branch_rows = {}
     branch_summaries = {}
     started = time.perf_counter()
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
-        for candidate, strength in CANDIDATES.items():
+        for candidate, strength in candidates.items():
             branch_rows[candidate] = []
             for seed in base.SEEDS:
                 source_model, source_state = base._source_paths_checked(seed)
@@ -153,6 +175,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
                     auxiliary_objectives=base.AUXILIARY_OBJECTIVES,
                     source_protocol_path=base.SOURCE_ROOT / "protocol.json",
                     auxiliary_history_key="mid_htf_auxiliary",
+                    protected_auxiliary_objectives=protected_auxiliary_objectives,
                 )
                 validation = base._validation(
                     destination / "model.pt", arrays, validation_arrays,
@@ -160,8 +183,11 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
                 )
                 write(destination / "validation.json", validation)
                 branch_rows[candidate].append(validation)
+        candidate_name = next(
+            name for name in candidates if name != "matched_continuation_control"
+        )
         for seed in base.SEEDS:
-            _assert_matched_branch_provenance(output, seed)
+            _assert_matched_branch_provenance(output, seed, candidate_name)
         for branch_summary in branch_summaries.values():
             branch_summary["matched_sampling_sequence_verified"] = True
     aggregate = base._aggregate_screen(branch_rows)
@@ -221,12 +247,15 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
                 if replay != saved:
                     raise ValueError(f"Validation replay mismatch: {candidate}/s{seed}")
                 branch_protocol = json.loads((destination / "protocol.json").read_text(encoding="utf-8"))
-                if branch_protocol.get("protected_objectives") != ["base_joint", "entry_field"]:
+                if branch_protocol.get("protected_objectives") != protocol.get("protected_objectives"):
                     raise ValueError(f"Missing protected objectives: {candidate}/s{seed}")
                 branch_rows[candidate].append(saved)
                 replay_count += 1
+        candidate_name = next(
+            name for name in protocol["candidates"] if name != "matched_continuation_control"
+        )
         for seed in protocol["seeds"]:
-            _assert_matched_branch_provenance(output, int(seed))
+            _assert_matched_branch_provenance(output, int(seed), candidate_name)
     aggregate = base._aggregate_screen(branch_rows)
     gates = base._gate(aggregate)
     if aggregate != summary["aggregate"] or gates != summary["gates"]:
