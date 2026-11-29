@@ -1,0 +1,1278 @@
+{
+  "status": "completed_hro_htf_mid_strength_screening",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "aggregate": {
+    "matched_continuation_control": {
+      "state": {
+        "sma_K": {
+          "mean": 0.5052061000033042,
+          "sd": 0.010306284023132873,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.5111078294912023,
+            0.49330556028457323,
+            0.5112049102341374
+          ]
+        },
+        "htf2_K": {
+          "mean": 0.18826103912653672,
+          "sd": 0.011793217586739225,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.2016328329337287,
+            0.17934437355908686,
+            0.18380591088679465
+          ]
+        },
+        "htf4_K": {
+          "mean": 0.17206373481689893,
+          "sd": 0.014973160010408272,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.1795842701868819,
+            0.15482100884311914,
+            0.1817859254206957
+          ]
+        },
+        "side_K": {
+          "mean": 0.09489806767937314,
+          "sd": 0.0018682637730558574,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.09618958469536627,
+            0.09275584755350492,
+            0.09574877078924825
+          ]
+        },
+        "xi": {
+          "mean": 0.028224169020928044,
+          "sd": 0.0008049445779100761,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.02851739798946231,
+            0.027313716626816108,
+            0.028841392446505715
+          ]
+        },
+        "u_m": {
+          "mean": 1.0005790919696584e-05,
+          "sd": 3.0026860719991354e-07,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            1.0207629514414596e-05,
+            9.660725922536272e-06,
+            1.0149017322138885e-05
+          ]
+        },
+        "w_m": {
+          "mean": 0.00012082923629896036,
+          "sd": 1.3767744570231802e-06,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.0001206470498474469,
+            0.00011955262561736902,
+            0.00012228803343206516
+          ]
+        },
+        "memory_K": {
+          "mean": 0.07453880070856587,
+          "sd": 0.006136703879526598,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.07524961580489765,
+            0.06807764251620259,
+            0.08028914380459738
+          ]
+        }
+      },
+      "field": {
+        "sma_entry_K": {
+          "mean": 0.6328979301349186,
+          "sd": 0.014861380354961791,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.6391718951307874,
+            0.6159284262298869,
+            0.6435934690440813
+          ]
+        },
+        "htf_entry_K": {
+          "mean": 0.22479781399629387,
+          "sd": 0.01350854854044376,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.23458201522597916,
+            0.2093851174671366,
+            0.23042630929576588
+          ]
+        },
+        "sma_future_K": {
+          "mean": 0.7139872780622357,
+          "sd": 0.028200692546005223,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.697653293964193,
+            0.7465505768540405,
+            0.6977579633684736
+          ]
+        },
+        "htf_future_K": {
+          "mean": 0.7513081038263568,
+          "sd": 0.026388158043132038,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.7805221255684869,
+            0.7292017206384189,
+            0.7442004652721648
+          ]
+        },
+        "combined_future_K": {
+          "mean": 0.7326476909442964,
+          "sd": 0.010123338385611136,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.73908770976634,
+            0.7378761487462298,
+            0.7209792143203192
+          ]
+        }
+      },
+      "per_material": {
+        "recA": {
+          "case_count": 1,
+          "state_sma_K": {
+            "mean": 0.3711732000737513,
+            "sd": 0.008879860408687072,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.3609266791257023,
+              0.37662589525096146,
+              0.37596702584459013
+            ]
+          },
+          "state_htf2_K": {
+            "mean": 0.07422410100141373,
+            "sd": 0.006049848245544895,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.06769002126644931,
+              0.07535104383675742,
+              0.07963123790103446
+            ]
+          },
+          "sma_future_K": {
+            "mean": 0.4612828137106481,
+            "sd": 0.032664428864887386,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.4337291376306975,
+              0.4973657297100083,
+              0.4527535737912386
+            ]
+          },
+          "htf_future_K": {
+            "mean": 0.614410158078838,
+            "sd": 0.005993574799784749,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6203633940959827,
+              0.6144900371786798,
+              0.6083770429618517
+            ]
+          },
+          "combined_future_K": {
+            "mean": 0.537846485894743,
+            "sd": 0.015757494028635157,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.5270462658633401,
+              0.5559278834443441,
+              0.5305653083765451
+            ]
+          }
+        },
+        "recAS": {
+          "case_count": 1,
+          "state_sma_K": {
+            "mean": 0.6103331593382536,
+            "sd": 0.020470289208866226,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6262542287519567,
+              0.587242442813669,
+              0.6175028064491352
+            ]
+          },
+          "state_htf2_K": {
+            "mean": 0.25554134788017197,
+            "sd": 0.01877017284117815,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.27700119070991286,
+              0.24217974491545252,
+              0.24744310801515051
+            ]
+          },
+          "sma_future_K": {
+            "mean": 0.8980851026500485,
+            "sd": 0.029138705721064685,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.8861824148155438,
+              0.9312909634009298,
+              0.8767819297336721
+            ]
+          },
+          "htf_future_K": {
+            "mean": 0.8666614881996116,
+            "sd": 0.042957900765319135,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.9130053867692184,
+              0.8281740716613907,
+              0.8588050061682257
+            ]
+          },
+          "combined_future_K": {
+            "mean": 0.8823732954248301,
+            "sd": 0.01606384646149176,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.8995939007923811,
+              0.8797325175311602,
+              0.8677934679509489
+            ]
+          }
+        }
+      },
+      "window_metrics": {
+        "all": {
+          "entry_sma_K": {
+            "mean": 0.516443247141766,
+            "sd": 0.032021147523568154,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.516575430226008,
+              0.48435621269581586,
+              0.5483980985034744
+            ]
+          },
+          "entry_htf_K": {
+            "mean": 0.20607870785382576,
+            "sd": 0.014901330100908657,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.21205608559196532,
+              0.18911672820169625,
+              0.21706330976781568
+            ]
+          },
+          "early_outer_htf_K": {
+            "mean": 1.7312332116800573,
+            "sd": 0.07800191814667985,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              1.6647658423055842,
+              1.7118278819303823,
+              1.8171059108042051
+            ]
+          },
+          "mid_htf_all_K": {
+            "mean": 0.27257052423060935,
+            "sd": 0.08503912871922753,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.36892938606691683,
+              0.24075815543532617,
+              0.20802403118958507
+            ]
+          },
+          "mid_htf_outer_K": {
+            "mean": 0.3857666045676537,
+            "sd": 0.1946374518754259,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6087272287333164,
+              0.2987844092757573,
+              0.24978817569388725
+            ]
+          }
+        },
+        "by_material": {
+          "recA": {
+            "entry_sma_K": {
+              "mean": 0.2825016842529106,
+              "sd": 0.009530391208384637,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.27150683242725016,
+                0.28840319132551334,
+                0.2875950290059684
+              ]
+            },
+            "entry_htf_K": {
+              "mean": 0.05230684131540795,
+              "sd": 0.009890249387132144,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.06336124308855472,
+                0.04926302199799689,
+                0.04429625885967226
+              ]
+            },
+            "early_outer_htf_K": {
+              "mean": 1.2942274118927755,
+              "sd": 0.003210543786934761,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                1.291158896811776,
+                1.2939600721402922,
+                1.2975632667262584
+              ]
+            },
+            "mid_htf_all_K": {
+              "mean": 0.2047028454632104,
+              "sd": 0.03901049272788099,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.24908740025717188,
+                0.18916842167519649,
+                0.17585271445726297
+              ]
+            },
+            "mid_htf_outer_K": {
+              "mean": 0.23898460147502262,
+              "sd": 0.053057180850744665,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.28889225761476756,
+                0.18325767096476625,
+                0.24480387584553406
+              ]
+            }
+          },
+          "recAS": {
+            "entry_sma_K": {
+              "mean": 0.6732626370948206,
+              "sd": 0.04965976042487745,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.6782214904967931,
+                0.621309488731122,
+                0.7202569320565467
+              ]
+            },
+            "entry_htf_K": {
+              "mean": 0.2865863693721882,
+              "sd": 0.021212133302167674,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.29312270425104725,
+                0.26287530967181644,
+                0.30376109419370073
+              ]
+            },
+            "early_outer_htf_K": {
+              "mean": 2.077631146264508,
+              "sd": 0.12767117965808256,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                1.9687049861771166,
+                2.046063715140662,
+                2.2181247374757445
+              ]
+            },
+            "mid_htf_all_K": {
+              "mean": 0.32579708281344977,
+              "sd": 0.11728200695798537,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.458446562688115,
+                0.2830976634629053,
+                0.23584702228932902
+              ]
+            },
+            "mid_htf_outer_K": {
+              "mean": 0.48212054258083054,
+              "sd": 0.2916663239445782,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.8109494074804726,
+                0.38073727488268855,
+                0.2546749453793304
+              ]
+            }
+          }
+        }
+      }
+    },
+    "matched_mid_htf_projection_002_recas_mid_protected": {
+      "state": {
+        "sma_K": {
+          "mean": 0.5046217725845282,
+          "sd": 0.01054971764380876,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.5106292835946222,
+            0.4924403866139532,
+            0.5107956475450094
+          ]
+        },
+        "htf2_K": {
+          "mean": 0.18800766595339793,
+          "sd": 0.011759366261916412,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.2013430439523951,
+            0.1791244713457379,
+            0.18355548256206086
+          ]
+        },
+        "htf4_K": {
+          "mean": 0.17151916754112564,
+          "sd": 0.015113515822868061,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.17949455779851906,
+            0.15408851056580494,
+            0.180974434259053
+          ]
+        },
+        "side_K": {
+          "mean": 0.09480588808708566,
+          "sd": 0.001861785067379447,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.09615221315170096,
+            0.09268124346656316,
+            0.09558420764299287
+          ]
+        },
+        "xi": {
+          "mean": 0.028195131521611794,
+          "sd": 0.0008045385245624361,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.028494665433541934,
+            0.02728379262931505,
+            0.02880693650197839
+          ]
+        },
+        "u_m": {
+          "mean": 9.993822449721614e-06,
+          "sd": 3.010827401080685e-07,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            1.020112518947338e-05,
+            9.648468789911314e-06,
+            1.013187336978015e-05
+          ]
+        },
+        "w_m": {
+          "mean": 0.00012077125260965735,
+          "sd": 1.334285024181362e-06,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.00012067156157972074,
+            0.00011948960918375258,
+            0.00012215258706549872
+          ]
+        },
+        "memory_K": {
+          "mean": 0.0745297924242424,
+          "sd": 0.006144633137137948,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.07527043615774849,
+            0.06804840669470512,
+            0.08027053442027358
+          ]
+        }
+      },
+      "field": {
+        "sma_entry_K": {
+          "mean": 0.6325085776779441,
+          "sd": 0.015082108499389568,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.6388703951447716,
+            0.6152878877611773,
+            0.6433674501278834
+          ]
+        },
+        "htf_entry_K": {
+          "mean": 0.22430906021520491,
+          "sd": 0.013611552112250022,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.23442410073644337,
+            0.20883334350103502,
+            0.22966973640813643
+          ]
+        },
+        "sma_future_K": {
+          "mean": 0.7155370738612751,
+          "sd": 0.028198486107771314,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.6981610135416526,
+            0.7480727247534948,
+            0.7003774832886777
+          ]
+        },
+        "htf_future_K": {
+          "mean": 0.7499705354747289,
+          "sd": 0.025780757437051667,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.7784112079749537,
+            0.7281348486201259,
+            0.7433655498291074
+          ]
+        },
+        "combined_future_K": {
+          "mean": 0.7327538046680019,
+          "sd": 0.009424778850668657,
+          "seeds": [
+            20261121,
+            20261122,
+            20261123
+          ],
+          "values": [
+            0.7382861107583032,
+            0.7381037866868103,
+            0.7218715165588925
+          ]
+        }
+      },
+      "per_material": {
+        "recA": {
+          "case_count": 1,
+          "state_sma_K": {
+            "mean": 0.3706223123283296,
+            "sd": 0.008773572747685109,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.36049265939000347,
+              0.37582196190648426,
+              0.3755523156885011
+            ]
+          },
+          "state_htf2_K": {
+            "mean": 0.07425426245309226,
+            "sd": 0.006056549011197247,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.06771353539215973,
+              0.07538080857976152,
+              0.07966844338735554
+            ]
+          },
+          "sma_future_K": {
+            "mean": 0.4629783312007876,
+            "sd": 0.03297321473493646,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.43475480886974305,
+              0.4992216869852704,
+              0.45495849774734937
+            ]
+          },
+          "htf_future_K": {
+            "mean": 0.6138065985495519,
+            "sd": 0.005618119806356579,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6190772310209368,
+              0.6144467357438844,
+              0.6078958288838343
+            ]
+          },
+          "combined_future_K": {
+            "mean": 0.5383924648751698,
+            "sd": 0.01612951065009189,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.52691601994534,
+              0.5568342113645774,
+              0.5314271633155918
+            ]
+          }
+        },
+        "recAS": {
+          "case_count": 1,
+          "state_sma_K": {
+            "mean": 0.6097017890322868,
+            "sd": 0.020718655551695043,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6257232399828516,
+              0.5863044615946227,
+              0.617077665519386
+            ]
+          },
+          "state_htf2_K": {
+            "mean": 0.25515911034116856,
+            "sd": 0.018727796233090035,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.2765735342015337,
+              0.24184475633687302,
+              0.247059040485099
+            ]
+          },
+          "sma_future_K": {
+            "mean": 0.8996772119428407,
+            "sd": 0.02882632965515778,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.8864794740001871,
+              0.9327396798055807,
+              0.8798124820227541
+            ]
+          },
+          "htf_future_K": {
+            "mean": 0.8647651968498696,
+            "sd": 0.042415383058581405,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.9102699596457651,
+              0.8263267661668673,
+              0.8576988647369765
+            ]
+          },
+          "combined_future_K": {
+            "mean": 0.8822212043963552,
+            "sd": 0.014991359733764245,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.8983747168229761,
+              0.879533222986224,
+              0.8687556733798654
+            ]
+          }
+        }
+      },
+      "window_metrics": {
+        "all": {
+          "entry_sma_K": {
+            "mean": 0.5152176184953808,
+            "sd": 0.032828231866268966,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.5156944757101344,
+              0.4821535556540237,
+              0.5478048241219846
+            ]
+          },
+          "entry_htf_K": {
+            "mean": 0.20543474730315112,
+            "sd": 0.015024091015067588,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.2124243795108238,
+              0.18818921878031142,
+              0.21569064361831813
+            ]
+          },
+          "early_outer_htf_K": {
+            "mean": 1.7184559159749415,
+            "sd": 0.08227779301596466,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              1.6494056643106034,
+              1.6964683681630806,
+              1.8094937154511401
+            ]
+          },
+          "mid_htf_all_K": {
+            "mean": 0.26705058657110997,
+            "sd": 0.08108710661748389,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.35933430719730397,
+              0.23461657219146057,
+              0.20720088032456543
+            ]
+          },
+          "mid_htf_outer_K": {
+            "mean": 0.377832973556979,
+            "sd": 0.19610197404901977,
+            "seeds": [
+              20261121,
+              20261122,
+              20261123
+            ],
+            "values": [
+              0.6009694705844526,
+              0.29963480140895665,
+              0.23289464867752768
+            ]
+          }
+        },
+        "by_material": {
+          "recA": {
+            "entry_sma_K": {
+              "mean": 0.2822636368935328,
+              "sd": 0.009045992738793788,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.2718313184956103,
+                0.2870269889993669,
+                0.28793260318562114
+              ]
+            },
+            "entry_htf_K": {
+              "mean": 0.052018379939533156,
+              "sd": 0.01008280759524261,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.06333192962747515,
+                0.048741879049655,
+                0.04398133114146932
+              ]
+            },
+            "early_outer_htf_K": {
+              "mean": 1.288781542079401,
+              "sd": 0.00720005861678945,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                1.2846671219323744,
+                1.284582195254307,
+                1.2970953090515216
+              ]
+            },
+            "mid_htf_all_K": {
+              "mean": 0.19802093278429245,
+              "sd": 0.03631855647119332,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.2383269442762211,
+                0.18789821229651724,
+                0.16783764178013902
+              ]
+            },
+            "mid_htf_outer_K": {
+              "mean": 0.22680620285192465,
+              "sd": 0.04976059146722799,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.27880258456807,
+                0.17963258568196766,
+                0.2219834383057363
+              ]
+            }
+          },
+          "recAS": {
+            "entry_sma_K": {
+              "mean": 0.6714938290090523,
+              "sd": 0.050557434567555445,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.6767490811525634,
+                0.6185140338307553,
+                0.7192183720438381
+              ]
+            },
+            "entry_htf_K": {
+              "mean": 0.2857151368893824,
+              "sd": 0.021248832022156175,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.2936618816100883,
+                0.2616382872535987,
+                0.30184524180446015
+              ]
+            },
+            "early_outer_htf_K": {
+              "mean": 2.059728336471309,
+              "sd": 0.13267105995565712,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                1.94697418492023,
+                2.0262917933978404,
+                2.205919031095856
+              ]
+            },
+            "mid_htf_all_K": {
+              "mean": 0.32082936813350343,
+              "sd": 0.11208741063297158,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.4488235246618562,
+                0.2734668786334363,
+                0.2401977011052177
+              ]
+            },
+            "mid_htf_outer_K": {
+              "mean": 0.47665823535795165,
+              "sd": 0.2911063881631689,
+              "seeds": [
+                20261121,
+                20261122,
+                20261123
+              ],
+              "values": [
+                0.8028684375333723,
+                0.38378921635707836,
+                0.24331705218340421
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "candidates": {
+      "matched_continuation_control": {
+        "state_safe_mean": true,
+        "state_safe_each_seed_within_5_percent": true,
+        "per_material_entry_safe_each_seed": true,
+        "mid_htf_safe_each_seed": true,
+        "material_future_field_safe_each_seed": true,
+        "early_outer_htf_safe_each_seed": true,
+        "max_state_regression_fraction_mean": 0.0,
+        "passed": false
+      },
+      "matched_mid_htf_projection_002_recas_mid_protected": {
+        "state_safe_mean": true,
+        "state_safe_each_seed_within_5_percent": true,
+        "per_material_entry_safe_each_seed": false,
+        "mid_htf_safe_each_seed": false,
+        "material_future_field_safe_each_seed": false,
+        "early_outer_htf_safe_each_seed": true,
+        "max_state_regression_fraction_mean": -0.00012085362573366343,
+        "passed": false
+      }
+    },
+    "selected_candidate": null
+  },
+  "branch_summaries": {
+    "matched_continuation_control/s20261121": {
+      "candidate": "matched_continuation_control",
+      "projection_strength": 0.0,
+      "seed": 20261121,
+      "training_seconds": 119.96321720001288,
+      "updates": 120,
+      "projection_count": 0,
+      "mean_conflicting_cosine": null,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    },
+    "matched_continuation_control/s20261122": {
+      "candidate": "matched_continuation_control",
+      "projection_strength": 0.0,
+      "seed": 20261122,
+      "training_seconds": 122.60600760002853,
+      "updates": 120,
+      "projection_count": 0,
+      "mean_conflicting_cosine": null,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    },
+    "matched_continuation_control/s20261123": {
+      "candidate": "matched_continuation_control",
+      "projection_strength": 0.0,
+      "seed": 20261123,
+      "training_seconds": 118.16888949996792,
+      "updates": 120,
+      "projection_count": 0,
+      "mean_conflicting_cosine": null,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    },
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121": {
+      "candidate": "matched_mid_htf_projection_002_recas_mid_protected",
+      "projection_strength": 0.02,
+      "seed": 20261121,
+      "training_seconds": 531.0326442999649,
+      "updates": 120,
+      "projection_count": 83,
+      "mean_conflicting_cosine": 0.17178805674833458,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    },
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122": {
+      "candidate": "matched_mid_htf_projection_002_recas_mid_protected",
+      "projection_strength": 0.02,
+      "seed": 20261122,
+      "training_seconds": 549.7232835000032,
+      "updates": 120,
+      "projection_count": 96,
+      "mean_conflicting_cosine": 0.18659820925160817,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    },
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123": {
+      "candidate": "matched_mid_htf_projection_002_recas_mid_protected",
+      "projection_strength": 0.02,
+      "seed": 20261123,
+      "training_seconds": 579.3210139999865,
+      "updates": 120,
+      "projection_count": 91,
+      "mean_conflicting_cosine": 0.1671060218725323,
+      "checkpoint_replay_exact": true,
+      "candidate_promoted": false,
+      "fresh_solver_calls": 0,
+      "sealed_test_cases_opened": false,
+      "matched_sampling_sequence_verified": true
+    }
+  },
+  "total_seconds": 2061.9570965999737,
+  "artifacts": {
+    "matched_continuation_control/s20261121/execution_arrays.npz": "6b34942c6d3c659cf77781ac635209c6ab89189425c73a1a64f7ad87aabc4509",
+    "matched_continuation_control/s20261121/history.json": "a80b8dad189c035ab5d11142dbbcaac1991f34becd29e53ca04fa2f969cb46c4",
+    "matched_continuation_control/s20261121/model.pt": "dec02df0ced08a6c0303072aefeea050b4996e52697bacf186764991dfb2ac89",
+    "matched_continuation_control/s20261121/protocol.json": "2db4b17b73c7d16d00d54b4eb19f4e1185a4d61e33f2f0f6ab5748ed1a3550fd",
+    "matched_continuation_control/s20261121/run_summary.json": "274fac6449a76f4e1c529cb0fbb04e2ceab67d48d3a6a13c9ccddba8b567a99d",
+    "matched_continuation_control/s20261121/training_state.pt": "3a18d21b789b814c293ccc52123f3f33591a76ff7b620aaa698f1b8c576b5c04",
+    "matched_continuation_control/s20261121/validation.json": "9024ef39ca5403c448fb0cfafe2e3beb99304d9f8d68ac8c8a92153a9eed91df",
+    "matched_continuation_control/s20261122/execution_arrays.npz": "dd2e6dabe0575c20926b0e57b8aad803c26941efa895ad16e716d0dfc70d09fc",
+    "matched_continuation_control/s20261122/history.json": "6a26af11d4c9a78836d173587fd23380a892aa878ab395e6506216a77d4ff5ea",
+    "matched_continuation_control/s20261122/model.pt": "47c677a3888409bb8b8d7e544a5c8265ec754739b665c2578986c816a6ceb555",
+    "matched_continuation_control/s20261122/protocol.json": "ca020c472ae432d5c858f738fb4fb31e5aaa74a96138e352aa643dbafc17602f",
+    "matched_continuation_control/s20261122/run_summary.json": "8d0f436c9a3ce3ef71aacb8fccaca825a4d967aab4f990bfa0121222ccf2e6e2",
+    "matched_continuation_control/s20261122/training_state.pt": "6bed627997e647273c1f7b32f5b6ab3bea5facd095e9512f85595b74ea2aeaa1",
+    "matched_continuation_control/s20261122/validation.json": "4f1972561b0d44785908515fe1e4d0cfec3ec4cc478d707b80d7180a8071f637",
+    "matched_continuation_control/s20261123/execution_arrays.npz": "db510cf2c8ad449135c91eb1aae405f7358862bd0893b79d32e804cb93935c95",
+    "matched_continuation_control/s20261123/history.json": "520b53238327b1f3b715bdb90f3dd941fe69950b10fddd1c1220560c51dffc6c",
+    "matched_continuation_control/s20261123/model.pt": "c5a0361aa1f88124ccecb07e165620d806d3de71e6b5b925dcada20f56d5e331",
+    "matched_continuation_control/s20261123/protocol.json": "311efbbdc66cd5161e6a39f0c9b2739e359f865e7f80578d4c6f1678a3255fbc",
+    "matched_continuation_control/s20261123/run_summary.json": "b61b52f74a675d550d91b03cc71cecdbdd36535dd6656e21fea4c86b9c908ce5",
+    "matched_continuation_control/s20261123/training_state.pt": "22a7abfef125184fb63d543036356b14937c49bd6e849140128691c8cf8a6ba8",
+    "matched_continuation_control/s20261123/validation.json": "400b6d642e1ef53338742916ee7e025faba60339c2b612506bbad2107166d29f",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/execution_arrays.npz": "886f9e783c5c7eeb77f0bf578128c55eda30ec1b63fc915a822cedb3663787c4",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/history.json": "9cff6c6bc03ca37758ab3bf05ac8bf5309c7305bb194020b150d35350dcf065e",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/model.pt": "c8d68fbbd9ab9761d730c99940bce0ab75db7c3de4cddfb2dd0d976c8ee60f38",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/protocol.json": "a1c2644649c39209a28289cf1af1387edf6f7382e771f19ad2f2f2eef6c56d5a",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/run_summary.json": "6bcc345ca58cd175fc55f6f164aef3547e939295b4949a6c18d6b5a5d31255d0",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/training_state.pt": "537d4168e5b9160cb111eee7efad75f2118aa74996caaebab665b66a3ce3ece4",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261121/validation.json": "d04d3e22946672b11505bbcd27b46485537c8561835a8877acb062943f50a27b",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/execution_arrays.npz": "2a772d754403c5f83340cb0baa92d9aa294f3c2c0d1f888d46ff615c00ec7520",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/history.json": "7a0488b8014447a9f2bda1ec222b413918ee21ad5da102b3574508098816ea34",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/model.pt": "96c8428e27af4d952db05a1f3297a877c306b8855b04af20115759354a98db39",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/protocol.json": "ae37780f774a71f2d3bc7dd30fdbbde3449e856b2328cc41de763a4c28b81e7c",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/run_summary.json": "6fe54949b66c954e10f0e449c6252ea1f9af198cf51ba05e1621babc9e3c2820",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/training_state.pt": "d537fd4a752591e693d431ed90f9d86ec3fdc6d629a2627422c04762a3603c54",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261122/validation.json": "478509e09acd88d16e89e7de51d039c4e1edd637b29e2c41a41f6f1a3ca39d01",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/execution_arrays.npz": "229ed9276fbc2310b376e764fb38bdc59d820b8c4d15a58ff939a78a49e45577",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/history.json": "1d38720cb8290aa914c0167c6e8ce2d5fc829950e57393ec7dc09b050bbca9ab",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/model.pt": "68d0c2ab90e0cedb952503b7919e8be7443eb14ec69015fe4d70a76cd4ba80b7",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/protocol.json": "1b8ceaeb150cf72ef2e1d605ca9fbdccf14029719936c87ad593820d9baf7215",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/run_summary.json": "3c4bb7ee26870ac613e8a51aa65e954afaf7eda897cde5fd1e7d4fb08afe0d55",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/training_state.pt": "cd5e41fff6bd27d6a1b4fb165dd06e7e41d7726a60cfcad2b0bf8d6d906bca31",
+    "matched_mid_htf_projection_002_recas_mid_protected/s20261123/validation.json": "9768fe4fdec44ef260f5c79df0e05e96573d4eb7a455984caf19ded65d4d9e53",
+    "protocol.json": "1672947865138b47e0a093aa62defcfd1dc46520b1f0ae7fe7a40ddbd0cd170b"
+  }
+}

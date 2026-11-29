@@ -296,7 +296,8 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
                      source_state: Path, settings: dict, hashes: dict,
                      protect_entry: bool = False, auxiliary_channel: int = 0,
                      auxiliary_objectives=None, source_protocol_path: Path | None = None,
-                     protected_auxiliary_objectives=None) -> dict:
+                     protected_auxiliary_objectives=None,
+                     batch_sampling: str = "random") -> dict:
     if auxiliary_objectives is None:
         objective_specs = ({
             "channel": auxiliary_channel,
@@ -306,6 +307,8 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
     else:
         objective_specs = tuple(auxiliary_objectives)
     protected_specs = tuple(protected_auxiliary_objectives or ())
+    if batch_sampling not in ("random", "material_stratified"):
+        raise ValueError("Unknown batch sampling strategy")
     for objective in objective_specs:
         if int(objective["channel"]) not in (0, 1):
             raise ValueError("Auxiliary field channel must be 0 (SMA) or 1 (HTF)")
@@ -328,6 +331,7 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
         "learning_rate": CONTINUATION_LR,
         "scheduler": "disabled during fixed-rate continuation",
         "batch_cases": BATCH_CASES,
+        "batch_sampling": batch_sampling,
         "late_field_objective": {
             "material": "recAS",
             "field_channel": "SMA" if auxiliary_channel == 0 else "HTF",
@@ -394,7 +398,8 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 protect_entry: bool = False, auxiliary_channel: int = 0,
                 auxiliary_objectives=None, source_protocol_path: Path | None = None,
                 auxiliary_history_key: str | None = None,
-                protected_auxiliary_objectives=None) -> dict:
+                protected_auxiliary_objectives=None,
+                batch_sampling: str = "random") -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
@@ -402,6 +407,7 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
         auxiliary_objectives=auxiliary_objectives,
         source_protocol_path=source_protocol_path,
         protected_auxiliary_objectives=protected_auxiliary_objectives,
+        batch_sampling=batch_sampling,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
@@ -423,8 +429,24 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
     )
     started = time.perf_counter()
     model.train()
+    if batch_sampling not in ("random", "material_stratified"):
+        raise ValueError("Unknown batch sampling strategy")
+    material_indices = {
+        "recA": np.asarray([index for index, case_id in enumerate(fit_ids)
+                            if _material(case_id) == "recA"], dtype=int),
+        "recAS": np.asarray([index for index, case_id in enumerate(fit_ids)
+                             if _material(case_id) == "recAS"], dtype=int),
+    }
+    if batch_sampling == "material_stratified" and BATCH_CASES != 2:
+        raise ValueError("Material-stratified sampling requires a two-case batch")
     for step in range(UPDATES):
-        chosen = np.sort(rng.choice(len(fit_ids), BATCH_CASES, replace=False))
+        if batch_sampling == "material_stratified":
+            chosen = np.sort(np.asarray([
+                rng.choice(material_indices["recA"]),
+                rng.choice(material_indices["recAS"]),
+            ], dtype=int))
+        else:
+            chosen = np.sort(rng.choice(len(fit_ids), BATCH_CASES, replace=False))
         time_indices = np.r_[0, np.sort(rng.choice(np.arange(1, 49), 6, replace=False)), 49]
         spatial_indices = np.linspace(0, 100, int(settings["spatial_points"]), dtype=int)
         positions = _query_positions(

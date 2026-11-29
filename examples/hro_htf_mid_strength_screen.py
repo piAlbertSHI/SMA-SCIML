@@ -30,11 +30,13 @@ CANDIDATES = {
     "matched_mid_htf_projection_005": 0.05,
 }
 PROTECTED_AUXILIARY_OBJECTIVES = ()
+BATCH_SAMPLING = "random"
 
 
 def _protocol(source_protocol: dict, hashes: dict, candidates: dict,
               protected_auxiliary_objectives: tuple[dict, ...],
-              experiment_name: str, runner_path: Path | None = None) -> dict:
+              experiment_name: str, runner_path: Path | None = None,
+              batch_sampling: str = BATCH_SAMPLING) -> dict:
     runner_path = Path(runner_path or Path(__file__)).resolve()
     return {
         "status": "written_before_matched_continuation",
@@ -61,6 +63,7 @@ def _protocol(source_protocol: dict, hashes: dict, candidates: dict,
         "seeds": list(base.SEEDS),
         "appended_updates_per_branch": base.UPDATES,
         "batch_cases": base.BATCH_CASES,
+        "batch_sampling": batch_sampling,
         "learning_rate": base.CONTINUATION_LR,
         "fit_case_ids": list(FIT_CASE_IDS),
         "validation_case_ids": list(VALIDATION_CASE_IDS),
@@ -141,6 +144,7 @@ def run(
     protected_auxiliary_objectives: tuple[dict, ...] = PROTECTED_AUXILIARY_OBJECTIVES,
     experiment_name: str = "hro_htf_mid_strength_005_20261128_r1",
     runner_path: Path | None = None,
+    batch_sampling: str = BATCH_SAMPLING,
 ) -> dict:
     output = Path(output).resolve()
     candidates = dict(CANDIDATES if candidates is None else candidates)
@@ -155,7 +159,7 @@ def run(
     output.mkdir(parents=True)
     write(output / "protocol.json", _protocol(
         source_protocol, hashes, candidates, protected_auxiliary_objectives,
-        experiment_name, runner_path=runner_path,
+        experiment_name, runner_path=runner_path, batch_sampling=batch_sampling,
     ))
     branch_rows = {}
     branch_summaries = {}
@@ -176,6 +180,7 @@ def run(
                     source_protocol_path=base.SOURCE_ROOT / "protocol.json",
                     auxiliary_history_key="mid_htf_auxiliary",
                     protected_auxiliary_objectives=protected_auxiliary_objectives,
+                    batch_sampling=batch_sampling,
                 )
                 validation = base._validation(
                     destination / "model.pt", arrays, validation_arrays,
@@ -249,6 +254,8 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
                 branch_protocol = json.loads((destination / "protocol.json").read_text(encoding="utf-8"))
                 if branch_protocol.get("protected_objectives") != protocol.get("protected_objectives"):
                     raise ValueError(f"Missing protected objectives: {candidate}/s{seed}")
+                if branch_protocol.get("batch_sampling", "random") != protocol.get("batch_sampling", "random"):
+                    raise ValueError(f"Batch sampling mismatch: {candidate}/s{seed}")
                 branch_rows[candidate].append(saved)
                 replay_count += 1
         candidate_name = next(

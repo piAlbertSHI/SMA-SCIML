@@ -63,7 +63,8 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Boundary-protected HTF continuation / 边界保护 HTF 续训 | [HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md](HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md) |
 | recAS-entry-protected HTF continuation / recAS 入口保护 HTF 续训 | [HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md) |
 | recAS-entry weight screen / recAS 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r107/readiness.json) |
+| Material-stratified HTF screens / 材料分层 HTF 筛选 | [HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r108/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
