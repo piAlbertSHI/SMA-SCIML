@@ -1,0 +1,179 @@
+{
+  "status": "written_before_matched_continuation",
+  "experiment": "hro_htf_mid_recas_entry_protected_20261129_r1",
+  "source_run": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1",
+  "source_candidate": "composite_projection_010",
+  "candidates": {
+    "matched_continuation_control": 0.0,
+    "matched_mid_htf_projection_005_recas_entry_protected": 0.05
+  },
+  "auxiliary_objectives": [
+    {
+      "material": "all",
+      "channel": 1,
+      "field_keys": [
+        "c2s4"
+      ],
+      "start_fraction": 0.2,
+      "end_fraction": 0.6,
+      "position_window": [
+        0.0,
+        1.0
+      ],
+      "weight": 1.0
+    }
+  ],
+  "protected_field_objectives": [
+    {
+      "material": "all",
+      "channel": 1,
+      "field_keys": [
+        "c2s4"
+      ],
+      "start_fraction": 0.02040816326530612,
+      "end_fraction": 0.2,
+      "position_window": [
+        0.8,
+        1.0
+      ],
+      "weight": 1.0
+    },
+    {
+      "material": "recAS",
+      "channel": 1,
+      "field_keys": [
+        "c2s4"
+      ],
+      "start_fraction": 0.0,
+      "end_fraction": 0.0,
+      "position_window": [
+        0.0,
+        1.0
+      ],
+      "weight": 1.0
+    }
+  ],
+  "matched_control": {
+    "same_source_checkpoint_per_seed": true,
+    "same_saved_optimizer_state_per_seed": true,
+    "same_saved_numpy_and_torch_rng_state_per_seed": true,
+    "control_auxiliary_strength": 0.0
+  },
+  "matched_sampling_sequence": {
+    "required_keys": [
+      "train_case_ids",
+      "time_indices",
+      "position_indices"
+    ],
+    "exact_per_seed_equality": true
+  },
+  "protected_objectives": [
+    "base_joint",
+    "entry_field",
+    "protected_field_0",
+    "protected_field_1"
+  ],
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "appended_updates_per_branch": 120,
+  "batch_cases": 2,
+  "learning_rate": 3e-05,
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids": [
+    "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c",
+    "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+  ],
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "selection_reference": "matched_continuation_control_per_seed",
+  "selection_gates": {
+    "state_block_regression_fraction_mean_max": 0.05,
+    "state_block_regression_fraction_each_seed_max": 0.05,
+    "per_material_entry_sma_and_htf_each_seed_non_regression": true,
+    "mid_htf_all_and_outer_each_material_each_seed_non_regression": true,
+    "recA_and_recAS_future_field_each_seed_non_regression": true,
+    "early_outer_htf_each_material_and_all_each_seed_non_regression": true,
+    "exact_checkpoint_replay": true
+  },
+  "source_code_sha256": {
+    "examples/hro_htf_mid_recas_entry_protected_screen.py": "eaeb44abf3388a98a3cf190c105e0a8540071044c6f46bcd8fa242abb11fb3bc",
+    "examples/hro_htf_mid_strength_screen.py": "e1e2856188bf41edafab9276279ff872677c9bf8e536849718149e9e04908600",
+    "examples/hro_htf_mid_matched_screen.py": "ddca91f5e0ce3e311e5b19cd9441209b374e48aeb2672c4beb9ae0a485295576",
+    "examples/hro_gradient_surgery_screen.py": "5a863400b61824cfbed52805d6c87e16949225f1be8968835a951562267974e1",
+    "SciML/models/v13/gradient_surgery.py": "c72b6e9024ee66755ba061af3df62ed7fac4fe0027eec560a40324e980069158",
+    "SciML/models/v13/hierarchical_operator.py": "9f558444cbdcec589c9304bd734c5cfeabfcd12ef8882ac9ef3f5c3990b6d977"
+  },
+  "source_protocol_sha256": "aaba48de82d32051849348746460ed1a11733958aba8518c2f6ff2d1e2d2eb54",
+  "source_checkpoint_sha256": {
+    "20261121": {
+      "model": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "training_state": "12f02eb4775d5089093dafb1b66635eae677e29e101948cf280517e18d3010d8"
+    },
+    "20261122": {
+      "model": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "training_state": "7fb086019cee6fe26c42db245d3a685b42d47ebb9335388d3f3ebd6faef9f1e5"
+    },
+    "20261123": {
+      "model": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a",
+      "training_state": "f873fbed82d838e77c2565b7475d74c35a993171897325a9b8791ab888871997"
+    }
+  },
+  "source_budget_settings": {
+    "spatial_points": 51,
+    "gradient_weight": 0.01,
+    "curvature_weight": 0.0,
+    "curvature_channel_weights": null,
+    "field_channel_weights": [
+      1.0,
+      1.5
+    ],
+    "curvature_start_fraction": 1.0,
+    "spatial_jitter_fraction": 0.5,
+    "entry_time_weight": 0.5,
+    "entry_field_weight": 0.75,
+    "state_block_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.5,
+      2.5,
+      1.25
+    ],
+    "state_stage_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.25,
+      1.5,
+      1.75
+    ],
+    "late_time_weight": 0.0
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "interpretation_limit": "This screen compares matched existing-data continuations on the internal split. It does not promote a checkpoint or establish unseen-material, third-cycle, independent-grid, experimental, FE, or energy-closure validity."
+}
