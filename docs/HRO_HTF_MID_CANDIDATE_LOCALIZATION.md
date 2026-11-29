@@ -66,7 +66,7 @@ diagnostic checkpoint and the protected-state reference remains the default.
 
 A stage-4 transition-local screen then restricted the auxiliary update to the
 `transitions.4` parameter prefix. The mean changes were **−0.16%** at HTF
-entry, **−0.31%** for future HTF, **+0.05%** for all-radius mid-time HTF and
+entry, **+0.001%** for future HTF, **+0.05%** for all-radius mid-time HTF and
 **+0.18%** for outer-radius mid-time HTF. The largest mean state change was
 **+0.09%**, but seed-wise entry and material-field gates still failed. The
 stage-4 transition prefix therefore has insufficient leverage for this target
@@ -91,8 +91,8 @@ and material gates. No candidate from this study is promoted.
 - [Decoder-local screen](../examples/hro_htf_mid_decoder_auxiliary_screen.py)
 - [Stage-4 transition-local screen](../examples/hro_htf_mid_transition4_auxiliary_screen.py)
 - [Auxiliary-gradient implementation](../examples/hro_gradient_surgery_screen.py)
-- The localization replay covered 15 checkpoints exactly. The decoder-local screen replayed six checkpoints exactly.
-- Both studies used existing data, zero physical-solver calls and no candidate promotion. They leave unseen-material, independent-grid, long-horizon physical accuracy and energy closure open.
+- The localization replay covered 15 checkpoints exactly. The decoder-local and stage-4 transition-local screens each replayed six checkpoints exactly.
+- All three studies used existing data, zero physical-solver calls and no candidate promotion. They leave unseen-material, independent-grid, long-horizon physical accuracy and energy closure open.
 
 ---
 
@@ -141,7 +141,7 @@ and material gates. No candidate from this study is promoted.
 解码器局部候选把所有状态块控制在百分之五门限内，并保住入口和材料 future 场门禁。它没有通过中段全径向和外侧径向的逐种子门禁，因此保留为诊断检查点，状态保护参考继续作为默认基线。
 
 随后把辅助更新限制到 `transitions.4` 参数前缀。HTF 入口平均改善 **0.16%**，future HTF
-平均改善 **0.31%**，中段 HTF 全径向误差增加 **0.05%**，外侧径向误差增加 **0.18%**。
+平均变化 **+0.001%**，中段 HTF 全径向误差增加 **0.05%**，外侧径向误差增加 **0.18%**。
 最大平均状态变化为 **0.09%**，但逐种子入口和材料场门禁仍失败。固定低强度预算下，
 stage-4 transition 前缀对该目标的调节能力不足。
 
@@ -158,5 +158,5 @@ stage-4 transition 前缀对该目标的调节能力不足。
 - [解码器局部筛选脚本](../examples/hro_htf_mid_decoder_auxiliary_screen.py)
 - [stage-4 transition 局部筛选脚本](../examples/hro_htf_mid_transition4_auxiliary_screen.py)
 - [辅助梯度实现](../examples/hro_gradient_surgery_screen.py)
-- 梯度定位完成 15 个检查点的精确回放，解码器局部筛选完成 6 个检查点的精确回放。
-- 两项研究均使用现有数据，物理求解器调用为 0，没有候选晋级。未见材料、独立网格、长时物理精度和能量闭合仍需独立证据。
+- 梯度定位完成 15 个检查点的精确回放，解码器局部筛选和 stage-4 transition 局部筛选各完成 6 个检查点的精确回放。
+- 三项研究均使用现有数据，物理求解器调用为 0，没有候选晋级。未见材料、独立网格、长时物理精度和能量闭合仍需独立证据。

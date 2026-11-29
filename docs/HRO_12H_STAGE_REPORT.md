@@ -203,14 +203,14 @@ future HTF 改善 **0.31%**，但中段 HTF 全径向误差增加 **0.46%**，�
 检查点，默认参考不变。完整记录见[HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
 
 A stage-4 transition-local screen then restricted the auxiliary gradient to
-`transitions.4`. HTF entry improved **0.16%** and future HTF improved **0.31%**,
+`transitions.4`. HTF entry improved **0.16%** and future HTF changed by **+0.001%**,
 while all-radius and outer-radius mid-time HTF changed by **+0.05%** and
 **+0.18%**. The largest mean state change was **0.09%**, yet seed-wise entry
 and material-field gates failed. This prefix is retained as a negative
 diagnostic under the fixed budget.
 
-随后把辅助梯度限制到 `transitions.4`。HTF 入口改善 **0.16%**，future HTF 改善
-**0.31%**，中段 HTF 全径向和外侧径向误差分别变化 **+0.05%** 和 **+0.18%**。
+随后把辅助梯度限制到 `transitions.4`。HTF 入口改善 **0.16%**，future HTF 变化
+**+0.001%**，中段 HTF 全径向和外侧径向误差分别变化 **+0.05%** 和 **+0.18%**。
 最大平均状态变化为 **0.09%**，但逐种子入口和材料场门禁仍失败。该前缀在固定预算下
 作为负面诊断保留。
 

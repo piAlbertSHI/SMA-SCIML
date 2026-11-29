@@ -154,13 +154,13 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 `recurrence` 参数块传播。recAS 中段保护在三个种子上几乎总是同向，保护前后只有浮点尺度差异。
 解码器局部辅助更新使 HTF 入口、早段外侧和 future HTF 分别改善 **0.69%**、**2.19%** 和
 **0.31%**，但中段全径向和外侧误差分别增加 **0.46%** 和 **1.33%**，逐种子中段门禁失败，
-因此没有晋级。随后完成的 `transitions.4` 局部筛选把 future HTF 改善 **0.31%**，但中段
+因此没有晋级。随后完成的 `transitions.4` 局部筛选使 future HTF 变化 **+0.001%**，中段
 误差增加 **0.05%**、外侧误差增加 **0.18%**，并触发逐种子入口和材料场门禁失败。详情见
 [HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261129_r112/readiness.json)。当前矩阵整合 87 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261129_r113/readiness.json)。当前矩阵整合 87 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
