@@ -8,7 +8,7 @@ The current WP2-WP4 archive and low-cost model evidence has been reconciled in a
 
 The strict WP0–WP6 review is maintained in the [project readiness matrix](PROJECT_READINESS_20261124.md).
 
-The latest strict matrix is [readiness.json](../evidence/local_studies/project_readiness_20261128_r101/readiness.json). It records 77 reconciled evidence records, zero fresh solver calls for the current audit bundle and nine open scientific or release boundaries. The hook-to-export energy audit, strict semantic manifest gate, terminal-memory composite long-horizon profile, FNO2D resolution diagnostic, the latest HTF objective-alignment audits and current/history release scans are included, while independent energy closure remains unresolved.
+The latest strict matrix is [readiness.json](../evidence/local_studies/project_readiness_20261128_r104/readiness.json). It records 78 reconciled evidence records, zero fresh solver calls for the current audit bundle and nine open scientific or release boundaries. The hook-to-export energy audit, strict semantic manifest gate, terminal-memory composite long-horizon profile, FNO2D resolution diagnostic, the latest HTF objective-alignment audits and current/history release scans are included, while independent energy closure remains unresolved.
 
 The historical WP2, WP3 and WP4 summaries and legacy `.pt` weights are retained. The [archive-component audit](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json) records their legacy format boundary. A current WP2–WP4 replay was recovered from the adjacent archived dataset and passed the integrity audit with exact checkpoint round-trips. The [recovery record](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json) records one existing-data training run, 63 cases with a 37/13/13 split and zero physical-solver calls. The [technical replay report](WP2_WP4_REPLAY_REPORT.md) records the architecture, parameter counts and same-split metrics.
 
@@ -52,6 +52,15 @@ seed regressed. The candidate therefore failed the strict selection gates and
 was not promoted or opened on the historical test cohort. See
 [the matched mid-time report](HRO_HTF_MID_MATCHED_RESULTS.md).
 
+A stronger matched mid-time screen then tested projection strength 0.05 with
+the same six-branch budget. It reduced internal mid-time HTF RMSE by **9.92%**
+over all radii and **11.71%** over the outer radius, while the aggregate future
+field changed by **−0.09%** and the largest state-block change was **+0.31%**.
+The early-outer metric increased **0.98%**, and seed-wise entry, mid-window and
+material-field gates were not all non-regressive. The checkpoint is retained
+as a dose-response diagnostic and is not promoted. See
+[the stronger mid-time report](HRO_HTF_MID_STRENGTH_RESULTS.md).
+
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
 最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
@@ -86,9 +95,14 @@ HTF 降低 **1.48%**，综合未来场降低 **0.12%**，但 HTF 入口上升 **
 HTF 上升 **0.25%**，状态最大均值退步 **0.98%**。候选未通过入口、逐种子中段和材料
 分层未来场门禁，未晋级。逐材料、逐种子失败位置已记录在[边界失败归因审计](../evidence/local_studies/hro_htf_boundary_failure_attribution_20261128_r1/audit.json)。详见[边界平衡报告](HRO_HTF_BOUNDARY_BALANCED_RESULTS.md)。
 
+随后用相同六分支预算测试了更强的中段投影强度 0.05。内部中段 HTF 全径向和外侧
+RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%**，最大状态块变化
+为 **+0.31%**。早段外侧指标上升 **0.98%**，逐种子入口、中段和材料场门禁没有全部
+保持不退步。因此该检查点只保留为剂量响应诊断，不改变默认模型。详见[更强中段结果](HRO_HTF_MID_STRENGTH_RESULTS.md)。
+
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261128_r101/readiness.json)。当前矩阵整合 77 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、最新 HTF 目标对齐审计及当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261128_r104/readiness.json)。当前矩阵整合 78 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、最新 HTF 目标对齐审计及当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
