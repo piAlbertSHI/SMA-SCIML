@@ -67,7 +67,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261129_r9/audit.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261129_r10/audit.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -102,6 +102,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_mid_strength_screen": ROOT / "evidence/local_studies/hro_htf_mid_strength_005_20261128_r1/summary.json",
         "hro_htf_mid_boundary_protected_screen": ROOT / "evidence/local_studies/hro_htf_mid_boundary_protected_20261128_r1/summary.json",
         "hro_htf_mid_recas_entry_protected_screen": ROOT / "evidence/local_studies/hro_htf_mid_recas_entry_protected_20261129_r1/summary.json",
+        "hro_htf_mid_recas_entry_weight2_screen": ROOT / "evidence/local_studies/hro_htf_mid_recas_entry_weight2_20261129_r1/summary.json",
         "hro_htf_boundary_balanced_screen": ROOT / "evidence/local_studies/hro_htf_boundary_balanced_20261128_r2/summary.json",
         "hro_htf_boundary_failure_attribution": ROOT / "evidence/local_studies/hro_htf_boundary_failure_attribution_20261128_r1/audit.json",
     }
@@ -185,6 +186,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_mid_strength_screen": "completed_hro_htf_mid_strength_screening",
         "hro_htf_mid_boundary_protected_screen": "completed_hro_htf_mid_strength_screening",
         "hro_htf_mid_recas_entry_protected_screen": "completed_hro_htf_mid_strength_screening",
+        "hro_htf_mid_recas_entry_weight2_screen": "completed_hro_htf_mid_strength_screening",
         "hro_htf_boundary_balanced_screen": "completed_hro_htf_mid_matched_screening",
         "hro_htf_boundary_failure_attribution": "completed_hro_htf_boundary_failure_attribution",
     }
@@ -288,6 +290,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "matched stronger mid-time HTF dose-response screen with strict boundary-gate rejection",
             "boundary-protected mid-time HTF screen with early-window preservation and recAS-entry rejection",
             "recAS-entry-protected mid-time HTF screen with seed-wise material-path rejection",
+            "recAS-entry protection weight-2 screen with direction-invariance diagnostic",
             "boundary-balanced HTF continuation screen with early-window improvement and entry-gate rejection",
             "material- and seed-level attribution of matched HTF boundary-gate failures",
             "three-seed FNO2D 51/101/201 point uniform-grid resolution diagnostic with interpolation boundary",
