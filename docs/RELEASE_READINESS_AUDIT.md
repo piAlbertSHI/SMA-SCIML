@@ -20,6 +20,6 @@ The offline explorer's mock DOM/canvas contract passes all interaction checks in
 
 离线 explorer 的 mock DOM/canvas 契约已通过全部交互检查，见 [release_browser_logic_20261124/audit.json](../evidence/local_studies/release_browser_logic_20261124/audit.json)。本地 Edge smoke 渲染补充了真实窗口的视觉和可访问性证据。该记录没有执行交互动作，因此托管交互验收继续开放。
 
-The maintained presentation audit is recorded in [presentation_audit_20261128_r4/audit.json](../evidence/local_studies/presentation_audit_20261128_r4/audit.json). It checks 94 maintained Markdown files, generated showcase labels, figure provenance hashes and the repository inventory. The text and asset checks pass. Browser rendering acceptance remains a separate open boundary.
+The maintained presentation audit is recorded in [presentation_audit_20261128_r5/audit.json](../evidence/local_studies/presentation_audit_20261128_r5/audit.json). It checks 94 maintained Markdown files, generated showcase labels, figure provenance hashes and the repository inventory. The text and asset checks pass. Browser rendering acceptance remains a separate open boundary.
 
-维护中的展示审计记录在 [presentation_audit_20261128_r4/audit.json](../evidence/local_studies/presentation_audit_20261128_r4/audit.json)。该审计检查 94 个维护中的 Markdown 文件、生成展示标签、图像溯源哈希和仓库清单。文本与资产检查已通过，浏览器渲染验收仍作为独立开放边界保留。
+维护中的展示审计记录在 [presentation_audit_20261128_r5/audit.json](../evidence/local_studies/presentation_audit_20261128_r5/audit.json)。该审计检查 94 个维护中的 Markdown 文件、生成展示标签、图像溯源哈希和仓库清单。文本与资产检查已通过，浏览器渲染验收仍作为独立开放边界保留。

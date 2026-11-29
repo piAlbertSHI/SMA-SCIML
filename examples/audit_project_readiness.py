@@ -67,7 +67,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261128_r4/audit.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261128_r5/audit.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -100,6 +100,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_mid_matched_preflight": ROOT / "evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/preflight.json",
         "hro_htf_mid_matched_screen": ROOT / "evidence/local_studies/hro_htf_mid_matched_20261128_r1/summary.json",
         "hro_htf_boundary_balanced_screen": ROOT / "evidence/local_studies/hro_htf_boundary_balanced_20261128_r2/summary.json",
+        "hro_htf_boundary_failure_attribution": ROOT / "evidence/local_studies/hro_htf_boundary_failure_attribution_20261128_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -179,6 +180,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_mid_matched_preflight": "preflight_hro_htf_mid_matched_screen",
         "hro_htf_mid_matched_screen": "completed_hro_htf_mid_matched_screening",
         "hro_htf_boundary_balanced_screen": "completed_hro_htf_mid_matched_screening",
+        "hro_htf_boundary_failure_attribution": "completed_hro_htf_boundary_failure_attribution",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -278,6 +280,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "matched mid-time HTF source preflight with sealed historical test cohort",
             "matched mid-time HTF continuation screen with entry and early-outer rejection evidence",
             "boundary-balanced HTF continuation screen with early-window improvement and entry-gate rejection",
+            "material- and seed-level attribution of matched HTF boundary-gate failures",
             "three-seed FNO2D 51/101/201 point uniform-grid resolution diagnostic with interpolation boundary",
         ],
         "open_boundaries": [

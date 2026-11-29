@@ -1,0 +1,389 @@
+{
+  "status": "completed_hro_htf_boundary_failure_attribution",
+  "screens": {
+    "mid_matched": {
+      "summary_sha256": "5c416d29ed1d334a85894d2139365ecf41cd36c787046d0f107deb80a61193c1",
+      "status": "completed_hro_htf_mid_matched_screening",
+      "candidate": "matched_mid_htf_projection_002",
+      "selected_candidate": null,
+      "gate_record": {
+        "state_safe_mean": true,
+        "state_safe_each_seed_within_5_percent": true,
+        "per_material_entry_safe_each_seed": false,
+        "mid_htf_safe_each_seed": true,
+        "material_future_field_safe_each_seed": false,
+        "early_outer_htf_safe_each_seed": false,
+        "max_state_regression_fraction_mean": 0.001345317308254268,
+        "passed": false
+      },
+      "failure_attribution": {
+        "entry_gate": [
+          {
+            "material": "recA",
+            "metric": "entry_htf_K",
+            "seed_index": 0,
+            "reference": 0.06566777969498656,
+            "candidate": 0.06593776278733979,
+            "change_fraction": 0.004111347964058432
+          },
+          {
+            "material": "recA",
+            "metric": "entry_htf_K",
+            "seed_index": 1,
+            "reference": 0.04943289784361695,
+            "candidate": 0.049488290349750476,
+            "change_fraction": 0.0011205595574987903
+          },
+          {
+            "material": "recA",
+            "metric": "entry_htf_K",
+            "seed_index": 2,
+            "reference": 0.04016240244756789,
+            "candidate": 0.04030060638379898,
+            "change_fraction": 0.003441127218709372
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 0,
+            "reference": 0.2757384771618661,
+            "candidate": 0.2761570415358529,
+            "change_fraction": 0.0015179759397201398
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 1,
+            "reference": 0.25923526433495114,
+            "candidate": 0.2598351051939309,
+            "change_fraction": 0.0023138860390718996
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 2,
+            "reference": 0.29404668967394276,
+            "candidate": 0.2946333652242754,
+            "change_fraction": 0.001995178218068716
+          }
+        ],
+        "mid_htf_material_gate": [],
+        "mid_htf_all_scope_gate": [],
+        "early_outer_gate": [
+          {
+            "material": "recA",
+            "metric": "early_outer_htf_K",
+            "seed_index": 0,
+            "reference": 1.3315428275620134,
+            "candidate": 1.3424401091266462,
+            "change_fraction": 0.008183951232410003
+          },
+          {
+            "material": "recA",
+            "metric": "early_outer_htf_K",
+            "seed_index": 1,
+            "reference": 1.2920060004936642,
+            "candidate": 1.3034528842450566,
+            "change_fraction": 0.008859775997184682
+          },
+          {
+            "material": "recA",
+            "metric": "early_outer_htf_K",
+            "seed_index": 2,
+            "reference": 1.3028937164683503,
+            "candidate": 1.309557032687357,
+            "change_fraction": 0.0051142438825082515
+          },
+          {
+            "material": "recAS",
+            "metric": "early_outer_htf_K",
+            "seed_index": 0,
+            "reference": 2.0876241823666586,
+            "candidate": 2.0991275656035873,
+            "change_fraction": 0.005510274949913407
+          },
+          {
+            "material": "recAS",
+            "metric": "early_outer_htf_K",
+            "seed_index": 1,
+            "reference": 2.0024543539975608,
+            "candidate": 2.017772355650666,
+            "change_fraction": 0.007649613396942367
+          }
+        ],
+        "material_future_field_gate": [
+          {
+            "material": "recAS",
+            "metric": "combined_future_K",
+            "seed_index": 1,
+            "reference": 0.9571014152494688,
+            "candidate": 0.9578460896136514,
+            "change_fraction": 0.0007780516801225712
+          }
+        ],
+        "state_seed_regressions": [
+          {
+            "metric": "htf4_K",
+            "seed_index": 0,
+            "reference": 0.16024993585421776,
+            "candidate": 0.16040196209787178,
+            "change_fraction": 0.0009486820874131663
+          },
+          {
+            "metric": "htf4_K",
+            "seed_index": 1,
+            "reference": 0.15358624571916826,
+            "candidate": 0.15371064172193719,
+            "change_fraction": 0.0008099423368703729
+          },
+          {
+            "metric": "htf4_K",
+            "seed_index": 2,
+            "reference": 0.17265235390671618,
+            "candidate": 0.17303041310734185,
+            "change_fraction": 0.002189713560638351
+          },
+          {
+            "metric": "xi",
+            "seed_index": 2,
+            "reference": 0.028485857499789772,
+            "candidate": 0.02849818610082698,
+            "change_fraction": 0.0004327972586852802
+          },
+          {
+            "metric": "memory_K",
+            "seed_index": 2,
+            "reference": 0.07467355281327466,
+            "candidate": 0.07471653195902016,
+            "change_fraction": 0.0005755604779240642
+          }
+        ]
+      },
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0,
+      "historical_test_cases_opened": false
+    },
+    "boundary_balanced": {
+      "summary_sha256": "3acb93863886f275a7fb8fbf3f06d3957c9e304149a4f7a04b6b883811c8c57f",
+      "status": "completed_hro_htf_mid_matched_screening",
+      "candidate": "balanced_mid_early_htf_projection_002",
+      "selected_candidate": null,
+      "gate_record": {
+        "state_safe_mean": true,
+        "state_safe_each_seed_within_5_percent": true,
+        "per_material_entry_safe_each_seed": false,
+        "mid_htf_safe_each_seed": false,
+        "material_future_field_safe_each_seed": false,
+        "early_outer_htf_safe_each_seed": true,
+        "max_state_regression_fraction_mean": 0.009817216116826843,
+        "passed": false
+      },
+      "failure_attribution": {
+        "entry_gate": [
+          {
+            "material": "recA",
+            "metric": "entry_htf_K",
+            "seed_index": 0,
+            "reference": 0.06566777969498656,
+            "candidate": 0.06663611191097721,
+            "change_fraction": 0.014745925939453786
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_sma_K",
+            "seed_index": 0,
+            "reference": 0.6356596298066236,
+            "candidate": 0.6358106473792504,
+            "change_fraction": 0.00023757615797115328
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 0,
+            "reference": 0.2757384771618661,
+            "candidate": 0.28133926896182726,
+            "change_fraction": 0.020311970449714556
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 1,
+            "reference": 0.25923526433495114,
+            "candidate": 0.26328346540586905,
+            "change_fraction": 0.015615935128668879
+          },
+          {
+            "material": "recAS",
+            "metric": "entry_htf_K",
+            "seed_index": 2,
+            "reference": 0.29404668967394276,
+            "candidate": 0.29893147502526946,
+            "change_fraction": 0.016612277991441493
+          }
+        ],
+        "mid_htf_material_gate": [
+          {
+            "material": "recAS",
+            "metric": "mid_htf_all_K",
+            "seed_index": 0,
+            "reference": 0.3706958415035529,
+            "candidate": 0.3707334608938523,
+            "change_fraction": 0.00010148317323110945
+          },
+          {
+            "material": "recAS",
+            "metric": "mid_htf_all_K",
+            "seed_index": 2,
+            "reference": 0.23243088767561546,
+            "candidate": 0.235978822066086,
+            "change_fraction": 0.015264470337617464
+          },
+          {
+            "material": "recAS",
+            "metric": "mid_htf_outer_K",
+            "seed_index": 0,
+            "reference": 0.6512613235628537,
+            "candidate": 0.6609418419018231,
+            "change_fraction": 0.014864261071132256
+          },
+          {
+            "material": "recAS",
+            "metric": "mid_htf_outer_K",
+            "seed_index": 1,
+            "reference": 0.5603771934322024,
+            "candidate": 0.564140176137207,
+            "change_fraction": 0.0067150889599147945
+          },
+          {
+            "material": "recAS",
+            "metric": "mid_htf_outer_K",
+            "seed_index": 2,
+            "reference": 0.28839261624619256,
+            "candidate": 0.2921886452330895,
+            "change_fraction": 0.013162712125945664
+          }
+        ],
+        "mid_htf_all_scope_gate": [
+          {
+            "metric": "mid_htf_outer_K",
+            "seed_index": 0,
+            "reference": 0.4901359990851297,
+            "candidate": 0.4951451071575787,
+            "change_fraction": 0.010219833029605718
+          },
+          {
+            "metric": "mid_htf_outer_K",
+            "seed_index": 1,
+            "reference": 0.43101216932036945,
+            "candidate": 0.43193754071541873,
+            "change_fraction": 0.0021469727792335913
+          }
+        ],
+        "early_outer_gate": [],
+        "material_future_field_gate": [
+          {
+            "material": "recA",
+            "metric": "combined_future_K",
+            "seed_index": 2,
+            "reference": 0.5502777794652892,
+            "candidate": 0.5506506721758222,
+            "change_fraction": 0.0006776444996476894
+          }
+        ],
+        "state_seed_regressions": [
+          {
+            "metric": "htf4_K",
+            "seed_index": 0,
+            "reference": 0.16024993585421776,
+            "candidate": 0.16234507783992835,
+            "change_fraction": 0.013074214192613232
+          },
+          {
+            "metric": "htf4_K",
+            "seed_index": 1,
+            "reference": 0.15358624571916826,
+            "candidate": 0.15439113492947418,
+            "change_fraction": 0.0052406334078747285
+          },
+          {
+            "metric": "htf4_K",
+            "seed_index": 2,
+            "reference": 0.17265235390671618,
+            "candidate": 0.17452828580186636,
+            "change_fraction": 0.010865371092268594
+          },
+          {
+            "metric": "side_K",
+            "seed_index": 0,
+            "reference": 0.09647761115169173,
+            "candidate": 0.09669921777387527,
+            "change_fraction": 0.002296974598957613
+          },
+          {
+            "metric": "side_K",
+            "seed_index": 2,
+            "reference": 0.09594891808554304,
+            "candidate": 0.09605408312787647,
+            "change_fraction": 0.0010960524040477537
+          },
+          {
+            "metric": "xi",
+            "seed_index": 0,
+            "reference": 0.02772216809919466,
+            "candidate": 0.027738587242151502,
+            "change_fraction": 0.0005922748501521191
+          },
+          {
+            "metric": "xi",
+            "seed_index": 2,
+            "reference": 0.028485857499789772,
+            "candidate": 0.028490659657176835,
+            "change_fraction": 0.00016858040475353775
+          },
+          {
+            "metric": "u_m",
+            "seed_index": 0,
+            "reference": 1.036100142778722e-05,
+            "candidate": 1.0369698598201392e-05,
+            "change_fraction": 0.0008394140735130673
+          },
+          {
+            "metric": "u_m",
+            "seed_index": 2,
+            "reference": 1.0240979001916024e-05,
+            "candidate": 1.0246472655385305e-05,
+            "change_fraction": 0.0005364383100729953
+          },
+          {
+            "metric": "memory_K",
+            "seed_index": 0,
+            "reference": 0.07015104772213887,
+            "candidate": 0.07033838088056692,
+            "change_fraction": 0.002670425667340659
+          },
+          {
+            "metric": "memory_K",
+            "seed_index": 1,
+            "reference": 0.06905326826655012,
+            "candidate": 0.069157322287694,
+            "change_fraction": 0.001506865985578365
+          },
+          {
+            "metric": "memory_K",
+            "seed_index": 2,
+            "reference": 0.07467355281327466,
+            "candidate": 0.07489562282898224,
+            "change_fraction": 0.0029738777296812735
+          }
+        ]
+      },
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0,
+      "historical_test_cases_opened": false
+    }
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "historical_test_cases_opened": false,
+  "interpretation": "The audit localizes strict-gate failures by material, seed and metric. It reads sealed internal summaries only and does not promote a checkpoint."
+}
