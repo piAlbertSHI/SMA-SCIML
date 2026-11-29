@@ -36,7 +36,8 @@ BATCH_SAMPLING = "random"
 def _protocol(source_protocol: dict, hashes: dict, candidates: dict,
               protected_auxiliary_objectives: tuple[dict, ...],
               experiment_name: str, runner_path: Path | None = None,
-              batch_sampling: str = BATCH_SAMPLING) -> dict:
+              batch_sampling: str = BATCH_SAMPLING,
+              auxiliary_parameter_modules=None) -> dict:
     runner_path = Path(runner_path or Path(__file__)).resolve()
     return {
         "status": "written_before_matched_continuation",
@@ -46,6 +47,10 @@ def _protocol(source_protocol: dict, hashes: dict, candidates: dict,
         "candidates": candidates,
         "auxiliary_objectives": list(base.AUXILIARY_OBJECTIVES),
         "protected_field_objectives": [dict(objective) for objective in protected_auxiliary_objectives],
+        "auxiliary_parameter_modules": (
+            list(auxiliary_parameter_modules)
+            if auxiliary_parameter_modules is not None else None
+        ),
         "matched_control": {
             "same_source_checkpoint_per_seed": True,
             "same_saved_optimizer_state_per_seed": True,
@@ -145,6 +150,7 @@ def run(
     experiment_name: str = "hro_htf_mid_strength_005_20261128_r1",
     runner_path: Path | None = None,
     batch_sampling: str = BATCH_SAMPLING,
+    auxiliary_parameter_modules=None,
 ) -> dict:
     output = Path(output).resolve()
     candidates = dict(CANDIDATES if candidates is None else candidates)
@@ -160,6 +166,7 @@ def run(
     write(output / "protocol.json", _protocol(
         source_protocol, hashes, candidates, protected_auxiliary_objectives,
         experiment_name, runner_path=runner_path, batch_sampling=batch_sampling,
+        auxiliary_parameter_modules=auxiliary_parameter_modules,
     ))
     branch_rows = {}
     branch_summaries = {}
@@ -181,6 +188,7 @@ def run(
                     auxiliary_history_key="mid_htf_auxiliary",
                     protected_auxiliary_objectives=protected_auxiliary_objectives,
                     batch_sampling=batch_sampling,
+                    auxiliary_parameter_modules=auxiliary_parameter_modules,
                 )
                 validation = base._validation(
                     destination / "model.pt", arrays, validation_arrays,
@@ -256,6 +264,8 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
                     raise ValueError(f"Missing protected objectives: {candidate}/s{seed}")
                 if branch_protocol.get("batch_sampling", "random") != protocol.get("batch_sampling", "random"):
                     raise ValueError(f"Batch sampling mismatch: {candidate}/s{seed}")
+                if branch_protocol.get("auxiliary_parameter_modules") != protocol.get("auxiliary_parameter_modules"):
+                    raise ValueError(f"Auxiliary parameter module mismatch: {candidate}/s{seed}")
                 branch_rows[candidate].append(saved)
                 replay_count += 1
         candidate_name = next(

@@ -297,7 +297,8 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
                      protect_entry: bool = False, auxiliary_channel: int = 0,
                      auxiliary_objectives=None, source_protocol_path: Path | None = None,
                      protected_auxiliary_objectives=None,
-                     batch_sampling: str = "random") -> dict:
+                     batch_sampling: str = "random",
+                     auxiliary_parameter_modules=None) -> dict:
     if auxiliary_objectives is None:
         objective_specs = ({
             "channel": auxiliary_channel,
@@ -307,6 +308,11 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
     else:
         objective_specs = tuple(auxiliary_objectives)
     protected_specs = tuple(protected_auxiliary_objectives or ())
+    parameter_modules = None if auxiliary_parameter_modules is None else tuple(
+        dict.fromkeys(str(module) for module in auxiliary_parameter_modules)
+    )
+    if parameter_modules is not None and not parameter_modules:
+        raise ValueError("Auxiliary parameter module filter cannot be empty")
     if batch_sampling not in ("random", "material_stratified"):
         raise ValueError("Unknown batch sampling strategy")
     for objective in objective_specs:
@@ -361,6 +367,9 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
             + [f"protected_field_{index}" for index in range(len(protected_specs))]
         ),
         "protected_field_objectives": [dict(objective) for objective in protected_specs],
+        "auxiliary_parameter_modules": (
+            list(parameter_modules) if parameter_modules is not None else None
+        ),
         "auxiliary_field_channel": auxiliary_channel,
         "auxiliary_field_channels": [int(objective["channel"]) for objective in objective_specs],
         "gradient_rule": (
@@ -392,6 +401,28 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
     return protocol
 
 
+def _mask_auxiliary_gradients(auxiliary_gradients, parameters, parameter_modules,
+                              allowed_modules):
+    """Keep the auxiliary update in a declared top-level parameter subspace."""
+    if len(auxiliary_gradients) != len(parameters) or len(parameter_modules) != len(parameters):
+        raise ValueError("Auxiliary gradient and parameter metadata lengths differ")
+    allowed = frozenset(str(module) for module in allowed_modules)
+    known = set(parameter_modules)
+    unknown = allowed - known
+    if unknown:
+        raise ValueError(
+            "Unknown auxiliary parameter modules: " + ", ".join(sorted(unknown))
+        )
+    return tuple(
+        torch.zeros_like(parameter)
+        if gradient is None or module not in allowed
+        else gradient
+        for parameter, module, gradient in zip(
+            parameters, parameter_modules, auxiliary_gradients
+        )
+    )
+
+
 def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 arrays: dict, ids: list[str], hashes: dict, settings: dict,
                 source_model: Path, source_state: Path,
@@ -399,7 +430,8 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
                 auxiliary_objectives=None, source_protocol_path: Path | None = None,
                 auxiliary_history_key: str | None = None,
                 protected_auxiliary_objectives=None,
-                batch_sampling: str = "random") -> dict:
+                batch_sampling: str = "random",
+                auxiliary_parameter_modules=None) -> dict:
     destination.mkdir(parents=True)
     write(destination / "protocol.json", _branch_protocol(
         candidate, strength, seed, source_model, source_state, settings, hashes,
@@ -408,10 +440,16 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
         source_protocol_path=source_protocol_path,
         protected_auxiliary_objectives=protected_auxiliary_objectives,
         batch_sampling=batch_sampling,
+        auxiliary_parameter_modules=auxiliary_parameter_modules,
     ))
     model = HierarchicalStateOperator.load(source_model)
     rng, source_training_state = _saved_rng(source_state)
-    params = tuple(model.parameters())
+    named_params = tuple(model.named_parameters())
+    params = tuple(parameter for _, parameter in named_params)
+    parameter_modules = tuple(name.split(".", 1)[0] for name, _ in named_params)
+    allowed_parameter_modules = None if auxiliary_parameter_modules is None else frozenset(
+        str(module) for module in auxiliary_parameter_modules
+    )
     optimizer = torch.optim.AdamW(model.parameters(), lr=CONTINUATION_LR, weight_decay=1e-4)
     optimizer.load_state_dict(source_training_state["optimizer"])
     for group in optimizer.param_groups:
@@ -538,6 +576,13 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
             auxiliary_gradients = torch.autograd.grad(
                 auxiliary, params, retain_graph=False, allow_unused=True,
             )
+            if allowed_parameter_modules is not None:
+                auxiliary_gradients = _mask_auxiliary_gradients(
+                    auxiliary_gradients,
+                    params,
+                    parameter_modules,
+                    allowed_parameter_modules,
+                )
             if protect_entry:
                 updates, report = project_auxiliary_against_protected_gradients(
                     protected_gradients, auxiliary_gradients, strength,
@@ -643,6 +688,9 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
         "updates": UPDATES,
         "projection_count": projection_count,
         "mean_conflicting_cosine": float(np.mean(projection_cosines)) if projection_cosines else None,
+        "auxiliary_parameter_modules": (
+            sorted(allowed_parameter_modules) if allowed_parameter_modules is not None else None
+        ),
         "checkpoint_replay_exact": True,
         "candidate_promoted": False,
         "fresh_solver_calls": 0,

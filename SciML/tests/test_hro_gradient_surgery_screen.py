@@ -7,6 +7,7 @@ from examples.hro_gradient_surgery_screen import (
     CANDIDATES,
     _late_field_combo_loss,
     _gate,
+    _mask_auxiliary_gradients,
     _recas_late_sma_score,
 )
 
@@ -88,6 +89,26 @@ class GradientSurgeryScreenTests(unittest.TestCase):
             positions=torch.tensor([0.0, 0.2, 0.4, 0.8], dtype=torch.float64),
         )
         self.assertAlmostEqual(float(loss), 4.0)
+
+    def test_auxiliary_parameter_module_filter_keeps_only_selected_blocks(self):
+        parameters = (
+            torch.ones(2, dtype=torch.float64, requires_grad=True),
+            torch.ones(3, dtype=torch.float64, requires_grad=True),
+        )
+        gradients = (torch.full_like(parameters[0], 2.0), torch.full_like(parameters[1], 3.0))
+        masked = _mask_auxiliary_gradients(
+            gradients, parameters, ("transitions", "decoder"), ("decoder",)
+        )
+        self.assertTrue(torch.equal(masked[0], torch.zeros_like(parameters[0])))
+        self.assertTrue(torch.equal(masked[1], gradients[1]))
+
+    def test_auxiliary_parameter_module_filter_rejects_unknown_blocks(self):
+        parameters = (torch.ones(2, dtype=torch.float64, requires_grad=True),)
+        gradients = (torch.ones_like(parameters[0]),)
+        with self.assertRaises(ValueError):
+            _mask_auxiliary_gradients(
+                gradients, parameters, ("decoder",), ("missing",)
+            )
 
     def test_time_window_and_all_materials_select_only_requested_region(self):
         fields = torch.zeros((2, 1, 2, 5, 3), dtype=torch.float64)

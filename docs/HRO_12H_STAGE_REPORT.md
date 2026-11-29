@@ -183,6 +183,25 @@ and exact six-branch replay.
 中段外侧 HTF 上升 **0.25%**。两个候选均未通过严格选择门禁，也没有晋级。每个筛选
 均使用六个分支、每支 120 次更新、0 次物理求解，并完成六分支精确回放。
 
+The subsequent candidate-localization audit found that the remaining recAS
+mid-time trade-off is concentrated in the transition and memory path. The
+recAS-mid protection was almost always aligned with the protected gradients,
+so it changed the low-dose continuation only at floating-point scale. A
+decoder-local HTF continuation improved HTF entry by **0.69%**, early-outer HTF
+by **2.19%** and future HTF by **0.31%**, while mid-time all-radius HTF
+increased **0.46%** and outer-radius HTF increased **1.33%**. State, entry and
+material gates remained safe, but the seed-wise mid-time gates failed. The
+decoder-local branch is retained as a diagnostic checkpoint and the default
+reference is unchanged. The full localization record is in
+[HRO_HTF_MID_CANDIDATE_LOCALIZATION.md](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md).
+
+后续候选定位审计显示，剩余 recAS 中段取舍主要集中在 transitions 和 memory 路径。
+recAS 中段保护几乎总是与保护梯度同向，因此低强度续训前后只有浮点尺度差异。
+解码器局部 HTF 续训使 HTF 入口改善 **0.69%**、早段外侧 HTF 改善 **2.19%**、
+future HTF 改善 **0.31%**，但中段 HTF 全径向误差增加 **0.46%**，外侧径向误差增加
+**1.33%**。状态、入口和材料门禁保持安全，中段逐种子门禁仍失败。该分支保留为诊断
+检查点，默认参考不变。完整记录见[HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
+
 ## WP2–WP4 replay recovery / WP2–WP4 回放恢复
 
 The current scalar, state-space and operator contracts were recovered from
@@ -199,10 +218,10 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
-The current project readiness matrix contains **78** reconciled evidence records
+The current project readiness matrix contains **86** reconciled evidence records
 and **9** open scientific or release boundaries. The energy contract, unseen
 material and grid coverage, independent long-horizon truth, and public-release
 review remain open.
 
-当前项目就绪矩阵包含 **78** 条已核对证据，仍有 **9** 项科学或发布边界开放。
+当前项目就绪矩阵包含 **86** 条已核对证据，仍有 **9** 项科学或发布边界开放。
 能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。
