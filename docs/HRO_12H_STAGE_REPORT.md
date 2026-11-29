@@ -65,7 +65,9 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | recAS-entry weight screen / recAS 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
 | Material-stratified HTF screens / 材料分层 HTF 筛选 | [HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md) |
 | Stage-4 HTF adapter screens / 阶段 4 HTF 适配器筛选 | [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r114/readiness.json) |
+| Stage-4 adapter gradient alignment / 阶段 4 适配器梯度对齐 | [results.json](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r2/results.json) |
+| Future-protected adapter screen / future 保护适配器筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r116/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -111,6 +113,19 @@ The architecture is optional and disabled by default.
 See [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) for the protocol, material-wise diagnostics and preserved failed-run evidence.
 
 详见[HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)，其中记录协议、逐材料诊断和保留的失败运行证据。
+
+The follow-up gradient audit found mean future-versus-recAS-mid cosine values
+of **0.531** and **0.442** for adapter scales 0.10 and 0.20, while entry-versus-
+recAS-mid was **−0.144** and **−0.157**. Adding a material-balanced future term
+reduced internal mid-time HTF error by **34.40%** and **34.27%**, but both
+future-protected branches failed material-future and seed-wise mid-time gates.
+The readout adapter remains a diagnostic extension and the public default is
+unchanged.
+
+后续梯度审计显示，适配器强度 0.10 和 0.20 下 future 与 recAS 中段的平均余弦分别为 **0.531** 和 **0.442**，
+入口与 recAS 中段的平均余弦分别为 **−0.144** 和 **−0.157**。加入材料平衡 future 项后，内部中段 HTF 误差
+分别降低 **34.40%** 和 **34.27%**，但两个 future 保护分支均未通过逐材料 future 和逐种子中段门禁。该读出适配器
+继续作为诊断扩展，公共默认不变。
 
 阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 

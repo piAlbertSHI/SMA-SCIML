@@ -142,7 +142,8 @@ def _objective_gradients(model_path: Path, arrays: dict[str, torch.Tensor], sett
     times = torch.linspace(0.0, 1.0, 50, dtype=torch.float64)
     positions = torch.linspace(0.0, 1.0, 101, dtype=torch.float64)
     material_features = None
-    if model.config.material_context or model.config.material_stage4_residual_head:
+    if (model.config.material_context or model.config.material_stage4_residual_head
+            or model.config.decoder_material_fluid_stage_residual_head):
         material_features = torch.tensor([
             [0.0, 1.0] if _material(case_id) == "recAS" else [1.0, 0.0]
             for case_id in case_ids

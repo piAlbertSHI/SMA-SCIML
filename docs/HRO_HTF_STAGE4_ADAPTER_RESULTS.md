@@ -77,6 +77,43 @@ and
 中间失败运行 `r1`–`r4` 均被保留，分别记录容差、阶段切片、聚合和恢复缺陷，没有覆盖失败证据。
 没有分支通过严格门禁，状态保护参考继续作为默认模型，也没有打开历史封存测试集。
 
+## Gradient alignment and future protection / 梯度对齐与 future 保护
+
+The checkpoint-only audit on the two material-conditioned adapters measured
+the following mean cosine values across three seeds.
+
+| Adapter | Joint vs recAS mid | Entry vs recAS mid | Future vs recAS mid | recA mid vs recAS mid |
+|---|---:|---:|---:|---:|
+| Scale 0.10 | +0.069 | −0.144 | +0.531 | −0.266 |
+| Scale 0.20 | +0.058 | −0.157 | +0.442 | −0.180 |
+
+Future HTF therefore supplies a moderate compatible direction, while entry and
+the two material mid-time objectives remain in conflict. A follow-up added a
+material-balanced future term to the adapter loss. Its internal mid-time error
+fell by **34.40%** and **34.27%** at future weights 0.50 and 1.00, while the
+aggregate future HTF changed by **−0.05%** and **+0.02%**. Both branches still
+failed the material-future and seed-wise mid-time gates. The readout-only
+adapter cannot guarantee a non-regressive recA and recAS future field under the
+current split.
+
+对两个材料条件适配器进行的 checkpoint-only 梯度审计得到上表三种子平均余弦。future HTF 提供中等同向方向，
+但入口以及两个材料的中段目标仍然冲突。随后在适配器损失中加入材料平衡 future 项，future 权重 0.50 和
+1.00 下内部中段误差分别降低 **34.40%** 和 **34.27%**，聚合 future HTF 分别变化 **−0.05%** 和 **+0.02%**。
+两个分支仍未通过逐材料 future 和逐种子中段门禁。在当前划分下，单纯读出适配器不能保证 recA 与 recAS future
+场同时不退步。
+
+The first future-protection launch exited before training because the wrapper
+referenced a source-path constant from the wrong module. The failed directory
+`hro_htf_stage4_material_future_protected_20261129_r1` is preserved. After
+repair, `r2` completed six fresh branches and passed six checkpoint replays.
+
+第一次 future 保护启动在训练前因包装脚本引用错误模块的来源路径常量而退出，失败目录
+`hro_htf_stage4_material_future_protected_20261129_r1` 已保留。修复后 `r2` 完成 6 个新分支并通过 6 个 checkpoint 回放。
+
+Evidence: [gradient alignment results](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r2/results.json), [future-protected screen summary](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json), and [future-protected protocol](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/protocol.json).
+
+证据见[梯度对齐结果](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r2/results.json)、[future 保护筛选汇总](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json)和[future 保护协议](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/protocol.json)。
+
 The result supports the next diagnostic direction: the remaining trade-off is
 not solved by a frozen stage-4 readout alone. Further work should use a
 representation-level or transition-aware design and retain the same
