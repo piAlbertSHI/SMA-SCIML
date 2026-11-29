@@ -60,7 +60,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Composite terminal-memory profile / 复合候选终端记忆剖面 | [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r92/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r93/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -177,10 +177,10 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
-The current project readiness matrix contains **65** reconciled evidence records
+The current project readiness matrix contains **74** reconciled evidence records
 and **9** open scientific or release boundaries. The energy contract, unseen
 material and grid coverage, independent long-horizon truth, and public-release
 review remain open.
 
-当前项目就绪矩阵包含 **65** 条已核对证据，仍有 **9** 项科学或发布边界开放。
+当前项目就绪矩阵包含 **74** 条已核对证据，仍有 **9** 项科学或发布边界开放。
 能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。

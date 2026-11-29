@@ -16,9 +16,9 @@ SMA-SCIML 在发布准备期间保持私有。展示质量、科学证据、许�
 - [ ] Decide which historical development notes belong in the public distribution. / 确定哪些历史开发笔记纳入公开分发。
 - [ ] Obtain explicit owner approval before changing visibility or enabling public hosting. / 获得所有者明确批准后方可公开或启用公共托管。
 
-Current checks cover distribution hashes, known sensitive-text patterns, model contracts, checkpoint replay and presentation terminology. These checks do not replace ownership review, an exhaustive historical security audit or independent experimental validation.
+Current checks cover distribution hashes, known sensitive-text patterns, model contracts, checkpoint replay and presentation terminology. The maintained presentation audit also verifies the current Markdown set, generated showcase labels and figure provenance hashes. These checks do not replace ownership review, an exhaustive historical security audit or independent experimental validation.
 
-现有检查覆盖分发哈希、已知敏感文本模式、模型接口、权重回放及展示术语，不替代权属审查、完整历史安全审计或独立实验验证。
+现有检查覆盖分发哈希、已知敏感文本模式、模型接口、权重回放及展示术语。维护中的展示审计还核验当前 Markdown 集合、生成展示标签和图像溯源哈希。这些检查不替代权属审查、完整历史安全审计或独立实验验证。
 
 The current static readiness result is recorded in [RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md) and its [audit.json](../evidence/local_studies/release_readiness_20261128_r13/audit.json). The reachable-history scan is recorded in [audit.json](../evidence/local_studies/git_history_safety_20261128_r1/audit.json) and contains one historical absolute-path hit in an older energy-audit blob. The repository remains private while the unchecked items above remain open.
 

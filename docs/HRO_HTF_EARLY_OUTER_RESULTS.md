@@ -97,7 +97,7 @@ the internal validation split and add per-material entry and mid-time guards.
 
 # HRO 早段外侧 HTF 优化结果
 
-本轮针对第三循环入口误差开展局部 HTF 目标筛选。每个种子均从已保存的
+该实验针对第三循环入口误差开展局部 HTF 目标筛选。每个种子均从已保存的
 `composite_projection_010` 检查点开始，按登记学习率追加 120 次 AdamW 更新。
 辅助梯度同时受到联合损失和 time-zero 入口场损失保护。
 

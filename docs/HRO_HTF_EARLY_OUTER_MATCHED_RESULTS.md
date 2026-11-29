@@ -67,7 +67,7 @@ evidence; large checkpoint files are intentionally kept outside the Git commit.
 
 # 带匹配对照的 HTF 续训结果
 
-本轮用于区分早段外侧 HTF 辅助目标与普通续训的影响。三个种子下，两条分支
+该筛选用于区分早段外侧 HTF 辅助目标与普通续训的影响。三个种子下，两条分支
 均从同一个 `composite_projection_010` 检查点、优化器状态、NumPy/PyTorch
 随机状态出发，使用相同的六个拟合工况、学习率、查询预算和 120 次更新。来源
 审计逐种子确认 120 次更新的 `train_case_ids`、`time_indices`、

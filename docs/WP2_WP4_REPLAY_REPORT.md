@@ -53,7 +53,7 @@ The corpus contains no invalid failure class. Consequently, the reliability
 classifier is recorded as non-identifiable for this replay. The calibrated
 intervals are descriptive for these 13 numerical test conditions.
 
-数据集中没有无效失败类别。因此，本次回放将可靠性分类器记录为不可辨识。
+数据集中没有无效失败类别。因此，该回放将可靠性分类器记录为不可辨识。
 保序区间只对这 13 个数值测试工况提供描述性结果。
 
 ## WP3 physical–neural state space / WP3 物理—神经状态空间
