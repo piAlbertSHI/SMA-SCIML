@@ -60,7 +60,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Composite terminal-memory profile / 复合候选终端记忆剖面 | [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r98/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r99/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -160,6 +160,24 @@ replaced and no physical solver was called.
 辅助目标的复合筛选选出 `composite_projection_010`，其历史第三循环回放仍是
 当前保留的最强续训方案。所有候选都只作为本地研究检查点，不替换默认模型，
 也没有调用物理求解器。
+
+The later matched HTF continuation screens tested the remaining third-cycle
+HTF trade-off without opening the historical test cohort. The all-radius
+mid-time candidate reduced internal mid-time HTF error by **4.67%** over all
+radii and **5.93%** over the outer radius, but entry and early-outer HTF
+increased by **0.20%** and **0.49%**. A boundary-balanced candidate added a
+0.15-weight early-outer objective. It reduced early-outer HTF by **1.48%**,
+while entry HTF increased **1.70%** and outer-mid HTF increased **0.25%**.
+Both candidates failed the strict selection gates and were not promoted. Each
+screen used six branches, 120 updates per branch, zero physical-solver calls
+and exact six-branch replay.
+
+随后进行的匹配 HTF 续训筛选在不打开历史测试工况的前提下检验第三循环 HTF 取舍。
+全径向中段候选使内部中段 HTF 全径向误差降低 **4.67%**、外侧误差降低 **5.93%**，
+但入口和早段外侧 HTF 分别上升 **0.20%** 和 **0.49%**。边界平衡候选加入权重
+0.15 的早段外侧目标，使早段外侧 HTF 降低 **1.48%**，但入口 HTF 上升 **1.70%**、
+中段外侧 HTF 上升 **0.25%**。两个候选均未通过严格选择门禁，也没有晋级。每个筛选
+均使用六个分支、每支 120 次更新、0 次物理求解，并完成六分支精确回放。
 
 ## WP2–WP4 replay recovery / WP2–WP4 回放恢复
 
