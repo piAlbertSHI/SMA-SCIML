@@ -60,7 +60,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Composite terminal-memory profile / 复合候选终端记忆剖面 | [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json) |
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r93/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261128_r94/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 

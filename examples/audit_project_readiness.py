@@ -32,7 +32,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp4_operator_branches": ROOT / "evidence/local_studies/operator_branch_comparison_20261124/comparison.json",
         "wp5_identifiability": ROOT / "evidence/local_studies/wp5_identifiability_interval_20261124/summary.json",
         "wp6_acceptance": ROOT / "evidence/local_studies/wp6_acceptance_gate_20261124/audit.json",
-        "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261128_r13/audit.json",
+        "release_readiness": ROOT / "evidence/local_studies/release_readiness_20261128_r14/audit.json",
         "git_history_safety_current": ROOT / "evidence/local_studies/git_history_safety_20261128_r1/audit.json",
         "wp4_fluid_head_materials": ROOT / "evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json",
         "energy_observed_readout": ROOT / "evidence/local_studies/archived_energy_readout_v12_20261125_r1/summary.json",
