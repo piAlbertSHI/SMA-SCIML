@@ -202,6 +202,18 @@ future HTF 改善 **0.31%**，但中段 HTF 全径向误差增加 **0.46%**，�
 **1.33%**。状态、入口和材料门禁保持安全，中段逐种子门禁仍失败。该分支保留为诊断
 检查点，默认参考不变。完整记录见[HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
 
+A stage-4 transition-local screen then restricted the auxiliary gradient to
+`transitions.4`. HTF entry improved **0.16%** and future HTF improved **0.31%**,
+while all-radius and outer-radius mid-time HTF changed by **+0.05%** and
+**+0.18%**. The largest mean state change was **0.09%**, yet seed-wise entry
+and material-field gates failed. This prefix is retained as a negative
+diagnostic under the fixed budget.
+
+随后把辅助梯度限制到 `transitions.4`。HTF 入口改善 **0.16%**，future HTF 改善
+**0.31%**，中段 HTF 全径向和外侧径向误差分别变化 **+0.05%** 和 **+0.18%**。
+最大平均状态变化为 **0.09%**，但逐种子入口和材料场门禁仍失败。该前缀在固定预算下
+作为负面诊断保留。
+
 ## WP2–WP4 replay recovery / WP2–WP4 回放恢复
 
 The current scalar, state-space and operator contracts were recovered from
@@ -218,10 +230,10 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
-The current project readiness matrix contains **86** reconciled evidence records
+The current project readiness matrix contains **87** reconciled evidence records
 and **9** open scientific or release boundaries. The energy contract, unseen
 material and grid coverage, independent long-horizon truth, and public-release
 review remain open.
 
-当前项目就绪矩阵包含 **86** 条已核对证据，仍有 **9** 项科学或发布边界开放。
+当前项目就绪矩阵包含 **87** 条已核对证据，仍有 **9** 项科学或发布边界开放。
 能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。

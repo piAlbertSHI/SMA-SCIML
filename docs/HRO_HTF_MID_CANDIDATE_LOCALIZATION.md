@@ -64,21 +64,32 @@ limit and preserved entry and material future-field gates. It failed the
 mid-time all-radius and outer-radius seed-wise gates, so it remains a
 diagnostic checkpoint and the protected-state reference remains the default.
 
+A stage-4 transition-local screen then restricted the auxiliary update to the
+`transitions.4` parameter prefix. The mean changes were **−0.16%** at HTF
+entry, **−0.31%** for future HTF, **+0.05%** for all-radius mid-time HTF and
+**+0.18%** for outer-radius mid-time HTF. The largest mean state change was
+**+0.09%**, but seed-wise entry and material-field gates still failed. The
+stage-4 transition prefix therefore has insufficient leverage for this target
+under the fixed low-dose budget.
+
 ## Decision / 决策
 
 The evidence supports a representation-level follow-up focused on the
 transition and memory path. Scalar increases, additional recAS-mid half-space
-protection and decoder-only auxiliary updates have all been screened under the
-same data split and matched budget. The next protocol should alter the
-stage-specific representation or transition readout while retaining the
-state, entry and material gates. No candidate from this study is promoted.
+protection, decoder-only auxiliary updates and a stage-4 transition prefix have
+all been screened under the same data split and matched budget. The next
+protocol should alter the stage-specific representation or combine a bounded
+readout adapter with a frozen transition path while retaining the state, entry
+and material gates. No candidate from this study is promoted.
 
 ## Reproducibility and boundaries / 可复核性与边界
 
 - [Gradient localization protocol](../evidence/local_studies/hro_htf_mid_candidate_gradient_localization_20261129_r1/protocol.json)
 - [Gradient localization results](../evidence/local_studies/hro_htf_mid_candidate_gradient_localization_20261129_r1/results.json)
 - [Decoder-local screen summary](../evidence/local_studies/hro_htf_mid_decoder_auxiliary_20261129_r1/summary.json)
+- [Stage-4 transition-local screen summary](../evidence/local_studies/hro_htf_mid_transition4_auxiliary_20261129_r1/summary.json)
 - [Decoder-local screen](../examples/hro_htf_mid_decoder_auxiliary_screen.py)
+- [Stage-4 transition-local screen](../examples/hro_htf_mid_transition4_auxiliary_screen.py)
 - [Auxiliary-gradient implementation](../examples/hro_gradient_surgery_screen.py)
 - The localization replay covered 15 checkpoints exactly. The decoder-local screen replayed six checkpoints exactly.
 - Both studies used existing data, zero physical-solver calls and no candidate promotion. They leave unseen-material, independent-grid, long-horizon physical accuracy and energy closure open.
@@ -129,16 +140,23 @@ state, entry and material gates. No candidate from this study is promoted.
 
 解码器局部候选把所有状态块控制在百分之五门限内，并保住入口和材料 future 场门禁。它没有通过中段全径向和外侧径向的逐种子门禁，因此保留为诊断检查点，状态保护参考继续作为默认基线。
 
+随后把辅助更新限制到 `transitions.4` 参数前缀。HTF 入口平均改善 **0.16%**，future HTF
+平均改善 **0.31%**，中段 HTF 全径向误差增加 **0.05%**，外侧径向误差增加 **0.18%**。
+最大平均状态变化为 **0.09%**，但逐种子入口和材料场门禁仍失败。固定低强度预算下，
+stage-4 transition 前缀对该目标的调节能力不足。
+
 ## 决策
 
-证据支持下一项继续检查 transitions 和 memory 路径的表示级方案。标量强度增加、额外 recAS 中段半空间保护以及解码器局部辅助更新都已在相同数据划分和匹配预算下完成筛选。下一协议应改变分阶段表示或 transition readout，同时继续保留状态、入口和材料门禁。本研究没有候选晋级。
+证据支持下一项继续检查 transitions 和 memory 路径的表示级方案。标量强度增加、额外 recAS 中段半空间保护、解码器局部辅助更新以及 stage-4 transition 前缀都已在相同数据划分和匹配预算下完成筛选。下一协议应改变分阶段表示，或在冻结 transition 路径的前提下加入受界定的 readout adapter，同时继续保留状态、入口和材料门禁。本研究没有候选晋级。
 
 ## 可复核性与边界
 
 - [梯度定位协议](../evidence/local_studies/hro_htf_mid_candidate_gradient_localization_20261129_r1/protocol.json)
 - [梯度定位结果](../evidence/local_studies/hro_htf_mid_candidate_gradient_localization_20261129_r1/results.json)
 - [解码器局部筛选汇总](../evidence/local_studies/hro_htf_mid_decoder_auxiliary_20261129_r1/summary.json)
+- [stage-4 transition 局部筛选汇总](../evidence/local_studies/hro_htf_mid_transition4_auxiliary_20261129_r1/summary.json)
 - [解码器局部筛选脚本](../examples/hro_htf_mid_decoder_auxiliary_screen.py)
+- [stage-4 transition 局部筛选脚本](../examples/hro_htf_mid_transition4_auxiliary_screen.py)
 - [辅助梯度实现](../examples/hro_gradient_surgery_screen.py)
 - 梯度定位完成 15 个检查点的精确回放，解码器局部筛选完成 6 个检查点的精确回放。
 - 两项研究均使用现有数据，物理求解器调用为 0，没有候选晋级。未见材料、独立网格、长时物理精度和能量闭合仍需独立证据。

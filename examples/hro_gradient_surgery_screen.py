@@ -403,21 +403,30 @@ def _branch_protocol(candidate: str, strength: float, seed: int, source_model: P
 
 def _mask_auxiliary_gradients(auxiliary_gradients, parameters, parameter_modules,
                               allowed_modules):
-    """Keep the auxiliary update in a declared top-level parameter subspace."""
+    """Keep the auxiliary update in declared parameter-name prefixes."""
     if len(auxiliary_gradients) != len(parameters) or len(parameter_modules) != len(parameters):
         raise ValueError("Auxiliary gradient and parameter metadata lengths differ")
     allowed = frozenset(str(module) for module in allowed_modules)
-    known = set(parameter_modules)
-    unknown = allowed - known
+    matched = {
+        module for module in allowed
+        if any(
+            name == module or name.startswith(module + ".")
+            for name in parameter_modules
+        )
+    }
+    unknown = allowed - matched
     if unknown:
         raise ValueError(
             "Unknown auxiliary parameter modules: " + ", ".join(sorted(unknown))
         )
     return tuple(
         torch.zeros_like(parameter)
-        if gradient is None or module not in allowed
+        if gradient is None or not any(
+            parameter_module == module or parameter_module.startswith(module + ".")
+            for module in allowed
+        )
         else gradient
-        for parameter, module, gradient in zip(
+        for parameter, parameter_module, gradient in zip(
             parameters, parameter_modules, auxiliary_gradients
         )
     )
@@ -446,7 +455,7 @@ def _run_branch(destination: Path, candidate: str, strength: float, seed: int,
     rng, source_training_state = _saved_rng(source_state)
     named_params = tuple(model.named_parameters())
     params = tuple(parameter for _, parameter in named_params)
-    parameter_modules = tuple(name.split(".", 1)[0] for name, _ in named_params)
+    parameter_modules = tuple(name for name, _ in named_params)
     allowed_parameter_modules = None if auxiliary_parameter_modules is None else frozenset(
         str(module) for module in auxiliary_parameter_modules
     )
