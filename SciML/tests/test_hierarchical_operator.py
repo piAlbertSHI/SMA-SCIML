@@ -289,6 +289,26 @@ class HierarchicalTests(unittest.TestCase):
                          (1, 2, len(self.times), len(self.positions)))
         torch.testing.assert_close(first['field'][:, 1], second['field'][:, 1], rtol=0, atol=0)
 
+    def test_material_solid_experts_support_a_third_parameter_set(self):
+        base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
+        config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
+                                attention_layers=1, memory_size=48,
+                                query_chunk=7, material_context_dim=3,
+                                decoder_material_solid_stage_expert_residual_head=True)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(47)
+            model = HierarchicalStateOperator(base, config)
+        model.eval()
+        self.assertEqual(len(model.decoder.material_solid_stage_expert_residual_outputs[1]), 3)
+        parameter_3 = torch.tensor([[0., 0., 1.]], dtype=torch.float64)
+        with torch.no_grad():
+            result = model.step(self.before[3:4], self.control, 4,
+                                times=self.times, positions=self.positions,
+                                material_features=parameter_3)
+        self.assertEqual(tuple(result['field'].shape),
+                         (1, 2, len(self.times), len(self.positions)))
+        self.assertTrue(torch.isfinite(result['field']).all())
+
     def test_fluid_time_residual_head_is_zero_at_entry_and_replayable(self):
         base = HistoricalModel.load(ROOT/'checkpoints/historical-rollout-r1/s20260910/model.pt')
         config = OperatorConfig(width=32, attention_heads=4, latent_tokens=4,
