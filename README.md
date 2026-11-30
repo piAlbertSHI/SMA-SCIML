@@ -162,6 +162,8 @@ contains the per-seed values and replay checks.
 
 作为选择后的历史回放，联合读出在归档的两个三循环测试工况上进行了核验。c3s4 SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**，c3s4 HTF 场 RMSE 在数值精度内保持不变。逐种子变化方向并不完全一致，因此该结果作为诊断报告，不能替代独立材料和长时验证。详见[三循环审计](evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
 
+![Joint Parameter 1/Parameter 2 three-cycle c3s4 error map / Parameter 1/Parameter 2 三循环 c3s4 误差图](assets/research_v1/parameter_joint_three_cycle_error_map.png)
+
 ![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
 
 The inverse-learning branch includes a controlled study of observation geometry and noise sensitivity. Interior observations yield the lowest reconstructed-field error in the current manufactured-equation screen, while near-boundary observations remain the most sensitive design. This module supports observation planning and identifiability analysis before material-specific calibration.

@@ -167,6 +167,17 @@ long-horizon validation.  The full replay record is in
 完整回放记录见
 [`summary.json`](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
 
+![Joint Parameter 1/Parameter 2 three-cycle c3s4 error map / Parameter 1/Parameter 2 三循环 c3s4 误差图](../assets/research_v1/parameter_joint_three_cycle_error_map.png)
+
+The map reports baseline RMSE minus joint-readout RMSE at each normalized time
+and radius.  The Parameter 2 gain is concentrated in the late outer and
+intermediate-radius region.  Parameter 1 contains both gains and local
+regressions, which is consistent with its non-uniform seed direction in the
+post-selection table.
+
+图中每个时空位置显示共享基线 RMSE 减去联合读出 RMSE。Parameter 2 的收益主要集中在后段外侧和中间径向区域；
+Parameter 1 同时存在改善和局部退步，与回放表中的逐种子方向不完全一致相符。
+
 ## Rejected broader continuation / 被拒绝的全参数续训
 
 For completeness, a broader gradient-surgery continuation was also screened
