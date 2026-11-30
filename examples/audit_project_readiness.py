@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261127_r89"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261130_r125"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -67,7 +67,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261130_r23/audit.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261130_r26/audit.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -118,6 +118,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_stage4_material_expert_adapter_screen": ROOT / "evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json",
         "hro_c3s4_expert_adapter_gradient": ROOT / "evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/audit.json",
         "hro_htf_early_outer_time_gate": ROOT / "evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/audit.json",
+        "hro_c3s4_transition_memory": ROOT / "evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -215,6 +216,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_stage4_material_expert_adapter_screen": "completed_hro_htf_stage4_material_expert_adapter_screen",
         "hro_c3s4_expert_adapter_gradient": "completed_hro_c3s4_expert_adapter_gradient",
         "hro_htf_early_outer_time_gate": "completed_hro_htf_early_outer_time_gate",
+        "hro_c3s4_transition_memory": "completed_hro_c3s4_transition_memory_audit",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -328,6 +330,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "material-expert stage-4 adapter screen with material-wise future rejection",
             "post-selection c3s4 expert-head gradient alignment audit with zero cross-material coupling",
             "prediction-space early-outer time-gate blend audit with no strict non-regressive candidate",
+            "three-seed c3s4 transition-group gradient audit and exact controlled memory-reset replay through stage 4",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",

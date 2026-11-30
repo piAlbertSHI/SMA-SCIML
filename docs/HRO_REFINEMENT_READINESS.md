@@ -113,7 +113,7 @@ recAS 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性
 材料差异：内部 `c2s4` HTF 入口 recA 下降 **10.9%**，recAS 却上升 **10.7%**。
 下一轮应同时设置逐材料入口和中段门禁。
 
-The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r121/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
+The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r125/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
 The matched-control early-outer HTF continuation is now audited on the internal
 split. The auxiliary branch used exactly the same per-seed checkpoint, optimizer
@@ -227,6 +227,49 @@ future 梯度完全解耦。该扩展保留为诊断架构，状态保护参考�
 Evidence is recorded in [the stage-4 adapter report](HRO_HTF_STAGE4_ADAPTER_RESULTS.md),
 the [material-expert screen](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json),
 and the [c3s4 expert-gradient audit](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json).
+
+## c3s4 transition and memory sensitivity
+
+A checkpoint-only audit then measured gradients in the recurrence, memory
+projection, memory FiLM and all five transition heads, followed by controlled
+memory-reset rollouts on the two historical three-cycle cases. Early-outer HTF
+and future HTF gradients were opposed in every seed. Their mean cosine was
+**−0.969** in `memory_projection` and **−0.919** in the cycle-restart transition.
+Mid and late HTF objectives aligned with future error, with mean memory-projection
+cosines of **0.994** and **0.984**.
+
+Zeroing memory before cycle-3 stage 4 increased recA/recAS late HTF RMSE by
+**39.90%/57.91%** relative to persistent memory. The entry frame remained fixed
+by the decoder's initial-value constraint. The effect decreased as the reset
+moved earlier: the recAS late-error increase was **31.61%** when reset before
+stage 3, **18.42%** before stage 2, **9.01%** before stage 1, and **3.87%** before
+the stage-5 restart. These are sensitivity results over one historical case per
+material, not a valid physical reset policy or a generalization claim.
+
+Verification recomputed all three gradient rows and all 36 controlled rollouts.
+Persistent replay matched the ordinary model forward exactly. The run made zero
+training and physical-solver calls, and no candidate was selected or promoted.
+See the [detailed c3s4 gradient and memory report](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)
+and [machine-readable audit](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/results.json).
+
+## c3s4 转移与记忆敏感性
+
+随后对循环单元、记忆投影、记忆 FiLM 及五个转移头测量梯度，并在两个历史三循环工况上
+进行受控记忆清零回放。所有种子上的早段外侧 HTF 与 future HTF 梯度均相反；它们在
+`memory_projection` 和 cycle 重启转移上的平均余弦分别为 **−0.969** 和 **−0.919**。
+中段和后段 HTF 目标则与 future 误差对齐，记忆投影上的平均余弦分别为 **0.994** 和
+**0.984**。
+
+相对持续记忆，cycle 3 stage 4 前清零使 recA/recAS 后段 HTF RMSE 增加 **39.90%/57.91%**。
+解码器的初始值约束使入口帧保持不变。清零位置越早，影响越小：stage 3 前清零时 recAS
+后段误差增加 **31.61%**，stage 2 前 **18.42%**，stage 1 前 **9.01%**，stage 5 重启前
+**3.87%**。这些结果来自每种材料一个历史工况的敏感性分析，不代表物理有效的重启策略，
+也不能作为泛化结论。
+
+验证重新计算了三个梯度记录和全部 36 组受控回放，持续记忆回放与标准模型 forward 完全
+一致。该审计没有训练或物理求解，也未选择或晋级候选。详见
+[c3s4 梯度与记忆报告](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)和
+[机器可读审计](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/results.json)。
 
 A prediction-space follow-up blended the saved early-outer correction with the
 composite source using a causal ramp that is exactly zero at entry. The grid

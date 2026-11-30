@@ -70,7 +70,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Material-expert stage-4 screen / 材料专家阶段 4 筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
 | c3s4 expert-head gradient audit / c3s4 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
 | Early-outer time-gate audit / 早段外侧时间门控审计 | [results.json](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r121/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r125/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -289,10 +289,14 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
-The current project readiness matrix contains **87** reconciled evidence records
-and **9** open scientific or release boundaries. The energy contract, unseen
-material and grid coverage, independent long-horizon truth, and public-release
-review remain open.
+The current project readiness matrix contains **95** reconciled evidence records
+and **9** open scientific or release boundaries. The latest c3s4 memory-reset
+audit found increasing late-HTF sensitivity as memory was removed closer to
+stage 4; exact persistent replay passed on three seeds and two historical cases.
+The energy contract, unseen material and grid coverage, independent long-horizon
+truth, and public-release review remain open.
 
-当前项目就绪矩阵包含 **87** 条已核对证据，仍有 **9** 项科学或发布边界开放。
-能量契约、未见材料与网格覆盖、独立长时真值和公开发布审查仍未闭合。
+当前项目就绪矩阵包含 **95** 条已核对证据，仍有 **9** 项科学或发布边界开放。最新
+c3s4 记忆清零审计发现，越接近 stage 4 清除记忆，后段 HTF 对记忆越敏感；三个种子、
+两个历史工况上的持续记忆回放均精确通过。能量契约、未见材料与网格覆盖、独立长时
+真值和公开发布审查仍未闭合。

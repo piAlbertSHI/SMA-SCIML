@@ -106,6 +106,46 @@ removes direct cross-material coupling but leaves the fit-to-third-cycle
 conflict unresolved. The exact replay is recorded in
 `evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`.
 
+## Transition and persistent-memory sensitivity
+
+A follow-up audit decomposed the c3s4 HTF objectives over the recurrence,
+memory projection, memory FiLM, and each of the five transition heads. It then
+replayed the same three checkpoints and two historical three-cycle cases while
+zeroing the incoming memory at selected cycle-3 transitions. All 36 controlled
+rollouts were recomputed in verification, and the persistent path matched the
+standard model forward exactly. No checkpoint was trained or changed.
+
+The early-outer HTF objective opposed the complete future objective for every
+seed in every inspected parameter group. Mean cosine values were **−0.969** for
+`memory_projection`, **−0.777** for `memory_film`, **−0.753** for `recurrence`,
+and **−0.919** for the restart transition `transitions.5`. The mid-time and
+late-time objectives were aligned with future HTF error across all seeds; their
+mean cosines in `memory_projection` were **0.994** and **0.984**. This places the
+early-outer trade-off in the recurrent state path as well as the decoder.
+
+| Memory zeroed before | recA future HTF change | recAS future HTF change | recA late HTF change | recAS late HTF change |
+|---|---:|---:|---:|---:|
+| Cycle 3, stage 5 restart | +3.48% | +1.56% | +5.11% | +3.87% |
+| Cycle 3, stage 1 | +6.99% | +3.73% | +10.57% | +9.01% |
+| Cycle 3, stage 2 | +13.21% | +8.04% | +20.27% | +18.42% |
+| Cycle 3, stage 3 | +17.39% | +14.71% | +27.86% | +31.61% |
+| Cycle 3, stage 4 | +22.58% | +28.73% | +39.90% | +57.91% |
+
+Changes are relative RMSE differences from persistent-memory replay, averaged
+over three seeds for each material's single historical case. Clearing memory at
+stage 4 leaves the entry frame unchanged because the decoder enforces its
+initial field, while recAS late HTF error rises by **57.91%**. The increasing
+stage-wise sensitivity shows that later transition context materially affects
+the decoded field. It does not prove the same response on new designs or unseen
+materials, and resetting memory is an inference ablation rather than a
+physically valid restart policy.
+
+The authoritative protocol, checkpoint hashes, per-seed gradient groups,
+per-material reset scores, exact-replay checks, and verification record are in
+`evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/`.
+Earlier audit iterations are retained as provenance; only the verified r4
+record is bound into the current readiness matrix.
+
 ---
 
 # c3s4 HTF 梯度与参数定位
@@ -191,3 +231,34 @@ CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，�
 recA 与 recAS future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
 但拟合目标与第三循环目标的冲突仍未解决。精确回放记录在
 `evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`。
+
+## 转移与持续记忆敏感性
+
+后续审计把 c3s4 HTF 目标梯度分解到循环单元、记忆投影、记忆 FiLM 和五个独立转移头，
+并在相同的三个检查点、两个历史三循环工况上，于 cycle 3 的指定转移前将输入记忆置零。
+验证阶段重新计算全部 36 组受控回放，持续记忆路径与标准模型 forward 逐点完全一致。
+没有训练或改动任何检查点。
+
+对所有种子和检查参数组，早段外侧 HTF 目标均与完整 future 目标相反。平均余弦在
+`memory_projection` 为 **−0.969**、`memory_film` 为 **−0.777**、`recurrence` 为
+**−0.753**，在重启转移 `transitions.5` 为 **−0.919**。中段和后段目标则均与 future
+HTF 误差对齐；`memory_projection` 上的平均余弦分别为 **0.994** 和 **0.984**。因此，
+早段外侧取舍同时涉及循环状态路径和场解码路径。
+
+| 记忆清零位置 | recA future HTF 变化 | recAS future HTF 变化 | recA 后段 HTF 变化 | recAS 后段 HTF 变化 |
+|---|---:|---:|---:|---:|
+| cycle 3，stage 5 重启前 | +3.48% | +1.56% | +5.11% | +3.87% |
+| cycle 3，stage 1 前 | +6.99% | +3.73% | +10.57% | +9.01% |
+| cycle 3，stage 2 前 | +13.21% | +8.04% | +20.27% | +18.42% |
+| cycle 3，stage 3 前 | +17.39% | +14.71% | +27.86% | +31.61% |
+| cycle 3，stage 4 前 | +22.58% | +28.73% | +39.90% | +57.91% |
+
+变化量是每种材料各自单个历史工况上的三种子平均相对 RMSE 差异，基准为持续记忆回放。
+stage 4 前清零时入口帧保持不变，因为解码器对初始场施加硬约束；但 recAS 后段 HTF
+误差增加 **57.91%**。逐阶段增长的敏感性说明后续转移上下文会实质影响解码场。该结果
+不能证明模型在新设计或未见材料上有相同响应；清零记忆是推理消融，也不是物理有效的
+重启策略。
+
+权威协议、检查点哈希、逐种子梯度分组、逐材料清零评分、精确回放检查和验证记录位于
+`evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/`。更早的审计轮次作为
+过程记录保留；当前 readiness 矩阵只绑定通过验证的 r4 记录。

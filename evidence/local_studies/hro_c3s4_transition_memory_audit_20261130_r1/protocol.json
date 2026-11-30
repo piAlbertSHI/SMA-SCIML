@@ -1,0 +1,77 @@
+{
+  "status": "written_before_hro_c3s4_transition_memory_audit",
+  "experiment": "hro_c3s4_transition_memory_audit_20261130_r1",
+  "source_run": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1",
+  "source_branch": "composite_projection_010",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "fixed_three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "query": {
+    "cycle": 3,
+    "stage": 4,
+    "field_channel": "HTF",
+    "time_count": 50,
+    "position_count": 101,
+    "early_interval": [
+      0.02040816326530612,
+      0.2
+    ],
+    "mid_interval": [
+      0.2,
+      0.6
+    ],
+    "late_interval": [
+      0.6,
+      1.0
+    ],
+    "outer_interval": [
+      0.8,
+      1.0
+    ]
+  },
+  "gradient_groups": [
+    "recurrence",
+    "memory_projection",
+    "memory_film",
+    "transitions.1",
+    "transitions.2",
+    "transitions.3",
+    "transitions.4",
+    "transitions.5"
+  ],
+  "reset_modes": [
+    "persistent",
+    "reset_before_cycle3_stage5",
+    "reset_after_cycle3_stage5",
+    "reset_before_cycle3_stage4"
+  ],
+  "method": "checkpoint-only autograd plus controlled third-cycle memory-reset replay",
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_protocol_sha256": "aaba48de82d32051849348746460ed1a11733958aba8518c2f6ff2d1e2d2eb54",
+  "checkpoint_sha256": {
+    "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+    "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+    "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "sealed_test_cases_opened": true,
+  "interpretation_limit": "This is a local historical attribution audit.  Gradient alignment and reset deltas do not establish causal generalization or authorize a model promotion.",
+  "source_code_sha256": {
+    "examples/audit_hro_c3s4_transition_memory.py": "15490139d8492aa7e6b4ce36a3e1331452a09f7f5c88c402722c0746dc01a9a6",
+    "SciML/models/v13/hierarchical_operator.py": "c4ea4b104cd1ee1eb8ce8c950894e73ed1a7b3af9569375d272d6118632e25f8"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}
