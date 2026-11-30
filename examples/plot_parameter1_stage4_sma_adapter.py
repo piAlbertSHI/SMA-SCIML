@@ -1,4 +1,4 @@
-"""Plot the report-facing Parameter 1 stage-4 SMA adapter error map."""
+"""Plot a report-facing Parameter 1 or Parameter 2 stage-4 SMA error map."""
 
 from __future__ import annotations
 
@@ -15,33 +15,48 @@ from .train_hierarchical import training_data
 from SciML.models.v13.hierarchical_operator import HierarchicalStateOperator
 
 
-DEFAULT_OUTPUT = ROOT / "assets/research_v1/parameter1_stage4_sma_adapter_error_map.png"
-ADAPTER_ROOT = ROOT / "evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1"
-ADAPTER_CANDIDATE = "parameter_1_stage4_sma_adapter_scale_010"
+DEFAULT_OUTPUTS = {
+    "1": ROOT / "assets/research_v1/parameter1_stage4_sma_adapter_error_map.png",
+    "2": ROOT / "assets/research_v1/parameter2_stage4_sma_adapter_error_map.png",
+}
+ADAPTER_ROOTS = {
+    "1": ROOT / "evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1",
+    "2": ROOT / "evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1",
+}
+ADAPTER_CANDIDATES = {
+    "1": "parameter_1_stage4_sma_adapter_scale_010",
+    "2": "parameter_2_stage4_sma_adapter_scale_010",
+}
 SEEDS = (20261121, 20261122, 20261123)
 
 
-def run(output: Path = DEFAULT_OUTPUT) -> Path:
+def run(parameter: str = "1", output: Path | None = None) -> Path:
+    if parameter not in DEFAULT_OUTPUTS:
+        raise ValueError("parameter must be 1 or 2")
+    if output is None:
+        output = DEFAULT_OUTPUTS[parameter]
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     arrays, all_ids, _ = training_data()
     validation = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
-    parameter_1_index = next(
+    target_material = "recA" if parameter == "1" else "recAS"
+    target_label = f"Parameter {parameter}"
+    target_index = next(
         index for index, case_id in enumerate(VALIDATION_CASE_IDS)
-        if _material(case_id) == "recA"
+        if _material(case_id) == target_material
     )
-    truth = validation["fields"].numpy()[parameter_1_index, 3, 0]
+    truth = validation["fields"].numpy()[target_index, 3, 0]
     control_errors = []
     adapter_errors = []
     for seed in SEEDS:
         control = HierarchicalStateOperator.load(_source_path(seed))
         adapter = HierarchicalStateOperator.load(
-            ADAPTER_ROOT / ADAPTER_CANDIDATE / f"s{seed}" / "model.pt"
+            ADAPTER_ROOTS[parameter] / ADAPTER_CANDIDATES[parameter] / f"s{seed}" / "model.pt"
         )
         control_prediction = _prediction(control, validation, list(VALIDATION_CASE_IDS))
         adapter_prediction = _prediction(adapter, validation, list(VALIDATION_CASE_IDS))
-        control_errors.append(control_prediction["fields"][parameter_1_index, 3, 0] - truth)
-        adapter_errors.append(adapter_prediction["fields"][parameter_1_index, 3, 0] - truth)
+        control_errors.append(control_prediction["fields"][target_index, 3, 0] - truth)
+        adapter_errors.append(adapter_prediction["fields"][target_index, 3, 0] - truth)
     control_rmse = np.sqrt(np.mean(np.square(np.asarray(control_errors)), axis=0))
     adapter_rmse = np.sqrt(np.mean(np.square(np.asarray(adapter_errors)), axis=0))
     improvement = control_rmse - adapter_rmse
@@ -54,7 +69,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> Path:
     vmax = float(max(control_rmse.max(), adapter_rmse.max()))
     for axis, image, title in (
         (axes[0], control_rmse, "Matched control"),
-        (axes[1], adapter_rmse, "Parameter 1 adapter"),
+        (axes[1], adapter_rmse, f"{target_label} adapter"),
     ):
         plot = axis.imshow(image, origin="lower", aspect="auto", extent=extent,
                            cmap="magma", vmin=0.0, vmax=vmax)
@@ -76,6 +91,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> Path:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--target-parameter", choices=("1", "2"), default="1")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    print(run(args.output))
+    print(run(args.target_parameter, args.output))

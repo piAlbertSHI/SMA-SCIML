@@ -11,14 +11,14 @@ appropriate labels for a reader who has not seen the historical data schema.
 
 ## Model change / 模型改动
 
-The accepted internal candidate adds a zero-initialized, material-specific
-stage-4 SMA readout adapter:
+The accepted architecture adds a zero-initialized, material-specific stage-4
+SMA readout adapter with one expert for each public parameter label:
 
 ```text
 shared HRO state transition + recurrent memory  ── frozen
 shared stage-2 and HTF readouts                 ── frozen
-stage-4 SMA readout                             ── Parameter 1 expert only
-stage-4 SMA readout for Parameter 2             ── frozen zero adapter
+stage-4 SMA readout                             ── two parameter experts
+screen target                                   ── one expert trainable, one frozen
 ```
 
 The adapter is a two-layer residual head selected by a one-hot parameter
@@ -26,7 +26,7 @@ feature.  Its output is multiplied by the decoder time gate, so the entry
 field remains unchanged.  It does not alter the explicit state, recurrent
 memory, HTF field, stage-2 field, or Parameter 2 stage-4 SMA field.
 
-该候选增加一个零初始化、参数专属的阶段 4 SMA 读出适配器：状态转移、循环记忆、阶段 2 和 HTF 读出全部冻结，只训练 Parameter 1 的阶段 4 SMA 专家头；Parameter 2 专家头保持零初始化。残差仍经过解码器时间门控，因此入口场保持不变。
+该架构增加一个零初始化、参数专属的阶段 4 SMA 读出适配器，并为两个对外参数标签各设置一个专家头。状态转移、循环记忆、阶段 2 和 HTF 读出全部冻结，每次筛选只训练选定参数的专家头，另一专家头保持零初始化。残差仍经过解码器时间门控，因此入口场保持不变。
 
 ## Fixed-data screen / 固定数据筛选
 
@@ -63,6 +63,40 @@ exaggerating changes where the control error is close to zero.
 
 第三幅图显示绝对 RMSE 改善量（正值表示误差降低），因此能够直观看到后段和中间径向区域的收益，同时避免在对照误差接近零的位置放大百分比变化。
 
+## Parameter 2 follow-up / Parameter 2 后续筛选
+
+The same adapter was then screened for **Parameter 2** without changing the
+data split, optimizer budget or physical-solver policy.  Only the second
+stage-4 SMA expert head was trainable.  The scale-0.10 branch was selected
+because it gave the lowest target error while passing every registered gate.
+
+随后在不改变数据划分、优化预算和物理求解器策略的条件下，对 **Parameter 2** 使用同一适配器进行筛选。只有第二个阶段 4 SMA 专家头参与训练。强度 0.10 分支在通过全部门禁的候选中目标误差最低，因此被选中。
+
+| Metric / 指标 | Matched control / 匹配对照 | Selected adapter / 选定适配器 | Change / 变化 |
+|---|---:|---:|---:|
+| Parameter 2 late stage-4 SMA RMSE | 1.3922 K | 0.8630 K | −38.0% |
+| Parameter 2 future-field RMSE | 0.9497 K | 0.8997 K | −5.3% |
+| Parameter 1 late stage-4 SMA RMSE | 0.5325 K | 0.5325 K | unchanged |
+| Parameter 1/2 HTF fields | baseline | unchanged to replay precision | pass |
+| State and entry fields | baseline | unchanged to replay precision | pass |
+
+Both adapter scales passed the fixed-split gates for Parameter 2.  The
+selected branch improved the target in all three seeds, preserved both
+material future-field errors seed by seed and left the non-target stage-4 SMA
+readout invariant to replay precision.
+
+Parameter 2 的两个适配器强度均通过固定划分门禁。选定分支在三个种子上都改善目标误差，逐种子保持两类参数集的 future 场不退步，并使非目标阶段 4 SMA 读出在回放精度内保持不变。
+
+![Parameter 2 stage-4 SMA error map](../assets/research_v1/parameter2_stage4_sma_adapter_error_map.png)
+
+The complete Parameter 2 evidence bundle is summarized in
+[`summary.json`](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+It contains the six branch checkpoints, histories, validation records and
+replay-verifiable gate results.
+
+Parameter 2 的完整证据包见
+[`summary.json`](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)，其中包含六个分支检查点、训练历史、验证记录和可回放的门禁结果。
+
 ## Evidence and boundary / 证据与边界
 
 The complete six-branch evidence bundle is summarized in
@@ -88,6 +122,12 @@ is a local research candidate for the next WP3/WP4 comparison.
 python -u -m examples.hro_parameter1_stage4_sma_adapter_screen `
   --distilled --verify-only `
   --output evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1
+```
+
+```powershell
+python -u -m examples.hro_parameter1_stage4_sma_adapter_screen `
+  --target-parameter 2 --distilled --verify-only `
+  --output evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1
 ```
 
 The verifier replayed all six candidate checkpoints, recomputed the scores and

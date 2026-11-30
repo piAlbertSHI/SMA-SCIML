@@ -1,9 +1,9 @@
 """Screen a frozen, material-specific stage-4 SMA readout adapter.
 
 The adapter is zero initialized and is active only for the stage-4 SMA field.
-Only the Parameter 1 expert head is trainable; the state transition, memory,
-HTF readout, stage-2 readout, and Parameter 2 head remain frozen.  This is a
-low-cost causal readout test for the localized Parameter 1 late-stage error.
+Only the selected parameter expert head is trainable; the state transition,
+memory, HTF readout, stage-2 readout, and the other parameter head remain
+frozen.  This is a low-cost causal readout test for localized late-stage error.
 Report-facing labels are Parameter 1 and Parameter 2.  Internal ``recA`` and
 ``recAS`` case keys are retained only in audit metadata for traceability.
 """
@@ -36,7 +36,11 @@ from SciML.models.v13.hierarchical_operator import HierarchicalStateOperator, Op
 
 SOURCE_ROOT = ROOT / "evidence/local_studies/hro_composite_late_field_screen_20261127_r1"
 SOURCE_CANDIDATE = "composite_projection_010"
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/hro_parameter1_stage4_sma_adapter_20261130_r1"
+DEFAULT_OUTPUTS = {
+    "recA": ROOT / "evidence/local_studies/hro_parameter1_stage4_sma_adapter_20261130_r1",
+    "recAS": ROOT / "evidence/local_studies/hro_parameter2_stage4_sma_adapter_20261130_r1",
+}
+DEFAULT_OUTPUT = DEFAULT_OUTPUTS["recA"]
 SEEDS = (20261121, 20261122, 20261123)
 UPDATES = 120
 LEARNING_RATE = 3e-4
@@ -51,11 +55,43 @@ BALANCED_TIME_WEIGHTS = np.asarray(
     dtype=float,
 )
 INVARIANCE_TOLERANCE = 1e-12
-ADAPTER_SCALES = {
-    "parameter_1_stage4_sma_adapter_scale_005": 0.05,
-    "parameter_1_stage4_sma_adapter_scale_010": 0.10,
-}
+ADAPTER_SCALE_VALUES = (0.05, 0.10)
 PARAMETER_LABELS = {"recA": "Parameter 1", "recAS": "Parameter 2"}
+TARGET_MATERIAL = "recA"
+
+
+def _target_label() -> str:
+    return PARAMETER_LABELS[TARGET_MATERIAL]
+
+
+def _target_slug() -> str:
+    return "parameter_1" if TARGET_MATERIAL == "recA" else "parameter_2"
+
+
+def _adapter_scales() -> dict[str, float]:
+    return {
+        f"{_target_slug()}_stage4_sma_adapter_scale_{int(scale * 100):03d}": scale
+        for scale in ADAPTER_SCALE_VALUES
+    }
+
+
+def _configure_target(parameter: str) -> None:
+    global TARGET_MATERIAL
+    if parameter not in ("1", "2"):
+        raise ValueError("target parameter must be 1 or 2")
+    TARGET_MATERIAL = "recA" if parameter == "1" else "recAS"
+
+
+def _target_mask(ids: list[str]) -> torch.Tensor:
+    return torch.tensor([_material(case_id) == TARGET_MATERIAL for case_id in ids], dtype=torch.bool)
+
+
+def _target_gate_key(suffix: str) -> str:
+    return f"{_target_slug()}_{suffix}"
+
+
+def _non_target_invariance_key() -> str:
+    return "parameter_2_stage4_sma_max_abs" if TARGET_MATERIAL == "recA" else "parameter_1_stage4_sma_max_abs"
 
 
 def _material(case_id: str) -> str:
@@ -116,14 +152,15 @@ def _transfer_with_adapter(source_path: Path, scale: float, seed: int):
     )
     if sorted(missing) != expected_missing or unexpected:
         raise ValueError(f"Unexpected adapter transfer mismatch: missing={missing}, unexpected={unexpected}")
-    allowed = "decoder.material_solid_stage_expert_residual_outputs.1.0."
+    expert_index = 0 if TARGET_MATERIAL == "recA" else 1
+    allowed = f"decoder.material_solid_stage_expert_residual_outputs.1.{expert_index}."
     trainable_names = []
     for name, parameter in model.named_parameters():
         parameter.requires_grad = name.startswith(allowed)
         if parameter.requires_grad:
             trainable_names.append(name)
     if not trainable_names:
-        raise ValueError("Parameter 1 stage-4 SMA adapter has no trainable parameters")
+        raise ValueError(f"{_target_label()} stage-4 SMA adapter has no trainable parameters")
     return model, trainable_names
 
 
@@ -173,13 +210,14 @@ def _late_htf(model: HierarchicalStateOperator, arrays: dict, ids: list[str], ma
 def _invariance(source_path: Path, adapter_path: Path, arrays: dict, ids: list[str]) -> dict[str, float]:
     source = _prediction(HierarchicalStateOperator.load(source_path), arrays, ids)
     adapter = _prediction(HierarchicalStateOperator.load(adapter_path), arrays, ids)
-    use_parameter_2 = np.asarray([_material(case_id) == "recAS" for case_id in ids])
+    non_target_material = "recAS" if TARGET_MATERIAL == "recA" else "recA"
+    use_non_target = np.asarray([_material(case_id) == non_target_material for case_id in ids])
     return {
         "state_max_abs": float(np.max(np.abs(adapter["states"] - source["states"]))),
         "htf_field_max_abs": float(np.max(np.abs(adapter["fields"][:, :, 1] - source["fields"][:, :, 1]))),
         "stage2_sma_max_abs": float(np.max(np.abs(adapter["fields"][:, [0, 2], 0] - source["fields"][:, [0, 2], 0]))),
-        "parameter_2_stage4_sma_max_abs": float(np.max(np.abs(
-            adapter["fields"][use_parameter_2, 3, 0] - source["fields"][use_parameter_2, 3, 0]
+        _non_target_invariance_key(): float(np.max(np.abs(
+            adapter["fields"][use_non_target, 3, 0] - source["fields"][use_non_target, 3, 0]
         ))),
     }
 
@@ -197,9 +235,9 @@ def _adapter_loss(model: HierarchicalStateOperator, arrays: dict, ids: list[str]
     )
     truth = arrays["fields"][:, 3, 0][:, time_indices][:, :, POSITION_INDICES]
     error = (prediction["fields"][:, 3, 0] - truth) / model.decoder.field_scale[0]
-    use = torch.tensor([_material(case_id) == "recA" for case_id in ids], dtype=torch.bool)
+    use = _target_mask(ids)
     if not bool(use.any()):
-        raise ValueError("Adapter loss has no Parameter 1 fitting cases")
+        raise ValueError(f"Adapter loss has no {_target_label()} fitting cases")
     if LOSS_PROFILE == "distilled_late":
         if reference_fields is None or reference_fields.shape != prediction["fields"].shape:
             raise ValueError("Distilled loss requires a source field reference with matching shape")
@@ -270,6 +308,9 @@ def _seedwise_le(candidate: dict, reference: dict) -> bool:
 def _gate(aggregate: dict) -> dict:
     reference = aggregate["matched_control"]
     gates = {}
+    target_late_key = _target_gate_key("late_sma_K")
+    target_late_improved_each_seed_key = _target_gate_key("late_sma_improved_each_seed")
+    target_late_mean_improved_key = _target_gate_key("late_sma_mean_improved")
     for candidate, metrics in aggregate.items():
         state_ratios = {key: metrics["state"][key]["mean"] / reference["state"][key]["mean"] - 1.0
                         for key in metrics["state"]}
@@ -278,28 +319,28 @@ def _gate(aggregate: dict) -> dict:
         material_safe = all(_seedwise_le(metrics["per_material"][material]["combined_future_K"],
                                          reference["per_material"][material]["combined_future_K"])
                             for material in ("recA", "recAS"))
-        late_target = _seedwise_le(metrics["late_proxy"]["parameter_1_late_sma_K"],
-                                   reference["late_proxy"]["parameter_1_late_sma_K"])
-        target_improved = metrics["late_proxy"]["parameter_1_late_sma_K"]["mean"] < reference["late_proxy"]["parameter_1_late_sma_K"]["mean"]
+        late_target = _seedwise_le(metrics["late_proxy"][target_late_key],
+                                   reference["late_proxy"][target_late_key])
+        target_improved = metrics["late_proxy"][target_late_key]["mean"] < reference["late_proxy"][target_late_key]["mean"]
         invariance = metrics.get("invariance", {})
         invariant = all(float(invariance.get(key, math.inf)) <= INVARIANCE_TOLERANCE for key in (
-            "state_max_abs", "htf_field_max_abs", "stage2_sma_max_abs", "parameter_2_stage4_sma_max_abs"))
+            "state_max_abs", "htf_field_max_abs", "stage2_sma_max_abs", _non_target_invariance_key()))
         gates[candidate] = {
             "state_safe_mean": bool(max(state_ratios.values()) <= 0.05),
             "entry_safe_each_seed": bool(entry_safe),
             "material_future_safe_each_seed": bool(material_safe),
-            "parameter_1_late_sma_improved_each_seed": bool(late_target),
-            "parameter_1_late_sma_mean_improved": bool(target_improved),
+            target_late_improved_each_seed_key: bool(late_target),
+            target_late_mean_improved_key: bool(target_improved),
             "non_target_outputs_invariant": bool(invariant),
             "max_state_regression_fraction_mean": float(max(state_ratios.values())),
-            "parameter_1_late_sma_change_fraction": float(
-                metrics["late_proxy"]["parameter_1_late_sma_K"]["mean"] /
-                reference["late_proxy"]["parameter_1_late_sma_K"]["mean"] - 1.0),
+            _target_gate_key("late_sma_change_fraction"): float(
+                metrics["late_proxy"][target_late_key]["mean"] /
+                reference["late_proxy"][target_late_key]["mean"] - 1.0),
             "passed": bool(candidate != "matched_control" and max(state_ratios.values()) <= 0.05 and
                              entry_safe and material_safe and late_target and target_improved and invariant),
         }
     passed = [candidate for candidate, gate in gates.items() if gate["passed"]]
-    selected = min(passed, key=lambda name: aggregate[name]["late_proxy"]["parameter_1_late_sma_K"]["mean"]) if passed else None
+    selected = min(passed, key=lambda name: aggregate[name]["late_proxy"][target_late_key]["mean"]) if passed else None
     return {"candidates": gates, "selected_candidate": selected}
 
 
@@ -344,14 +385,15 @@ def _run_branch(destination: Path, source_path: Path, scale: float, seed: int,
                           times=torch.linspace(0, 1, 10, dtype=torch.float64),
                           positions=torch.linspace(0, 1, 51, dtype=torch.float64),
                           material_features=_parameter_features(fit_ids[:1]))
-    model.save(destination / "model.pt", metadata={"status": "parameter_1_stage4_sma_adapter_screen",
-                                                    "seed": int(seed), "updates": UPDATES,
-                                                    "data_sha256": hashes, "parameter_labels": PARAMETER_LABELS})
+    model.save(destination / "model.pt", metadata={"status": f"{_target_slug()}_stage4_sma_adapter_screen",
+                                                    "target_parameter": _target_label(), "seed": int(seed),
+                                                    "updates": UPDATES, "data_sha256": hashes,
+                                                    "parameter_labels": PARAMETER_LABELS})
     with (destination / "training_state.pt").open("xb") as handle:
         torch.save({"optimizer": optimizer.state_dict(), "completed_updates": UPDATES}, handle)
     write(destination / "history.json", history)
     write(destination / "run_summary.json", {
-        "status": "completed_parameter_1_stage4_sma_adapter_branch", "seed": int(seed), "scale": float(scale),
+        "status": f"completed_{_target_slug()}_stage4_sma_adapter_branch", "seed": int(seed), "scale": float(scale),
         "trainable_parameters": trainable_names, "updates": UPDATES, "training_seconds": float(elapsed),
         "checkpoint_replay_exact": True, "fresh_solver_calls": 0,
         "execution_shapes": {"states": list(execution["states"].shape), "fields": list(execution["fields"].shape)},
@@ -364,7 +406,7 @@ def _run_branch(destination: Path, source_path: Path, scale: float, seed: int,
 def run(output: Path = DEFAULT_OUTPUT) -> dict:
     output = Path(output).resolve()
     if output.exists():
-        raise FileExistsError("Use a new Parameter 1 adapter directory")
+        raise FileExistsError(f"Use a new {_target_label()} adapter directory")
     arrays, all_ids, hashes = training_data()
     if set(all_ids) != set(FIT_CASE_IDS + VALIDATION_CASE_IDS):
         raise ValueError("Training split changed")
@@ -372,8 +414,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
     output.mkdir(parents=True)
     protocol = {
-        "status": "written_before_parameter_1_sma_adapter_screen",
-        "experiment": "hro_parameter1_stage4_sma_adapter_20261130_r1",
+        "status": f"written_before_{_target_slug()}_sma_adapter_screen",
+        "experiment": f"hro_{_target_slug()}_stage4_sma_adapter_20261130_r1",
+        "target_material": TARGET_MATERIAL,
         "source_run": SOURCE_ROOT.relative_to(ROOT).as_posix(), "source_candidate": SOURCE_CANDIDATE,
         "parameter_labels": PARAMETER_LABELS,
         "labeling_rule": "Use Parameter 1 and Parameter 2 in report-facing figures and prose; internal case keys are audit-only.",
@@ -382,11 +425,11 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
         "fit_case_ids": list(FIT_CASE_IDS), "validation_case_ids": list(VALIDATION_CASE_IDS),
         "adapter": {"new_head": "decoder.material_solid_stage_expert_residual_outputs.1.0",
                     "zero_initialized": True, "material_experts": "Parameter 1 and Parameter 2 one-hot heads",
-                    "frozen_parameter_scope": "all parameters except the Parameter 1 stage-4 SMA expert head",
-                    "scales": ADAPTER_SCALES, "loss_profile": LOSS_PROFILE,
+                    "frozen_parameter_scope": f"all parameters except the {_target_label()} stage-4 SMA expert head",
+                    "scales": _adapter_scales(), "loss_profile": LOSS_PROFILE,
                     "distill_weight": DISTILL_WEIGHT if LOSS_PROFILE == "distilled_late" else 0.0,
                     "distill_anchor_end_fraction": DISTILL_ANCHOR_END if LOSS_PROFILE == "distilled_late" else None,
-                    "loss_field": "Parameter 1 c2s4 SMA late-time field",
+                    "loss_field": f"{_target_label()} c2s4 SMA late-time field",
                     "time_indices": _active_loss_indices().tolist(),
                     "time_weights": _active_loss_weights().tolist(),
                     "position_indices": POSITION_INDICES.tolist()},
@@ -411,14 +454,14 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
                "parameter_1_late_htf_K": _late_htf(model, validation_arrays, list(VALIDATION_CASE_IDS), "recA"),
                "parameter_2_late_htf_K": _late_htf(model, validation_arrays, list(VALIDATION_CASE_IDS), "recAS"),
                "invariance": {"state_max_abs": 0.0, "htf_field_max_abs": 0.0,
-                              "stage2_sma_max_abs": 0.0, "parameter_2_stage4_sma_max_abs": 0.0}}
+                              "stage2_sma_max_abs": 0.0, _non_target_invariance_key(): 0.0}}
         write(destination / "validation.json", row)
         rows["matched_control"].append(row)
     branch_summaries = {}
     started = time.perf_counter()
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
-        for candidate, scale in ADAPTER_SCALES.items():
+        for candidate, scale in _adapter_scales().items():
             rows[candidate] = []
             for seed in SEEDS:
                 destination = output / candidate / f"s{seed}"
@@ -437,7 +480,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
                 rows[candidate].append(row)
     aggregate = _aggregate(rows)
     gates = _gate(aggregate)
-    summary = {"status": "completed_hro_parameter1_stage4_sma_adapter_screen", "fresh_solver_calls": 0,
+    summary = {"status": f"completed_hro_{_target_slug()}_stage4_sma_adapter_screen", "fresh_solver_calls": 0,
                "sealed_test_cases_opened": False, "candidate_promoted": False, "aggregate": aggregate,
                "gates": gates, "branch_summaries": branch_summaries,
                "total_seconds": float(time.perf_counter() - started),
@@ -469,7 +512,7 @@ def resume(output: Path = DEFAULT_OUTPUT) -> dict:
     arrays, all_ids, hashes = training_data()
     if protocol["data_sha256"] != hashes:
         raise ValueError("Training snapshot changed since interrupted screen")
-    if tuple(protocol["seeds"]) != SEEDS or protocol["adapter"]["scales"] != ADAPTER_SCALES:
+    if tuple(protocol["seeds"]) != SEEDS or protocol["adapter"]["scales"] != _adapter_scales():
         raise ValueError("Interrupted-screen candidate or seed set changed")
     fit_arrays = _case_subset(arrays, all_ids, FIT_CASE_IDS)
     validation_arrays = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)
@@ -489,7 +532,7 @@ def resume(output: Path = DEFAULT_OUTPUT) -> dict:
     started = time.perf_counter()
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
-        for candidate, scale in ADAPTER_SCALES.items():
+        for candidate, scale in _adapter_scales().items():
             rows[candidate] = []
             for seed in SEEDS:
                 destination = output / candidate / f"s{seed}"
@@ -537,7 +580,7 @@ def resume(output: Path = DEFAULT_OUTPUT) -> dict:
     aggregate = _aggregate(rows)
     gates = _gate(aggregate)
     summary = {
-        "status": "completed_hro_parameter1_stage4_sma_adapter_screen",
+        "status": f"completed_hro_{_target_slug()}_stage4_sma_adapter_screen",
         "fresh_solver_calls": 0,
         "sealed_test_cases_opened": False,
         "candidate_promoted": False,
@@ -595,11 +638,11 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
                   "parameter_1_late_htf_K": _late_htf(model, validation_arrays, list(VALIDATION_CASE_IDS), "recA"),
                   "parameter_2_late_htf_K": _late_htf(model, validation_arrays, list(VALIDATION_CASE_IDS), "recAS"),
                   "invariance": {"state_max_abs": 0.0, "htf_field_max_abs": 0.0,
-                                 "stage2_sma_max_abs": 0.0, "parameter_2_stage4_sma_max_abs": 0.0}}
+                                 "stage2_sma_max_abs": 0.0, _non_target_invariance_key(): 0.0}}
         if not _records_close(saved, replay):
             raise ValueError(f"Control replay mismatch: {seed}")
         rows["matched_control"].append(replay)
-    for candidate in ADAPTER_SCALES:
+    for candidate in _adapter_scales():
         rows[candidate] = []
         for seed in SEEDS:
             destination = output / candidate / f"s{seed}"
@@ -620,15 +663,17 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
         raise ValueError("Aggregate or gate mismatch")
     if summary["candidate_promoted"] or summary["fresh_solver_calls"] != 0:
         raise ValueError("Adapter screen cannot promote or call the solver")
-    return {"status": "verified_hro_parameter1_stage4_sma_adapter_screen",
-            "checkpoint_replays": len(ADAPTER_SCALES) * len(SEEDS),
+    return {"status": f"verified_hro_{_target_slug()}_stage4_sma_adapter_screen",
+            "checkpoint_replays": len(_adapter_scales()) * len(SEEDS),
             "scores_recomputed": True, "selected_candidate": gates["selected_candidate"],
             "fresh_solver_calls": 0}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--target-parameter", choices=("1", "2"), default="1",
+                        help="Select the public Parameter 1 or Parameter 2 readout to adapt")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--balanced", action="store_true",
                         help="Use full-time stage-4 SMA weighting with extra early/late protection")
@@ -640,8 +685,10 @@ def main() -> None:
     global LOSS_PROFILE
     if args.distilled and (args.balanced or args.resume):
         parser.error("--distilled cannot be combined with --balanced or --resume")
+    _configure_target(args.target_parameter)
+    output = args.output if args.output is not None else DEFAULT_OUTPUTS[TARGET_MATERIAL]
     LOSS_PROFILE = "distilled_late" if args.distilled else "balanced_full" if args.balanced else "sparse_late"
-    result = verify(args.output) if args.verify_only else resume(args.output) if args.resume else run(args.output)
+    result = verify(output) if args.verify_only else resume(output) if args.resume else run(output)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

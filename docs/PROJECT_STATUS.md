@@ -227,6 +227,16 @@ and the [complete evidence summary](../evidence/local_studies/hro_parameter1_sta
 该分支只是本地研究候选，不改变默认模型或公开发布结论；独立材料/网格、能量契约和长时证据仍未闭合。
 详见[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)与[完整证据包](../evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
+The same parameter-specific readout screen was then run for Parameter 2.  The
+scale-0.10 branch reduced late stage-4 SMA RMSE by **38.0%**
+(1.3922→0.8630 K) and reduced Parameter 2 future-field RMSE by **5.3%**.
+Parameter 1, HTF, state and entry outputs remained unchanged to replay
+precision. Both scales passed the fixed-split, three-seed gates, and the
+selected branch is recorded as a local research candidate alongside the
+Parameter 1 candidate. See the [Parameter 2 evidence summary](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+
+随后对 Parameter 2 运行了相同的参数专属读出筛选。强度 0.10 分支使阶段 4 SMA 后段 RMSE 降低 **38.0%**（1.3922→0.8630 K），并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两个强度均通过固定划分、三种子门禁，选定分支与 Parameter 1 候选一并登记为本地研究候选。详见[Parameter 2 证据摘要](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验

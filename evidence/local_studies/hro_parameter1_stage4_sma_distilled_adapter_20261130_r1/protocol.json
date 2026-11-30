@@ -211,7 +211,7 @@
   "sealed_test_cases_opened": false,
   "candidate_promoted": false,
   "source_code_sha256": {
-    "examples/hro_parameter1_stage4_sma_adapter_screen.py": "ce4807a0b37a652a9c481e061901fd9556756239c8a47237d987632ad818b588",
+    "examples/hro_parameter1_stage4_sma_adapter_screen.py": "4438b5c22d784ffe6bf1a27105ae214ffa0196dcd3b39c2f2c5b57bc37bc70ff",
     "SciML/models/v13/hierarchical_operator.py": "97f58dc512f4748bc62ba681eb6625386b1003b27d380996c47ca608d0c48dc2"
   },
   "environment": {
@@ -219,5 +219,7 @@
     "torch": "2.13.0+cpu",
     "numpy": "2.4.6"
   },
-  "interpretation_limit": "Internal fixed-split readout screen; no unseen-material, independent-grid, experimental, FE, or energy-closure claim."
+  "interpretation_limit": "Internal fixed-split readout screen; no unseen-material, independent-grid, experimental, FE, or energy-closure claim.",
+  "target_material": "recA",
+  "target_parameter": "Parameter 1"
 }

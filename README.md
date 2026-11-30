@@ -128,6 +128,17 @@ and the [complete evidence summary](evidence/local_studies/hro_parameter1_stage4
 
 ![Parameter 1 stage-4 SMA error map / Parameter 1 阶段 4 SMA 误差图](assets/research_v1/parameter1_stage4_sma_adapter_error_map.png)
 
+The same frozen-adapter protocol was applied to **Parameter 2**. The selected
+scale-0.10 branch reduced late stage-4 SMA RMSE from **1.3922 K to 0.8630 K
+(38.0%)** and reduced the Parameter 2 future-field RMSE by **5.3%**. Parameter
+1, HTF, state and entry outputs remained unchanged to replay precision. Both
+parameter-specific screens used three seeds, 120 updates per branch and zero
+physical-solver calls. See the [Parameter 2 evidence summary](evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+
+同一冻结适配器协议随后用于 **Parameter 2**。强度 0.10 分支将阶段 4 SMA 后段 RMSE 从 **1.3922 K 降至 0.8630 K（38.0%）**，并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两组参数筛选均使用三种子、每支 120 次更新和 0 次物理求解器调用。详见[Parameter 2 证据摘要](evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+
+![Parameter 2 stage-4 SMA error map / Parameter 2 阶段 4 SMA 误差图](assets/research_v1/parameter2_stage4_sma_adapter_error_map.png)
+
 ![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
 
 The inverse-learning branch includes a controlled study of observation geometry and noise sensitivity. Interior observations yield the lowest reconstructed-field error in the current manufactured-equation screen, while near-boundary observations remain the most sensitive design. This module supports observation planning and identifiability analysis before material-specific calibration.
