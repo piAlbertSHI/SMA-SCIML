@@ -119,6 +119,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_c3s4_expert_adapter_gradient": ROOT / "evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/audit.json",
         "hro_htf_early_outer_time_gate": ROOT / "evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/audit.json",
         "hro_c3s4_transition_memory": ROOT / "evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/audit.json",
+        "hro_parameter_joint_stage4_sma_adapter": ROOT / "evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json",
+        "hro_parameter_joint_three_cycle_audit": ROOT / "evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json",
+        "hro_parameter1_stage4_sma_late_screen": ROOT / "evidence/local_studies/hro_recA_stage4_sma_late_20261130_r1/summary.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -217,6 +220,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_c3s4_expert_adapter_gradient": "completed_hro_c3s4_expert_adapter_gradient",
         "hro_htf_early_outer_time_gate": "completed_hro_htf_early_outer_time_gate",
         "hro_c3s4_transition_memory": "completed_hro_c3s4_transition_memory_audit",
+        "hro_parameter_joint_stage4_sma_adapter": "completed_parameter_joint_stage4_sma_adapter_merge",
+        "hro_parameter_joint_three_cycle_audit": "completed_parameter_joint_three_cycle_audit",
+        "hro_parameter1_stage4_sma_late_screen": "completed_hro_recA_stage4_sma_late_screen",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -294,6 +300,9 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "scalar-risk to HRO state-field binding boundary audit with zero cohort overlap",
             "unified WP6 uncertainty and acceptance boundary matrix with engineering acceptance disabled",
             "c3s4 HTF time-radius uncertainty profile with descriptive coverage limits",
+            "parameter-labeled stage-4 SMA expert merge with exact shared-backbone equality and three-seed replay",
+            "post-selection three-cycle replay of the joint Parameter 1 and Parameter 2 readout",
+            "Parameter 1 late-stage radial-window screen with entry and cross-parameter protection failure recorded",
             "global late-time profile failure attribution with material and spatiotemporal deltas",
             "exploratory HTF-entry anchor screen with strict state and material rejection",
             "exploratory staged late-time screen with strict entry-gate rejection",

@@ -180,7 +180,7 @@ future 梯度因参数块分离而为 0。材料分离消除了直接跨材料�
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r125/readiness.json)。当前矩阵整合 95 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、c3s4 专家头梯度与记忆敏感性审计、早段外侧时间门控审计及 future 保护筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r126/readiness.json)。当前矩阵整合 98 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、Parameter 1/Parameter 2 联合 SMA 读出、三循环选择后审计、Parameter 1 后段径向筛选、c3s4 专家头梯度与记忆敏感性审计、早段外侧时间门控审计及 future 保护筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
@@ -247,6 +247,10 @@ recorded as a fixed-split internal candidate in the [joint evidence summary](../
 and [adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md).
 
 随后将已选定的 Parameter 1 和 Parameter 2 专家头合并为每个种子一个联合读出检查点。相对共享复合基线，Parameter 1 和 Parameter 2 的阶段 4 SMA 后段 RMSE 分别改善 **20.4%** 和 **38.0%**，三个种子均成立。HTF、状态和入口输出与源候选在回放精度内一致。合并要求共享骨干逐项精确一致，新增训练和物理求解器调用均为 0。该结果作为固定划分的内部候选登记在[联合证据摘要](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)中。
+
+A subsequent Parameter 1 radial-window screen lowered its internal late-SMA proxy by 11.7% and 17.4% at the two tested strengths, but both branches failed seed-wise entry and cross-parameter protection gates. They remain negative controls and were not merged into the joint checkpoint. The N-dimensional material-feature contract now has a unit-verified three-parameter path, while current scientific evidence remains limited to the two archived parameter sets.
+
+随后进行的 Parameter 1 径向窗口筛选在两个测试强度下使内部后段 SMA 代理误差分别下降 11.7% 和 17.4%，但两个分支都未通过逐种子入口和跨参数集保护门，因此保留为负面对照，没有合并到联合检查点。N 维材料特征接口现已通过三参数路径的单元契约测试，但当前科学证据仍仅覆盖两个归档参数集。
 
 As a post-selection historical check, the joint readout was replayed on the
 two archived three-cycle test cases.  Mean c3s4 SMA field RMSE decreased by
