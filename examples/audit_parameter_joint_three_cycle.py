@@ -228,6 +228,15 @@ def verify(output: Path = DEFAULT_OUTPUT) -> dict:
         raise ValueError("Historical snapshot changed")
     if provenance["snapshot_sha256"] != protocol["data_provenance_sha256"]:
         raise ValueError("Data provenance changed")
+    if sha(Path(__file__)) != protocol["source_code_sha256"]["examples/audit_parameter_joint_three_cycle.py"]:
+        raise ValueError("Audit source code changed")
+    for run_name, root_text in protocol["runs"].items():
+        root = ROOT / root_text
+        for seed in protocol["seeds"]:
+            checkpoint = root / f"s{seed}/model.pt"
+            expected = protocol["source_checkpoint_sha256"][run_name][str(seed)]
+            if sha(checkpoint) != expected:
+                raise ValueError(f"Source checkpoint changed: {run_name}/s{seed}")
     rows = []
     with threadpool_limits(limits=1):
         for seed in protocol["seeds"]:
