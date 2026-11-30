@@ -1,0 +1,91 @@
+{
+  "status": "written_before_c3s4_expert_adapter_gradient",
+  "experiment": "hro_c3s4_expert_adapter_gradient_20261129_r1",
+  "source_root": "evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1",
+  "runs": {
+    "material_expert_scale_010": "evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/material_expert_stage4_htf_adapter_scale_010",
+    "material_expert_scale_020": "evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/material_expert_stage4_htf_adapter_scale_020"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "fixed_three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "c3s4_field_rows": [
+    9,
+    19
+  ],
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "validation_case_ids_used": [],
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "historical_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_protocol_sha256": "83f990da728c3ba7099d32ddbb6157d8316187b042d525dc88a61f5dca658db1",
+  "checkpoint_sha256": {
+    "material_expert_scale_010": {
+      "20261121": "e1907ba33b928c020b32eb8d792f1f4115e09e991cd96df1105adafd1711dcc0",
+      "20261122": "f476b90bdcfce286d75bc274755d60d615e59d958cb36eaf0c33ce4c96b19ec8",
+      "20261123": "a7da5387ccde5b3aea1df58a67599e68c779fb57576421795eae7fad8e768685"
+    },
+    "material_expert_scale_020": {
+      "20261121": "989c2d2e970d230636d3c19be986d65569c57e85ba54c1c76bf1cebfaec6a389",
+      "20261122": "3f0dbf6d41591c4d92d3b9c1bf49abd3774c0335690edcfe69ed368c176b0ca5",
+      "20261123": "8ea666005ebc90fb01871523f82db5a507d284f08047f1b915084823d635eb38"
+    }
+  },
+  "query_protocol": {
+    "time_grid": "50 native normalized snapshots including entry",
+    "position_grid": "101 native normalized radial locations",
+    "c3s4_stage": 4,
+    "c3s4_cycle": 3,
+    "htf_channel": 1,
+    "early_interval": [
+      0.02040816326530612,
+      0.2
+    ],
+    "mid_interval": [
+      0.2,
+      0.6
+    ],
+    "late_interval": [
+      0.6,
+      1.0
+    ],
+    "outer_interval": [
+      0.8,
+      1.0
+    ],
+    "trainable_scope": "decoder.material_fluid_stage_expert_residual_outputs.1."
+  },
+  "method": "checkpoint-only autograd and expert-head norm localization; no optimizer, selection, or solver calls",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "source_code_sha256": {
+    "examples/audit_hro_c3s4_expert_adapter_gradient.py": "78ef9be5936aecf4341885f1759adddfeeac6d889d41c1d68e56026d259f8d73",
+    "examples/audit_hro_c3s4_htf_gradient_localization.py": "becefc9a4011cd90b5c4ef5b04c0f3e6371a8812f3d5156147a5b58b6110665b",
+    "SciML/models/v13/hierarchical_operator.py": "c4ea4b104cd1ee1eb8ce8c950894e73ed1a7b3af9569375d272d6118632e25f8"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "interpretation_limit": "This historical c3s4 audit is post-selection and cannot promote a branch or establish independent material generalization."
+}

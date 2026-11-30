@@ -93,6 +93,19 @@ zero training calls, zero solver calls, no selection recomputation, and no
 candidate promotion. The historical cohort is retained as a diagnostic
 boundary, while internal validation remains the selection boundary.
 
+## Material-expert extension
+
+The later material-expert stage-4 screen was audited on the same c3s4 cohort
+with only the two disjoint expert heads left trainable. Across three seeds,
+fit-joint versus c3s4-future cosines were **−0.755** and **−0.748** for scales
+0.10 and 0.20. Early-outer versus future cosines were **−0.530** and **−0.492**.
+The entry objective remained a null gradient because the time-zero frame is
+fixed by the decoder gate. RecA-versus-recAS future cosine was zero because
+their expert parameter blocks do not overlap. The expert screen therefore
+removes direct cross-material coupling but leaves the fit-to-third-cycle
+conflict unresolved. The exact replay is recorded in
+`evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`.
+
 ---
 
 # c3s4 HTF 梯度与参数定位
@@ -169,3 +182,12 @@ CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，�
 `examples/audit_hro_c3s4_htf_gradient_localization.py` 可以逐点复现九个检查点分析。
 验证结果为九个检查点回放、0 次训练、0 次物理求解、未重算筛选且无候选晋级。历史
 队列作为诊断边界保存，内部验证集仍是候选筛选边界。
+
+## 材料专家扩展
+
+随后在相同 c3s4 队列上审计材料专家阶段 4 筛选，只保留两个互不重叠的专家头可训练。
+三个种子下，强度 0.10 和 0.20 的拟合联合目标与 c3s4 future 平均余弦分别为 **−0.755** 和 **−0.748**，
+早段外侧与 future 分别为 **−0.530** 和 **−0.492**。由于解码器门控固定时间零帧，入口目标仍为 null 梯度。
+recA 与 recAS future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
+但拟合目标与第三循环目标的冲突仍未解决。精确回放记录在
+`evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`。

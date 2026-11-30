@@ -77,6 +77,47 @@ and
 中间失败运行 `r1`–`r4` 均被保留，分别记录容差、阶段切片、聚合和恢复缺陷，没有覆盖失败证据。
 没有分支通过严格门禁，状态保护参考继续作为默认模型，也没有打开历史封存测试集。
 
+## Material-expert stage-4 screen / 材料专家阶段 4 筛选
+
+To test whether the material-wise conflict came from a shared correction
+parameter, the optional decoder was extended with one independent zero-
+initialized stage-4 residual head for each material class. The six-branch
+screen used the same six fitting cases, two internal validation cases, three
+seeds and 120 updates per branch. Only the two expert heads were trainable.
+The scale-0.10 and scale-0.20 candidates reduced the aggregate internal
+mid-time HTF proxy by **35.87%** and **34.67%**, respectively, while leaving the
+state and entry metrics unchanged at numerical precision. Both candidates
+failed the seed-wise mid-time and material-future gates. The recA future HTF
+change was **+0.24%** and **+0.85%**, whereas recAS changed by **−0.47%** and
+**−0.71%**. No candidate was promoted.
+
+为检验材料间冲突是否来自共享修正参数，新增了可选解码器结构，为每种材料配置一个独立的、零初始化的阶段 4 残差头。
+六分支筛选沿用 6 个拟合工况、2 个内部验证工况、3 个种子和每支 120 次更新，仅训练两个材料专家头。
+强度 0.10 和 0.20 使内部中段 HTF 代理聚合误差分别降低 **35.87%** 和 **34.67%**，状态和入口指标只发生数值精度范围内的变化。
+两个候选仍未通过逐种子中段和逐材料 future 门禁。recA future HTF 分别变化 **+0.24%** 和 **+0.85%**，recAS 分别变化
+**−0.47%** 和 **−0.71%**。没有候选晋级。
+
+The post-selection c3s4 autograd audit kept only the expert heads trainable.
+The fit-joint versus c3s4-future cosine was **−0.755** at scale 0.10 and
+**−0.748** at scale 0.20. The c3s4 early-outer versus future cosine was
+**−0.530** and **−0.492** across the three seeds. The entry objective had a
+null gradient because the time-zero frame is fixed by the decoder gate. The
+recA-versus-recAS future cosine was exactly zero because the two material
+experts are disjoint parameter blocks. This removes direct cross-material
+gradient coupling, but it does not align the fitting objective with the
+third-cycle future objective. The result supports a transition-aware or
+representation-level follow-up instead of another shared readout weight.
+
+筛选后 c3s4 自动微分审计只保留材料专家头可训练。拟合联合目标与 c3s4 future 的平均余弦在强度 0.10 和 0.20 下分别为
+**−0.755** 和 **−0.748**，c3s4 早段外侧与 future 的平均余弦分别为 **−0.530** 和 **−0.492**。
+由于解码器门控固定了时间零帧，入口目标在该参数子空间上仍为 null 梯度。由于两个材料专家占据互不重叠的参数块，recA 与 recAS
+future 梯度余弦为 0。这消除了直接的跨材料梯度耦合，却没有使拟合目标与第三循环 future 目标对齐，后续应转向转移感知或表示级方案，
+而不是继续增加共享读出权重。
+
+Evidence: [material-expert screen summary](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json), [material-expert protocol](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/protocol.json), and [c3s4 expert-gradient audit](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json).
+
+证据见[材料专家筛选汇总](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json)、[材料专家协议](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/protocol.json)和[c3s4 材料专家梯度审计](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json)。
+
 ## Gradient alignment and future protection / 梯度对齐与 future 保护
 
 The corrected checkpoint-only audit freezes every parameter except the actual

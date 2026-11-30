@@ -131,10 +131,12 @@ def _objective_gradients(model_path: Path, arrays: dict[str, torch.Tensor], sett
                          case_ids: list[str]) -> tuple[dict, dict, dict]:
     model = HierarchicalStateOperator.load(model_path)
     model.eval()
-    if model.config.decoder_material_fluid_stage_residual_head:
+    if (model.config.decoder_material_fluid_stage_residual_head or
+            model.config.decoder_material_fluid_stage_expert_residual_head):
         for name, parameter in model.named_parameters():
-            parameter.requires_grad = name.startswith(
-                "decoder.material_fluid_stage_residual_outputs.1."
+            parameter.requires_grad = (
+                name.startswith("decoder.material_fluid_stage_residual_outputs.1.") or
+                name.startswith("decoder.material_fluid_stage_expert_residual_outputs.1.")
             )
     named_parameters = [
         (name, parameter) for name, parameter in model.named_parameters()
@@ -148,7 +150,8 @@ def _objective_gradients(model_path: Path, arrays: dict[str, torch.Tensor], sett
     positions = torch.linspace(0.0, 1.0, 101, dtype=torch.float64)
     material_features = None
     if (model.config.material_context or model.config.material_stage4_residual_head
-            or model.config.decoder_material_fluid_stage_residual_head):
+            or model.config.decoder_material_fluid_stage_residual_head
+            or model.config.decoder_material_fluid_stage_expert_residual_head):
         material_features = torch.tensor([
             [0.0, 1.0] if _material(case_id) == "recAS" else [1.0, 0.0]
             for case_id in case_ids

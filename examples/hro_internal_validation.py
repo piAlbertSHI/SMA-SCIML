@@ -68,7 +68,8 @@ def _predict(model, arrays, case_ids=None):
     needs_material_features = bool(
         getattr(model.config, 'material_context', False) or
         getattr(model.config, 'material_stage4_residual_head', False) or
-        getattr(model.config, 'decoder_material_fluid_stage_residual_head', False)
+        getattr(model.config, 'decoder_material_fluid_stage_residual_head', False) or
+        getattr(model.config, 'decoder_material_fluid_stage_expert_residual_head', False)
     )
     material_features = None
     if needs_material_features:

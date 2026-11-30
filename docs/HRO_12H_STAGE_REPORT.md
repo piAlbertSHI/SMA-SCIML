@@ -67,7 +67,9 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Stage-4 HTF adapter screens / 阶段 4 HTF 适配器筛选 | [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) |
 | Stage-4 adapter gradient alignment / 阶段 4 适配器梯度对齐 | [results.json](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json) |
 | Future-protected adapter screen / future 保护适配器筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261129_r118/readiness.json) |
+| Material-expert stage-4 screen / 材料专家阶段 4 筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
+| c3s4 expert-head gradient audit / c3s4 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r120/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -128,6 +130,22 @@ unchanged.
 分别为 **0.387** 和 **0.472**，入口目标在该头上为 null 梯度，recA 与 recAS 中段余弦分别为 **−0.455** 和 **−0.183**。
 加入材料平衡 future 项后，内部中段 HTF 误差分别降低 **34.40%** 和 **34.27%**，但两个 future 保护分支均未通过逐材料
 future 和逐种子中段门禁。该读出适配器继续作为诊断扩展，公共默认不变。
+
+随后对材料专家阶段 4 解码头进行了同预算筛选。每种材料使用独立的零初始化专家头，六个分支只训练两个专家头，内部中段 HTF
+代理下降 **35.87%/34.67%**，但逐材料 future 和逐种子中段门禁仍失败。选择后 c3s4 梯度审计显示拟合联合目标与 future 的平均余弦为
+**−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，而 recA 与 recAS future 梯度因参数块完全分离而为 0。材料分离解决了
+直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该结构保留为可选诊断扩展，不改变默认模型。
+
+The subsequent material-expert stage-4 screen used one independent zero-
+initialized decoder head per material. Six branches trained only the two
+expert heads and reduced the internal mid-time HTF proxy by **35.87%/34.67%**,
+but still failed the material-future and seed-wise mid-time gates. The
+post-selection c3s4 audit measured fit-joint versus future cosines of
+**−0.755/−0.748** and early-outer versus future cosines of **−0.530/−0.492**.
+The recA-versus-recAS future cosine was zero because the parameter blocks are
+disjoint. Material separation removes direct cross-material coupling without
+resolving the fit-to-third-cycle conflict. The architecture remains an
+optional diagnostic extension and does not change the default model.
 
 阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 

@@ -34,6 +34,7 @@ class OperatorConfig:
     decoder_fluid_stage_heads: bool = False
     decoder_fluid_stage_residual_head: bool = False
     decoder_material_fluid_stage_residual_head: bool = False
+    decoder_material_fluid_stage_expert_residual_head: bool = False
     decoder_fluid_time_residual_head: bool = False
     material_context: bool = False
     material_context_dim: int = 2
@@ -58,6 +59,7 @@ class OperatorConfig:
                                   self.decoder_fluid_residual_head, self.decoder_fluid_stage_heads,
                                   self.decoder_fluid_stage_residual_head,
                                   self.decoder_material_fluid_stage_residual_head,
+                                  self.decoder_material_fluid_stage_expert_residual_head,
                                   self.decoder_fluid_time_residual_head))
         if decoder_head_modes > 1 or self.decoder_fluid_residual_scale <= 0:
             raise ValueError('Choose at most one decoder head mode with a positive residual scale')
@@ -182,6 +184,18 @@ class CoordinateDecoder(nn.Module):
                 for head in self.material_fluid_stage_residual_outputs:
                     nn.init.zeros_(head[-1].weight)
                     nn.init.zeros_(head[-1].bias)
+            elif config.decoder_material_fluid_stage_expert_residual_head:
+                self.material_fluid_stage_expert_residual_outputs=nn.ModuleList([
+                    nn.ModuleList([
+                        nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
+                        for _ in range(config.material_context_dim)
+                    ])
+                    for _ in range(2)
+                ])
+                for stage_heads in self.material_fluid_stage_expert_residual_outputs:
+                    for head in stage_heads:
+                        nn.init.zeros_(head[-1].weight)
+                        nn.init.zeros_(head[-1].bias)
             elif config.decoder_fluid_time_residual_head:
                 self.fluid_time_residual_output=nn.Sequential(nn.Linear(w,w),nn.GELU(),nn.Linear(w,1))
                 nn.init.zeros_(self.fluid_time_residual_output[-1].weight)
@@ -194,7 +208,8 @@ class CoordinateDecoder(nn.Module):
             if q.ndim!=1 or len(q)==0 or not torch.isfinite(q).all() or torch.any((q<0)|(q>1)):
                 raise ValueError('Coordinates must be nonempty one-dimensional values in [0,1]')
         if initial.shape!=(len(latent),2,101):raise ValueError('Invalid initial field')
-        if self.config.decoder_material_fluid_stage_residual_head:
+        if (self.config.decoder_material_fluid_stage_residual_head or
+                self.config.decoder_material_fluid_stage_expert_residual_head):
             if material_features is None or material_features.shape != (len(latent), self.config.material_context_dim):
                 raise ValueError('Material-conditioned decoder requires a B x material_context_dim feature tensor')
             if not torch.isfinite(material_features).all():
@@ -232,6 +247,14 @@ class CoordinateDecoder(nn.Module):
                     material = material[:, None, :].expand(-1, features.shape[1], -1)
                     residual_input = torch.cat((features, material), dim=-1)
                     residual = self.material_fluid_stage_residual_outputs[0 if stage == 2 else 1](residual_input)
+                    outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+self.config.decoder_fluid_residual_scale*residual),dim=-1))
+                elif self.config.decoder_material_fluid_stage_expert_residual_head:
+                    if stage not in (2,4):
+                        raise ValueError('Material expert stage residual decoder requires exchange stage 2 or 4')
+                    stage_heads = self.material_fluid_stage_expert_residual_outputs[0 if stage == 2 else 1]
+                    expert_outputs = torch.stack([head(features) for head in stage_heads], dim=-1)
+                    weights = material_features.to(features)[:, None, None, :]
+                    residual = (expert_outputs * weights).sum(dim=-1)
                     outputs.append(torch.cat((shared[...,:1],shared[...,1:2]+self.config.decoder_fluid_residual_scale*residual),dim=-1))
                 elif self.config.decoder_fluid_time_residual_head:
                     residual=self.fluid_time_residual_output(features)
@@ -300,7 +323,8 @@ class HierarchicalStateOperator(nn.Module):
         if not all(torch.isfinite(x).all() for x in (state,control) if x is not None):raise ValueError('Nonfinite inputs')
         if memory is not None and not torch.isfinite(memory).all():raise ValueError('Nonfinite memory')
         if (self.config.material_context or self.config.material_stage4_residual_head or
-                self.config.decoder_material_fluid_stage_residual_head):
+                self.config.decoder_material_fluid_stage_residual_head or
+                self.config.decoder_material_fluid_stage_expert_residual_head):
             if material_features is None or material_features.shape != (len(state), self.config.material_context_dim):
                 raise ValueError('Material-conditioned operator requires a B x material_context_dim feature tensor')
             if not torch.isfinite(material_features).all():raise ValueError('Nonfinite material context')
@@ -370,7 +394,8 @@ class HierarchicalStateOperator(nn.Module):
                 decoder_latent = conditioned + self.config.decoder_phase_context_scale * phase_bias[:, None, :]
             result['latent'] = decoder_latent
             if (self.config.decoder_fluid_stage_heads or self.config.decoder_fluid_stage_residual_head or
-                    self.config.decoder_material_fluid_stage_residual_head):
+                    self.config.decoder_material_fluid_stage_residual_head or
+                    self.config.decoder_material_fluid_stage_expert_residual_head):
                 result['field']=self.decoder(
                     decoder_latent, self.initial_fields(state,stage), times, positions,
                     stage=stage, material_features=material_features,
@@ -389,7 +414,8 @@ class HierarchicalStateOperator(nn.Module):
                 decode=times is not None and stage in (2,4)
                 if (getattr(getattr(self, 'config', None), 'material_context', False) or
                         getattr(getattr(self, 'config', None), 'material_stage4_residual_head', False) or
-                        getattr(getattr(self, 'config', None), 'decoder_material_fluid_stage_residual_head', False)):
+                        getattr(getattr(self, 'config', None), 'decoder_material_fluid_stage_residual_head', False) or
+                        getattr(getattr(self, 'config', None), 'decoder_material_fluid_stage_expert_residual_head', False)):
                     out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None,material_features=material_features)
                 else:
                     out=self.step(state,control,stage,memory,times=times if decode else None,positions=positions if decode else None)

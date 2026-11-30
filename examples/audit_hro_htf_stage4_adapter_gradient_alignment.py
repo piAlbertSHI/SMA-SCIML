@@ -70,10 +70,11 @@ def _aggregate(rows: dict[str, list[dict]]) -> dict:
         aggregate[candidate] = {}
         for relation in candidate_rows[0]["relations"]:
             values = [row["relations"][relation]["overall"]["cosine"] for row in candidate_rows]
+            finite = [value for value in values if value is not None]
             aggregate[candidate][relation] = {
-                "mean": float(np.mean(values)),
-                "sd": float(np.std(values)),
-                "values": [float(value) for value in values],
+                "mean": None if not finite else float(np.mean(finite)),
+                "sd": None if not finite else float(np.std(finite)),
+                "values": [None if value is None else float(value) for value in values],
             }
     return aggregate
 

@@ -120,7 +120,8 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
     material_stage4_residual_head = bool(settings.get('material_stage4_residual_head', False))
     needs_material_features = (
         material_context or material_stage4_residual_head or
-        bool(settings.get('decoder_material_fluid_stage_residual_head', False))
+        bool(settings.get('decoder_material_fluid_stage_residual_head', False)) or
+        bool(settings.get('decoder_material_fluid_stage_expert_residual_head', False))
     )
     material_features = torch.tensor([
         [0., 1.] if '_recas_' in case_id.lower() else [1., 0.]
@@ -187,6 +188,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
             'decoder_fluid_stage_heads': bool(settings.get('decoder_fluid_stage_heads', False)),
             'decoder_fluid_stage_residual_head': bool(settings.get('decoder_fluid_stage_residual_head', False)),
             'decoder_material_fluid_stage_residual_head': bool(settings.get('decoder_material_fluid_stage_residual_head', False)),
+            'decoder_material_fluid_stage_expert_residual_head': bool(settings.get('decoder_material_fluid_stage_expert_residual_head', False)),
             'decoder_fluid_time_residual_head': bool(settings.get('decoder_fluid_time_residual_head', False)),
             'material_context': material_context,
             'material_context_dim': 2,
@@ -216,6 +218,7 @@ def _train_one(output, arrays, ids, hashes, variant, seed, updates, batch_cases,
                 decoder_fluid_stage_heads=bool(settings.get('decoder_fluid_stage_heads', False)),
                 decoder_fluid_stage_residual_head=bool(settings.get('decoder_fluid_stage_residual_head', False)),
                 decoder_material_fluid_stage_residual_head=bool(settings.get('decoder_material_fluid_stage_residual_head', False)),
+                decoder_material_fluid_stage_expert_residual_head=bool(settings.get('decoder_material_fluid_stage_expert_residual_head', False)),
                 decoder_fluid_time_residual_head=bool(settings.get('decoder_fluid_time_residual_head', False)),
                 material_context=material_context,
                 material_context_dim=2,

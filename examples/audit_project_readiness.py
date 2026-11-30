@@ -67,7 +67,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "release_browser_render_smoke": ROOT / "evidence/local_studies/release_browser_render_smoke_20261125/audit.json",
         "wp4_htf_stage_propagation": ROOT / "evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json",
         "wp4_htf4_state_weight_screen": ROOT / "evidence/experiments/hro_htf4_state_weight_screen_20261126/summary.json",
-        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261129_r18/audit.json",
+        "release_presentation_audit": ROOT / "evidence/local_studies/presentation_audit_20261130_r20/audit.json",
         "wp4_recas_stage4_field_weight_screen": ROOT / "evidence/experiments/hro_recas_stage4_field_weight_screen_20261126/summary.json",
         "wp4_recas_transition_residual_screen": ROOT / "evidence/experiments/hro_recas_transition_residual_screen_20261126_r2/summary.json",
         "energy_contract_matrix": ROOT / "evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json",
@@ -115,6 +115,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_stage4_material_adapter_screen": ROOT / "evidence/local_studies/hro_htf_stage4_material_adapter_20261129_r1/summary.json",
         "hro_htf_stage4_adapter_gradient_alignment": ROOT / "evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json",
         "hro_htf_stage4_material_future_protected_screen": ROOT / "evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json",
+        "hro_htf_stage4_material_expert_adapter_screen": ROOT / "evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json",
+        "hro_c3s4_expert_adapter_gradient": ROOT / "evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/audit.json",
     }
     records = {name: _read(path) for name, path in evidence_paths.items()}
     expected_status = {
@@ -209,6 +211,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "hro_htf_stage4_material_adapter_screen": "completed_hro_htf_stage4_material_adapter_screen",
         "hro_htf_stage4_adapter_gradient_alignment": "completed_hro_htf_stage4_adapter_gradient_alignment",
         "hro_htf_stage4_material_future_protected_screen": "completed_hro_htf_stage4_material_future_protected_screen",
+        "hro_htf_stage4_material_expert_adapter_screen": "completed_hro_htf_stage4_material_expert_adapter_screen",
+        "hro_c3s4_expert_adapter_gradient": "completed_hro_c3s4_expert_adapter_gradient",
     }
     status_checks = {
         name: records[name].get("status") == status
@@ -319,6 +323,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "material-conditioned stage-4 HTF readout adapter screen with exact replay and no promotion",
             "stage-4 adapter future-versus-mid gradient alignment audit on the fitting cohort",
             "material-balanced future-protected stage-4 adapter screen with strict-gate rejection",
+            "material-expert stage-4 adapter screen with material-wise future rejection",
+            "post-selection c3s4 expert-head gradient alignment audit with zero cross-material coupling",
         ],
         "open_boundaries": [
             "valid-subset failure-label reliability and leakage-safe scalar training policy",
