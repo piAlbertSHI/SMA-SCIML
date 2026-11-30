@@ -113,7 +113,7 @@ recAS 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性
 材料差异：内部 `c2s4` HTF 入口 recA 下降 **10.9%**，recAS 却上升 **10.7%**。
 下一轮应同时设置逐材料入口和中段门禁。
 
-The machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/hro_refinement_readiness_20261127_r7/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
+The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r121/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
 The matched-control early-outer HTF continuation is now audited on the internal
 split. The auxiliary branch used exactly the same per-seed checkpoint, optimizer
@@ -227,5 +227,21 @@ future 梯度完全解耦。该扩展保留为诊断架构，状态保护参考�
 Evidence is recorded in [the stage-4 adapter report](HRO_HTF_STAGE4_ADAPTER_RESULTS.md),
 the [material-expert screen](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json),
 and the [c3s4 expert-gradient audit](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json).
+
+A prediction-space follow-up blended the saved early-outer correction with the
+composite source using a causal ramp that is exactly zero at entry. The grid
+covered five blend amplitudes and five ramp durations. The strongest pooled
+future reduction was **0.72%**, accompanied by a **4.98%** mid-window increase,
+and every tested blend failed at least one material- or seed-wise future
+non-regression check. The diagnostic does not justify a post-processing gate
+or a default-model change. A trained transition-aware gate would require its
+own internal screen and the same strict gates.
+
+随后在预测空间中把已保存的早段外侧修正与复合来源做因果时间斜坡混合，并保证入口时刻修正严格为零。
+共测试 5 个混合幅度和 5 个斜坡时长。最强的聚合 future 下降为 **0.72%**，同时中段误差增加 **4.98%**，所有组合至少有一个
+逐材料或逐种子 future 不退步门禁失败。该诊断不支持直接后处理门控，也不改变默认模型。若实现可训练的转移感知门控，仍需独立内筛选并保留相同严格门禁。
+
+The machine-readable time-gate audit is
+[here](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json).
 
 Open boundaries remain unseen-material and independent-grid generalization, long-horizon physical truth, hidden-state storage ownership, port-level energy closure, new-design solver confirmation, independent experiment or FE validation, default-model promotion, and public-release review.

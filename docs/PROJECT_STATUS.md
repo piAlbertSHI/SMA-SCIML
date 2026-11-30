@@ -176,9 +176,11 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 future 梯度因参数块分离而为 0。材料分离消除了直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该架构保留为诊断扩展，保护状态参考和公共默认不变。
 详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
 
+对早段外侧分支又进行了预测空间时间斜坡审计，强制入口时刻修正为 0。5×5 幅度—斜坡网格中没有组合同时满足逐材料、逐种子 future 不退步和局部早段改善，最佳聚合 future 下降约 **0.72%** 但中段误差增加 **4.98%**。因此简单后处理门控不进入模型默认，下一步若继续应转向可训练的转移感知门控，并预先登记相同严格门禁。详见[时间门控审计](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json)。
+
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r120/readiness.json)。当前矩阵整合 93 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、c3s4 专家头梯度审计及 future 保护筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r121/readiness.json)。当前矩阵整合 94 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、c3s4 专家头梯度审计、早段外侧时间门控审计及 future 保护筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 

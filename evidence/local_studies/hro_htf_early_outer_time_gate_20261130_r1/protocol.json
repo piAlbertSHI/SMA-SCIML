@@ -1,0 +1,54 @@
+{
+  "status": "written_before_early_outer_time_gate",
+  "experiment": "hro_htf_early_outer_time_gate_20261130_r1",
+  "source_root": "evidence/local_studies/hro_htf_early_outer_postselection_20261128_r1",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "alpha_grid": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "tau_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    1.0
+  ],
+  "fixed_three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "field_rows": [
+    9,
+    19
+  ],
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "historical_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "prediction_sha256": {
+    "composite_source/s20261121/test_predictions.npz": "390b823d98d1e56e2fd132d68ab67ade513bf525119ffde3538c7b9014fc0067",
+    "composite_source/s20261122/test_predictions.npz": "1d763fbd595092c75e28de668f57f31975ead22d2ee99aba5456118f8434353d",
+    "composite_source/s20261123/test_predictions.npz": "d0d04547d9b668947fb82d9f9bb512b33a1ed6f6c3d27af9b0db178c2509fece",
+    "selected_early_outer/s20261121/test_predictions.npz": "238b8282f71f0de63e84ad18c82e25a671633494cf6e3bbd7cfc299903381e46",
+    "selected_early_outer/s20261122/test_predictions.npz": "e3e80c9e27c7d79dd8c31d26886bdd31769b67fb26ceb9353149c176d6e7cc93",
+    "selected_early_outer/s20261123/test_predictions.npz": "a555ed4a532742716f5870a981789d43121431186396b5c4011f75ee11d651bf"
+  },
+  "method": "prediction-space linear residual blend with g(t)=min(t/tau,1), g(0)=0",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "candidate_promoted": false,
+  "source_code_sha256": {
+    "examples/audit_hro_htf_early_outer_time_gate.py": "1fe1965f15791ea27f39d11a2549d82f567ec6af187ed30acc413e62cfdd8784"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.4.6"
+  }
+}

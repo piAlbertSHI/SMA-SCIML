@@ -69,7 +69,8 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Future-protected adapter screen / future 保护适配器筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json) |
 | Material-expert stage-4 screen / 材料专家阶段 4 筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
 | c3s4 expert-head gradient audit / c3s4 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r120/readiness.json) |
+| Early-outer time-gate audit / 早段外侧时间门控审计 | [results.json](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r121/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
