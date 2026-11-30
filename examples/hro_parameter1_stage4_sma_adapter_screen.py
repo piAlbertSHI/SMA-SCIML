@@ -45,6 +45,7 @@ SEEDS = (20261121, 20261122, 20261123)
 UPDATES = 120
 LEARNING_RATE = 3e-4
 POSITION_INDICES = np.linspace(0, 100, 51, dtype=int)
+POSITION_WINDOW_FRACTION = (0.0, 1.0)
 TIME_INDICES = np.asarray([0, 10, 15, 20, 25, 30, 35, 40, 45, 49], dtype=int)
 LOSS_PROFILE = "sparse_late"
 DISTILL_WEIGHT = 0.5
@@ -103,6 +104,21 @@ def _parameter_features(ids: list[str]) -> torch.Tensor:
         [[0.0, 1.0] if _material(case_id) == "recAS" else [1.0, 0.0] for case_id in ids],
         dtype=torch.float64,
     )
+
+
+def _set_position_window(bounds: tuple[float, float] | None) -> None:
+    """Restrict adapter supervision to a normalized radial interval."""
+    global POSITION_INDICES, POSITION_WINDOW_FRACTION
+    if bounds is None:
+        return
+    lo, hi = (float(value) for value in bounds)
+    if not 0.0 <= lo < hi <= 1.0:
+        raise ValueError("position window must satisfy 0 <= lower < upper <= 1")
+    start = int(np.ceil(lo * 100.0))
+    end = int(np.floor(hi * 100.0))
+    count = max(2, int(round((hi - lo) * 51.0)) + 1)
+    POSITION_INDICES = np.unique(np.linspace(start, end, count, dtype=int))
+    POSITION_WINDOW_FRACTION = (lo, hi)
 
 
 def _source_path(seed: int) -> Path:
@@ -432,6 +448,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict:
                     "loss_field": f"{_target_label()} c2s4 SMA late-time field",
                     "time_indices": _active_loss_indices().tolist(),
                     "time_weights": _active_loss_weights().tolist(),
+                    "position_window_fraction": list(POSITION_WINDOW_FRACTION),
                     "position_indices": POSITION_INDICES.tolist()},
         "data_sha256": hashes, "fresh_solver_calls": 0, "sealed_test_cases_opened": False,
         "candidate_promoted": False,
@@ -679,6 +696,8 @@ def main() -> None:
                         help="Use full-time stage-4 SMA weighting with extra early/late protection")
     parser.add_argument("--distilled", action="store_true",
                         help="Fit the late target while distilling the source prediction on early/mid times")
+    parser.add_argument("--position-window", nargs=2, type=float, metavar=("LOWER", "UPPER"),
+                        help="Restrict adapter supervision to a normalized radial interval")
     parser.add_argument("--resume", action="store_true",
                         help="Complete an interrupted output directory without rerunning complete branches")
     args = parser.parse_args()
@@ -686,6 +705,7 @@ def main() -> None:
     if args.distilled and (args.balanced or args.resume):
         parser.error("--distilled cannot be combined with --balanced or --resume")
     _configure_target(args.target_parameter)
+    _set_position_window(tuple(args.position_window) if args.position_window is not None else None)
     output = args.output if args.output is not None else DEFAULT_OUTPUTS[TARGET_MATERIAL]
     LOSS_PROFILE = "distilled_late" if args.distilled else "balanced_full" if args.balanced else "sparse_late"
     result = verify(output) if args.verify_only else resume(output) if args.resume else run(output)
