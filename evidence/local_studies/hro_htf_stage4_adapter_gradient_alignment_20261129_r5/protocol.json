@@ -1,0 +1,48 @@
+{
+  "status": "written_before_hro_htf_stage4_adapter_gradient_alignment",
+  "experiment": "hro_htf_stage4_adapter_gradient_alignment_20261129_r1",
+  "source_root": "evidence/local_studies/hro_htf_stage4_material_adapter_20261129_r1",
+  "source_protocol": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/protocol.json",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "candidate_branches": {
+    "material_adapter_scale_010": "material_stage4_htf_adapter_scale_010",
+    "material_adapter_scale_020": "material_stage4_htf_adapter_scale_020"
+  },
+  "fit_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "source_checkpoint_sha256": {
+    "material_adapter_scale_010": {
+      "20261121": "a0041e0017d63a4480e41c6e61d0e71aa4fbf620e5daa9320028940aa319dd5b",
+      "20261122": "60bef2cc987dec39fec586457d6f4b8d51b679431e4ecef8b491c1e57c4e0a52",
+      "20261123": "b47e4d6efb68b1faf71aff398c0463bf232cb8d776a1ba145329c3647dd8e7cd"
+    },
+    "material_adapter_scale_020": {
+      "20261121": "3aa08f39bcf6572ac7c852b78e982df85765dc3aadda8877afb44f20dd634a41",
+      "20261122": "430399ad93898df99b822bf0a27b85d27c85ae73358d45784da1442645ccdf87",
+      "20261123": "7f2a20f38e00cf59e2909aa43a5c3765ffa47da9fd4e424ed2a28440caf2cc14"
+    }
+  },
+  "source_code_sha256": {
+    "examples/audit_hro_htf_stage4_adapter_gradient_alignment.py": "b16bcbb74c3f87b06450f2c7d7c1129a7bf16edf341081c41880ea14fa9ba8ad",
+    "examples/audit_hro_htf_mid_candidate_gradient_localization.py": "e8efb0ce8cb95b607d7d2998eafd277efceeb60ade9e82e3ee992b8bca8fa12d"
+  },
+  "interpretation_limit": "Local fitting-cohort gradient alignment only. It does not establish causal attribution or authorize promotion."
+}

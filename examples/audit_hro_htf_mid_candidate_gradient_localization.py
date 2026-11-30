@@ -131,6 +131,11 @@ def _objective_gradients(model_path: Path, arrays: dict[str, torch.Tensor], sett
                          case_ids: list[str]) -> tuple[dict, dict, dict]:
     model = HierarchicalStateOperator.load(model_path)
     model.eval()
+    if model.config.decoder_material_fluid_stage_residual_head:
+        for name, parameter in model.named_parameters():
+            parameter.requires_grad = name.startswith(
+                "decoder.material_fluid_stage_residual_outputs.1."
+            )
     named_parameters = [
         (name, parameter) for name, parameter in model.named_parameters()
         if parameter.requires_grad
@@ -186,9 +191,16 @@ def _objective_gradients(model_path: Path, arrays: dict[str, torch.Tensor], sett
     gradients = {}
     items = list(objectives.items())
     for index, (name, objective) in enumerate(items):
-        gradients[name] = _gradient_vector(
-            objective, parameters, retain_graph=index < len(items) - 1,
-        )
+        if objective.requires_grad:
+            gradients[name] = _gradient_vector(
+                objective, parameters, retain_graph=index < len(items) - 1,
+            )
+        else:
+            gradients[name] = torch.zeros(
+                sum(parameter.numel() for parameter in parameters),
+                dtype=parameters[0].dtype,
+                device=parameters[0].device,
+            )
     relation_pairs = {
         "base_vs_recAS_mid": ("base_joint", "htf_mid_recAS"),
         "entry_vs_recAS_mid": ("entry_field", "htf_mid_recAS"),

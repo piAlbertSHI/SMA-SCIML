@@ -1,0 +1,766 @@
+{
+  "status": "completed_hro_htf_stage4_adapter_gradient_alignment",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "candidate_promoted": false,
+  "rows": {
+    "material_adapter_scale_010": [
+      {
+        "model_sha256": "a0041e0017d63a4480e41c6e61d0e71aa4fbf620e5daa9320028940aa319dd5b",
+        "losses": {
+          "base_joint": 0.1478593039529599,
+          "state": 0.005395212911182512,
+          "entry_field": 0.005724965957270811,
+          "htf_future_all": 0.04261052104580801,
+          "htf_mid_all": 0.0038093803848176016,
+          "htf_early_outer_all": 0.42724494266896884,
+          "htf_mid_recA": 0.0022361581256021964,
+          "htf_mid_recAS": 0.005382602644033005,
+          "htf_future_recAS": 0.0685518453373916
+        },
+        "gradient_l2": {
+          "base_joint": 0.015344505505674799,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.03497001701902457,
+          "htf_mid_all": 0.0049447175521783885,
+          "htf_early_outer_all": 0.2841269072549581,
+          "htf_mid_recA": 0.007866307687547482,
+          "htf_mid_recAS": 0.007930232068557143,
+          "htf_future_recAS": 0.054922463255003155
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.17650501669836202,
+              "left_l2": 0.015344505505674799,
+              "right_l2": 0.007930232068557143,
+              "right_to_left_norm_ratio": 0.516812488067754
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.17650501669836202,
+                "left_l2": 0.015344505505674799,
+                "right_l2": 0.007930232068557143,
+                "right_to_left_norm_ratio": 0.516812488067754
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.007930232068557143,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.007930232068557143,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.06256265112742869,
+              "left_l2": 0.03497001701902457,
+              "right_l2": 0.007930232068557143,
+              "right_to_left_norm_ratio": 0.22677232511047668
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.06256265112742869,
+                "left_l2": 0.03497001701902457,
+                "right_l2": 0.007930232068557143,
+                "right_to_left_norm_ratio": 0.22677232511047668
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.2161409049363124,
+              "left_l2": 0.007866307687547482,
+              "right_l2": 0.007930232068557143,
+              "right_to_left_norm_ratio": 1.0081263514661212
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.2161409049363124,
+                "left_l2": 0.007866307687547482,
+                "right_l2": 0.007930232068557143,
+                "right_to_left_norm_ratio": 1.0081263514661212
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.18446075363944778,
+              "left_l2": 0.2841269072549581,
+              "right_l2": 0.007930232068557143,
+              "right_to_left_norm_ratio": 0.02791088019495823
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.18446075363944778,
+                "left_l2": 0.2841269072549581,
+                "right_l2": 0.007930232068557143,
+                "right_to_left_norm_ratio": 0.02791088019495823
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_010",
+        "seed": 20261121
+      },
+      {
+        "model_sha256": "60bef2cc987dec39fec586457d6f4b8d51b679431e4ecef8b491c1e57c4e0a52",
+        "losses": {
+          "base_joint": 0.15447156101139356,
+          "state": 0.005483312467713068,
+          "entry_field": 0.00557215021590506,
+          "htf_future_all": 0.041652191839574165,
+          "htf_mid_all": 0.00456781541810068,
+          "htf_early_outer_all": 0.38359829744811186,
+          "htf_mid_recA": 0.0030224482952509618,
+          "htf_mid_recAS": 0.0061131825409504,
+          "htf_future_recAS": 0.0663887809895894
+        },
+        "gradient_l2": {
+          "base_joint": 0.019416014094955716,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.04627006063147729,
+          "htf_mid_all": 0.0054458265652254385,
+          "htf_early_outer_all": 0.29158999961050147,
+          "htf_mid_recA": 0.006010993619836282,
+          "htf_mid_recAS": 0.012799679326185594,
+          "htf_future_recAS": 0.06618408597763453
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.28779438729021634,
+              "left_l2": 0.019416014094955716,
+              "right_l2": 0.012799679326185594,
+              "right_to_left_norm_ratio": 0.6592331084839371
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.28779438729021634,
+                "left_l2": 0.019416014094955716,
+                "right_l2": 0.012799679326185594,
+                "right_to_left_norm_ratio": 0.6592331084839371
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.012799679326185594,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.012799679326185594,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.26146582476058944,
+              "left_l2": 0.04627006063147729,
+              "right_l2": 0.012799679326185594,
+              "right_to_left_norm_ratio": 0.2766298369074977
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.26146582476058944,
+                "left_l2": 0.04627006063147729,
+                "right_l2": 0.012799679326185594,
+                "right_to_left_norm_ratio": 0.2766298369074977
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.5285742499162459,
+              "left_l2": 0.006010993619836282,
+              "right_l2": 0.012799679326185594,
+              "right_to_left_norm_ratio": 2.129378291792998
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.5285742499162459,
+                "left_l2": 0.006010993619836282,
+                "right_l2": 0.012799679326185594,
+                "right_to_left_norm_ratio": 2.129378291792998
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.0256055740281892,
+              "left_l2": 0.29158999961050147,
+              "right_l2": 0.012799679326185594,
+              "right_to_left_norm_ratio": 0.04389615330869742
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.0256055740281892,
+                "left_l2": 0.29158999961050147,
+                "right_l2": 0.012799679326185594,
+                "right_to_left_norm_ratio": 0.04389615330869742
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_010",
+        "seed": 20261122
+      },
+      {
+        "model_sha256": "b47e4d6efb68b1faf71aff398c0463bf232cb8d776a1ba145329c3647dd8e7cd",
+        "losses": {
+          "base_joint": 0.1705545069262544,
+          "state": 0.006011569399379719,
+          "entry_field": 0.0067362340302958,
+          "htf_future_all": 0.0426628953018441,
+          "htf_mid_all": 0.00527533262264962,
+          "htf_early_outer_all": 0.39906300174313425,
+          "htf_mid_recA": 0.0027421777252839086,
+          "htf_mid_recAS": 0.007808487520015331,
+          "htf_future_recAS": 0.07006205679549822
+        },
+        "gradient_l2": {
+          "base_joint": 0.031132614967003574,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.05578434512985245,
+          "htf_mid_all": 0.006784502769971528,
+          "htf_early_outer_all": 0.2919294315290418,
+          "htf_mid_recA": 0.011179486578523953,
+          "htf_mid_recAS": 0.017300623022169875,
+          "htf_future_recAS": 0.08092744483089266
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.8206161775371994,
+              "left_l2": 0.031132614967003574,
+              "right_l2": 0.017300623022169875,
+              "right_to_left_norm_ratio": 0.5557073519364253
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.8206161775371994,
+                "left_l2": 0.031132614967003574,
+                "right_l2": 0.017300623022169875,
+                "right_to_left_norm_ratio": 0.5557073519364253
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.017300623022169875,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.017300623022169875,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.8372955579748028,
+              "left_l2": 0.05578434512985245,
+              "right_l2": 0.017300623022169875,
+              "right_to_left_norm_ratio": 0.31013401666539625
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.8372955579748028,
+                "left_l2": 0.05578434512985245,
+                "right_l2": 0.017300623022169875,
+                "right_to_left_norm_ratio": 0.31013401666539625
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.6208882149442725,
+              "left_l2": 0.011179486578523953,
+              "right_l2": 0.017300623022169875,
+              "right_to_left_norm_ratio": 1.547532876456488
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.6208882149442725,
+                "left_l2": 0.011179486578523953,
+                "right_l2": 0.017300623022169875,
+                "right_to_left_norm_ratio": 1.547532876456488
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.7223506013207089,
+              "left_l2": 0.2919294315290418,
+              "right_l2": 0.017300623022169875,
+              "right_to_left_norm_ratio": 0.05926303124544251
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.7223506013207089,
+                "left_l2": 0.2919294315290418,
+                "right_l2": 0.017300623022169875,
+                "right_to_left_norm_ratio": 0.05926303124544251
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_010",
+        "seed": 20261123
+      }
+    ],
+    "material_adapter_scale_020": [
+      {
+        "model_sha256": "3aa08f39bcf6572ac7c852b78e982df85765dc3aadda8877afb44f20dd634a41",
+        "losses": {
+          "base_joint": 0.14719850789114775,
+          "state": 0.005395212911182512,
+          "entry_field": 0.005724965957270811,
+          "htf_future_all": 0.04169175305351741,
+          "htf_mid_all": 0.003189800633006285,
+          "htf_early_outer_all": 0.41987009030497846,
+          "htf_mid_recA": 0.0021563954389450177,
+          "htf_mid_recAS": 0.004223205827067553,
+          "htf_future_recAS": 0.06681010000341597
+        },
+        "gradient_l2": {
+          "base_joint": 0.024104102751510145,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.05872077511798031,
+          "htf_mid_all": 0.00955420642425055,
+          "htf_early_outer_all": 0.4357484329355959,
+          "htf_mid_recA": 0.017678885626869607,
+          "htf_mid_recAS": 0.010474842094661128,
+          "htf_future_recAS": 0.09188315460026672
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.34939490507737403,
+              "left_l2": 0.024104102751510145,
+              "right_l2": 0.010474842094661128,
+              "right_to_left_norm_ratio": 0.43456677075461225
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.34939490507737403,
+                "left_l2": 0.024104102751510145,
+                "right_l2": 0.010474842094661128,
+                "right_to_left_norm_ratio": 0.43456677075461225
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.010474842094661128,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.010474842094661128,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.23152619894822954,
+              "left_l2": 0.05872077511798031,
+              "right_l2": 0.010474842094661128,
+              "right_to_left_norm_ratio": 0.17838392074381404
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.23152619894822954,
+                "left_l2": 0.05872077511798031,
+                "right_l2": 0.010474842094661128,
+                "right_to_left_norm_ratio": 0.17838392074381404
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.15426282962725787,
+              "left_l2": 0.017678885626869607,
+              "right_l2": 0.010474842094661128,
+              "right_to_left_norm_ratio": 0.59250578999961
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.15426282962725787,
+                "left_l2": 0.017678885626869607,
+                "right_l2": 0.010474842094661128,
+                "right_to_left_norm_ratio": 0.59250578999961
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.1189815932220381,
+              "left_l2": 0.4357484329355959,
+              "right_l2": 0.010474842094661128,
+              "right_to_left_norm_ratio": 0.02403873726887119
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.1189815932220381,
+                "left_l2": 0.4357484329355959,
+                "right_l2": 0.010474842094661128,
+                "right_to_left_norm_ratio": 0.02403873726887119
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_020",
+        "seed": 20261121
+      },
+      {
+        "model_sha256": "430399ad93898df99b822bf0a27b85d27c85ae73358d45784da1442645ccdf87",
+        "losses": {
+          "base_joint": 0.15409170375017828,
+          "state": 0.005483312467713068,
+          "entry_field": 0.00557215021590506,
+          "htf_future_all": 0.04114822975205281,
+          "htf_mid_all": 0.003840354036549275,
+          "htf_early_outer_all": 0.3764489796549132,
+          "htf_mid_recA": 0.002714880819130607,
+          "htf_mid_recAS": 0.004965827253967945,
+          "htf_future_recAS": 0.06545100444376338
+        },
+        "gradient_l2": {
+          "base_joint": 0.034377175800043576,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.0769319918224343,
+          "htf_mid_all": 0.011648657695850273,
+          "htf_early_outer_all": 0.4541489608502962,
+          "htf_mid_recA": 0.015832394838664204,
+          "htf_mid_recAS": 0.018217191179493077,
+          "htf_future_recAS": 0.10930665403996954
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.5272281188202184,
+              "left_l2": 0.034377175800043576,
+              "right_l2": 0.018217191179493077,
+              "right_to_left_norm_ratio": 0.5299211106070553
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.5272281188202184,
+                "left_l2": 0.034377175800043576,
+                "right_l2": 0.018217191179493077,
+                "right_to_left_norm_ratio": 0.5299211106070553
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.018217191179493077,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.018217191179493077,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.5228442504767186,
+              "left_l2": 0.0769319918224343,
+              "right_l2": 0.018217191179493077,
+              "right_to_left_norm_ratio": 0.23679604216591624
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.5228442504767186,
+                "left_l2": 0.0769319918224343,
+                "right_l2": 0.018217191179493077,
+                "right_to_left_norm_ratio": 0.23679604216591624
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.06893702444665634,
+              "left_l2": 0.015832394838664204,
+              "right_l2": 0.018217191179493077,
+              "right_to_left_norm_ratio": 1.1506276444675936
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.06893702444665634,
+                "left_l2": 0.015832394838664204,
+                "right_l2": 0.018217191179493077,
+                "right_to_left_norm_ratio": 1.1506276444675936
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.2132009787515831,
+              "left_l2": 0.4541489608502962,
+              "right_l2": 0.018217191179493077,
+              "right_to_left_norm_ratio": 0.04011281044304341
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.2132009787515831,
+                "left_l2": 0.4541489608502962,
+                "right_l2": 0.018217191179493077,
+                "right_to_left_norm_ratio": 0.04011281044304341
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_020",
+        "seed": 20261122
+      },
+      {
+        "model_sha256": "7f2a20f38e00cf59e2909aa43a5c3765ffa47da9fd4e424ed2a28440caf2cc14",
+        "losses": {
+          "base_joint": 0.17036981437440174,
+          "state": 0.006011569399379719,
+          "entry_field": 0.0067362340302958,
+          "htf_future_all": 0.04215540676828653,
+          "htf_mid_all": 0.00455339605020163,
+          "htf_early_outer_all": 0.3864274955979794,
+          "htf_mid_recA": 0.002584825414949135,
+          "htf_mid_recAS": 0.006521966685454125,
+          "htf_future_recAS": 0.06877487395820574
+        },
+        "gradient_l2": {
+          "base_joint": 0.058149346355164916,
+          "state": 0.0,
+          "entry_field": 0.0,
+          "htf_future_all": 0.10512616302461653,
+          "htf_mid_all": 0.009505723787185413,
+          "htf_early_outer_all": 0.4161610833849545,
+          "htf_mid_recA": 0.006983631596557778,
+          "htf_mid_recAS": 0.02009351476307499,
+          "htf_future_recAS": 0.14146071966168758
+        },
+        "relations": {
+          "base_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.6699043519194332,
+              "left_l2": 0.058149346355164916,
+              "right_l2": 0.02009351476307499,
+              "right_to_left_norm_ratio": 0.34555013981322685
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.6699043519194332,
+                "left_l2": 0.058149346355164916,
+                "right_l2": 0.02009351476307499,
+                "right_to_left_norm_ratio": 0.34555013981322685
+              }
+            }
+          },
+          "entry_vs_recAS_mid": {
+            "overall": {
+              "cosine": null,
+              "left_l2": 0.0,
+              "right_l2": 0.02009351476307499,
+              "right_to_left_norm_ratio": null
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": null,
+                "left_l2": 0.0,
+                "right_l2": 0.02009351476307499,
+                "right_to_left_norm_ratio": null
+              }
+            }
+          },
+          "future_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.6626836756756098,
+              "left_l2": 0.10512616302461653,
+              "right_l2": 0.02009351476307499,
+              "right_to_left_norm_ratio": 0.19113714592978967
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.6626836756756098,
+                "left_l2": 0.10512616302461653,
+                "right_l2": 0.02009351476307499,
+                "right_to_left_norm_ratio": 0.19113714592978967
+              }
+            }
+          },
+          "recA_mid_vs_recAS_mid": {
+            "overall": {
+              "cosine": -0.3245496155051453,
+              "left_l2": 0.006983631596557778,
+              "right_l2": 0.02009351476307499,
+              "right_to_left_norm_ratio": 2.877230060786576
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": -0.3245496155051453,
+                "left_l2": 0.006983631596557778,
+                "right_l2": 0.02009351476307499,
+                "right_to_left_norm_ratio": 2.877230060786576
+              }
+            }
+          },
+          "early_outer_vs_recAS_mid": {
+            "overall": {
+              "cosine": 0.6558582357192418,
+              "left_l2": 0.4161610833849545,
+              "right_l2": 0.02009351476307499,
+              "right_to_left_norm_ratio": 0.04828302204434676
+            },
+            "by_module": {
+              "decoder": {
+                "cosine": 0.6558582357192418,
+                "left_l2": 0.4161610833849545,
+                "right_l2": 0.02009351476307499,
+                "right_to_left_norm_ratio": 0.04828302204434676
+              }
+            }
+          }
+        },
+        "candidate": "material_adapter_scale_020",
+        "seed": 20261123
+      }
+    ]
+  },
+  "aggregate": {
+    "material_adapter_scale_010": {
+      "base_vs_recAS_mid": {
+        "mean": 0.42830519384192595,
+        "sd": 0.281101715810781,
+        "values": [
+          0.17650501669836202,
+          0.28779438729021634,
+          0.8206161775371994
+        ]
+      },
+      "entry_vs_recAS_mid": {
+        "mean": null,
+        "sd": null,
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      "future_vs_recAS_mid": {
+        "mean": 0.387108011287607,
+        "sd": 0.32852421373420143,
+        "values": [
+          0.06256265112742869,
+          0.26146582476058944,
+          0.8372955579748028
+        ]
+      },
+      "recA_mid_vs_recAS_mid": {
+        "mean": -0.4552011232656103,
+        "sd": 0.17319123924251598,
+        "values": [
+          -0.2161409049363124,
+          -0.5285742499162459,
+          -0.6208882149442725
+        ]
+      },
+      "early_outer_vs_recAS_mid": {
+        "mean": 0.18783180723648343,
+        "sd": 0.38756910904326275,
+        "values": [
+          -0.18446075363944778,
+          0.0256055740281892,
+          0.7223506013207089
+        ]
+      }
+    },
+    "material_adapter_scale_020": {
+      "base_vs_recAS_mid": {
+        "mean": 0.5155091252723419,
+        "sd": 0.13110956610428817,
+        "values": [
+          0.34939490507737403,
+          0.5272281188202184,
+          0.6699043519194332
+        ]
+      },
+      "entry_vs_recAS_mid": {
+        "mean": null,
+        "sd": null,
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      "future_vs_recAS_mid": {
+        "mean": 0.4723513750335193,
+        "sd": 0.17960389804116575,
+        "values": [
+          0.23152619894822954,
+          0.5228442504767186,
+          0.6626836756756098
+        ]
+      },
+      "recA_mid_vs_recAS_mid": {
+        "mean": -0.18258315652635315,
+        "sd": 0.10625748558309446,
+        "values": [
+          -0.15426282962725787,
+          -0.06893702444665634,
+          -0.3245496155051453
+        ]
+      },
+      "early_outer_vs_recAS_mid": {
+        "mean": 0.2500258737495956,
+        "sd": 0.3173969594447401,
+        "values": [
+          -0.1189815932220381,
+          0.2132009787515831,
+          0.6558582357192418
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "protocol.json": "be20e2d9fb2393aa51039abd84d347cdc82acec5ace0f5e27d1e1858d2b798d0"
+  }
+}
