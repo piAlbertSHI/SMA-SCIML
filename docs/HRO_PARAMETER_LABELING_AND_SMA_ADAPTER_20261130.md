@@ -140,6 +140,23 @@ solver calls.
 [`summary.json`](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)。
 验证器回放三个联合检查点，将两个参数专家分别与源候选逐项对照，并确认没有新的训练和物理求解器调用。
 
+## Rejected broader continuation / 被拒绝的全参数续训
+
+For completeness, a broader gradient-surgery continuation was also screened
+from the shared composite checkpoint.  It updated the full model rather than
+isolating one parameter expert.  The scale-0.10 branch reduced the Parameter 1
+c2s4 late-SMA proxy by **17.4%**, but one seed increased the SMA entry error by
+**0.11%**, and future-field protection failed for both parameter sets.  The
+non-target Parameter 2 late-SMA error also increased by **1.80%** for one seed.
+Both scales were therefore rejected.  This negative result supports the
+module-isolated joint readout as the better controlled intervention.
+
+为完整记录，另从共享复合检查点筛选了全模型梯度手术续训。该方案更新整个模型，
+没有只隔离一个参数专家。强度 0.10 分支使 Parameter 1 c2s4 后段 SMA 代理误差下降
+**17.4%**，但一个种子的 SMA 入口误差增加 **0.11%**，两个参数集的 future 场保护均有失败，
+且一个种子的非目标 Parameter 2 后段 SMA 误差增加 **1.80%**。两个强度因此均被拒绝。
+该负面结果支持采用参数专家隔离的联合读出方案。
+
 ## Evidence and boundary / 证据与边界
 
 The complete six-branch evidence bundle is summarized in

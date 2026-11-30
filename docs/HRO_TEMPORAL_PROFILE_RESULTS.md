@@ -106,7 +106,7 @@ A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, 
 
 ## Material-conditional time-gate screen / 材料条件时间门筛选
 
-The follow-up applied the late profile only to Parameter 2 samples, with Parameter 1 samples assigned zero late-time emphasis. It used the fixed six-case fit split, two internal validation cases, three seeds and 120 updates per seed. Both candidates preserved the state, entry and seed-wise late-SMA gates. Late SMA RMSE fell by **4.2%** and **7.5%**. RecAS combined future-field RMSE fell from **1.054 K** to **1.045 K** and **1.037 K**, while Parameter 1 rose from **0.661 K** to **0.662 K** and **0.664 K**. The strict material gate rejects both candidates because Parameter 1 regressed. No candidate is promoted.
+The follow-up applied the late profile only to Parameter 2 samples, with Parameter 1 samples assigned zero late-time emphasis. It used the fixed six-case fit split, two internal validation cases, three seeds and 120 updates per seed. Both candidates preserved the state, entry and seed-wise late-SMA gates. Late SMA RMSE fell by **4.2%** and **7.5%**. Parameter 2 combined future-field RMSE fell from **1.054 K** to **1.045 K** and **1.037 K**, while Parameter 1 rose from **0.661 K** to **0.662 K** and **0.664 K**. The strict material gate rejects both candidates because Parameter 1 regressed. No candidate is promoted.
 
 后续筛选只对 Parameter 2 样本应用后期时间权重，并将 Parameter 1 样本的后期强调设为零。协议使用固定的 6 个拟合工况、2 个内部验证工况、3 个种子和每种子 120 次更新。两个候选均通过状态、入口和逐种子后期 SMA 门。后期 SMA RMSE 分别下降 **4.2%** 和 **7.5%**。Parameter 2 综合未来场 RMSE 从 **1.054 K** 降至 **1.045 K** 和 **1.037 K**，Parameter 1 则从 **0.661 K** 升至 **0.662 K** 和 **0.664 K**。严格材料门因 Parameter 1 退步而拒绝两个候选，没有方案晋级。
 

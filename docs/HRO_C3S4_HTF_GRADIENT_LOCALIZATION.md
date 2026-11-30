@@ -100,7 +100,7 @@ with only the two disjoint expert heads left trainable. Across three seeds,
 fit-joint versus c3s4-future cosines were **−0.755** and **−0.748** for scales
 0.10 and 0.20. Early-outer versus future cosines were **−0.530** and **−0.492**.
 The entry objective remained a null gradient because the time-zero frame is
-fixed by the decoder gate. RecA-versus-Parameter 2 future cosine was zero because
+fixed by the decoder gate. Parameter 1 versus Parameter 2 future cosine was zero because
 their expert parameter blocks do not overlap. The expert screen therefore
 removes direct cross-material coupling but leaves the fit-to-third-cycle
 conflict unresolved. The exact replay is recorded in

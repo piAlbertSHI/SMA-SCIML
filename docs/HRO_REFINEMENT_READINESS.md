@@ -214,7 +214,7 @@ The six-branch screen reduced the internal c2s4 mid-time HTF proxy by
 **35.87%** and **34.67%** at scales 0.10 and 0.20, but failed the seed-wise
 mid-time and material-future gates. The post-selection c3s4 audit found
 fit-joint versus future gradient cosines of **−0.755** and **−0.748**, and
-early-outer versus future cosines of **−0.530** and **−0.492**. RecA and Parameter 2
+early-outer versus future cosines of **−0.530** and **−0.492**. Parameter 1 and Parameter 2
 future gradients are exactly decoupled because their expert parameter blocks do
 not overlap. The extension is therefore retained as a diagnostic architecture,
 while the protected-state reference remains the default.
