@@ -56,10 +56,10 @@ Per-case means over three seeds follow; they are not pooled RMSEs. The full case
 
 | Case / 工况 | Model | SMA state K | SMA field K | Fluid field K |
 |---|---|---:|---:|---:|
-| recA, historical06 | Residual MLP + DeepONet | 1.5346 | 1.7226 | 0.6711 |
-| recA, historical06 | HRO | 1.0128 | 1.4405 | 0.4744 |
-| recAS, historical12 | Residual MLP + DeepONet | 1.5515 | 2.3753 | 1.2260 |
-| recAS, historical12 | HRO | 1.2176 | 1.7387 | 0.9878 |
+| Parameter 1, historical06 | Residual MLP + DeepONet | 1.5346 | 1.7226 | 0.6711 |
+| Parameter 1, historical06 | HRO | 1.0128 | 1.4405 | 0.4744 |
+| Parameter 2, historical12 | Residual MLP + DeepONet | 1.5515 | 2.3753 | 1.2260 |
+| Parameter 2, historical12 | HRO | 1.2176 | 1.7387 | 0.9878 |
 
 ## Multi-cycle tradeoffs / 多循环取舍
 
@@ -84,9 +84,9 @@ The atlases reveal spatial oscillations. Full-grid training diagnostics give gra
 
 ## Visual evidence / 可视证据
 
-![recA field comparison / recA 场对照](../assets/showcase/field_atlas_1.png)
+![Parameter 1 field comparison / Parameter 1 场对照](../assets/showcase/field_atlas_1.png)
 
-![recAS field comparison / recAS 场对照](../assets/showcase/field_atlas_2.png)
+![Parameter 2 field comparison / Parameter 2 场对照](../assets/showcase/field_atlas_2.png)
 
 [Animation / 动画](../assets/showcase/multicycle_comparison.gif) · [Offline explorer / 离线交互](../assets/showcase/explorer.html) · [Source hashes / 素材来源哈希](../assets/showcase/manifest.json)
 

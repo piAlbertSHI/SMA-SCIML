@@ -20,7 +20,7 @@ changing state, entry, or the remaining field path.
 - Six fitting cases and two internal validation cases were fixed before screening. Four historical cases remained sealed.
 - Three seeds and two scales were used. Each branch ran 120 updates.
 - The base state and all transition parameters were frozen. Only a zero-initialized stage-4 fluid residual head was trainable.
-- The material-conditioned variant used a two-class one-hot material feature and separate stage-4 residual heads for recA and recAS.
+- The material-conditioned variant used a two-class one-hot material feature and separate stage-4 residual heads for Parameter 1 and Parameter 2.
 - The shared and material-conditioned screens used the same split, optimizer budget and strict state, entry, material-future and seed-wise mid-time gates.
 
 | Screen | Internal mid HTF change | Future HTF change | Gate result |
@@ -33,16 +33,16 @@ changing state, entry, or the remaining field path.
 The material-conditioned adapter kept state and entry gates safe and changed
 the protected state only at floating-point scale. Its material-future gate
 still failed because the improvement was not non-regressive for every
-material–seed pair. At scale 0.10, recA future HTF changed by
-`+0.224%`, `+0.602%`, and `−1.004%` across the three seeds, while recAS changed
-by `−0.567%`, `+0.083%`, and `+0.345%`. At scale 0.20, recA regressed in all
-three seeds and recAS regressed in the third seed. The seed-wise mid-time gate
+material–seed pair. At scale 0.10, Parameter 1 future HTF changed by
+`+0.224%`, `+0.602%`, and `−1.004%` across the three seeds, while Parameter 2 changed
+by `−0.567%`, `+0.083%`, and `+0.345%`. At scale 0.20, Parameter 1 regressed in all
+three seeds and Parameter 2 regressed in the third seed. The seed-wise mid-time gate
 also failed, despite the aggregate reduction.
 
 材料条件适配器保持状态和入口门禁安全，受保护状态只出现浮点尺度变化。其逐材料未来场门禁仍未通过，
-因为改善没有在每个材料—种子组合上保持不退步。强度 0.10 下，三种子 recA future HTF 变化为
-`+0.224%`、`+0.602%` 和 `−1.004%`，recAS 变化为 `−0.567%`、`+0.083%` 和 `+0.345%`。
-强度 0.20 下，recA 三个种子均退步，recAS 第三个种子退步。虽然聚合中段误差下降，逐种子中段门禁仍失败。
+因为改善没有在每个材料—种子组合上保持不退步。强度 0.10 下，三种子 Parameter 1 future HTF 变化为
+`+0.224%`、`+0.602%` 和 `−1.004%`，Parameter 2 变化为 `−0.567%`、`+0.083%` 和 `+0.345%`。
+强度 0.20 下，Parameter 1 三个种子均退步，Parameter 2 第三个种子退步。虽然聚合中段误差下降，逐种子中段门禁仍失败。
 
 ## Architecture / 架构
 
@@ -87,14 +87,14 @@ seeds and 120 updates per branch. Only the two expert heads were trainable.
 The scale-0.10 and scale-0.20 candidates reduced the aggregate internal
 mid-time HTF proxy by **35.87%** and **34.67%**, respectively, while leaving the
 state and entry metrics unchanged at numerical precision. Both candidates
-failed the seed-wise mid-time and material-future gates. The recA future HTF
-change was **+0.24%** and **+0.85%**, whereas recAS changed by **−0.47%** and
+failed the seed-wise mid-time and material-future gates. The Parameter 1 future HTF
+change was **+0.24%** and **+0.85%**, whereas Parameter 2 changed by **−0.47%** and
 **−0.71%**. No candidate was promoted.
 
 为检验材料间冲突是否来自共享修正参数，新增了可选解码器结构，为每种材料配置一个独立的、零初始化的阶段 4 残差头。
 六分支筛选沿用 6 个拟合工况、2 个内部验证工况、3 个种子和每支 120 次更新，仅训练两个材料专家头。
 强度 0.10 和 0.20 使内部中段 HTF 代理聚合误差分别降低 **35.87%** 和 **34.67%**，状态和入口指标只发生数值精度范围内的变化。
-两个候选仍未通过逐种子中段和逐材料 future 门禁。recA future HTF 分别变化 **+0.24%** 和 **+0.85%**，recAS 分别变化
+两个候选仍未通过逐种子中段和逐材料 future 门禁。Parameter 1 future HTF 分别变化 **+0.24%** 和 **+0.85%**，Parameter 2 分别变化
 **−0.47%** 和 **−0.71%**。没有候选晋级。
 
 The post-selection c3s4 autograd audit kept only the expert heads trainable.
@@ -102,7 +102,7 @@ The fit-joint versus c3s4-future cosine was **−0.755** at scale 0.10 and
 **−0.748** at scale 0.20. The c3s4 early-outer versus future cosine was
 **−0.530** and **−0.492** across the three seeds. The entry objective had a
 null gradient because the time-zero frame is fixed by the decoder gate. The
-recA-versus-recAS future cosine was exactly zero because the two material
+Parameter 1-versus-Parameter 2 future cosine was exactly zero because the two material
 experts are disjoint parameter blocks. This removes direct cross-material
 gradient coupling, but it does not align the fitting objective with the
 third-cycle future objective. The result supports a transition-aware or
@@ -110,7 +110,7 @@ representation-level follow-up instead of another shared readout weight.
 
 筛选后 c3s4 自动微分审计只保留材料专家头可训练。拟合联合目标与 c3s4 future 的平均余弦在强度 0.10 和 0.20 下分别为
 **−0.755** 和 **−0.748**，c3s4 早段外侧与 future 的平均余弦分别为 **−0.530** 和 **−0.492**。
-由于解码器门控固定了时间零帧，入口目标在该参数子空间上仍为 null 梯度。由于两个材料专家占据互不重叠的参数块，recA 与 recAS
+由于解码器门控固定了时间零帧，入口目标在该参数子空间上仍为 null 梯度。由于两个材料专家占据互不重叠的参数块，Parameter 1 与 Parameter 2
 future 梯度余弦为 0。这消除了直接的跨材料梯度耦合，却没有使拟合目标与第三循环 future 目标对齐，后续应转向转移感知或表示级方案，
 而不是继续增加共享读出权重。
 
@@ -124,14 +124,14 @@ The corrected checkpoint-only audit freezes every parameter except the actual
 stage-4 material-conditioned decoder head before measuring gradients. It
 measured the following mean cosine values across three seeds.
 
-| Adapter | Joint vs recAS mid | Entry vs recAS mid | Future vs recAS mid | recA mid vs recAS mid |
+| Adapter | Joint vs Parameter 2 mid | Entry vs Parameter 2 mid | Future vs Parameter 2 mid | Parameter 1 mid vs Parameter 2 mid |
 |---|---:|---:|---:|---:|
 | Scale 0.10 | +0.428 | null | +0.387 | −0.455 |
 | Scale 0.20 | +0.516 | null | +0.472 | −0.183 |
 
 The entry objective has a null gradient in this head because the decoder gate
 fixes the reported time-zero frame. Future HTF is moderately aligned with the
-recAS mid-time objective, while recA and recAS mid-time directions remain
+Parameter 2 mid-time objective, while Parameter 1 and Parameter 2 mid-time directions remain
 opposed. A follow-up added a material-balanced future term to the adapter loss.
 Its internal mid-time error fell by **34.40%** and **34.27%** at future weights
 0.50 and 1.00, while the aggregate future HTF changed by **−0.05%** and
@@ -139,8 +139,8 @@ Its internal mid-time error fell by **34.40%** and **34.27%** at future weights
 mid-time gates.
 
 校正后的 checkpoint-only 审计在计算梯度前冻结除阶段 4 材料条件解码头之外的所有参数，三种子平均余弦见上表。
-由于解码器门控固定了报告的时间零帧，入口目标在该参数子空间上是 null 梯度。future HTF 与 recAS 中段目标中等同向，
-recA 与 recAS 中段方向仍相反。随后在适配器损失中加入材料平衡 future 项，future 权重 0.50 和 1.00 下内部中段误差
+由于解码器门控固定了报告的时间零帧，入口目标在该参数子空间上是 null 梯度。future HTF 与 Parameter 2 中段目标中等同向，
+Parameter 1 与 Parameter 2 中段方向仍相反。随后在适配器损失中加入材料平衡 future 项，future 权重 0.50 和 1.00 下内部中段误差
 分别降低 **34.40%** 和 **34.27%**，聚合 future HTF 分别变化 **−0.05%** 和 **+0.02%**。两个分支仍未通过逐材料
 future 和逐种子中段门禁。
 

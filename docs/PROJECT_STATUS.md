@@ -64,20 +64,20 @@ as a dose-response diagnostic and is not promoted. See
 An explicit early-outer HTF protection was then added to the 0.05 mid-time
 screen. The candidate improved early-outer HTF by **2.00%**, mid-time HTF by
 **4.06%**, and combined future field error by **0.22%**. The early-outer gate
-passed for every seed, while recAS HTF entry rose **3.36%** and HTF4 state
+passed for every seed, while Parameter 2 HTF entry rose **3.36%** and HTF4 state
 error rose **1.73%**. The material and seed-wise gates therefore still failed.
 The branch is retained as a diagnostic checkpoint and the default remains
 unchanged. See [the boundary-protected report](HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md).
 
-A recAS-entry protection was then added to the same 0.05 continuation. The
-candidate improved recAS HTF entry by **0.32%**, mid-time HTF by **3.37%** and
+A Parameter 2-entry protection was then added to the same 0.05 continuation. The
+candidate improved Parameter 2 HTF entry by **0.32%**, mid-time HTF by **3.37%** and
 combined future field error by **0.23%**, with HTF4 state error improving
 **0.47%**. The aggregate entry and early-outer conditions passed, but one seed
-regressed in recAS HTF entry and another in recAS mid-time HTF. The branch is
+regressed in Parameter 2 HTF entry and another in Parameter 2 mid-time HTF. The branch is
 retained as a diagnostic checkpoint and the default remains unchanged. See
-[the recAS-entry report](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md).
+[the Parameter 2-entry report](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md).
 
-A weight-2 recAS-entry continuation was also screened. Its aggregate metrics
+A weight-2 Parameter 2-entry continuation was also screened. Its aggregate metrics
 matched the weight-1 branch to floating-point roundoff and the same seed-wise
 gate failed. The active-set protection is direction-based in this setting, so
 scalar weight scaling did not change the projected update. The branch is
@@ -85,9 +85,9 @@ retained as a negative diagnostic and the default remains unchanged. See [the
 weight-screen report](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md).
 
 Material-stratified batches were then tested at strengths 0.05 and 0.02, with
-one recA and one recAS fitting case in every update. The light branch reduced
-combined future regression to **0.01%** and recAS entry error by **0.31%**, but
-one recAS seed still regressed in the mid-time field. Adding a direct recAS
+one Parameter 1 and one Parameter 2 fitting case in every update. The light branch reduced
+combined future regression to **0.01%** and Parameter 2 entry error by **0.31%**, but
+one Parameter 2 seed still regressed in the mid-time field. Adding a direct Parameter 2
 mid-time protection produced only floating-point-level changes. These branches
 remain diagnostic and the default is unchanged. See [the material-stratified
 report](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md).
@@ -133,25 +133,25 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 
 随后在强度 0.05 的中段筛选中加入了显式早段外侧 HTF 保护。候选使早段外侧 HTF、
 中段 HTF 和综合未来场分别改善 **2.00%**、**4.06%** 和 **0.22%**。早段外侧逐种子
-门禁全部通过，但 recAS HTF 入口增加 **3.36%**，HTF4 状态误差增加 **1.73%**，材料
+门禁全部通过，但 Parameter 2 HTF 入口增加 **3.36%**，HTF4 状态误差增加 **1.73%**，材料
 和逐种子门禁仍未全部通过。该分支保留为诊断检查点，默认模型不变。详见[边界保护结果](HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md)。
 
-随后在相同强度的续训中加入 recAS HTF 入口保护。候选使 recAS HTF 入口、中段 HTF 和综合未来场
+随后在相同强度的续训中加入 Parameter 2 HTF 入口保护。候选使 Parameter 2 HTF 入口、中段 HTF 和综合未来场
 分别改善 **0.32%**、**3.37%** 和 **0.23%**，HTF4 状态误差改善 **0.47%**。整体入口和早段外侧
-条件通过，但一个种子的 recAS HTF 入口、另一个种子的 recAS 中段 HTF 仍有退步。该分支保留为
-诊断检查点，默认模型不变。详见[recAS 入口保护结果](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md)。
+条件通过，但一个种子的 Parameter 2 HTF 入口、另一个种子的 Parameter 2 中段 HTF 仍有退步。该分支保留为
+诊断检查点，默认模型不变。详见[Parameter 2 入口保护结果](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md)。
 
-随后筛选了 recAS 入口保护权重 2.0。其整体指标与权重 1.0 分支只有浮点舍入级差异，逐种子门禁
+随后筛选了 Parameter 2 入口保护权重 2.0。其整体指标与权重 1.0 分支只有浮点舍入级差异，逐种子门禁
 仍然失败。当前主动集保护在这一配置中由梯度方向决定，单纯缩放权重没有改变投影更新。该分支
-保留为负面诊断，默认模型不变。详见[recAS 入口权重结果](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md)。
+保留为负面诊断，默认模型不变。详见[Parameter 2 入口权重结果](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md)。
 
-随后使用材料分层批次测试强度 0.05 和 0.02，每次更新固定包含一个 recA 和一个 recAS 拟合工况。
-低强度分支把综合未来场退步降到 **0.01%**，并使 recAS 入口误差改善 **0.31%**，但一个 recAS
-种子的中段场仍有退步。增加显式 recAS 中段保护后只有浮点舍入级变化。相关分支保留为诊断检查点，
+随后使用材料分层批次测试强度 0.05 和 0.02，每次更新固定包含一个 Parameter 1 和一个 Parameter 2 拟合工况。
+低强度分支把综合未来场退步降到 **0.01%**，并使 Parameter 2 入口误差改善 **0.31%**，但一个 Parameter 2
+种子的中段场仍有退步。增加显式 Parameter 2 中段保护后只有浮点舍入级变化。相关分支保留为诊断检查点，
 默认模型不变。详见[材料分层结果](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md)。
 
 随后完成的 HTF 中段候选定位审计显示，退步主要沿 `transitions`、`memory_projection` 和
-`recurrence` 参数块传播。recAS 中段保护在三个种子上几乎总是同向，保护前后只有浮点尺度差异。
+`recurrence` 参数块传播。Parameter 2 中段保护在三个种子上几乎总是同向，保护前后只有浮点尺度差异。
 解码器局部辅助更新使 HTF 入口、早段外侧和 future HTF 分别改善 **0.69%**、**2.19%** 和
 **0.31%**，但中段全径向和外侧误差分别增加 **0.46%** 和 **1.33%**，逐种子中段门禁失败，
 因此没有晋级。随后完成的 `transitions.4` 局部筛选使 future HTF 变化 **+0.001%**，中段
@@ -165,14 +165,14 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 物理求解器调用为 0，所有 checkpoint 回放通过，未打开封存测试集。该架构作为诊断扩展保留，
 保护状态参考和公共默认均不变。详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
 
-随后进行的校正阶段 4 适配器梯度审计冻结了除阶段 4 材料条件解码头之外的所有参数。future 与 recAS 中段目标平均余弦为
-**0.387/0.472**，入口目标在该头上为 null 梯度，recA 与 recAS 中段方向为 **−0.455/−0.183**。加入材料平衡 future 项的
+随后进行的校正阶段 4 适配器梯度审计冻结了除阶段 4 材料条件解码头之外的所有参数。future 与 Parameter 2 中段目标平均余弦为
+**0.387/0.472**，入口目标在该头上为 null 梯度，Parameter 1 与 Parameter 2 中段方向为 **−0.455/−0.183**。加入材料平衡 future 项的
 两项 6 分支筛选使内部中段误差下降 **34.40%/34.27%**，但逐材料 future 和逐种子中段门禁仍失败。因此阶段 4 读出适配器
 仍没有晋级，保护状态参考继续作为公共默认。详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
 
-随后增加材料专家阶段 4 解码头，为 recA 和 recAS 使用互不共享的零初始化读出参数。6 个分支、3 个种子、每支 120 次更新只训练专家头，
+随后增加材料专家阶段 4 解码头，为 Parameter 1 和 Parameter 2 使用互不共享的零初始化读出参数。6 个分支、3 个种子、每支 120 次更新只训练专家头，
 内部中段 HTF 代理下降 **35.87%/34.67%**，状态和入口保持数值精度范围内不变，但逐材料 future 和逐种子中段门禁仍失败。
-选择后 c3s4 审计显示拟合联合目标与 future 平均余弦为 **−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，recA 与 recAS
+选择后 c3s4 审计显示拟合联合目标与 future 平均余弦为 **−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，Parameter 1 与 Parameter 2
 future 梯度因参数块分离而为 0。材料分离消除了直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该架构保留为诊断扩展，保护状态参考和公共默认不变。
 详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
 
@@ -203,10 +203,29 @@ WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)�
 | **WP1 数据与切分** | 最早的加载档案有 3,840 条标量记录、20 条算子检查点及 270 条失败事件。当前单循环 63 个独立工况，按工况分为 37/13/13。历史多循环 12 例，8 例两循环拟合，4 例开发评价，其中 2 例三循环。加载基准已从历史全场档案提取 200 个不同的单循环工况，并锁定 140/30/30 划分。 | 扩展工作沿用工况级隔离和版本来源记录，分别评价加载、失败事件、完整单循环和多循环。留出工况从预训练和后处理拟合中同时排除。已核验的四个完整循环归档均为固定 $R/t=200$。 [档案核验](../evidence/project_corpus_audit_20261121.json) · [数据说明](DATA_CARD.md) |
 | **WP2 标量代理与可靠性** | 静态设计规律子任务已核验四种切分、1,176 条原始指标和 392 条聚合指标。几何留出对潜热、加载功和应力退化最大，材料留出下热功比和无效设计排序较弱。63 例完整循环标量契约已核验 37/13/13 切分、五个归档目标、辅助 $W_{total,COP}$ 以及 COP 恒等关系，既有 COP RMSE **0.0627 / 0.0192** 结果已与三个种子报告重合。固定高召回阈值诊断将训练 OOF 和单个 test 无效工况全部识别出来。 | 继续把静态设计规律与完整循环性能分开评价。完整循环的失败标签、独立端口能量项和新设计确认仍未闭合。当前 WP2 不能把 v1.0 设计规律结果宣传为完整循环代理。高召回阈值只作为描述性风险筛选。[标量可靠性审计](WP2_SCALAR_RELIABILITY.md) · [完整循环契约](../evidence/local_studies/wp2_full_cycle_scalar_20261123/audit.json) · [失败风险阈值审计](WP2_FAILURE_RISK_THRESHOLD_AUDIT.md) · [旧标量指标](../evidence/archive/wp2-strong-r1/summary.json) · [外推对照](<../SciML/docs/learning_closed_loop_report/07B_结构化外推与可信边界.md>) |
 | **WP3 混合状态空间** | 四复合阶段从允许的初态自主推进。历史支线加入方向记忆和重启接口，状态维度扩至 515。已核验 118 个状态转移、32 段训练场、20 段场接口评价和未来标签扰动不变性。63 例接口分布已进一步核对，阶段 4 管路入口差异在全部工况非零，RMSE **0.010648 K**、最大 **0.016588 K**。第三循环 HRO 阶段 4 预测入口场误差已达到 SMA **1.374–1.460 K**、HTF **0.938–1.176 K**。只推理记忆重置使第三循环 SMA 场 RMSE 从 **1.600** 降至 **1.414 K**，但 HTF 场从 **0.775** 升至 **0.909 K**。 | 需要显式阶段重启映射、隐藏储能归属和独立端口能量契约。阶段 4 记录/请求差异应作为输入契约诊断单独报告，不能直接当作模型误差。入口场误差应在保留阶段语义的前提下单独优化。记忆路径应在同预算、分通道目标下重训确认。扩大可用于第三循环开发的独立历史工况，分状态块分析相分数、流体、重启以及误差传播。[状态—场审计](WP3_STATE_FIELD_CONTRACT.md) · [接口差异分布](../evidence/local_studies/wp3_interface_gaps_20261123/audit.json) · [入口一致性](HRO_FIELD_ENTRY_CONSISTENCY.md) · [记忆敏感性](HRO_MEMORY_SENSITIVITY.md) · [多步对照](MULTICYCLE_MULTISTEP.md) · [状态与场语义](HRO_RESEARCH_DESIGN.md) |
-| **WP4 时空算子与降阶** | 加载阶段已对照八模态 POD/Ridge、坐标 MLP、DeepONet 和径向 Fourier。材料条件有界相分数重建将相变带 RMSE 从 **0.00884** 降至 **0.00447**，测试越界归零。针对 recAs 的近饱和与中心侧修正将测试 $\xi=0.9$ 漏判从 **12** 降至 **3**，相分数和主相变带精度保持。场—能量审计已核验导出恒等关系并明确流量、压力、端口归属和储能缺口。换热支线已有四模态 POD/Ridge、坐标算子、方向记忆级联和 HRO。状态保护筛选在固定 6/2 切分上选出 `jitter_fluid2_pareto`，三种子 200 次确认通过精确回放，内部合并后续场 RMSE 为 **0.694 K**，入口 SMA/HTF 为 **0.622/0.208 K**。后期 SMA-only 时间权重进一步将内部后期 SMA 误差降低 **8.7%**，并通过状态、入口、材料和三种子门禁。选择后第三循环审计的 SMA/HTF 场 RMSE 为 **1.516/0.827 K**，因此后期方案作为专项研究检查点保留。FNO2D 的 51/101/201 点既有 checkpoint 分辨率诊断相对 101 点变化为 **−0.22%/+0.20%**。 | 中心侧仍有 3 条近饱和漏判，recAs 的 $\xi=0.9$ 到达和不同材料的共同约束需要更多独立工况。状态保护候选作为研究检查点保留，公共基准默认仍需统一 HTF、能量契约和独立材料证据。后期 SMA-only 方案改善专项指标但 HTF 相对前一检查点上升约 **0.010 K**，不能替换公共全通道默认。温度场不能单独升级为自主场到 COP 预测，需先完成端口/储能契约和独立闭合残差。换热对照应统一初态来源、监督网格、切分和预算。独立网格真值、二维时空 Fourier 或图算子、跨材料或拓扑迁移仍需证据。 [加载对照](LOADING_FIELD_STUDY.md) · [相分数约束](LOADING_PHASE_CONSTRAINTS.md) · [空间监督消融](HRO_SPATIAL_SUPERVISION.md) · [材料分组](HRO_MATERIAL_SPLIT.md) · [状态—场平衡](HRO_STATE_FIELD_BALANCE.md) · [第三循环时间误差](HRO_THIRD_CYCLE_TEMPORAL_DIAGNOSTIC.md) · [后期时间权重](HRO_TEMPORAL_PROFILE_RESULTS.md) · [场到能量契约](WP4_FIELD_ENERGY_CONTRACT.md) · [FNO2D 分支](FNO2D_RESEARCH_BRANCH.md) · [换热算子对照](<../SciML/docs/learning_closed_loop_report/06_WP4_坐标算子与空间记忆.md>) · [HRO 报告](HRO_ERROR_SCALED_RESPONSE.md) |
 | **WP5 PINN 与参数反演** | 制造热方程可恢复已知扩散系数，三组参数相对误差约 0.046%–0.191%。项目数据另在 3 工况 6 换热段进行单个有效热响应速率辨识，并比较经典 ODE 拟合。 | 在不同噪声和观测位置下评估参数可辨识性，报告参数敏感性、末段预测与稳定区间。完整 SMA 材料参数校准仍需要独立观测和适用的物理模型。[反演证据](<../SciML/docs/learning_closed_loop_report/08_WP5_PINN逆问题.md>) |
 | **WP6 不确定性** | 五成员集成与 13 工况校准已有结果。名义 90% 的六目标同时区间在记录的 13 个测试工况全覆盖，95% 的同一方法所需秩为 14，当前校准数无法给出有限区间。已有材料外推和拒绝预测诊断。 | 增加独立案例校准覆盖，分别报告区间宽度、覆盖率和接受预测后的风险。HRO 的经验误差收缩尺度保持为读出参数，与正式区间校准分开。无独立重复观测时保留噪声来源不可辨识的边界。[校准记录](../evidence/archive/wp6-uq-r1/uq_report.json) |
 | **WP6 主动学习与逆设计** | 归档池两轮揭示标签，预算 12→17→22，比较随机、不确定性、复合与多样性策略。多样性策略改善温差，其他目标有取舍。已有 Pareto 候选回查，从 15 个归档候选中揭示 3 点。保守下界下 15 点均无可证明的超体积增益。 | 先固定用途、主目标及支持域，做随机/主动同预算对照。工程约束的适用限值、未见候选的冻结求解器回验和安全判断需要后续证据。原稿的安全 Bayesian 优化与 MPC 尚属研究扩展。[多样性实验](ACQUISITION_DIVERSITY.md) · [候选回查](<../SciML/docs/learning_closed_loop_report/11_WP6_设计候选与归档回查.md>) |
+
+### Latest low-cost HRO update / 最新低成本 HRO 更新
+
+The report-facing material labels are now **Parameter 1** and **Parameter 2**;
+archived case keys remain audit-only.  A zero-initialized stage-4 SMA expert
+readout was screened for Parameter 1 with early/mid source distillation.  The
+scale-0.10 branch passed the fixed-split, three-seed gates and reduced the
+Parameter 1 late stage-4 SMA RMSE by **20.4%** (0.5325→0.4238 K).  State,
+entry, HTF and Parameter 2 outputs were unchanged to replay precision.  This
+is a local research candidate, not a default-model or public-release decision;
+independent material/grid, energy-contract and long-horizon evidence remain
+open.  See [the adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
+and the [complete evidence summary](../evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+
+最新低成本 HRO 更新已将对外材料命名统一为 **Parameter 1**、**Parameter 2**，旧数据键只用于审计。
+针对 Parameter 1 增加零初始化阶段 4 SMA 专家读出头，并用早中段源模型蒸馏进行筛选。
+强度 0.10 分支通过固定划分、三种子门禁，使 Parameter 1 阶段 4 SMA 后段 RMSE 降低
+**20.4%**（0.5325→0.4238 K）；状态、入口、HTF 与 Parameter 2 输出保持回放精度不变。
+该分支只是本地研究候选，不改变默认模型或公开发布结论；独立材料/网格、能量契约和长时证据仍未闭合。
+详见[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)与[完整证据包](../evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
@@ -239,7 +258,7 @@ WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)�
 | C5 场到能量与实验标定 | 已查明输出信息缺口，并在制造问题及局部热节点上验证部分算法。全系统积分与实验标定未完成。 |
 
 1. **固定数据契约与分组。** 54 对跨版本差异已记录。首循环加载基准采用单一来源，跨归档重复工况按条件 ID 归组。未来增加训练范围时登记阶段、可用输入、物理指纹与每例质量标志。
-2. **以固定基准推进加载和换热算子。** 加载基准已覆盖持久性、POD/Ridge、坐标 MLP、DeepONet 和径向 Fourier。有界重建已消除相分数越界，材料条件拟合的主要改善来自 recA。后续分材料评价近饱和时刻和力学外缘约束。换热结果同时报告观测入口和预测入口，按阶段、材料、尺寸、协议出表。
+2. **以固定基准推进加载和换热算子。** 加载基准已覆盖持久性、POD/Ridge、坐标 MLP、DeepONet 和径向 Fourier。有界重建已消除相分数越界，材料条件拟合的主要改善来自 Parameter 1。后续分材料评价近饱和时刻和力学外缘约束。换热结果同时报告观测入口和预测入口，按阶段、材料、尺寸、协议出表。
 3. **再提升自主循环和物理耦合。** 先验证额外历史轨迹的状态对齐，再用固定预算拆分 HRO 的记忆、模态解码与读出贡献。以每循环稳定性和逐状态块指标判断收益。明确边界归属并能独立核算能量之后，再训练真实物理一致性项。局部反演和可靠性评估可使用既有数据单独推进。
 4. **具备可信预测后再扩展设计。** 先确定一个主要性能目标和容许风险，复用归档验证选样。若历史数据无法支持独立材料/厚径比、长循环或新设计回验，针对缺失的维度提出最小数据增量与预算，由项目负责人批准后再计算。
 

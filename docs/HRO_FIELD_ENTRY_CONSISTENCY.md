@@ -8,10 +8,10 @@ This audit separates field error at the predicted stage-entry frame from future-
 
 | Material / 材料 | Model / 模型 | SMA entry K | SMA future K | HTF entry K | HTF future K |
 |---|---|---:|---:|---:|---:|
-| recA | HRO | 1.374 | **1.600** | 0.938 | **0.775** |
-| recA | Residual cascade one-step / 残差级联单步 | 1.229 | 2.076 | 0.767 | 0.989 |
-| recAS | HRO | 1.460 | **1.739** | 1.176 | **0.988** |
-| recAS | Residual cascade one-step / 残差级联单步 | 1.105 | 2.375 | 0.953 | 1.226 |
+| Parameter 1 | HRO | 1.374 | **1.600** | 0.938 | **0.775** |
+| Parameter 1 | Residual cascade one-step / 残差级联单步 | 1.229 | 2.076 | 0.767 | 0.989 |
+| Parameter 2 | HRO | 1.460 | **1.739** | 1.176 | **0.988** |
+| Parameter 2 | Residual cascade one-step / 残差级联单步 | 1.105 | 2.375 | 0.953 | 1.226 |
 
 The HRO field decoder starts from a predicted state-derived entry field. The entry error is already of order 1 K in the third cycle, while the archived stage-4 request/record path-pipe discrepancy is at most **0.016588 K**. This separates the dominant prediction error propagation from the smaller raw interface mismatch.
 

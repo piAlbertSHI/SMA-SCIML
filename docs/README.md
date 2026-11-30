@@ -18,7 +18,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | Hierarchical Recurrent Operator / 分层循环算子 | [Architecture and equations / 架构与公式](HIERARCHICAL_OPERATOR.md) |
 | HRO spatial supervision / HRO 空间监督 | [Curvature and channel-weight ablation / 曲率与通道权重消融](HRO_SPATIAL_SUPERVISION.md) |
 | HRO memory sensitivity / HRO 记忆敏感性 | [Inference-only memory ablation / 只推理记忆消融](HRO_MEMORY_SENSITIVITY.md) |
-| HRO material split / HRO 材料分组 | [recA/recAS audit / recA/recAS 审计](HRO_MATERIAL_SPLIT.md) |
+| HRO material split / HRO 材料分组 | [Parameter 1/Parameter 2 audit / Parameter 1/Parameter 2 审计](HRO_MATERIAL_SPLIT.md) |
 | HRO field-entry consistency / HRO 场入口一致性 | [Entry-versus-future audit / 入口与未来场审计](HRO_FIELD_ENTRY_CONSISTENCY.md) |
 | WP2–WP4 readiness / WP2–WP4 就绪审计 | [Current evidence boundary / 当前证据边界](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json) |
 | Modal fields and two-phase optimization / 模态场与双阶段优化 | [Architecture, training and benchmark / 架构、训练与基准](HRO_MODAL.md) |

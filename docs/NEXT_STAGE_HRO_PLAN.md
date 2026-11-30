@@ -20,11 +20,11 @@ The source is `data/historical12_state.npz` with `data/historical12_training_fie
 
 | Role / 用途 | Material / 材料 | Case IDs / 工况 |
 |---|---|---|
-| Fit / 拟合 | recA | `...01...`, `...04...`, `...05...` |
-| Fit / 拟合 | recAS | `...07...`, `...09...`, `...11...` |
-| Internal validation / 内部验证 | recA | `...03...` |
-| Internal validation / 内部验证 | recAS | `...08...` |
-| Sealed test, held out / 封存测试，留出 | recA and recAS | `...02...`, `...06...`, `...10...`, `...12...` |
+| Fit / 拟合 | Parameter 1 | `...01...`, `...04...`, `...05...` |
+| Fit / 拟合 | Parameter 2 | `...07...`, `...09...`, `...11...` |
+| Internal validation / 内部验证 | Parameter 1 | `...03...` |
+| Internal validation / 内部验证 | Parameter 2 | `...08...` |
+| Sealed test, held out / 封存测试，留出 | Parameter 1 and Parameter 2 | `...02...`, `...06...`, `...10...`, `...12...` |
 
 The two validation cases cover both archived materials and are not used to update gradients. The four test cases remain reserved for a final confirmation report. No claim about unseen materials or independent grids is made by this split.
 

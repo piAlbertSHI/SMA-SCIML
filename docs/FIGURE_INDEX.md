@@ -7,9 +7,9 @@ Figures are generated from recorded numerical arrays. The operator comparison in
 | Homepage asset / 首页素材 | Files / 文件 | Source and scope / 来源与范围 |
 |---|---|---|
 | Hierarchical architecture / 分层架构 | [PNG](../assets/showcase/architecture.png), [SVG](../assets/showcase/architecture.svg) | Implemented HRO code, actual parameters and formal training status / 代码、实际参数及正式训练状态 |
-| Three-cycle comparison / 三循环对照 | [GIF](../assets/showcase/multicycle_comparison.gif) | Reference, Residual MLP + DeepONet, trained HRO and absolute errors; fixed recA case, first preset seeds / 固定recA工况及预定首种子 |
-| Configuration A / 配置 A | [PNG](../assets/showcase/field_atlas_1.png), [SVG](../assets/showcase/field_atlas_1.svg) | All six exchange segments with shared scales / 六段换热，两类模型共用色标 |
-| Configuration B / 配置 B | [PNG](../assets/showcase/field_atlas_2.png), [SVG](../assets/showcase/field_atlas_2.svg) | Second three-cycle test case, same seed rule / 第二三循环测试工况，同一种子规则 |
+| Three-cycle comparison / 三循环对照 | [GIF](../assets/showcase/multicycle_comparison.gif) | Reference, Residual MLP + DeepONet, trained HRO and absolute errors; fixed Parameter 1 case, first preset seeds / 固定 Parameter 1 工况及预定首种子 |
+| Parameter 1 / 参数 1 | [PNG](../assets/showcase/field_atlas_1.png), [SVG](../assets/showcase/field_atlas_1.svg) | All six exchange segments with shared scales / 六段换热，两类模型共用色标 |
+| Parameter 2 / 参数 2 | [PNG](../assets/showcase/field_atlas_2.png), [SVG](../assets/showcase/field_atlas_2.svg) | Second three-cycle test case, same seed rule / 第二三循环测试工况，同一种子规则 |
 | Offline explorer / 离线交互 | [HTML](../assets/showcase/explorer.html) | Trained HRO fields rounded to4decimals; mock-DOM checked, real-browser QA pending / HRO四位小数场，模拟逻辑已检查、真实浏览器待验收 |
 | Error-scaled thermal response / 误差收缩热响应 | [PNG](../assets/sma_risk_limited_readout/architecture.png), [SVG](../assets/sma_risk_limited_readout/architecture.svg) | Frozen HRO and added mean readout / 冻结主干与新增均温读出 |
 | Stage-2 SMA fields / 第二阶段 SMA 场 | [PNG](../assets/sma_risk_limited_readout/four_segments.png), [SVG](../assets/sma_risk_limited_readout/four_segments.svg) | Four target segments, three fixed seeds, native grid / 四个目标换热段，三固定种子，原生网格 |
@@ -38,7 +38,7 @@ Figures are generated from recorded numerical arrays. The operator comparison in
 | 18 | Paired solver-version temperature fields / 同工况跨版本温度场 | [PNG](../assets/loading_field_study/cooling_version_difference.png) | — | [54-pair audit / 54 对核验](../evidence/local_studies/solver_version_pairs_20261121/summary.json) |
 | 19 | Loading fields and operator error maps / 加载场与算子误差分布 | [PNG](../assets/loading_field_study/loading_benchmark_fields.png) | — | [Fixed loading benchmark / 固定加载基准](LOADING_FIELD_STUDY.md) |
 | 20 | Phase violations and transformation-front error / 相分数越界与相变前沿误差 | [PNG](../evidence/local_studies/loading_phase_bounds_20261121/phase_front_diagnostics.png) | — | [Phase diagnostics / 相分数诊断](LOADING_PHASE_CONSTRAINTS.md) |
-| 21 | recAs saturation-arrival errors and missed radii / recAs 近饱和到达误差与漏判半径 | [PNG](../evidence/local_studies/loading_phase_weighted_20261121/phase_saturation_arrival.png) | — | [Weighted phase study / 加权相分数研究](LOADING_PHASE_CONSTRAINTS.md) |
+| 21 | Parameter 2 saturation-arrival errors and missed radii / Parameter 2 近饱和到达误差与漏判半径 | [PNG](../evidence/local_studies/loading_phase_weighted_20261121/phase_saturation_arrival.png) | — | [Weighted phase study / 加权相分数研究](LOADING_PHASE_CONSTRAINTS.md) |
 | 22 | Central-side saturation-arrival correction / 中心侧近饱和到达修正 | [PNG](../evidence/local_studies/loading_phase_central_20261121/phase_central_arrival.png) | — | [Central phase study / 中心侧相分数研究](LOADING_PHASE_CONSTRAINTS.md) |
 | 23 | HTF objective trade-off map / HTF 目标取舍图 | [PNG](../assets/research_v1/hro_htf_gradient_tradeoff_heatmap.png) | [SVG](../assets/research_v1/hro_htf_gradient_tradeoff_heatmap.svg) | [Gradient localization / 梯度定位](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md), [manifest](../assets/research_v1/hro_htf_gradient_tradeoff_heatmap_manifest.json) |
 | Animation / 动画 | Stage-4 temperature evolution / 第四阶段温度演化 | [GIF](../assets/temperature_evolution.gif) | — | [replay summary](../assets/demo_summary.json) |

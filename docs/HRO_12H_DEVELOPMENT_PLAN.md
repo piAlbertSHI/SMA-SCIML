@@ -17,7 +17,7 @@ The first internal screen established a field-improvement trade-off but did not 
 | 0. Evidence and baseline audit / 证据与基线审查 | 1.0 h | Baseline replay, open-boundary register, fixed data protocol |
 | 1. Multi-objective loss implementation / 多目标损失实现 | 2.0 h | State-block weights, stage weights, entry-field term, unit tests |
 | 2. Protected-state candidate screen / 状态保护候选筛选 | 3.0 h | Five candidates, three seeds, matched budget, raw checkpoints and metrics |
-| 3. Stage and material diagnosis / 阶段与材料诊断 | 2.0 h | Stage-resolved error maps, recA/recAS comparison, third-cycle proxy audit |
+| 3. Stage and material diagnosis / 阶段与材料诊断 | 2.0 h | Stage-resolved error maps, Parameter 1/Parameter 2 comparison, third-cycle proxy audit |
 | 4. Confirmation and robustness / 确认与稳健性 | 2.0 h | At most two shortlisted confirmations, replay and sensitivity records |
 | 5. Readiness, figures and local Git history / 就绪报告、图表与本地 Git | 2.0 h | Readiness report, compact figures, model note, follow-up protocol and commits |
 

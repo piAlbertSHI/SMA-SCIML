@@ -17,8 +17,8 @@ The comparison used the six fit cases and two material-stratified validation cas
 | Combined future field RMSE / 合并后续场 RMSE | 1.1263 K | **1.1177 K** | −0.76% |
 | SMA late RMSE / SMA 后段 RMSE | 1.4000 K | **1.3942 K** | −0.42% |
 | HTF late RMSE / HTF 后段 RMSE | 0.7585 K | **0.7443 K** | −1.88% |
-| recA combined field / recA 合并场 | 0.8793 K | **0.8730 K** | −0.73% |
-| recAS combined field / recAS 合并场 | 1.3269 K | **1.3166 K** | −0.78% |
+| Parameter 1 combined field / Parameter 1 合并场 | 0.8793 K | **0.8730 K** | −0.73% |
+| Parameter 2 combined field / Parameter 2 合并场 | 1.3269 K | **1.3166 K** | −0.78% |
 | Maximum state regression / 最大状态退步 | 0.00% | 0.29% | within 5% gate |
 
 The single-seed screen passed state, entry, material-field and late-SMA gates. The result is a research candidate only. Three-seed confirmation, 200-update replay and the fixed third-cycle post-selection audit remain required before any default-recipe decision.

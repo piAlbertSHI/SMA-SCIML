@@ -7,7 +7,7 @@ the matched early-outer HTF continuation. The audit uses autograd for local
 gradient measurements and compares parameter movement against the composite
 source.
 
-The historical c3s4 cohort contains one recA and one recAS case. The audit
+The historical c3s4 cohort contains one Parameter 1 and one Parameter 2 case. The audit
 opens that cohort for diagnosis after the matched internal screen. It does not
 recompute selection, train a checkpoint, or call a physical solver. The
 checkpoint and data hashes, objective definitions, and replay checks are in
@@ -44,7 +44,7 @@ values indicate a local trade-off between the two objectives.
 | c3s4 entry vs future | 0.110 | 0.125 | 0.169 |
 | c3s4 early outer vs future | **−0.728** | **−0.735** | **−0.199** |
 | c3s4 mid vs future | **0.929** | **0.925** | **0.921** |
-| c3s4 recA future vs recAS future | 0.787 | 0.798 | 0.798 |
+| c3s4 Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
 
 The early-outer objective is locally opposed to the complete future objective
 at the source and control checkpoints for all three seeds. The mid-time HTF
@@ -100,7 +100,7 @@ with only the two disjoint expert heads left trainable. Across three seeds,
 fit-joint versus c3s4-future cosines were **−0.755** and **−0.748** for scales
 0.10 and 0.20. Early-outer versus future cosines were **−0.530** and **−0.492**.
 The entry objective remained a null gradient because the time-zero frame is
-fixed by the decoder gate. RecA-versus-recAS future cosine was zero because
+fixed by the decoder gate. RecA-versus-Parameter 2 future cosine was zero because
 their expert parameter blocks do not overlap. The expert screen therefore
 removes direct cross-material coupling but leaves the fit-to-third-cycle
 conflict unresolved. The exact replay is recorded in
@@ -123,7 +123,7 @@ late-time objectives were aligned with future HTF error across all seeds; their
 mean cosines in `memory_projection` were **0.994** and **0.984**. This places the
 early-outer trade-off in the recurrent state path as well as the decoder.
 
-| Memory zeroed before | recA future HTF change | recAS future HTF change | recA late HTF change | recAS late HTF change |
+| Memory zeroed before | Parameter 1 future HTF change | Parameter 2 future HTF change | Parameter 1 late HTF change | Parameter 2 late HTF change |
 |---|---:|---:|---:|---:|
 | Cycle 3, stage 5 restart | +3.48% | +1.56% | +5.11% | +3.87% |
 | Cycle 3, stage 1 | +6.99% | +3.73% | +10.57% | +9.01% |
@@ -134,7 +134,7 @@ early-outer trade-off in the recurrent state path as well as the decoder.
 Changes are relative RMSE differences from persistent-memory replay, averaged
 over three seeds for each material's single historical case. Clearing memory at
 stage 4 leaves the entry frame unchanged because the decoder enforces its
-initial field, while recAS late HTF error rises by **57.91%**. The increasing
+initial field, while Parameter 2 late HTF error rises by **57.91%**. The increasing
 stage-wise sensitivity shows that later transition context materially affects
 the decoded field. It does not prove the same response on new designs or unseen
 materials, and resetting memory is an inference ablation rather than a
@@ -155,7 +155,7 @@ record is bound into the current readiness matrix.
 的早段外侧 HTF 续训。审计只用 autograd 测量局部梯度，并把参数变化相对于复合
 来源检查点进行定位。
 
-历史 `c3s4` 队列包含一个 recA 工况和一个 recAS 工况。匹配内部筛选完成后，本审计
+历史 `c3s4` 队列包含一个 Parameter 1 工况和一个 Parameter 2 工况。匹配内部筛选完成后，本审计
 打开该队列用于诊断，不重新计算筛选、不训练检查点、不调用物理求解器。检查点、数据
 哈希、目标定义和回放证据位于
 `evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`。
@@ -187,7 +187,7 @@ record is bound into the current readiness matrix.
 | c3s4 入口 vs future | 0.110 | 0.125 | 0.169 |
 | c3s4 早段外侧 vs future | **−0.728** | **−0.735** | **−0.199** |
 | c3s4 中段 vs future | **0.929** | **0.925** | **0.921** |
-| c3s4 recA future vs recAS future | 0.787 | 0.798 | 0.798 |
+| c3s4 Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
 
 在来源和普通续训检查点上，早段外侧目标与完整 future 目标对三个种子均呈局部反向。
 中段 HTF 目标与完整 future 目标高度一致。早段外侧分支使一个种子的局部对齐改变，
@@ -228,7 +228,7 @@ CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，�
 随后在相同 c3s4 队列上审计材料专家阶段 4 筛选，只保留两个互不重叠的专家头可训练。
 三个种子下，强度 0.10 和 0.20 的拟合联合目标与 c3s4 future 平均余弦分别为 **−0.755** 和 **−0.748**，
 早段外侧与 future 分别为 **−0.530** 和 **−0.492**。由于解码器门控固定时间零帧，入口目标仍为 null 梯度。
-recA 与 recAS future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
+Parameter 1 与 Parameter 2 future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
 但拟合目标与第三循环目标的冲突仍未解决。精确回放记录在
 `evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`。
 
@@ -245,7 +245,7 @@ recA 与 recAS future 的余弦为 0，因为两组专家参数块没有重叠�
 HTF 误差对齐；`memory_projection` 上的平均余弦分别为 **0.994** 和 **0.984**。因此，
 早段外侧取舍同时涉及循环状态路径和场解码路径。
 
-| 记忆清零位置 | recA future HTF 变化 | recAS future HTF 变化 | recA 后段 HTF 变化 | recAS 后段 HTF 变化 |
+| 记忆清零位置 | Parameter 1 future HTF 变化 | Parameter 2 future HTF 变化 | Parameter 1 后段 HTF 变化 | Parameter 2 后段 HTF 变化 |
 |---|---:|---:|---:|---:|
 | cycle 3，stage 5 重启前 | +3.48% | +1.56% | +5.11% | +3.87% |
 | cycle 3，stage 1 前 | +6.99% | +3.73% | +10.57% | +9.01% |
@@ -254,7 +254,7 @@ HTF 误差对齐；`memory_projection` 上的平均余弦分别为 **0.994** 和
 | cycle 3，stage 4 前 | +22.58% | +28.73% | +39.90% | +57.91% |
 
 变化量是每种材料各自单个历史工况上的三种子平均相对 RMSE 差异，基准为持续记忆回放。
-stage 4 前清零时入口帧保持不变，因为解码器对初始场施加硬约束；但 recAS 后段 HTF
+stage 4 前清零时入口帧保持不变，因为解码器对初始场施加硬约束；但 Parameter 2 后段 HTF
 误差增加 **57.91%**。逐阶段增长的敏感性说明后续转移上下文会实质影响解码场。该结果
 不能证明模型在新设计或未见材料上有相同响应；清零记忆是推理消融，也不是物理有效的
 重启策略。

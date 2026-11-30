@@ -12,7 +12,7 @@ The comparison reused the six fit cases and two material-stratified validation c
 
 ## Results / 结果
 
-| Candidate / 候选 | Combined future field / 合并后续场 K | SMA late / SMA 后段 K | recA combined / recA 合并 K | recAS combined / recAS 合并 K | Max state regression / 最大状态退步 |
+| Candidate / 候选 | Combined future field / 合并后续场 K | SMA late / SMA 后段 K | Parameter 1 combined / Parameter 1 合并 K | Parameter 2 combined / Parameter 2 合并 K | Max state regression / 最大状态退步 |
 |---|---:|---:|---:|---:|---:|
 | Protected-state control / 状态保护对照 | 1.1263 | 1.4000 | 0.8793 | 1.3269 | 0.00% |
 | Phase residual 0.25 / 相分数残差 0.25 | 1.1601 | 1.4740 | 0.9043 | 1.3679 | 0.03% |

@@ -12,9 +12,9 @@ The selected late-profile checkpoint was audited on the two existing third-cycle
 | HTF4 state error / HTF4 状态误差 | 0.934 |
 | Memory block error / 记忆块误差 | −0.912 |
 
-The memory correlation changes sign by material. It is positive for recA and negative for recAS. The HTF2 and HTF4 relations remain positive in the pooled rows. These values identify co-varying error blocks and do not establish causal attribution or an energy balance.
+The memory correlation changes sign by material. It is positive for Parameter 1 and negative for Parameter 2. The HTF2 and HTF4 relations remain positive in the pooled rows. These values identify co-varying error blocks and do not establish causal attribution or an energy balance.
 
-记忆相关性按材料变号。recA 为正，recAS 为负。HTF2 和 HTF4 在合并行上保持正相关。这些数值用于定位共变误差块，不能作为因果归因或能量闭合证据。
+记忆相关性按材料变号。Parameter 1 为正，Parameter 2 为负。HTF2 和 HTF4 在合并行上保持正相关。这些数值用于定位共变误差块，不能作为因果归因或能量闭合证据。
 
 ## Decision / 决策
 
@@ -26,13 +26,13 @@ The machine-readable rows and correlations are stored in [htf_propagation_diagno
 
 ## Ensemble time–radius follow-up / 集成时间—径向后续诊断
 
-A read-only audit of the selected fluid-separated ensemble and the protected-state control first exposed a channel-accounting issue. The original time-radius script computed its late-time RMSE over both stored field channels (SMA and HTF). Its historical values, **1.028 to 0.998 K** for recA and **1.879 to 1.718 K** for recAS, are retained as two-channel aggregates and must not be interpreted as HTF-only errors. The corresponding peak-radius values, **1.720 to 1.756 K** for recA and **2.312 to 2.100 K** for recAS, use the same two-channel aggregation.
+A read-only audit of the selected fluid-separated ensemble and the protected-state control first exposed a channel-accounting issue. The original time-radius script computed its late-time RMSE over both stored field channels (SMA and HTF). Its historical values, **1.028 to 0.998 K** for Parameter 1 and **1.879 to 1.718 K** for Parameter 2, are retained as two-channel aggregates and must not be interpreted as HTF-only errors. The corresponding peak-radius values, **1.720 to 1.756 K** for Parameter 1 and **2.312 to 2.100 K** for Parameter 2, use the same two-channel aggregation.
 
-只读审计发现原时间—径向脚本在计算后段 RMSE 时合并了存储的两个场通道（SMA 和 HTF）。历史数值 recA **1.028 降至 0.998 K**、recAS **1.879 降至 1.718 K** 均保留为双通道汇总值，不应解释为 HTF 单通道误差。对应峰值径向误差 **1.720 变为 1.756 K**（recA）和 **2.312 降至 2.100 K**（recAS）也使用相同的双通道口径。
+只读审计发现原时间—径向脚本在计算后段 RMSE 时合并了存储的两个场通道（SMA 和 HTF）。历史数值 Parameter 1 **1.028 降至 0.998 K**、Parameter 2 **1.879 降至 1.718 K** 均保留为双通道汇总值，不应解释为 HTF 单通道误差。对应峰值径向误差 **1.720 变为 1.756 K**（Parameter 1）和 **2.312 降至 2.100 K**（Parameter 2）也使用相同的双通道口径。
 
-A follow-up stage audit explicitly selects channel index 1 from the stored `[SMA, HTF]` order before computing the profile. For the fixed c3s4 test case of each material, the three-checkpoint ensemble's HTF-only late-time RMSE changes from **0.492 to 0.390 K** for recA (**−20.8%**) and from **0.938 to 1.057 K** for recAS (**+12.7%**) when moving from the protected-state control to the fluid-separated ensemble. The maximum time-profile error is at normalized time **0.041** and the maximum radial-profile error at **0.98** for both cases. Thus, the material responses differ: the recA reduction does not transfer to recAS. These are two fixed historical test cases, one per material, not independent material-generalization evidence.
+A follow-up stage audit explicitly selects channel index 1 from the stored `[SMA, HTF]` order before computing the profile. For the fixed c3s4 test case of each material, the three-checkpoint ensemble's HTF-only late-time RMSE changes from **0.492 to 0.390 K** for Parameter 1 (**−20.8%**) and from **0.938 to 1.057 K** for Parameter 2 (**+12.7%**) when moving from the protected-state control to the fluid-separated ensemble. The maximum time-profile error is at normalized time **0.041** and the maximum radial-profile error at **0.98** for both cases. Thus, the material responses differ: the Parameter 1 reduction does not transfer to Parameter 2. These are two fixed historical test cases, one per material, not independent material-generalization evidence.
 
-后续阶段审计在计算误差剖面前，明确从 `[SMA, HTF]` 存储顺序中选取通道索引 1。对每种材料各自固定的 c3s4 测试工况，三检查点集成从状态保护对照切换至流体分离集成后，HTF 单通道后段 RMSE 在 recA 中由 **0.492 降至 0.390 K**（**−20.8%**），在 recAS 中由 **0.938 升至 1.057 K**（**+12.7%**）。两种材料的最大时间剖面误差都在归一化时间 **0.041**，最大径向剖面误差都在 **0.98**。因此材料响应并不一致，recA 的下降没有转移到 recAS。这是两个固定历史测试工况（每种材料一个）的结果，不构成独立材料泛化证据。
+后续阶段审计在计算误差剖面前，明确从 `[SMA, HTF]` 存储顺序中选取通道索引 1。对每种材料各自固定的 c3s4 测试工况，三检查点集成从状态保护对照切换至流体分离集成后，HTF 单通道后段 RMSE 在 Parameter 1 中由 **0.492 降至 0.390 K**（**−20.8%**），在 Parameter 2 中由 **0.938 升至 1.057 K**（**+12.7%**）。两种材料的最大时间剖面误差都在归一化时间 **0.041**，最大径向剖面误差都在 **0.98**。因此材料响应并不一致，Parameter 1 的下降没有转移到 Parameter 2。这是两个固定历史测试工况（每种材料一个）的结果，不构成独立材料泛化证据。
 
 The historical two-channel profiles are in [hro_ensemble_htf_propagation_20261125_r1/summary.json](../evidence/local_studies/hro_ensemble_htf_propagation_20261125_r1/summary.json), and the HTF-only stage profiles are in [hro_htf_stage_propagation_20261126_r2/summary.json](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json). The latter was replayed exactly with zero training and solver calls. Neither audit establishes causal memory attribution, energy closure, or independent material/grid generalization.
 
@@ -76,9 +76,9 @@ The replayed negative result is [hro_stage_residual_scale_screen_20261126/summar
 
 ## Late-SMA gradient conflict / 后段 SMA 梯度冲突
 
-A checkpoint-only autograd audit compared the protected-state objective with the recAS late-SMA objective and each candidate's time-gate increment. For the light and moderate time gates, state-versus-late-SMA gradient cosine means were **−0.241** and **−0.238**, respectively, negative for all three seeds in both candidates. The base-joint-versus-gate-increment means were **−0.277** and **−0.383**, also negative for all three seeds. This is local gradient opposition at nine saved checkpoints, not evidence that a candidate worsens held-out performance or proof of causality. No validation scores or sealed test cases were evaluated; no training updates or solver calls were made, and neither candidate was promoted.
+A checkpoint-only autograd audit compared the protected-state objective with the Parameter 2 late-SMA objective and each candidate's time-gate increment. For the light and moderate time gates, state-versus-late-SMA gradient cosine means were **−0.241** and **−0.238**, respectively, negative for all three seeds in both candidates. The base-joint-versus-gate-increment means were **−0.277** and **−0.383**, also negative for all three seeds. This is local gradient opposition at nine saved checkpoints, not evidence that a candidate worsens held-out performance or proof of causality. No validation scores or sealed test cases were evaluated; no training updates or solver calls were made, and neither candidate was promoted.
 
-基于检查点的 autograd 审计比较了状态保护目标、recAS 后段 SMA 目标及各候选的时间门增量。轻量和中等时间门的“状态—后段 SMA”梯度余弦均值分别为 **−0.241** 和 **−0.238**，且两种候选均在全部 3 个种子上为负。基础联合目标与时间门增量的余弦均值分别为 **−0.277** 和 **−0.383**，也均在全部 3 个种子上为负。这表示九个已保存检查点处存在局部梯度方向冲突，不代表候选会使留出性能变差，也不构成因果证明。本审计未评估验证分数、未读取封存测试工况、未执行训练更新或求解器调用；两个候选均未晋级。
+基于检查点的 autograd 审计比较了状态保护目标、Parameter 2 后段 SMA 目标及各候选的时间门增量。轻量和中等时间门的“状态—后段 SMA”梯度余弦均值分别为 **−0.241** 和 **−0.238**，且两种候选均在全部 3 个种子上为负。基础联合目标与时间门增量的余弦均值分别为 **−0.277** 和 **−0.383**，也均在全部 3 个种子上为负。这表示九个已保存检查点处存在局部梯度方向冲突，不代表候选会使留出性能变差，也不构成因果证明。本审计未评估验证分数、未读取封存测试工况、未执行训练更新或求解器调用；两个候选均未晋级。
 
 The machine-readable protocol and results are [protocol.json](../evidence/local_studies/hro_late_sma_gradient_conflict_20261127_r1/protocol.json) and [results.json](../evidence/local_studies/hro_late_sma_gradient_conflict_20261127_r1/results.json); audit status and boundary are recorded in [audit.json](../evidence/local_studies/hro_late_sma_gradient_conflict_20261127_r1/audit.json).
 

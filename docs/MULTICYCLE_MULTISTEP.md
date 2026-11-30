@@ -92,9 +92,9 @@ The common autonomous training loss falls from **4.1232×10⁻⁵** to **1.4129�
 
 ![Both cases and every seed / 两个工况与全部种子](../assets/multicycle_v1/multicycle_cases.png)
 
-For the recA case, SMA boundary error decreases **1.5346 → 1.5067 K**; for recAs it increases **1.5515 → 1.5590 K** under multi-step continuation. These are case-specific observations, not general material-transfer conclusions. The field gains are similarly small and mixed by seed. No variant is promoted as a generally superior replacement.
+For the Parameter 1 case, SMA boundary error decreases **1.5346 → 1.5067 K**; for Parameter 2 it increases **1.5515 → 1.5590 K** under multi-step continuation. These are case-specific observations, not general material-transfer conclusions. The field gains are similarly small and mixed by seed. No variant is promoted as a generally superior replacement.
 
-多步续训下，recA 工况 SMA 状态误差为 **1.5346 → 1.5067 K**，recAs 工况为 **1.5515 → 1.5590 K**。这只是两个具体工况的观察，不能推广为材料泛化结论。场误差收益同样很小，且随种子变化；该实验不将任何版本宣称为全面优于残差基线的替代品。
+多步续训下，Parameter 1 工况 SMA 状态误差为 **1.5346 → 1.5067 K**，Parameter 2 工况为 **1.5515 → 1.5590 K**。这只是两个具体工况的观察，不能推广为材料泛化结论。场误差收益同样很小，且随种子变化；该实验不将任何版本宣称为全面优于残差基线的替代品。
 
 The present evidence supports further **memory/restart error diagnosis and training-only case-level validation**, before considering another loss or regularization rule. It does not yet identify whether restricted residual correction, state representation or coverage is the dominant cause. The test cases have been inspected in prior work and this study, so subsequent tuning must not be described as independent confirmation. No third-cycle training labels, new simulations or unreported parameter searches were used.
 

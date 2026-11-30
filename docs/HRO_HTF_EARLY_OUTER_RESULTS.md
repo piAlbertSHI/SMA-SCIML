@@ -23,7 +23,7 @@ cases and two internal validation cases. No physical solver call was made.
 The 0.05 branch is the selected internal continuation. It passes the registered
 aggregate entry and combined material-field gates and improves the localized
 metric for all three seeds. However, the later material-stratified audit finds
-that c2s4 HTF entry RMSE changes by **−10.9%** for recA and **+10.7%** for recAS;
+that c2s4 HTF entry RMSE changes by **−10.9%** for Parameter 1 and **+10.7%** for Parameter 2;
 the aggregate entry gate therefore does not guarantee per-material entry
 non-regression. The 0.10 branch is rejected because its maximum state-block
 regression exceeds the 5% limit, even though its localized field error is
@@ -57,10 +57,10 @@ over the three seeds for each fixed case. Positive values are regressions.
 
 | Cohort / material | Entry, all radii | Early, outer | Mid, all radii | Mid, outer | Future, all radii |
 |---|---:|---:|---:|---:|---:|
-| Internal `c2s4`, recA | −10.9% | −21.5% | +35.7% | +85.0% | −7.6% |
-| Internal `c2s4`, recAS | +10.7% | −30.2% | +38.7% | +83.0% | −10.7% |
-| Historical `c3s4`, recA | +2.5% | −14.2% | +26.4% | +41.3% | +7.0% |
-| Historical `c3s4`, recAS | +3.7% | −25.2% | +22.1% | +41.2% | +0.9% |
+| Internal `c2s4`, Parameter 1 | −10.9% | −21.5% | +35.7% | +85.0% | −7.6% |
+| Internal `c2s4`, Parameter 2 | +10.7% | −30.2% | +38.7% | +83.0% | −10.7% |
+| Historical `c3s4`, Parameter 1 | +2.5% | −14.2% | +26.4% | +41.3% | +7.0% |
+| Historical `c3s4`, Parameter 2 | +3.7% | −25.2% | +22.1% | +41.2% | +0.9% |
 
 The internal `c2s4` mid-time full-radius error rises in all six material-by-seed
 comparisons even though its full-future RMSE improves for both validation cases.
@@ -110,8 +110,8 @@ the internal validation split and add per-material entry and mid-time guards.
 27.85%，最大状态块变化为 +4.86%，通过门禁。强度 0.10 虽将局部误差下降
 33.50%，但状态块最大退步 5.67%，超过 5% 门限而拒绝。获选 0.05 分支在三
 种子上均保持局部目标不退步，并通过原先登记的整体入口与合并材料场门禁。
-但后续材料分层审计发现，`c2s4` HTF 入口 RMSE 在 recA 下降 **10.9%**、在
-recAS 上升 **10.7%**；因此整体入口门禁不能保证逐材料入口均不退步。
+但后续材料分层审计发现，`c2s4` HTF 入口 RMSE 在 Parameter 1 下降 **10.9%**、在
+Parameter 2 上升 **10.7%**；因此整体入口门禁不能保证逐材料入口均不退步。
 
 后选择历史三循环回放显示，固定 `c3s4` HTF future RMSE 从 0.8723 K 增至
 0.8935 K（+2.43%），入口 RMSE 从 0.8779 K 增至 0.9081 K（+3.44%），但
@@ -126,10 +126,10 @@ RMSE 相对复合来源检查点变化；正值表示退步。
 
 | 数据组 / 材料 | 入口全半径 | 早段外侧 | 中段全半径 | 中段外侧 | Future 全半径 |
 |---|---:|---:|---:|---:|---:|
-| 内部验证 `c2s4`，recA | −10.9% | −21.5% | +35.7% | +85.0% | −7.6% |
-| 内部验证 `c2s4`，recAS | +10.7% | −30.2% | +38.7% | +83.0% | −10.7% |
-| 历史 `c3s4`，recA | +2.5% | −14.2% | +26.4% | +41.3% | +7.0% |
-| 历史 `c3s4`，recAS | +3.7% | −25.2% | +22.1% | +41.2% | +0.9% |
+| 内部验证 `c2s4`，Parameter 1 | −10.9% | −21.5% | +35.7% | +85.0% | −7.6% |
+| 内部验证 `c2s4`，Parameter 2 | +10.7% | −30.2% | +38.7% | +83.0% | −10.7% |
+| 历史 `c3s4`，Parameter 1 | +2.5% | −14.2% | +26.4% | +41.3% | +7.0% |
+| 历史 `c3s4`，Parameter 2 | +3.7% | −25.2% | +22.1% | +41.2% | +0.9% |
 
 内部验证 `c2s4` 的中段全半径误差在 6 个材料—种子组合中全部上升，尽管
 两个验证工况的全 future RMSE 都下降。历史 `c3s4` 中段误差也在 6 个组合中

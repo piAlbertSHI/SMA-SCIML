@@ -1,4 +1,4 @@
-# recAS transition-residual screen / recAS 转移残差筛选
+# Parameter 2 transition-residual screen / Parameter 2 转移残差筛选
 
 The HTF stage audit and two objective-weight screens suggested a causal stage-4 residual. A new HRO head was implemented with zero initialization, a material feature gate and an HTF4-only state correction at stage 4. The control path does not instantiate the head. The candidate path requires explicit two-component material features and preserves exact checkpoint serialization.
 
@@ -11,8 +11,8 @@ The fixed-budget screen used the selected fluid decoder, the same six fit cases 
 | Candidate / 候选 | HTF late RMSE / HTF 后段 RMSE | Max state regression / 最大状态退步 | HTF entry gate / HTF 入口门 | Late SMA change / 后段 SMA 变化 | Decision / 决策 |
 |---|---:|---:|---|---:|---|
 | Control | 0.740 K | 0.0% | Pass | 0.0% | Reference |
-| recAS residual, scale 0.10 | 0.645 K | 10.22% | Fail | +31.83% | Reject |
-| recAS residual, scale 0.25 | 0.645 K | 10.22% | Fail | +31.80% | Reject |
+| Parameter 2 residual, scale 0.10 | 0.645 K | 10.22% | Fail | +31.83% | Reject |
+| Parameter 2 residual, scale 0.25 | 0.645 K | 10.22% | Fail | +31.80% | Reject |
 
 The residual head lowers the HTF late profile but violates the protected-state contract before it can be considered for multi-seed confirmation. The two scales produce nearly identical damage, which indicates that the shared transition representation moves outside the safe local correction regime. The architecture remains available as a research branch and is not part of the promoted HRO default.
 

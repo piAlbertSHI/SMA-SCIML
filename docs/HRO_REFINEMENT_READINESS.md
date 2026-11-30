@@ -1,15 +1,15 @@
 # HRO refinement readiness
 
-The current HRO refinement archive reconciles three protected continuation screens and their independent historical three-cycle replays. The strongest local candidate is `composite_projection_010`, which combines late HTF supervision with terminal recAS SMA supervision and protects the joint and entry-field objectives.
+The current HRO refinement archive reconciles three protected continuation screens and their independent historical three-cycle replays. The strongest local candidate is `composite_projection_010`, which combines late HTF supervision with terminal Parameter 2 SMA supervision and protects the joint and entry-field objectives.
 
 The composite candidate passes the registered internal gates across three seeds. Its frozen historical three-cycle replay reduces SMA field error by **7.68%** on c3s2 and **2.43%** on c3s4, while preserving HTF field error. Exact replay checks return zero maximum difference for all six post-selection checkpoints. The candidate remains a local checkpoint and has not replaced the default model.
 
 The same checkpoint remains finite through 12 model-only cycles and reproduces the direct rollout exactly after a cycle-6 restart. A terminal stage-4 memory replay, using the actual four-state first-cycle and five-state later-cycle layout, reports a mean norm increase from **5.25** to **7.75** (**47.7%**, three seeds). This is execution-stability evidence and does not provide twelve-cycle physical accuracy.
 
 A post-selection time-and-radius audit localizes the third-cycle SMA gain to the
-recAS terminal window. The mean improvements are 0.3345 K at normalized time
+Parameter 2 terminal window. The mean improvements are 0.3345 K at normalized time
 1.00 for c3s2 and 0.3049 K at 0.98 for c3s4. The corresponding strongest
-radial improvements occur near 0.35 and 0.71. The recA c3s4 SMA change is a
+radial improvements occur near 0.35 and 0.71. The Parameter 1 c3s4 SMA change is a
 small 0.13% increase, concentrated near radius 0.38, so this region remains a
 monitored boundary for the next candidate rather than a closed claim. The
 machine-readable localization is recorded in
@@ -19,8 +19,8 @@ machine-readable localization is recorded in
 
 The selected composite continuation's fixed historical three-cycle replay has
 small pooled HTF improvements: **0.11%** on c3s2 and **0.18%** on c3s4.
-Material-stratified changes are mixed: recA regresses **0.56%** and **0.30%**,
-while recAS improves **0.23%** and **0.38%**, respectively. The time-resolved
+Material-stratified changes are mixed: Parameter 1 regresses **0.56%** and **0.30%**,
+while Parameter 2 improves **0.23%** and **0.38%**, respectively. The time-resolved
 deltas place the largest residual regressions near normalized time **0.10–0.14**;
 the strongest improvements are near the end of the stage. The largest radial
 regressions are small (**0.01–0.02 K**) near the center-side boundary, while
@@ -29,7 +29,7 @@ a broad late-time HTF regression, but its held-out material effects are not
 uniform and do not establish generalization.
 
 A separate propagation audit of the earlier `fluid_separated_balanced`
-checkpoint localizes the large absolute c3s4 recAS error to a distinct pattern:
+checkpoint localizes the large absolute c3s4 Parameter 2 error to a distinct pattern:
 HTF4 boundary-state RMSE **2.613 K**, entry-field RMSE **1.118 K**, late-field
 RMSE **1.057 K**, with its time-profile peak at normalized time **0.041** and
 radial position **0.98**. This is a historical diagnostic for that checkpoint,
@@ -61,27 +61,27 @@ machine-readable screen and post-selection evidence in
 `hro_htf_early_outer_postselection_20261128_r1`.
 
 A time/radius audit then found that internal c2s4 mid-time full-radius HTF RMSE
-increased by **35.7%** for recA and **38.7%** for recAS while full-future RMSE
+increased by **35.7%** for Parameter 1 and **38.7%** for Parameter 2 while full-future RMSE
 fell; the descriptive historical c3s4 mid-time increase was **26.4%** and
 **22.1%**, respectively. Mid-time regression occurred in all six seed-by-
 material comparisons in both cohorts. The aggregate entry gate also concealed a
-material-specific c2s4 HTF entry change of **−10.9%** for recA versus **+10.7%**
-for recAS. Future screens therefore need per-material entry and mid-time gates.
+material-specific c2s4 HTF entry change of **−10.9%** for Parameter 1 versus **+10.7%**
+for Parameter 2. Future screens therefore need per-material entry and mid-time gates.
 Historical test results are not used for future selection. The machine-readable audit is in
 `hro_htf_early_outer_tradeoff_20261128_r1`.
 
 ## HTF 误差传播诊断
 
 复合续训候选在固定历史第三循环回放中的 HTF 分组均值小幅改善：c3s2 为
-**0.11%**，c3s4 为 **0.18%**。按材料分层后方向并不一致：recA 分别退步
-**0.56%**、**0.30%**，recAS 分别改善 **0.23%**、**0.38%**。按时间分解，
+**0.11%**，c3s4 为 **0.18%**。按材料分层后方向并不一致：Parameter 1 分别退步
+**0.56%**、**0.30%**，Parameter 2 分别改善 **0.23%**、**0.38%**。按时间分解，
 较大的残余退步位于归一化时间 **0.10–0.14** 附近，最强改善位于阶段末端。
 径向退步很小（**0.01–0.02 K**），集中在中心侧边界；改善则更多出现在外侧。
 因此，当前候选没有显示广泛的后段 HTF 回归，但封存历史材料上的表现并不
 一致，不能据此宣称泛化。
 
 对较早 `fluid_separated_balanced` 检查点的另一项传播审计显示，较大的绝对
-c3s4 recAS 误差呈现不同形态：HTF4 边界状态 RMSE 为 **2.613 K**，入口场
+c3s4 Parameter 2 误差呈现不同形态：HTF4 边界状态 RMSE 为 **2.613 K**，入口场
 RMSE 为 **1.118 K**，后段场 RMSE 为 **1.057 K**；时间剖面峰值位于归一化
 时间 **0.041**、径向位置 **0.98**。这是旧检查点的历史诊断，不是对复合候选
 的因果归因。六行状态—记忆相关仅为描述性结果；第六循环重启的精确回放可以
@@ -105,12 +105,12 @@ HTF、归一化时间 `1/49..0.20` 和半径 `0.80..1.00`。强度 **0.05** 通�
 可读证据位于 `hro_htf_early_outer_screen_20261128_r1` 和
 `hro_htf_early_outer_postselection_20261128_r1`。
 
-时间—径向审计进一步发现：内部验证 `c2s4` 的中段全半径 HTF RMSE 在 recA、
-recAS 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性历史
+时间—径向审计进一步发现：内部验证 `c2s4` 的中段全半径 HTF RMSE 在 Parameter 1、
+Parameter 2 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描述性历史
 `c3s4` 中段分别增加 **26.4%**、**22.1%**。两组数据中，六个材料—种子比较
 的中段误差均上升。历史测试集只用于描述，不用于后续候选选择。机器可读时间
 窗记录位于 `hro_htf_early_outer_tradeoff_20261128_r1`。整体入口门禁还掩盖了
-材料差异：内部 `c2s4` HTF 入口 recA 下降 **10.9%**，recAS 却上升 **10.7%**。
+材料差异：内部 `c2s4` HTF 入口 Parameter 1 下降 **10.9%**，Parameter 2 却上升 **10.7%**。
 下一轮应同时设置逐材料入口和中段门禁。
 
 The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r125/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
@@ -120,7 +120,7 @@ split. The auxiliary branch used exactly the same per-seed checkpoint, optimizer
 state, RNG state, and 120-step case/time/position sampling sequence as ordinary
 continuation. It reduced early-outer HTF RMSE by **18.87%**, but increased
 mid-time full-radius and outer-radius HTF RMSE by **53.60%** and **77.03%**;
-HTF entry increased **12.14%** and recA/recAS future-field errors increased
+HTF entry increased **12.14%** and Parameter 1/Parameter 2 future-field errors increased
 **0.35%**/**0.26%**. The candidate failed the stricter per-seed and per-material
 gates and was rejected without opening the historical test cohort. See
 [the matched-control result](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md) and
@@ -129,7 +129,7 @@ gates and was rejected without opening the historical test cohort. See
 带匹配对照的早段外侧 HTF 续训已在内部验证集完成审计。辅助分支与普通续训逐种子
 使用完全相同的检查点、优化器状态、随机状态和 120 次 case/time/position 采样序列。
 早段外侧 HTF RMSE 下降 **18.87%**，但中段全半径和外侧 HTF RMSE 分别增加
-**53.60%**、**77.03%**；HTF 入口增加 **12.14%**，recA/recAS future 场分别
+**53.60%**、**77.03%**；HTF 入口增加 **12.14%**，Parameter 1/Parameter 2 future 场分别
 增加 **0.35%**/**0.26%**。候选未通过更严格的逐种子、逐材料门禁，在不打开历史
 测试集的情况下拒绝。详见[匹配对照结果](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md)
 和 `hro_htf_early_outer_matched_20261128_r6`。
@@ -208,20 +208,20 @@ The archived delta-localization figure summarizes the same result across the two
 
 ## Material-expert stage-4 readout diagnostic
 
-The material-expert stage-4 decoder extension gives recA and recAS separate
+The material-expert stage-4 decoder extension gives Parameter 1 and Parameter 2 separate
 zero-initialized residual heads while freezing the state and transition path.
 The six-branch screen reduced the internal c2s4 mid-time HTF proxy by
 **35.87%** and **34.67%** at scales 0.10 and 0.20, but failed the seed-wise
 mid-time and material-future gates. The post-selection c3s4 audit found
 fit-joint versus future gradient cosines of **−0.755** and **−0.748**, and
-early-outer versus future cosines of **−0.530** and **−0.492**. RecA and recAS
+early-outer versus future cosines of **−0.530** and **−0.492**. RecA and Parameter 2
 future gradients are exactly decoupled because their expert parameter blocks do
 not overlap. The extension is therefore retained as a diagnostic architecture,
 while the protected-state reference remains the default.
 
-材料专家阶段 4 解码器扩展为 recA 和 recAS 配置独立的零初始化残差头，同时冻结状态和转移路径。六分支筛选在强度 0.10 和 0.20
+材料专家阶段 4 解码器扩展为 Parameter 1 和 Parameter 2 配置独立的零初始化残差头，同时冻结状态和转移路径。六分支筛选在强度 0.10 和 0.20
 下使内部 c2s4 中段 HTF 代理下降 **35.87%** 和 **34.67%**，但未通过逐种子中段和逐材料 future 门禁。选择后 c3s4 审计得到拟合联合目标与
-future 的梯度余弦为 **−0.755** 和 **−0.748**，早段外侧与 future 为 **−0.530** 和 **−0.492**。由于两个专家参数块互不重叠，recA 与 recAS
+future 的梯度余弦为 **−0.755** 和 **−0.748**，早段外侧与 future 为 **−0.530** 和 **−0.492**。由于两个专家参数块互不重叠，Parameter 1 与 Parameter 2
 future 梯度完全解耦。该扩展保留为诊断架构，状态保护参考继续作为默认方案。
 
 Evidence is recorded in [the stage-4 adapter report](HRO_HTF_STAGE4_ADAPTER_RESULTS.md),
@@ -238,10 +238,10 @@ and future HTF gradients were opposed in every seed. Their mean cosine was
 Mid and late HTF objectives aligned with future error, with mean memory-projection
 cosines of **0.994** and **0.984**.
 
-Zeroing memory before cycle-3 stage 4 increased recA/recAS late HTF RMSE by
+Zeroing memory before cycle-3 stage 4 increased Parameter 1/Parameter 2 late HTF RMSE by
 **39.90%/57.91%** relative to persistent memory. The entry frame remained fixed
 by the decoder's initial-value constraint. The effect decreased as the reset
-moved earlier: the recAS late-error increase was **31.61%** when reset before
+moved earlier: the Parameter 2 late-error increase was **31.61%** when reset before
 stage 3, **18.42%** before stage 2, **9.01%** before stage 1, and **3.87%** before
 the stage-5 restart. These are sensitivity results over one historical case per
 material, not a valid physical reset policy or a generalization claim.
@@ -260,8 +260,8 @@ and [machine-readable audit](../evidence/local_studies/hro_c3s4_transition_memor
 中段和后段 HTF 目标则与 future 误差对齐，记忆投影上的平均余弦分别为 **0.994** 和
 **0.984**。
 
-相对持续记忆，cycle 3 stage 4 前清零使 recA/recAS 后段 HTF RMSE 增加 **39.90%/57.91%**。
-解码器的初始值约束使入口帧保持不变。清零位置越早，影响越小：stage 3 前清零时 recAS
+相对持续记忆，cycle 3 stage 4 前清零使 Parameter 1/Parameter 2 后段 HTF RMSE 增加 **39.90%/57.91%**。
+解码器的初始值约束使入口帧保持不变。清零位置越早，影响越小：stage 3 前清零时 Parameter 2
 后段误差增加 **31.61%**，stage 2 前 **18.42%**，stage 1 前 **9.01%**，stage 5 重启前
 **3.87%**。这些结果来自每种材料一个历史工况的敏感性分析，不代表物理有效的重启策略，
 也不能作为泛化结论。

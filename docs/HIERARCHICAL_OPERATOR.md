@@ -41,9 +41,9 @@ The explicit state stays at **515 dimensions**: 51 radial displacements, 51 tran
 
 ## Optional material context / 可选材料条件
 
-The implementation provides an optional `material_context` branch. It accepts a two-component material indicator and adds a learned projection to the FiLM condition before the recurrent transition and field decoder. The default configuration keeps this branch disabled, so existing checkpoints and readout wrappers retain their original interface. A fixed six-case fit and two-case validation screen trained the material-conditioned branch with three seeds and 120 updates per seed. It failed the strict gate with **10.0%** maximum state regression, **2.5%** late-SMA regression, and higher recA and recAS future-field errors. The branch is retained as an implemented architecture experiment and is not the current default.
+The implementation provides an optional `material_context` branch. It accepts a two-component material indicator and adds a learned projection to the FiLM condition before the recurrent transition and field decoder. The default configuration keeps this branch disabled, so existing checkpoints and readout wrappers retain their original interface. A fixed six-case fit and two-case validation screen trained the material-conditioned branch with three seeds and 120 updates per seed. It failed the strict gate with **10.0%** maximum state regression, **2.5%** late-SMA regression, and higher Parameter 1 and Parameter 2 future-field errors. The branch is retained as an implemented architecture experiment and is not the current default.
 
-实现提供可选的 `material_context` 分支。该分支接收二维材料指示量，并在循环转移和场解码前将学习投影加入 FiLM 条件。默认配置关闭该分支，因此旧检查点和读出包装器保持原有接口。材料条件分支使用 6 个拟合工况、2 个验证工况、3 个种子和每种子 120 次更新完成筛选。严格门结果为最大状态回归 **10.0%**、后期 SMA 回归 **2.5%**，recA 和 recAS 未来场误差均上升。该分支作为已实现的架构实验保留，当前默认不采用。
+实现提供可选的 `material_context` 分支。该分支接收二维材料指示量，并在循环转移和场解码前将学习投影加入 FiLM 条件。默认配置关闭该分支，因此旧检查点和读出包装器保持原有接口。材料条件分支使用 6 个拟合工况、2 个验证工况、3 个种子和每种子 120 次更新完成筛选。严格门结果为最大状态回归 **10.0%**、后期 SMA 回归 **2.5%**，Parameter 1 和 Parameter 2 未来场误差均上升。该分支作为已实现的架构实验保留，当前默认不采用。
 
 A zero-initialized residual version reduced the maximum state regression to **4.65%**, but entry, material-field and late-SMA gates still failed. This repair keeps the original state transition closer to the protected reference while leaving the material-conditioned field trade-off unresolved.
 

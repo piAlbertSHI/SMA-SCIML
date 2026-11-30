@@ -6,17 +6,17 @@ The protected-state checkpoint still shows a material-conditional HTF trade-off.
 
 ## Results / 结果
 
-| Candidate / 候选 | recAS HTF change / recAS HTF 变化 | Combined future-field change / 合并后续场变化 | State gate / 状态门 | Decision / 决策 |
+| Candidate / 候选 | Parameter 2 HTF change / Parameter 2 HTF 变化 | Combined future-field change / 合并后续场变化 | State gate / 状态门 | Decision / 决策 |
 |---|---:|---:|---|---|
 | Global Pareto control / 全局 Pareto 对照 | reference | reference | pass | Control |
-| recAS HTF guard / recAS HTF 保护 | −4.18% | worsened | fail, 10.4% max state regression | Reject |
+| Parameter 2 HTF guard / Parameter 2 HTF 保护 | −4.18% | worsened | fail, 10.4% max state regression | Reject |
 | Material HTF balanced / 材料 HTF 平衡 | −4.86% | worsened | fail, 14.7% max state regression | Reject |
-| recAS HTF light / recAS HTF 轻权重 | −0.36% | worsened | pass | Reject |
-| recAS HTF moderate / recAS HTF 中权重 | −0.46% | worsened | pass | Reject |
+| Parameter 2 HTF light / Parameter 2 HTF 轻权重 | −0.36% | worsened | pass | Reject |
+| Parameter 2 HTF moderate / Parameter 2 HTF 中权重 | −0.46% | worsened | pass | Reject |
 
-The strong weights improve recAS HTF but reopen state, entry and combined-field gates. The lighter weights preserve state safety but produce too little HTF improvement and still worsen the combined field and entry scores. No material-conditioned candidate is promoted.
+The strong weights improve Parameter 2 HTF but reopen state, entry and combined-field gates. The lighter weights preserve state safety but produce too little HTF improvement and still worsen the combined field and entry scores. No material-conditioned candidate is promoted.
 
-强权重改善 recAS HTF，但重新触发状态、入口和合并场门禁。轻权重保持状态安全，却只带来很小的 HTF 改善，同时使合并场和入口指标退步。没有材料条件候选晋级。
+强权重改善 Parameter 2 HTF，但重新触发状态、入口和合并场门禁。轻权重保持状态安全，却只带来很小的 HTF 改善，同时使合并场和入口指标退步。没有材料条件候选晋级。
 
 ## Decision / 决策
 

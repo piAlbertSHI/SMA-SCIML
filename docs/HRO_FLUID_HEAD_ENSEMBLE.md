@@ -39,16 +39,16 @@ The internal gate records maximum state-block regression of **1.10%**, no entry-
 
 ## Material-stratified result / 分材料结果
 
-The fixed third-cycle audit contains one recA and one recAS case. The aggregate improvement is heterogeneous. recA gains in HTF field and state error while its SMA field error rises slightly. recAS gains in SMA field and state error while its HTF field changes only marginally. This is a material-conditioned diagnostic, not unseen-material transfer.
+The fixed third-cycle audit contains one Parameter 1 and one Parameter 2 case. The aggregate improvement is heterogeneous. Parameter 1 gains in HTF field and state error while its SMA field error rises slightly. Parameter 2 gains in SMA field and state error while its HTF field changes only marginally. This is a material-conditioned diagnostic, not unseen-material transfer.
 
-固定第三循环审计各包含一个 recA 和一个 recAS 工况。总体改善具有材料差异。recA 的 HTF 场和状态误差改善，但 SMA 场误差略升；recAS 的 SMA 场和状态误差改善，HTF 场变化很小。这是材料条件诊断，不是未见材料迁移验证。
+固定第三循环审计各包含一个 Parameter 1 和一个 Parameter 2 工况。总体改善具有材料差异。Parameter 1 的 HTF 场和状态误差改善，但 SMA 场误差略升；Parameter 2 的 SMA 场和状态误差改善，HTF 场变化很小。这是材料条件诊断，不是未见材料迁移验证。
 
 | Material / 材料 | Metric / 指标 | Control / 对照 | Fluid-separated ensemble / 流体分离集成 |
 |---|---|---:|---:|
-| recA | c3s4 SMA field RMSE / SMA 场 RMSE | 1.386 K | 1.418 K |
-| recA | c3s4 HTF field RMSE / HTF 场 RMSE | 0.614 K | **0.537 K** |
-| recAS | c3s4 SMA field RMSE / SMA 场 RMSE | 1.805 K | **1.696 K** |
-| recAS | c3s4 HTF field RMSE / HTF 场 RMSE | 1.071 K | 1.078 K |
+| Parameter 1 | c3s4 SMA field RMSE / SMA 场 RMSE | 1.386 K | 1.418 K |
+| Parameter 1 | c3s4 HTF field RMSE / HTF 场 RMSE | 0.614 K | **0.537 K** |
+| Parameter 2 | c3s4 SMA field RMSE / SMA 场 RMSE | 1.805 K | **1.696 K** |
+| Parameter 2 | c3s4 HTF field RMSE / HTF 场 RMSE | 1.071 K | 1.078 K |
 
 The material-stratified machine-readable audit is [available here](../evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json).
 

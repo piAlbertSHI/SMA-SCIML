@@ -21,6 +21,6 @@ The candidate therefore improves the targeted SMA trajectory and the c3s4 HTF st
 
 ## Material split and next action
 
-At c3s4, the recAS SMA field improves for all three seeds (approximately −3.5%, −4.5%, and −5.1%), while its HTF field increases by approximately 3.8%, 1.7%, and 1.1%. The recA HTF field also increases in all three seeds. The next low-cost experiment should therefore target a late HTF auxiliary objective while retaining the same base and entry-field protected gradients.
+At c3s4, the Parameter 2 SMA field improves for all three seeds (approximately −3.5%, −4.5%, and −5.1%), while its HTF field increases by approximately 3.8%, 1.7%, and 1.1%. The Parameter 1 HTF field also increases in all three seeds. The next low-cost experiment should therefore target a late HTF auxiliary objective while retaining the same base and entry-field protected gradients.
 
 The candidate remains a non-default checkpoint. Energy closure, unseen-material transfer, independent-grid transfer, and independent experimental/FE validation remain open.

@@ -32,10 +32,10 @@ This report closes the extended local development stage that followed the first 
 ### Error and boundary analysis
 
 - Post-selection c3s4 audit gave SMA field RMSE **1.523 K** and HTF field RMSE **0.817 K**.
-- Material-stage decomposition shows recAS SMA benefits most at c3s4, while recA HTF and later HTF plateaus remain difficult.
-- Temporal decomposition shows recAS SMA error peaking late and HTF error peaking near the entrance spike.
-- Strong material-conditioned HTF weights improved recAS HTF by 4–5% but reopened state and field gates.
-- Refined material weights preserved state safety but produced less than 0.5% recAS HTF improvement while worsening combined field and entry scores. The branch was rejected.
+- Material-stage decomposition shows Parameter 2 SMA benefits most at c3s4, while Parameter 1 HTF and later HTF plateaus remain difficult.
+- Temporal decomposition shows Parameter 2 SMA error peaking late and HTF error peaking near the entrance spike.
+- Strong material-conditioned HTF weights improved Parameter 2 HTF by 4–5% but reopened state and field gates.
+- Refined material weights preserved state safety but produced less than 0.5% Parameter 2 HTF improvement while worsening combined field and entry scores. The branch was rejected.
 - Energy boundary audit confirms eight missing contract terms, including realized signed flow, pressure trajectory, port ownership, work, storage convention and independent closure.
 
 ## Default decision / 默认方案决策
@@ -61,8 +61,8 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
 | Boundary-protected HTF continuation / 边界保护 HTF 续训 | [HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md](HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md) |
-| recAS-entry-protected HTF continuation / recAS 入口保护 HTF 续训 | [HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md) |
-| recAS-entry weight screen / recAS 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
+| Parameter 2-entry-protected HTF continuation / Parameter 2 入口保护 HTF 续训 | [HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md) |
+| Parameter 2-entry weight screen / Parameter 2 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
 | Material-stratified HTF screens / 材料分层 HTF 筛选 | [HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md) |
 | Stage-4 HTF adapter screens / 阶段 4 HTF 适配器筛选 | [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) |
 | Stage-4 adapter gradient alignment / 阶段 4 适配器梯度对齐 | [results.json](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json) |
@@ -84,7 +84,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Remaining work / 尚未完成
 
-1. Design a staged or representation-level late-time objective that addresses the recA trade-off without reopening entry, state or displacement gates.
+1. Design a staged or representation-level late-time objective that addresses the Parameter 1 trade-off without reopening entry, state or displacement gates.
 2. Define an independent energy contract with signed flow, pressure, port ownership, work and storage terms before any field-to-performance claim.
 3. Add independent material and independent-grid coverage before changing the public benchmark default.
 4. Use a separately approved physical-simulation budget if new trajectories are required.
@@ -93,7 +93,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Continuation after the stage report / 阶段报告后的继续推进
 
-The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but recA combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
+The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but Parameter 1 combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
 
 ## Stage-4 frozen HTF readout follow-up / 阶段 4 冻结 HTF 读出后续
 
@@ -118,23 +118,23 @@ See [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) for t
 详见[HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)，其中记录协议、逐材料诊断和保留的失败运行证据。
 
 The corrected gradient audit freezes every parameter except the stage-4
-material-conditioned decoder head. Mean future-versus-recAS-mid cosine values
+material-conditioned decoder head. Mean future-versus-Parameter 2-mid cosine values
 are **0.387** and **0.472** for adapter scales 0.10 and 0.20. The entry
-objective has a null gradient in this head. RecA-versus-recAS-mid cosine values
+objective has a null gradient in this head. Parameter 1-versus-Parameter 2-mid cosine values
 are **−0.455** and **−0.183**. Adding a material-balanced future term reduced
 internal mid-time HTF error by **34.40%** and **34.27%**, but both
 future-protected branches failed material-future and seed-wise mid-time gates.
 The readout adapter remains a diagnostic extension and the public default is
 unchanged.
 
-校正后的梯度审计冻结除阶段 4 材料条件解码头之外的所有参数。适配器强度 0.10 和 0.20 下 future 与 recAS 中段的平均余弦
-分别为 **0.387** 和 **0.472**，入口目标在该头上为 null 梯度，recA 与 recAS 中段余弦分别为 **−0.455** 和 **−0.183**。
+校正后的梯度审计冻结除阶段 4 材料条件解码头之外的所有参数。适配器强度 0.10 和 0.20 下 future 与 Parameter 2 中段的平均余弦
+分别为 **0.387** 和 **0.472**，入口目标在该头上为 null 梯度，Parameter 1 与 Parameter 2 中段余弦分别为 **−0.455** 和 **−0.183**。
 加入材料平衡 future 项后，内部中段 HTF 误差分别降低 **34.40%** 和 **34.27%**，但两个 future 保护分支均未通过逐材料
 future 和逐种子中段门禁。该读出适配器继续作为诊断扩展，公共默认不变。
 
 随后对材料专家阶段 4 解码头进行了同预算筛选。每种材料使用独立的零初始化专家头，六个分支只训练两个专家头，内部中段 HTF
 代理下降 **35.87%/34.67%**，但逐材料 future 和逐种子中段门禁仍失败。选择后 c3s4 梯度审计显示拟合联合目标与 future 的平均余弦为
-**−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，而 recA 与 recAS future 梯度因参数块完全分离而为 0。材料分离解决了
+**−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，而 Parameter 1 与 Parameter 2 future 梯度因参数块完全分离而为 0。材料分离解决了
 直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该结构保留为可选诊断扩展，不改变默认模型。
 
 The subsequent material-expert stage-4 screen used one independent zero-
@@ -143,20 +143,20 @@ expert heads and reduced the internal mid-time HTF proxy by **35.87%/34.67%**,
 but still failed the material-future and seed-wise mid-time gates. The
 post-selection c3s4 audit measured fit-joint versus future cosines of
 **−0.755/−0.748** and early-outer versus future cosines of **−0.530/−0.492**.
-The recA-versus-recAS future cosine was zero because the parameter blocks are
+The Parameter 1-versus-Parameter 2 future cosine was zero because the parameter blocks are
 disjoint. Material separation removes direct cross-material coupling without
 resolving the fit-to-third-cycle conflict. The architecture remains an
 optional diagnostic extension and does not change the default model.
 
-阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 recA 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 recA 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
+阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 Parameter 1 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 Parameter 1 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 
 The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with c3s4 HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
 
 HTF 传播诊断发现 c3s4 HTF 场误差与 HTF2、HTF4 状态误差的合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性按材料变号，因此不作记忆因果归因。
 
-The subsequent sealed post-selection audit replays all three selected late-time checkpoints on the four historical test cases. The fixed third-cycle cohort remains at **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. The recAS HTF case remains the limiting material condition, so the late-time profile is retained as a specialized research checkpoint and the public state-protected reference is unchanged.
+The subsequent sealed post-selection audit replays all three selected late-time checkpoints on the four historical test cases. The fixed third-cycle cohort remains at **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. The Parameter 2 HTF case remains the limiting material condition, so the late-time profile is retained as a specialized research checkpoint and the public state-protected reference is unchanged.
 
-随后进行的选择后封存审计使用 3 个选定后期时间检查点重放 4 个历史测试工况。固定第三循环工况的 SMA 场 RMSE 仍为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**。recAS HTF 工况仍是主要限制条件，因此后期时间方案保留为专项研究检查点，公共状态保护参考不变。
+随后进行的选择后封存审计使用 3 个选定后期时间检查点重放 4 个历史测试工况。固定第三循环工况的 SMA 场 RMSE 仍为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**。Parameter 2 HTF 工况仍是主要限制条件，因此后期时间方案保留为专项研究检查点，公共状态保护参考不变。
 
 The WP6 ensemble uncertainty diagnostic adds a descriptive risk signal. On the four historical test cases, spread and realized error correlate at **0.954** for state RMSE and **0.944** for future-field RMSE, while two-sigma coverage is only **22.2%** and **53.5%**. The acceptance gate remains closed until independent calibration and the physical boundaries are completed.
 
@@ -173,7 +173,7 @@ The saved fluid-separated HRO ensemble was then rolled forward for 12 model-only
 ## Composite late-field continuation / 复合后期场续训
 
 After the original stage report, a protected continuation combined late HTF
-supervision with terminal recAS SMA supervision. The strength-0.10 candidate
+supervision with terminal Parameter 2 SMA supervision. The strength-0.10 candidate
 passed the registered state, entry, material and three-seed gates. Its
 post-selection third-cycle SMA field RMSE decreased by **7.68%** on c3s2 and
 **2.43%** on c3s4, while the corresponding HTF changes were **−0.11%** and
@@ -181,7 +181,7 @@ post-selection third-cycle SMA field RMSE decreased by **7.68%** on c3s2 and
 exactly after a cycle-6 restart. The candidate remains a local research
 checkpoint.
 
-原阶段报告之后，完成了受保护的复合续训，将后段 HTF 监督与末端 recAS SMA
+原阶段报告之后，完成了受保护的复合续训，将后段 HTF 监督与末端 Parameter 2 SMA
 监督结合。强度 0.10 候选通过状态、入口、材料和三种子门禁。选择后第三循环
 SMA 场 RMSE 在 c3s2、c3s4 分别降低 **7.68%** 和 **2.43%**，对应 HTF 变化为
 **−0.11%** 和 **−0.18%**。十二循环模型内推演保持有限，并在第六循环重启后
@@ -200,25 +200,25 @@ or physical long-horizon claim follows.
 **7.75**，增长 **47.7%**。每个种子的终端范数均单调不减，第六循环重启仍逐点一致。
 这只是模型内稳定性风险信号，不触发默认 checkpoint 晋级，也不能形成物理长时精度结论。
 
-The follow-up localization places the recAS SMA gain near terminal normalized
+The follow-up localization places the Parameter 2 SMA gain near terminal normalized
 time and intermediate radial positions. The six-branch multi-constraint screen
 protected both the joint objective and the entry-field objective while adding
 the late-SMA auxiliary gradient. The strength-0.10 candidate reduced the
-three-seed recAS late-SMA validation error from **1.085 K** to **0.995 K**
+three-seed Parameter 2 late-SMA validation error from **1.085 K** to **0.995 K**
 (**8.27%**) with a maximum mandatory state-block regression of **0.088%**.
 All state, entry, material and three-seed replay gates passed. A separate
-protected HTF screen reduced recAS late-HTF error from **0.578 K** to **0.546 K**
+protected HTF screen reduced Parameter 2 late-HTF error from **0.578 K** to **0.546 K**
 (**5.52%**) with a maximum state regression of **0.275%**. The composite screen
 that protects both auxiliaries selected `composite_projection_010`, and its
 historical three-cycle replay remains the strongest retained continuation.
 Each selected branch remains a local research checkpoint. No default model was
 replaced and no physical solver was called.
 
-后续定位显示，recAS SMA 的收益主要位于归一化末端时间和中间径向位置。六分支
+后续定位显示，Parameter 2 SMA 的收益主要位于归一化末端时间和中间径向位置。六分支
 多约束筛选同时保护联合目标与入口场目标，并加入后段 SMA 辅助梯度。强度 0.10
-候选将三种子 recAS 后段 SMA 验证误差从 **1.085 K** 降至 **0.995 K**，改善
+候选将三种子 Parameter 2 后段 SMA 验证误差从 **1.085 K** 降至 **0.995 K**，改善
 **8.27%**，最大强制状态块回归为 **0.088%**。状态、入口、材料和三种子精确
-回放门全部通过。独立的受保护 HTF 筛选将 recAS 后段 HTF 误差从 **0.578 K**
+回放门全部通过。独立的受保护 HTF 筛选将 Parameter 2 后段 HTF 误差从 **0.578 K**
 降至 **0.546 K**，改善 **5.52%**，最大状态回归 **0.275%**。同时保护两个
 辅助目标的复合筛选选出 `composite_projection_010`，其历史第三循环回放仍是
 当前保留的最强续训方案。所有候选都只作为本地研究检查点，不替换默认模型，
@@ -242,9 +242,9 @@ and exact six-branch replay.
 中段外侧 HTF 上升 **0.25%**。两个候选均未通过严格选择门禁，也没有晋级。每个筛选
 均使用六个分支、每支 120 次更新、0 次物理求解，并完成六分支精确回放。
 
-The subsequent candidate-localization audit found that the remaining recAS
+The subsequent candidate-localization audit found that the remaining Parameter 2
 mid-time trade-off is concentrated in the transition and memory path. The
-recAS-mid protection was almost always aligned with the protected gradients,
+Parameter 2-mid protection was almost always aligned with the protected gradients,
 so it changed the low-dose continuation only at floating-point scale. A
 decoder-local HTF continuation improved HTF entry by **0.69%**, early-outer HTF
 by **2.19%** and future HTF by **0.31%**, while mid-time all-radius HTF
@@ -254,8 +254,8 @@ decoder-local branch is retained as a diagnostic checkpoint and the default
 reference is unchanged. The full localization record is in
 [HRO_HTF_MID_CANDIDATE_LOCALIZATION.md](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md).
 
-后续候选定位审计显示，剩余 recAS 中段取舍主要集中在 transitions 和 memory 路径。
-recAS 中段保护几乎总是与保护梯度同向，因此低强度续训前后只有浮点尺度差异。
+后续候选定位审计显示，剩余 Parameter 2 中段取舍主要集中在 transitions 和 memory 路径。
+Parameter 2 中段保护几乎总是与保护梯度同向，因此低强度续训前后只有浮点尺度差异。
 解码器局部 HTF 续训使 HTF 入口改善 **0.69%**、早段外侧 HTF 改善 **2.19%**、
 future HTF 改善 **0.31%**，但中段 HTF 全径向误差增加 **0.46%**，外侧径向误差增加
 **1.33%**。状态、入口和材料门禁保持安全，中段逐种子门禁仍失败。该分支保留为诊断
@@ -279,14 +279,14 @@ The current scalar, state-space and operator contracts were recovered from
 the adjacent archived 63-case dataset. One existing-data training run used a
 37/13/13 train, calibration and test split, produced exact checkpoint
 round-trips for WP2, WP3 and WP4, and passed the independent learning-integrity
-audit. The run made zero physical-solver calls. All 13 test cases are recA, so
+audit. The run made zero physical-solver calls. All 13 test cases are Parameter 1, so
 the result is a reliable local replay baseline rather than an unseen-material
 or paper-grade generalization claim.
 
 当前标量代理、状态空间和神经算子契约已从相邻归档的 63 工况数据集恢复。
 一次既有数据训练使用 37/13/13 的训练、校准和测试划分，WP2、WP3、WP4 的
 checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过程调用物理求解器
-为 0。13 个测试工况全部为 recA，因此该结果是可靠的本地回放基线，不能解释
+为 0。13 个测试工况全部为 Parameter 1，因此该结果是可靠的本地回放基线，不能解释
 为未见材料泛化或论文级结论。
 
 The current project readiness matrix contains **95** reconciled evidence records
@@ -300,3 +300,32 @@ truth, and public-release review remain open.
 c3s4 记忆清零审计发现，越接近 stage 4 清除记忆，后段 HTF 对记忆越敏感；三个种子、
 两个历史工况上的持续记忆回放均精确通过。能量契约、未见材料与网格覆盖、独立长时
 真值和公开发布审查仍未闭合。
+
+## Parameter-labeled stage-4 SMA adapter / 参数命名的阶段 4 SMA 适配器
+
+The next low-cost continuation replaced internal material labels in the
+report-facing layer with **Parameter 1** and **Parameter 2**.  A zero-
+initialized stage-4 SMA expert readout was then trained only for Parameter 1;
+the shared state transition, memory, HTF readout, stage-2 readout and
+Parameter 2 readout were frozen.  A late-target plus early/mid source-distillation
+loss was screened with two scales, three seeds and 120 updates per branch.
+
+下一轮低成本续训将报告层的内部材料标签统一改为 **Parameter 1**、**Parameter 2**。
+随后仅训练 Parameter 1 的零初始化阶段 4 SMA 专家读出头，冻结共享状态转移、记忆、
+HTF 读出、阶段 2 读出和 Parameter 2 读出。使用“后段目标 + 早中段源模型蒸馏锚点”
+损失，测试两个尺度、三个种子、每支 120 次更新。
+
+The scale-0.10 candidate passed all registered internal gates.  Parameter 1
+late stage-4 SMA RMSE decreased from **0.5325 K** to **0.4238 K** (**20.4%**),
+while Parameter 2, both HTF channels, entry fields and all state blocks were
+unchanged to replay precision.  Six checkpoints were replayed exactly and no
+physical solver was called.  The selected branch is registered as a local
+research candidate, not as a replacement for the default checkpoint, because
+independent material/grid, energy closure and long-horizon truth remain open.
+
+强度 0.10 候选通过全部已登记的内部门禁。Parameter 1 阶段 4 SMA 后段 RMSE 从
+**0.5325 K** 降至 **0.4238 K**（**20.4%**），Parameter 2、两个 HTF 通道、入口场和
+所有状态块均保持到回放精度不变。六个检查点全部精确回放，物理求解器调用为 0。
+该分支登记为本地研究候选，不替换默认检查点，因为独立材料/网格、能量闭合和长时真值
+仍未完成。完整协议与结果见
+[HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)。

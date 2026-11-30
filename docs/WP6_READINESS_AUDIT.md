@@ -16,7 +16,7 @@ Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp
 
 The current gate result is recorded in [wp6_risk_gate_20261124/audit.json](../evidence/local_studies/wp6_risk_gate_20261124/audit.json).
 
-The saved ensemble was further audited under a recA-to-recAs conformal transfer in [WP6 cross-material calibration](WP6_CROSS_MATERIAL_CALIBRATION.md). The result remains descriptive because the recAs calibration cohort contains one case and no independent accepted-prediction cohort exists.
+The saved ensemble was further audited under a Parameter 1-to-Parameter 2 conformal transfer in [WP6 cross-material calibration](WP6_CROSS_MATERIAL_CALIBRATION.md). The result remains descriptive because the Parameter 2 calibration cohort contains one case and no independent accepted-prediction cohort exists.
 
 ## Explicit risk gate / 显式风险门
 

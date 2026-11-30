@@ -39,9 +39,9 @@ The branch still requires a larger case-level training protocol, held-out field 
 
 该分支仍需工况级训练协议、留出场评价、材料与网格迁移测试，以及与 POD/Ridge、DeepONet 和现有空间 Fourier 基线的对照，之后才可形成精度结论。
 
-A read-only material-stratified audit of the saved observed-entry checkpoints gives FNO2D future-field RMSE of **2.652 K** for recA and **4.883 K** for recAS. Both improve on the corresponding persistence baselines of **3.887 K** and **6.331 K**, while recAS SMA remains the limiting channel. This is evidence on the recorded test materials and does not establish unseen-material transfer. The evidence is in [operator material stratification](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md).
+A read-only material-stratified audit of the saved observed-entry checkpoints gives FNO2D future-field RMSE of **2.652 K** for Parameter 1 and **4.883 K** for Parameter 2. Both improve on the corresponding persistence baselines of **3.887 K** and **6.331 K**, while Parameter 2 SMA remains the limiting channel. This is evidence on the recorded test materials and does not establish unseen-material transfer. The evidence is in [operator material stratification](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md).
 
-对保存的入口观测检查点进行只读材料分层审计，FNO2D 的 recA 和 recAS 未来场 RMSE 分别为 **2.652 K** 和 **4.883 K**。两者均优于对应持久化基线 **3.887 K** 和 **6.331 K**，但 recAS SMA 仍是主要限制通道。该结果只覆盖已记录测试材料，不能建立未见材料迁移结论。证据见[算子材料分层审计](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md)。
+对保存的入口观测检查点进行只读材料分层审计，FNO2D 的 Parameter 1 和 Parameter 2 未来场 RMSE 分别为 **2.652 K** 和 **4.883 K**。两者均优于对应持久化基线 **3.887 K** 和 **6.331 K**，但 Parameter 2 SMA 仍是主要限制通道。该结果只覆盖已记录测试材料，不能建立未见材料迁移结论。证据见[算子材料分层审计](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md)。
 
 ## Uniform-grid resolution diagnostic / 均匀网格分辨率诊断
 

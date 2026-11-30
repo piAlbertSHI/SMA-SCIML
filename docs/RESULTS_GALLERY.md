@@ -4,7 +4,7 @@ The complete statistical gallery is preserved here. The [project homepage](../RE
 
 完整统计图集保留于此；项目首页聚焦当前架构与场演示。本页继续保留基线、不确定性定义与负结果，避免只展示有利指标。
 
-**Hierarchical Recurrent Operator benchmark / HRO 多循环基准:** [three-seed training report](MULTICYCLE_BENCHMARK.md), [comparison animation](../assets/showcase/multicycle_comparison.gif), [recA atlas](../assets/showcase/field_atlas_1.png), [recAS atlas](../assets/showcase/field_atlas_2.png). Third-cycle gains and early-cycle/state-component regressions are reported together. / 第三循环改善与早期循环、部分状态分量退步一并报告。
+**Hierarchical Recurrent Operator benchmark / HRO 多循环基准:** [three-seed training report](MULTICYCLE_BENCHMARK.md), [comparison animation](../assets/showcase/multicycle_comparison.gif), [Parameter 1 atlas](../assets/showcase/field_atlas_1.png), [Parameter 2 atlas](../assets/showcase/field_atlas_2.png). Third-cycle gains and early-cycle/state-component regressions are reported together. / 第三循环改善与早期循环、部分状态分量退步一并报告。
 
 <a id="gallery"></a>
 
@@ -150,6 +150,6 @@ Multi-step training lowers the common autonomous training loss by **87.3%**, whi
 
 ![Third-cycle comparison for both test cases](../assets/multicycle_v1/multicycle_cases.png)
 
-Both three-cycle cases are shown, without selecting the best seed. Multi-step SMA-state error improves for recA but worsens slightly for recAs; these are two specific cases, not material-transfer evidence. All new weights, predictions, protocols and bilingual model details are included in the [multi-cycle study](MULTICYCLE_MULTISTEP.md).
+Both three-cycle cases are shown, without selecting the best seed. Multi-step SMA-state error improves for Parameter 1 but worsens slightly for Parameter 2; these are two specific cases, not material-transfer evidence. All new weights, predictions, protocols and bilingual model details are included in the [multi-cycle study](MULTICYCLE_MULTISTEP.md).
 
-展示两个三循环工况及全部种子，不挑选最优结果。多步训练改善 recA 工况的 SMA 状态误差，但使 recAs 工况略有退化；这不构成材料迁移结论。新增权重、预测数组、协议和中英文模型说明均已保存，见[多循环研究报告](MULTICYCLE_MULTISTEP.md)。
+展示两个三循环工况及全部种子，不挑选最优结果。多步训练改善 Parameter 1 工况的 SMA 状态误差，但使 Parameter 2 工况略有退化；这不构成材料迁移结论。新增权重、预测数组、协议和中英文模型说明均已保存，见[多循环研究报告](MULTICYCLE_MULTISTEP.md)。

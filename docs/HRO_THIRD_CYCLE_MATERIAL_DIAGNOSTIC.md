@@ -8,20 +8,20 @@ This audit compares the selected protected-state checkpoint with the formal HRO 
 
 | Material / 材料 | Checkpoint / 检查点 | SMA state K | HTF2 state K | SMA field K | HTF field K |
 |---|---|---:|---:|---:|---:|
-| recA | Protected-state | 1.071 | 0.070 | 1.446 | 0.571 |
-| recA | Formal reference | 1.013 | 0.076 | 1.440 | 0.474 |
-| recAS | Protected-state | 1.105 | 0.250 | 1.590 | 1.003 |
-| recAS | Formal reference | 1.218 | 0.334 | 1.739 | 0.988 |
+| Parameter 1 | Protected-state | 1.071 | 0.070 | 1.446 | 0.571 |
+| Parameter 1 | Formal reference | 1.013 | 0.076 | 1.440 | 0.474 |
+| Parameter 2 | Protected-state | 1.105 | 0.250 | 1.590 | 1.003 |
+| Parameter 2 | Formal reference | 1.218 | 0.334 | 1.739 | 0.988 |
 
-The protected checkpoint improves recAS SMA state and field error relative to the contextual reference. Its recA SMA field is similar, while recA HTF field remains higher. The recAS HTF field is close to the reference despite a larger absolute error than recA. This identifies the remaining HTF trade-off as material-conditional rather than a uniform stage failure.
+The protected checkpoint improves Parameter 2 SMA state and field error relative to the contextual reference. Its Parameter 1 SMA field is similar, while Parameter 1 HTF field remains higher. The Parameter 2 HTF field is close to the reference despite a larger absolute error than Parameter 1. This identifies the remaining HTF trade-off as material-conditional rather than a uniform stage failure.
 
-状态保护检查点相对于该参考改善了 recAS 的 SMA 状态和场误差。recA 的 SMA 场接近参考，recA 的 HTF 场仍较高。recAS 的 HTF 场接近参考，但绝对误差高于 recA。剩余 HTF 取舍具有材料条件性，不是所有阶段都统一退步。
+状态保护检查点相对于该参考改善了 Parameter 2 的 SMA 状态和场误差。Parameter 1 的 SMA 场接近参考，Parameter 1 的 HTF 场仍较高。Parameter 2 的 HTF 场接近参考，但绝对误差高于 Parameter 1。剩余 HTF 取舍具有材料条件性，不是所有阶段都统一退步。
 
 ## Stage pattern / 阶段模式
 
-The internal validation field RMSE for the selected checkpoint is **0.820 K** at c1s2, **0.629 K** at c1s4, **0.652 K** at c2s2 and **0.643 K** at c2s4. The post-selection third-cycle audit remains the difficult boundary, especially for recAS HTF and the recA HTF comparison.
+The internal validation field RMSE for the selected checkpoint is **0.820 K** at c1s2, **0.629 K** at c1s4, **0.652 K** at c2s2 and **0.643 K** at c2s4. The post-selection third-cycle audit remains the difficult boundary, especially for Parameter 2 HTF and the Parameter 1 HTF comparison.
 
-选定检查点在内部验证上的场 RMSE 为 c1s2 **0.820 K**、c1s4 **0.629 K**、c2s2 **0.652 K**、c2s4 **0.643 K**。选择后的第三循环审计仍是困难边界，尤其集中在 recAS HTF 以及 recA 的 HTF 对照。
+选定检查点在内部验证上的场 RMSE 为 c1s2 **0.820 K**、c1s4 **0.629 K**、c2s2 **0.652 K**、c2s4 **0.643 K**。选择后的第三循环审计仍是困难边界，尤其集中在 Parameter 2 HTF 以及 Parameter 1 的 HTF 对照。
 
 ## Next low-cost diagnostic / 下一步低成本诊断
 
@@ -33,9 +33,9 @@ The material-conditioned follow-up was completed with strong and refined weights
 
 材料条件后续已经完成强权重和轻权重筛选。强权重重新触发状态安全失败，轻权重保持状态安全但使合并场和入口指标退步。该支线作为负面结果保留在[材料条件 HTF 加权审计](HRO_MATERIAL_CONDITIONED_HTF.md)中。
 
-The subsequent bidirectional material-holdout audit trained on four cases from one material and evaluated four cases from the other. The recA → recAS transfer reached **2.873 K** combined future-field RMSE against **1.006 K** for the mixed-material reference. The recAS → recA transfer reached **1.153 K** against **0.522 K**. The largest case-level regression was **217.3%** on the recAS case with radius 32 and thickness 160. This is direct evidence that the current state representation needs an explicit material-transfer mechanism before unseen-material claims can be made.
+The subsequent bidirectional material-holdout audit trained on four cases from one material and evaluated four cases from the other. The Parameter 1 → Parameter 2 transfer reached **2.873 K** combined future-field RMSE against **1.006 K** for the mixed-material reference. The Parameter 2 → Parameter 1 transfer reached **1.153 K** against **0.522 K**. The largest case-level regression was **217.3%** on the Parameter 2 case with radius 32 and thickness 160. This is direct evidence that the current state representation needs an explicit material-transfer mechanism before unseen-material claims can be made.
 
-随后进行的双向材料留一审计使用一种材料的 4 个工况训练，并在另一种材料的 4 个工况上评估。recA → recAS 迁移的综合未来场 RMSE 为 **2.873 K**，混合材料参考为 **1.006 K**。recAS → recA 迁移为 **1.153 K**，参考为 **0.522 K**。逐工况最大退化为 **217.3%**，出现在半径 32、厚度 160 的 recAS 工况。该结果直接说明当前状态表示需要显式材料迁移机制，才能讨论未见材料泛化。
+随后进行的双向材料留一审计使用一种材料的 4 个工况训练，并在另一种材料的 4 个工况上评估。Parameter 1 → Parameter 2 迁移的综合未来场 RMSE 为 **2.873 K**，混合材料参考为 **1.006 K**。Parameter 2 → Parameter 1 迁移为 **1.153 K**，参考为 **0.522 K**。逐工况最大退化为 **217.3%**，出现在半径 32、厚度 160 的 Parameter 2 工况。该结果直接说明当前状态表示需要显式材料迁移机制，才能讨论未见材料泛化。
 
 ## Evidence / 证据
 

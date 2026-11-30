@@ -21,12 +21,12 @@ matched continuation control.
 | Early-outer HTF | 1.756653 K | 1.721481 K | **−2.00%** |
 | Mid HTF, all radius | 0.272789 K | 0.261726 K | **−4.06%** |
 | Mid HTF, outer radius | 0.398359 K | 0.384858 K | **−3.39%** |
-| recA combined future field | 0.569584 K | 0.566866 K | **−0.48%** |
-| recAS combined future field | 0.895612 K | 0.894468 K | **−0.13%** |
+| Parameter 1 combined future field | 0.569584 K | 0.566866 K | **−0.48%** |
+| Parameter 2 combined future field | 0.895612 K | 0.894468 K | **−0.13%** |
 
 The explicit early-outer protection worked at the aggregate and seed-wise
-gate. The candidate still failed the strict selection gate because recAS HTF
-entry increased **3.36%** on average, recAS outer-mid error increased for two
+gate. The candidate still failed the strict selection gate because Parameter 2 HTF
+entry increased **3.36%** on average, Parameter 2 outer-mid error increased for two
 seeds, and the material and mid-window seed-wise conditions were not all
 non-regressive. The maximum mean state-block change was **+1.73%** in HTF4,
 below the five-percent state limit.
@@ -36,8 +36,8 @@ below the five-percent state limit.
 The checkpoint is retained as a diagnostic branch and is not promoted. Adding
 the early-outer objective to the protected set prevented the previous
 boundary regression while retaining most of the mid-time improvement. The
-remaining failure is material-specific and is concentrated in the recAS HTF
-entry path. A follow-up should protect the recAS HTF entry objective directly
+remaining failure is material-specific and is concentrated in the Parameter 2 HTF
+entry path. A follow-up should protect the Parameter 2 HTF entry objective directly
 before testing another mid-time update. The default protected-state/composite
 reference remains unchanged, and the historical test cohort was not opened.
 
@@ -73,19 +73,19 @@ reference remains unchanged, and the historical test cohort was not opened.
 | 早段外侧 HTF | 1.756653 K | 1.721481 K | **−2.00%** |
 | 中段 HTF 全径向 | 0.272789 K | 0.261726 K | **−4.06%** |
 | 中段 HTF 外侧 | 0.398359 K | 0.384858 K | **−3.39%** |
-| recA 综合未来场 | 0.569584 K | 0.566866 K | **−0.48%** |
-| recAS 综合未来场 | 0.895612 K | 0.894468 K | **−0.13%** |
+| Parameter 1 综合未来场 | 0.569584 K | 0.566866 K | **−0.48%** |
+| Parameter 2 综合未来场 | 0.895612 K | 0.894468 K | **−0.13%** |
 
-显式早段外侧保护在整体和逐种子门禁上均有效。候选仍未通过严格选择门禁，因为 recAS 的
-HTF 入口均值增加 **3.36%**，两个种子的 recAS 中段外侧误差增加，材料和中段逐种子条件
+显式早段外侧保护在整体和逐种子门禁上均有效。候选仍未通过严格选择门禁，因为 Parameter 2 的
+HTF 入口均值增加 **3.36%**，两个种子的 Parameter 2 中段外侧误差增加，材料和中段逐种子条件
 没有全部保持不退步。最大状态块均值变化为 HTF4 的 **+1.73%**，仍低于五个百分点的
 状态限制。
 
 ## 决策
 
 该检查点保留为诊断分支，不晋级。将早段外侧目标加入保护集合后，前一轮的边界退步得到抑制，
-同时保留了大部分中段改善。剩余失败集中在材料特定的 recAS HTF 入口路径。下一轮应直接
-保护 recAS HTF 入口目标，再决定是否继续中段更新。默认的受保护状态/复合参考保持不变，
+同时保留了大部分中段改善。剩余失败集中在材料特定的 Parameter 2 HTF 入口路径。下一轮应直接
+保护 Parameter 2 HTF 入口目标，再决定是否继续中段更新。默认的受保护状态/复合参考保持不变，
 没有打开历史测试工况。
 
 ## 可复核性与边界

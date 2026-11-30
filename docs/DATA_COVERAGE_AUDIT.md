@@ -6,11 +6,11 @@ The archived single-cycle corpus and the multicycle HRO snapshot serve different
 
 ## Current coverage / 当前覆盖
 
-- The archived single-cycle corpus contains 63 valid cases with 56 `recA` and 7 `recAs` cases, five radius values, five thickness values and exchange durations of 2.0, 2.4 and 2.8 seconds. The `recAs` cases occupy only three of the five material–geometry combinations.
+- The archived single-cycle corpus contains 63 valid cases with 56 Parameter 1 and 7 Parameter 2 cases, five radius values, five thickness values and exchange durations of 2.0, 2.4 and 2.8 seconds. The Parameter 2 cases occupy only three of the five material–geometry combinations.
 - The multicycle HRO snapshot contains 12 cases with two- and three-cycle horizons. Four cases form the held-out cohort, including two three-cycle cases.
 - The saved HRO state and field snapshots contain no independent-grid cohort, no longer-than-three-cycle cohort and no experimental or FE cross-validation data.
 
-- 单循环归档包含 63 个有效工况，其中 `recA` 56 个、`recAs` 7 个，覆盖 5 个半径值、5 个厚度值，以及 2.0、2.4 和 2.8 秒换热时长。`recAs` 只出现在 5 个材料—几何组合中的 3 个。
+- 单循环归档包含 63 个有效工况，其中 Parameter 1 为 56 个、Parameter 2 为 7 个，覆盖 5 个半径值、5 个厚度值，以及 2.0、2.4 和 2.8 秒换热时长。Parameter 2 只出现在 5 个材料—几何组合中的 3 个。
 - 多循环 HRO 快照包含 12 个工况，覆盖两循环和三循环预测。留出组为 4 个工况，其中 2 个为三循环工况。
 - 已保存的 HRO 状态和场快照没有独立网格工况、超过三循环的工况，也没有实验或 FE 交叉验证数据。
 

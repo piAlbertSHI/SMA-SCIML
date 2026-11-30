@@ -13,11 +13,15 @@
 | Linear state reference / 线性状态参考 | Affine state baseline | 仿射状态基线 |
 | Field references / 场参考 | DeepONet; spatial Fourier operator; POD/Ridge | DeepONet；空间 Fourier 算子；POD/Ridge |
 | Scalar predictor / 标量预测器 | Performance surrogate ensemble | 性能代理集成 |
-| Data configurations / 数据配置 | Configuration A (recA); Configuration B (recAS) | 配置 A；配置 B |
+| Data configurations / 数据配置 | **Parameter 1**; **Parameter 2** | 参数 1；参数 2 |
 
 Use the full method name at first mention and the defined acronym afterward. Figure legends may use “HRO” and “Residual cascade” when the caption defines both. Name training variants explicitly; do not substitute a development sequence number for a method. Software release versions remain appropriate in dependency specifications and immutable provenance.
 
 首次出现使用完整方法名，后续可使用定义过的缩写。图例可以使用 HRO 和 Residual cascade，但图注须给出完整名称。训练方案应明确命名，不能以开发序号代替方法名称。软件发布版本仍可用于依赖约束和不可变溯源记录。
+
+Public-facing reports use **Parameter 1** and **Parameter 2** for the two archived material parameter sets. The historical dataset keys remain only in machine-readable provenance and audit records where exact replay requires them. Figures, tables, captions and narrative text should use the public labels.
+
+对外报告统一使用 **Parameter 1** 和 **Parameter 2** 表示两个归档材料参数集。历史数据键只在需要精确回放的机器可读溯源和审计记录中保留。图、表、图注和正文统一使用对外标签。
 
 Documents address researchers and software users: explain the problem, mathematical or computational method, evaluation conditions, results, limitations and usage. Keep personal preparation notes, task status and tooling-specific execution commentary out of maintained project pages.
 

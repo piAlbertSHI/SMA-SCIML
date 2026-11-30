@@ -16,7 +16,7 @@ objectives. No validation or historical test score is used.
 | Fit field vs mid HTF | 0.040 | 0.147, 0.014, −0.041 | 1/3 |
 | Mid HTF vs full future HTF | **0.680** | 0.908, 0.735, 0.397 | 0/3 |
 | Early outer HTF vs mid HTF | **−0.491** | −0.858, −0.558, −0.059 | 3/3 |
-| recA mid HTF vs recAS mid HTF | 0.389 | 0.855, 0.761, −0.448 | 1/3 |
+| Parameter 1 mid HTF vs Parameter 2 mid HTF | 0.389 | 0.855, 0.761, −0.448 | 1/3 |
 
 The mid-time proxy is aligned with the complete future objective for all three
 seeds. Its relationship with the joint and entry objectives is weak and mixed,
@@ -53,7 +53,7 @@ no validation scores, no historical test access, and no candidate promotion.
 | 拟合场目标 vs 中段 HTF | 0.040 | 0.147、0.014、−0.041 | 1/3 |
 | 中段 HTF vs 完整 future HTF | **0.680** | 0.908、0.735、0.397 | 0/3 |
 | 早段外侧 HTF vs 中段 HTF | **−0.491** | −0.858、−0.558、−0.059 | 3/3 |
-| recA 中段 HTF vs recAS 中段 HTF | 0.389 | 0.855、0.761、−0.448 | 1/3 |
+| Parameter 1 中段 HTF vs Parameter 2 中段 HTF | 0.389 | 0.855、0.761、−0.448 | 1/3 |
 
 中段代理与完整 future 目标在三个种子上均保持一致。它与联合和入口目标的关系较弱且
 存在混合方向，因此续训时需要同时保护这两个目标。早段外侧目标与中段目标在三个种子

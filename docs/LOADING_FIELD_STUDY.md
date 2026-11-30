@@ -4,7 +4,7 @@ The two solver archives agree exactly during first loading on 54 matched conditi
 
 ## Matched solver archives / 同工况版本对照
 
-The audit matches registered conditions and archived case requests across the historical development and revised single-cycle archives. The 54 pairs include 49 recA and 5 recAs conditions. All 108 request and export sidecar hashes, both dataset artifact manifests, and the time, radial, strip and fluid-index coordinates were checked. / 按注册工况和运行请求匹配历史开发归档与修订后的单循环归档。54 对中有 49 对 recA、5 对 recAs。已核验两套数据的产物清单、108 份运行请求及其导出侧车哈希，以及时间、径向、条带和管内流体索引坐标。 [Aggregate diagnostics / 汇总诊断](../evidence/local_studies/solver_version_pairs_20261121/summary.json) · [All pairs / 逐对数据](../evidence/local_studies/solver_version_pairs_20261121/pairs.json)
+The audit matches registered conditions and archived case requests across the historical development and revised single-cycle archives. The 54 pairs include 49 Parameter 1 and 5 Parameter 2 conditions. All 108 request and export sidecar hashes, both dataset artifact manifests, and the time, radial, strip and fluid-index coordinates were checked. / 按注册工况和运行请求匹配历史开发归档与修订后的单循环归档。54 对中有 49 对 Parameter 1、5 对 Parameter 2。已核验两套数据的产物清单、108 份运行请求及其导出侧车哈希，以及时间、径向、条带和管内流体索引坐标。 [Aggregate diagnostics / 汇总诊断](../evidence/local_studies/solver_version_pairs_20261121/summary.json) · [All pairs / 逐对数据](../evidence/local_studies/solver_version_pairs_20261121/pairs.json)
 
 | Archived output / 归档输出 | Median absolute change / 绝对变化中位数 | Maximum absolute change / 最大绝对变化 | Mean signed change / 平均有符号变化 |
 |---|---:|---:|---:|

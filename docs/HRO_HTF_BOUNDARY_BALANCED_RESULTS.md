@@ -36,9 +36,9 @@ Positive changes are regressions. Values are three-seed means on the internal va
 | Mid HTF, all radius / 中段 HTF 全径向 | 0.272789 K | 0.271524 K | −0.46% |
 | Mid HTF, outer radius / 中段 HTF 外侧 | 0.398359 K | 0.399349 K | +0.25% |
 
-The candidate passed the state limits and the early-outer gate. It failed the per-material entry gate, the per-seed mid-HTF gate and the material-stratified future-field gate. The recAS entry HTF mean increased by 1.75%, and its mid-outer HTF mean increased by 1.15%. The maximum mean state regression was 0.98%, below the 5% limit.
+The candidate passed the state limits and the early-outer gate. It failed the per-material entry gate, the per-seed mid-HTF gate and the material-stratified future-field gate. The Parameter 2 entry HTF mean increased by 1.75%, and its mid-outer HTF mean increased by 1.15%. The maximum mean state regression was 0.98%, below the 5% limit.
 
-候选通过状态限制和早段外侧门禁。它未通过逐材料入口门禁、逐种子中段 HTF 门禁和材料分层未来场门禁。recAS 的 HTF 入口均值上升 1.75%，中段外侧 HTF 均值上升 1.15%。最大状态均值退步为 0.98%，低于 5% 限制。
+候选通过状态限制和早段外侧门禁。它未通过逐材料入口门禁、逐种子中段 HTF 门禁和材料分层未来场门禁。Parameter 2 的 HTF 入口均值上升 1.75%，中段外侧 HTF 均值上升 1.15%。最大状态均值退步为 0.98%，低于 5% 限制。
 
 ## Decision / 决策
 
@@ -46,9 +46,9 @@ The balanced candidate was not selected or promoted. The historical test cohort 
 
 该平衡候选未被选择，也未晋级。历史测试工况保持关闭。六个分支的验证结果均完成精确回放，最大差异为 0。
 
-The low-weight early objective reduced the early-outer error, but it shifted the trade-off toward the recAS entry and outer-mid regions. The result does not support changing the default checkpoint. It supplies a controlled negative result for future boundary-aware objective design.
+The low-weight early objective reduced the early-outer error, but it shifted the trade-off toward the Parameter 2 entry and outer-mid regions. The result does not support changing the default checkpoint. It supplies a controlled negative result for future boundary-aware objective design.
 
-低权重早段目标降低了早段外侧误差，但取舍转移到 recAS 入口和中段外侧区域。该结果不支持更换默认检查点，并为后续边界感知目标设计提供受控负面证据。
+低权重早段目标降低了早段外侧误差，但取舍转移到 Parameter 2 入口和中段外侧区域。该结果不支持更换默认检查点，并为后续边界感知目标设计提供受控负面证据。
 
 ## Evidence / 证据
 

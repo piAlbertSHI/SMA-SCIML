@@ -48,6 +48,6 @@ c3s4 HTF 时间—径向不确定性剖面记录在 [wp6_hro_uncertainty_profile
 
 ![C3S4 HTF ensemble coverage profile](../assets/research_v1/wp6_hro_uncertainty_profile.png)
 
-The figure makes the common undercoverage pattern visible. The recAS entry window and the outer radial band are the most severe regions, followed by the recA outer radial band. These regions are the current targets for state-to-field and ensemble calibration work.
+The figure makes the common undercoverage pattern visible. The Parameter 2 entry window and the outer radial band are the most severe regions, followed by the Parameter 1 outer radial band. These regions are the current targets for state-to-field and ensemble calibration work.
 
-该图直观显示了共同的覆盖不足模式。recAS 入口时间段和外侧径向带最严重，随后是 recA 外侧径向带。这些区域是当前状态到场模型和集成校准的主要优化目标。
+该图直观显示了共同的覆盖不足模式。Parameter 2 入口时间段和外侧径向带最严重，随后是 Parameter 1 外侧径向带。这些区域是当前状态到场模型和集成校准的主要优化目标。

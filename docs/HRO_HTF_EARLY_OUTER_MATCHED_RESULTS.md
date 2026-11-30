@@ -18,7 +18,7 @@ and no historical test case was opened.
 
 The candidate had to satisfy all of the following on the two internal
 validation cases, seed by seed: state-block regression no greater than 5%,
-recA/recAS SMA and HTF entry non-regression, recA/recAS future-field
+Parameter 1/Parameter 2 SMA and HTF entry non-regression, Parameter 1/Parameter 2 future-field
 non-regression, mid-time HTF non-regression for both all-radius and outer-radius
 windows, and early-outer HTF non-regression. The candidate was not promoted by
 the runner.
@@ -30,9 +30,9 @@ are regressions.
 
 | Scope | Entry SMA | Entry HTF | Early outer HTF | Mid HTF, all radius | Mid HTF, outer radius | Future combined field |
 |---|---:|---:|---:|---:|---:|---:|
-| All validation cases | −6.56% | **+12.14%** | **−18.87%** | **+53.60%** | **+77.03%** | recA **+0.35%**, recAS **+0.26%** |
-| recA | −7.28% | **+3.71%** | −14.87% | **+49.77%** | **+83.10%** | +0.35% |
-| recAS | −6.42% | **+12.40%** | −20.49% | **+54.91%** | **+76.68%** | +0.26% |
+| All validation cases | −6.56% | **+12.14%** | **−18.87%** | **+53.60%** | **+77.03%** | Parameter 1 **+0.35%**, Parameter 2 **+0.26%** |
+| Parameter 1 | −7.28% | **+3.71%** | −14.87% | **+49.77%** | **+83.10%** | +0.35% |
+| Parameter 2 | −6.42% | **+12.40%** | −20.49% | **+54.91%** | **+76.68%** | +0.26% |
 
 The state-block mean maximum change was +4.72%, but the per-seed state gate
 failed because the HTF2 block reached −5.74% (improvement is safe) and the HTF4
@@ -80,8 +80,8 @@ evidence; large checkpoint files are intentionally kept outside the Git commit.
 | `matched_continuation_control` | 0.00 | 匹配的普通续训对照 |
 | `matched_early_outer_htf_projection_005` | 0.05 | `c2s4` HTF 辅助目标，时间 `1/49..0.20`、半径 `0.80..1.00`，受保护梯度更新 |
 
-候选必须在两个内部验证工况上逐种子满足：状态块退步不超过 5%；recA 和
-recAS 的 SMA/HTF 入口不退步；recA/recAS future 场不退步；中段 HTF 的全半径
+候选必须在两个内部验证工况上逐种子满足：状态块退步不超过 5%；Parameter 1 和
+Parameter 2 的 SMA/HTF 入口不退步；Parameter 1/Parameter 2 future 场不退步；中段 HTF 的全半径
 和外侧半径均不退步；早段外侧 HTF 不退步。runner 不自动晋级候选。
 
 ## 内部验证结果
@@ -90,9 +90,9 @@ recAS 的 SMA/HTF 入口不退步；recA/recAS future 场不退步；中段 HTF 
 
 | 范围 | 入口 SMA | 入口 HTF | 早段外侧 HTF | 中段 HTF 全半径 | 中段 HTF 外侧 | Future 合并场 |
 |---|---:|---:|---:|---:|---:|---:|
-| 全部验证工况 | −6.56% | **+12.14%** | **−18.87%** | **+53.60%** | **+77.03%** | recA **+0.35%**、recAS **+0.26%** |
-| recA | −7.28% | **+3.71%** | −14.87% | **+49.77%** | **+83.10%** | +0.35% |
-| recAS | −6.42% | **+12.40%** | −20.49% | **+54.91%** | **+76.68%** | +0.26% |
+| 全部验证工况 | −6.56% | **+12.14%** | **−18.87%** | **+53.60%** | **+77.03%** | Parameter 1 **+0.35%**、Parameter 2 **+0.26%** |
+| Parameter 1 | −7.28% | **+3.71%** | −14.87% | **+49.77%** | **+83.10%** | +0.35% |
+| Parameter 2 | −6.42% | **+12.40%** | −20.49% | **+54.91%** | **+76.68%** | +0.26% |
 
 状态块平均最大变化为 +4.72%，但逐种子状态门禁失败：一个种子的 HTF4 状态块
 退步达到 **+10.62%**。更重要的是，候选同时未通过逐材料入口门禁、中段 HTF

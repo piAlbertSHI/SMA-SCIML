@@ -79,9 +79,9 @@ Each band represents local time within one exchange stage; mechanical-stage dura
 
 ![Late-time objective trade-off by material and field channel / 按材料与场通道展示的后期目标取舍](assets/research_v1/hro_temporal_profile_failure_attribution.png)
 
-The late-time diagnostic separates SMA and HTF error by material, normalized time and normalized radius. Global late-time weighting improves the late SMA profile while increasing the early HTF error and the recA future-field error. A staged objective delays the SMA emphasis until the final part of training and keeps state regression within the 5% safety limit. Its entry-field regression still fails the strict promotion gate, so the protected-state recipe remains the current public baseline. The full replay and decision boundary are documented in [HRO temporal profile results](docs/HRO_TEMPORAL_PROFILE_RESULTS.md).
+The late-time diagnostic separates SMA and HTF error by parameter set, normalized time and normalized radius. Global late-time weighting improves the late SMA profile while increasing the early HTF error and the Parameter 1 future-field error. A staged objective delays the SMA emphasis until the final part of training and keeps state regression within the 5% safety limit. Its entry-field regression still fails the strict promotion gate, so the protected-state recipe remains the current public baseline. The full replay and decision boundary are documented in [HRO temporal profile results](docs/HRO_TEMPORAL_PROFILE_RESULTS.md).
 
-后期时间诊断按材料、归一化时间和归一化半径拆分 SMA 与 HTF 误差。全局后期加权改善了 SMA 后段剖面，同时增加了 HTF 早期误差和 recA 后续场误差。分阶段目标把 SMA 强调延迟到训练后段，并将状态退步控制在 5% 安全范围内，但入口场仍未通过严格晋级门，因此当前公共基线继续使用状态保护方案。完整回放和决策边界见 [HRO 后期时间剖面结果](docs/HRO_TEMPORAL_PROFILE_RESULTS.md)。
+后期时间诊断按参数集、归一化时间和归一化半径拆分 SMA 与 HTF 误差。全局后期加权改善了 SMA 后段剖面，同时增加了 HTF 早期误差和 Parameter 1 后续场误差。分阶段目标把 SMA 强调延迟到训练后段，并将状态退步控制在 5% 安全范围内，但入口场仍未通过严格晋级门，因此当前公共基线继续使用状态保护方案。完整回放和决策边界见 [HRO 后期时间剖面结果](docs/HRO_TEMPORAL_PROFILE_RESULTS.md)。
 
 The matched HTF refinement audit shows that a localized early-outer objective
 reduces its target window while degrading the middle-time and entry windows.
@@ -106,9 +106,27 @@ The heatmap summarizes the local objective geometry used to design the next scre
 
 ![Ensemble coverage by normalized time and radius / 按归一化时间与半径展示的集成覆盖率](assets/research_v1/wp6_hro_uncertainty_profile.png)
 
-The uncertainty profile identifies recAS entry and outer-radius coverage as the main calibration targets. Coverage remains descriptive, and engineering acceptance stays closed until independent calibration, energy closure and unseen-domain validation are available. The boundary is recorded in [WP6 risk acceptance audit](docs/WP6_RISK_ACCEPTANCE_AUDIT.md).
+The uncertainty profile identifies Parameter 2 entry and outer-radius coverage as the main calibration targets. Coverage remains descriptive, and engineering acceptance stays closed until independent calibration, energy closure and unseen-domain validation are available. The boundary is recorded in [WP6 risk acceptance audit](docs/WP6_RISK_ACCEPTANCE_AUDIT.md).
 
-不确定性剖面将 recAS 入口和外侧径向带确定为主要校准目标。当前覆盖率仍属于描述性证据，在独立校准、能量闭合和未见域验证完成前，工程接受门继续关闭。边界记录在 [WP6 风险接受审计](docs/WP6_RISK_ACCEPTANCE_AUDIT.md)。
+不确定性剖面将 Parameter 2 入口和外侧径向带确定为主要校准目标。当前覆盖率仍属于描述性证据，在独立校准、能量闭合和未见域验证完成前，工程接受门继续关闭。边界记录在 [WP6 风险接受审计](docs/WP6_RISK_ACCEPTANCE_AUDIT.md)。
+
+### Parameter-labeled stage-4 SMA refinement / 参数命名的阶段 4 SMA 优化
+
+The latest low-cost HRO refinement uses a zero-initialized, Parameter 1-only
+stage-4 SMA readout adapter. The state transition, recurrent memory, HTF
+decoder, stage-2 decoder and Parameter 2 readout are frozen. A late-target plus
+early/mid source-distillation loss preserves the entry frame and non-target
+outputs. With three seeds and 120 updates per branch, the selected scale-0.10
+candidate reduced Parameter 1 late stage-4 SMA RMSE from **0.5325 K to 0.4238 K
+(20.4%)**. Parameter 2, HTF, state and entry outputs were unchanged to exact
+replay precision; the six checkpoints replayed successfully with zero physical
+solver calls. This is a local research candidate, not a default or public-
+release promotion. See the [bilingual adapter report](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
+and the [complete evidence summary](evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+
+最新低成本 HRO 优化采用零初始化、仅面向 Parameter 1 的阶段 4 SMA 读出适配器。状态转移、循环记忆、HTF 解码器、阶段 2 解码器和 Parameter 2 读出均冻结；“后段目标 + 早中段源模型蒸馏”损失保持入口帧和非目标输出。三种子、每支 120 次更新下，强度 0.10 候选将 Parameter 1 阶段 4 SMA 后段 RMSE 从 **0.5325 K 降至 0.4238 K（20.4%）**。Parameter 2、HTF、状态和入口输出在精确回放精度内不变；六个检查点回放通过，物理求解器调用为 0。该分支是本地研究候选，不是默认模型或公开发布晋级。详见[双语适配器报告](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)和[完整证据包](evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+
+![Parameter 1 stage-4 SMA error map / Parameter 1 阶段 4 SMA 误差图](assets/research_v1/parameter1_stage4_sma_adapter_error_map.png)
 
 ![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
 

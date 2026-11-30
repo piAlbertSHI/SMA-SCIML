@@ -6,15 +6,15 @@ The existing five-member ensemble predictions were reused to test how a 90% simu
 
 ## Audit scope / 审计范围
 
-- The main calibration split contains 12 recA and 1 recAs cases in the saved scalar snapshot.
-- The recA-only calibration subset has 12 cases and yields a finite 90% interval under the existing finite-sample rule.
-- The recAs-only calibration subset contains one case, so its 90% order statistic is unbounded.
-- The recA-calibrated interval evaluated on all seven recAs cases is a descriptive material-transfer diagnostic.
+- The main calibration split contains 12 Parameter 1 and 1 Parameter 2 cases in the saved scalar snapshot.
+- The Parameter 1-only calibration subset has 12 cases and yields a finite 90% interval under the existing finite-sample rule.
+- The Parameter 2-only calibration subset contains one case, so its 90% order statistic is unbounded.
+- The Parameter 1-calibrated interval evaluated on all seven Parameter 2 cases is a descriptive material-transfer diagnostic.
 
-- 保存的标量快照中，主校准划分包含 12 个 recA 和 1 个 recAs 工况。
-- 只使用 recA 校准子集时有 12 个工况，在现有有限样本规则下可以得到有限的 90% 区间。
-- 只使用 recAs 校准子集时只有 1 个工况，因此 90% 次序统计量要求无界区间。
-- 用 recA 校准并在 7 个 recAs 工况上评价属于描述性材料迁移诊断。
+- 保存的标量快照中，主校准划分包含 12 个 Parameter 1 和 1 个 Parameter 2 工况。
+- 只使用 Parameter 1 校准子集时有 12 个工况，在现有有限样本规则下可以得到有限的 90% 区间。
+- 只使用 Parameter 2 校准子集时只有 1 个工况，因此 90% 次序统计量要求无界区间。
+- 用 Parameter 1 校准并在 7 个 Parameter 2 工况上评价属于描述性材料迁移诊断。
 
 Machine-readable evidence is stored in [audit.json](../evidence/local_studies/wp6_cross_material_calibration_20261124/audit.json).
 

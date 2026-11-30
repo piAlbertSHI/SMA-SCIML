@@ -22,10 +22,10 @@ this repository.
 
 The split is by physical condition. Normalization and conformal calibration
 use the training and calibration partitions only. All 13 test conditions are
-recA, so the replay does not support an unseen-recAs generalization claim.
+Parameter 1, so the replay does not support an unseen-Parameter 2 generalization claim.
 
 划分按物理工况进行。归一化和保序区间校准只使用训练集和校准集。13 个测试
-工况全部为 recA，因此该回放不能支持未见 recAs 的泛化结论。
+工况全部为 Parameter 1，因此该回放不能支持未见 Parameter 2 的泛化结论。
 
 ## WP2 scalar proxy / WP2 标量代理
 

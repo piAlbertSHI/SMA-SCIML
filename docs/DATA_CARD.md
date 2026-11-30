@@ -8,9 +8,9 @@
 | Historical multi-cycle corpus / 历史多循环数据 | 12 cases; 8 two-cycle train, 4 test including 2 three-cycle cases; 72/46 training/test transitions | Residual-cascade and HRO benchmarks / 残差级联与分层循环算子基准 |
 | Historical loading fields / 历史加载场 | 200 distinct single-cycle conditions with a fixed 140/30/30 split and 54 matched conditions in the revised single-cycle archive / 200 个独立单循环工况，固定 140/30/30 划分，54 个工况在修订单循环归档中有配对 | First-loading displacement, deflection, temperature and martensite-fraction benchmarks / 首循环加载位移、挠度、温度和马氏体相分数基准 |
 
-Each corpus has its own configuration history and validation scope. Configuration A/B in the field demonstrations maps to the archived material indicators recA/recAS. The 63-case test partition contains only recA; it does not establish cross-material generalization. Radius and thickness co-vary at fixed R/t, limiting geometric extrapolation claims.
+Each corpus has its own configuration history and validation scope. Configuration A/B in the field demonstrations maps to the archived material indicators Parameter 1/Parameter 2. The 63-case test partition contains only Parameter 1; it does not establish cross-material generalization. Radius and thickness co-vary at fixed R/t, limiting geometric extrapolation claims.
 
-各组数据具有各自的配置历史和验证范围。场演示中的配置 A/B 对应归档材料标识 recA/recAS。63 工况测试分区仅含 recA，不能证明跨材料泛化；半径与厚度按固定 R/t 联动，几何外推结论因此受限。
+各组数据具有各自的配置历史和验证范围。场演示中的配置 A/B 对应归档材料标识 Parameter 1/Parameter 2。63 工况测试分区仅含 Parameter 1，不能证明跨材料泛化；半径与厚度按固定 R/t 联动，几何外推结论因此受限。
 
 ## Distributed snapshots / 分发快照
 

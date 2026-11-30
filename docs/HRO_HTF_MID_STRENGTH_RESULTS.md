@@ -23,12 +23,12 @@ matched continuation control.
 | Early-outer HTF | 1.756653 K | 1.773782 K | +0.98% |
 | Mid HTF, all radius | 0.272789 K | 0.245726 K | **−9.92%** |
 | Mid HTF, outer radius | 0.398359 K | 0.351709 K | **−11.71%** |
-| recA combined future field | 0.569584 K | 0.568083 K | −0.26% |
-| recAS combined future field | 0.895612 K | 0.895345 K | −0.03% |
+| Parameter 1 combined future field | 0.569584 K | 0.568083 K | −0.26% |
+| Parameter 2 combined future field | 0.895612 K | 0.895345 K | −0.03% |
 
 The stronger branch stayed within the five-percent state limit and improved
 the aggregate mid-time window. It failed the strict candidate gate because
-the seed-level recA/recAS future-field comparisons, per-material entry checks,
+the seed-level Parameter 1/Parameter 2 future-field comparisons, per-material entry checks,
 mid-window checks and early-outer checks were not all non-regressive. The
 failure is concentrated in small boundary changes rather than a state blow-up.
 The largest state-block change was **+0.31%** in HTF4.
@@ -84,11 +84,11 @@ public-facing default.
 | 早段外侧 HTF | 1.756653 K | 1.773782 K | +0.98% |
 | 中段 HTF 全径向 | 0.272789 K | 0.245726 K | **−9.92%** |
 | 中段 HTF 外侧 | 0.398359 K | 0.351709 K | **−11.71%** |
-| recA 综合未来场 | 0.569584 K | 0.568083 K | −0.26% |
-| recAS 综合未来场 | 0.895612 K | 0.895345 K | −0.03% |
+| Parameter 1 综合未来场 | 0.569584 K | 0.568083 K | −0.26% |
+| Parameter 2 综合未来场 | 0.895612 K | 0.895345 K | −0.03% |
 
 强度 0.05 分支满足五个百分点的状态限制，并改善了整体中段窗口。但它没有通过严格候选
-门禁，因为逐种子 recA/recAS 未来场、逐材料入口、中段窗口和早段外侧指标没有全部保持
+门禁，因为逐种子 Parameter 1/Parameter 2 未来场、逐材料入口、中段窗口和早段外侧指标没有全部保持
 不退步。退步主要集中在小幅边界变化，而不是状态发散。最大状态块变化为 HTF4 的
 **+0.31%**。
 

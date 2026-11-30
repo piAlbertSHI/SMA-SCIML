@@ -8,14 +8,14 @@ The post-selection audit resolves c3s4 field error along normalized stage time. 
 
 | Material and channel / 材料与通道 | Protected peak K / 状态保护峰值 | Formal peak K / 形式参考峰值 | Peak time / 峰值时间 | Interpretation / 解释 |
 |---|---:|---:|---:|---|
-| recA SMA | 1.586 | 1.546 | 0.531 | Mid-stage and late error remain higher |
-| recA HTF | 1.379 | 1.478 | 0.041 | Early spike improves, later plateau remains higher |
-| recAS SMA | 2.272 | 2.639 | 0.959 | Late-cycle error improves materially |
-| recAS HTF | 2.594 | 2.816 | 0.041 | Early entrance spike improves, late error remains elevated |
+| Parameter 1 SMA | 1.586 | 1.546 | 0.531 | Mid-stage and late error remain higher |
+| Parameter 1 HTF | 1.379 | 1.478 | 0.041 | Early spike improves, later plateau remains higher |
+| Parameter 2 SMA | 2.272 | 2.639 | 0.959 | Late-cycle error improves materially |
+| Parameter 2 HTF | 2.594 | 2.816 | 0.041 | Early entrance spike improves, late error remains elevated |
 
-The protected checkpoint shifts the error pattern rather than removing it. recAS SMA benefits most at late stage-4 time. HTF improvements concentrate at the early entrance spike, while recA SMA and the later HTF plateau remain open.
+The protected checkpoint shifts the error pattern rather than removing it. Parameter 2 SMA benefits most at late stage-4 time. HTF improvements concentrate at the early entrance spike, while Parameter 1 SMA and the later HTF plateau remain open.
 
-状态保护检查点改变了误差分布，但没有消除误差。recAS SMA 在第四阶段后段收益最大。HTF 的改善集中在早期入口尖峰，recA SMA 和后段 HTF 平台仍然开放。
+状态保护检查点改变了误差分布，但没有消除误差。Parameter 2 SMA 在第四阶段后段收益最大。HTF 的改善集中在早期入口尖峰，Parameter 1 SMA 和后段 HTF 平台仍然开放。
 
 ## Implication for the next experiment / 对下一实验的含义
 

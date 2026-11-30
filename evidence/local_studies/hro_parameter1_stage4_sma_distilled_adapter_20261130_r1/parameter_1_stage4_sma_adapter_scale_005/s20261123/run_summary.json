@@ -1,0 +1,30 @@
+{
+  "status": "completed_parameter_1_stage4_sma_adapter_branch",
+  "seed": 20261123,
+  "scale": 0.05,
+  "trainable_parameters": [
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.0.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.0.bias",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.2.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.2.bias"
+  ],
+  "updates": 120,
+  "training_seconds": 224.0376960000067,
+  "checkpoint_replay_exact": true,
+  "fresh_solver_calls": 0,
+  "execution_shapes": {
+    "states": [
+      1,
+      14,
+      515
+    ],
+    "fields": [
+      1,
+      6,
+      2,
+      10,
+      51
+    ]
+  },
+  "model_sha256": "b43654bbff28f8649995bda1f6baab2d25701fb6816d8b8f2479dab9afb1d50e"
+}
