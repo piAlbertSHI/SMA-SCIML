@@ -206,4 +206,26 @@ The archived delta-localization figure summarizes the same result across the two
 
 ![Third-cycle SMA delta localization](../evidence/local_studies/hro_composite_candidate_delta_20261127_r1/delta_localization.png)
 
+## Material-expert stage-4 readout diagnostic
+
+The material-expert stage-4 decoder extension gives recA and recAS separate
+zero-initialized residual heads while freezing the state and transition path.
+The six-branch screen reduced the internal c2s4 mid-time HTF proxy by
+**35.87%** and **34.67%** at scales 0.10 and 0.20, but failed the seed-wise
+mid-time and material-future gates. The post-selection c3s4 audit found
+fit-joint versus future gradient cosines of **−0.755** and **−0.748**, and
+early-outer versus future cosines of **−0.530** and **−0.492**. RecA and recAS
+future gradients are exactly decoupled because their expert parameter blocks do
+not overlap. The extension is therefore retained as a diagnostic architecture,
+while the protected-state reference remains the default.
+
+材料专家阶段 4 解码器扩展为 recA 和 recAS 配置独立的零初始化残差头，同时冻结状态和转移路径。六分支筛选在强度 0.10 和 0.20
+下使内部 c2s4 中段 HTF 代理下降 **35.87%** 和 **34.67%**，但未通过逐种子中段和逐材料 future 门禁。选择后 c3s4 审计得到拟合联合目标与
+future 的梯度余弦为 **−0.755** 和 **−0.748**，早段外侧与 future 为 **−0.530** 和 **−0.492**。由于两个专家参数块互不重叠，recA 与 recAS
+future 梯度完全解耦。该扩展保留为诊断架构，状态保护参考继续作为默认方案。
+
+Evidence is recorded in [the stage-4 adapter report](HRO_HTF_STAGE4_ADAPTER_RESULTS.md),
+the [material-expert screen](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json),
+and the [c3s4 expert-gradient audit](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json).
+
 Open boundaries remain unseen-material and independent-grid generalization, long-horizon physical truth, hidden-state storage ownership, port-level energy closure, new-design solver confirmation, independent experiment or FE validation, default-model promotion, and public-release review.
