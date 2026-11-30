@@ -248,6 +248,15 @@ and [adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md).
 
 随后将已选定的 Parameter 1 和 Parameter 2 专家头合并为每个种子一个联合读出检查点。相对共享复合基线，Parameter 1 和 Parameter 2 的阶段 4 SMA 后段 RMSE 分别改善 **20.4%** 和 **38.0%**，三个种子均成立。HTF、状态和入口输出与源候选在回放精度内一致。合并要求共享骨干逐项精确一致，新增训练和物理求解器调用均为 0。该结果作为固定划分的内部候选登记在[联合证据摘要](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)中。
 
+As a post-selection historical check, the joint readout was replayed on the
+two archived three-cycle test cases.  Mean c3s4 SMA field RMSE decreased by
+**2.3%** for Parameter 1 and **5.9%** for Parameter 2.  The corresponding HTF
+field RMSE was unchanged to numerical precision.  Seed-wise direction was not
+uniform, so this remains diagnostic evidence rather than a new promotion gate.
+See the [three-cycle audit](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json).
+
+随后将联合读出放到归档的两个三循环测试工况上做选择后的历史核验。c3s4 SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**；对应 HTF 场 RMSE 在数值精度内保持不变。逐种子变化方向并不完全一致，因此该结果仍属于诊断证据，不新增晋级门。详见[三循环审计](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
+
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验

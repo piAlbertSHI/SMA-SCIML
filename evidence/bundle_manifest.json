@@ -304,7 +304,7 @@
     "docs/NOMENCLATURE.md": "afc5b4af30434f3c11866ff8a53299fd72724e0944a0d92c2b7666f85e71bc6e",
     "docs/OPERATOR_MATERIAL_STRATIFIED_AUDIT.md": "a43795c4c3aef0204da467e5d0d112454b8208be585a13270278e9631efaa93d",
     "docs/PROJECT_READINESS_20261124.md": "9008ce6ff6504dcb27e1b0d75bfc732341c06cb946dbd679f9af018c2d92b277",
-    "docs/PROJECT_STATUS.md": "ba29df8106bc3b1b0be1e98c47bf0a105043c44a1b62b43cb9a95f43a80b07ba",
+    "docs/PROJECT_STATUS.md": "ef7e8c28992c67ae05135f314afff2f04dbfda7f1af96946d207365ff2d07620",
     "docs/PUBLIC_RELEASE_CHECKLIST.md": "09ebfade033ff0dd6808b037a7a1b02d7b79af479119828dbd9f7f58d28955f0",
     "docs/QUICKSTART.md": "331e7e223fddd74ab014bfb9cd3853a5c7d458d27b154d62434b0b08b4dc4568",
     "docs/README.md": "1ededef677dff6754e4cf066143b8c9beea531f0c47fa6b1bf0795b0c46ba6f5",
@@ -3691,7 +3691,7 @@
     "examples/verify_wp6_acceptance_matrix.py": "767f33a8b2578e87ed3b64e4432d6fe95e329d05ade137f641e2d62ea8524f9e",
     "examples/wp5_identifiability_interval.py": "4ce06f0d6a8f451d6ecb11cc3657eac0e40e8a916bad4b03055a5972fbfeacfe",
     "examples/wp5_inverse_sensitivity.py": "5732303fa442f6d601510b1486ebe8a9f94865ba5638bb3237abafade1275748",
-    "README.md": "a6ba276707789d4651355c49b0f454e06cd04eb4254a1876e5c3accb9499279b",
+    "README.md": "6ff707f8e84a8274c23828f74018bd1c7e0a3d997b1feb0e47b8ac69da2572c4",
     "requirements.txt": "710b03021968398b312d69081ab3bc67bcb98550e3618cb627896307dad23de6",
     "SciML/__init__.py": "5873b98123dd50ceea7e98f8f1e39e9cfc3a365bc675692d1602a5ab6f44ed2a",
     "SciML/active_learning/learning_design_loop.py": "39e364b361824a132b4d0a0deb245dcc5efa513511707e15336ab7afcd807b23",
@@ -3960,7 +3960,7 @@
     "tools/summarize_modal.py": "a8737afc91c0b35ab954d13962e7f3f5a092105826876d0e637004d29aa3279b",
     "tools/verify_mean_stage.py": "4795ab34c32b1a0caa45fb1ccb5c36e040b144b08c5363c23740d52702c5e3fe",
     "assets/research_v1/parameter1_stage4_sma_adapter_error_map.png": "f0b7867a1406d5d3711ead00325102d0cc5841c52dbe644ae604db375aff0df5",
-    "docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md": "8ad77e5192939ee292b0b7217c8c9279e9317db6bc4c140bc5216f764b3d4610",
+    "docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md": "954653c8349bcb257b19d0574025aacc3f425c732451b8cfa355e0e34100d6cc",
     "examples/hro_parameter1_stage4_sma_adapter_screen.py": "4438b5c22d784ffe6bf1a27105ae214ffa0196dcd3b39c2f2c5b57bc37bc70ff",
     "examples/plot_parameter1_stage4_sma_adapter.py": "60a4e8ab5917d1c0f9f512ebf748c697c8171d85fa2efd96961260149930f581",
     "evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/matched_control/s20261121/validation.json": "e033597884a8b7ddf893c0802bcc632d75bf86120456fc774f6c67eb2f36818e",
@@ -4044,6 +4044,9 @@
     "evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/s20261123/validation.json": "a412de5d8997a01b5e235eb166823266d0291acc2bbdd76bf0e645e9ab064023",
     "evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json": "e5050861e86ce1bf6d3d6cfcd741f46c9506831d13c9d47e2c9a5cb929b1a49d",
     "examples/merge_parameter_stage4_sma_adapters.py": "934e1b96ce967145f327e1d405780ffeb5d1eef022fd9e697f0cb6c5a9585788",
-    "examples/plot_parameter_joint_stage4_sma_adapter.py": "71cf56c2d9604af8bd3919ed160e152d6d77f5cf95bf1ab001306bf896b1686e"
+    "examples/plot_parameter_joint_stage4_sma_adapter.py": "71cf56c2d9604af8bd3919ed160e152d6d77f5cf95bf1ab001306bf896b1686e",
+    "evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/protocol.json": "cdce28c15ce3633c5c4941aaef2ea56f9d4b052b7b4c16a9a4016433c5d3f3ba",
+    "evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json": "886974f2ba7b17222a070678ae73b94a0e721d7f8b736291aa13a2d2e11a3772",
+    "examples/audit_parameter_joint_three_cycle.py": "be7c9d7d6814b1ff2c6600c6679f7a9fb53c6daa640da94f46ad7e4d3f2bee34"
   }
 }

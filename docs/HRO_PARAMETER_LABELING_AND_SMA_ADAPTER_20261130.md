@@ -140,6 +140,33 @@ solver calls.
 [`summary.json`](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)。
 验证器回放三个联合检查点，将两个参数专家分别与源候选逐项对照，并确认没有新的训练和物理求解器调用。
 
+## Historical three-cycle audit / 历史三循环回放
+
+As a post-selection check, the shared baseline and joint readout were replayed
+on the archived two-case three-cycle test cohort.  The mean c3s4 SMA field
+RMSE decreased by **2.3%** for Parameter 1 and **5.9%** for Parameter 2, while
+the corresponding HTF RMSE was unchanged to numerical precision.
+
+作为选择后的独立核验，将共享基线和联合读出放到归档的两个三循环测试工况上回放。
+c3s4 SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**；
+对应 HTF RMSE 在数值精度内保持不变。
+
+| Metric / 指标 | Shared baseline / 共享基线 | Joint readout / 联合读出 | Mean change / 均值变化 |
+|---|---:|---:|---:|
+| Parameter 1 c3s4 SMA field RMSE | 1.5318 K | 1.4967 K | −2.3% |
+| Parameter 1 c3s4 HTF field RMSE | 0.6107 K | 0.6107 K | unchanged |
+| Parameter 2 c3s4 SMA field RMSE | 1.7405 K | 1.6386 K | −5.9% |
+| Parameter 2 c3s4 HTF field RMSE | 1.0721 K | 1.0721 K | unchanged |
+
+The post-selection audit is descriptive evidence.  The direction is not
+uniform for every seed, so the result does not replace independent-material or
+long-horizon validation.  The full replay record is in
+[`summary.json`](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json).
+
+该回放属于描述性证据，逐种子变化方向并不完全一致，因此不能替代独立材料和长时验证。
+完整回放记录见
+[`summary.json`](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
+
 ## Rejected broader continuation / 被拒绝的全参数续训
 
 For completeness, a broader gradient-surgery continuation was also screened

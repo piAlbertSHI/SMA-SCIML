@@ -1,0 +1,45 @@
+{
+  "status": "written_before_joint_readout_three_cycle_audit",
+  "experiment": "hro_parameter_joint_three_cycle_audit_20261130_r1",
+  "runs": {
+    "shared_baseline": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+    "joint_readout": "evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "three_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "test_case_count": 4,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_checkpoint_sha256": {
+    "shared_baseline": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "joint_readout": {
+      "20261121": "06eed87cba85f8d45b9653400394e560c6e2f1fc63c72a5fef745eb21d7aed24",
+      "20261122": "13842a660fb8751067f992fb569259bbfbf94ff1ff6024985426d36ba45918ba",
+      "20261123": "a55d0795412b9f0f8cb877980431b51726a15fbcbb60bfdfd89ab3f39955d2d9"
+    }
+  },
+  "source_code_sha256": {
+    "examples/audit_parameter_joint_three_cycle.py": "be7c9d7d6814b1ff2c6600c6679f7a9fb53c6daa640da94f46ad7e4d3f2bee34"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": true,
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}
