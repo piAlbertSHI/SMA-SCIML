@@ -1,0 +1,34 @@
+{
+  "status": "written_before_parameter_joint_adapter_merge",
+  "experiment": "hro_parameter_joint_stage4_sma_adapter_20261130_r1",
+  "parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "source_candidates": {
+    "parameter_1": "parameter_1_stage4_sma_adapter_scale_010",
+    "parameter_2": "parameter_2_stage4_sma_adapter_scale_010",
+    "baseline": "composite_projection_010"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "merge_rule": "copy the Parameter 1 expert head from the Parameter 1 candidate and the Parameter 2 expert head from the Parameter 2 candidate; require exact shared-backbone equality",
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "source_code_sha256": {
+    "examples/merge_parameter_stage4_sma_adapters.py": "934e1b96ce967145f327e1d405780ffeb5d1eef022fd9e697f0cb6c5a9585788"
+  },
+  "baseline_checkpoint_sha256": {
+    "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+    "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+    "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+  }
+}

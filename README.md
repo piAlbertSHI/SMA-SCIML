@@ -112,19 +112,16 @@ The uncertainty profile identifies Parameter 2 entry and outer-radius coverage a
 
 ### Parameter-labeled stage-4 SMA refinement / 参数命名的阶段 4 SMA 优化
 
-The latest low-cost HRO refinement uses a zero-initialized, Parameter 1-only
-stage-4 SMA readout adapter. The state transition, recurrent memory, HTF
-decoder, stage-2 decoder and Parameter 2 readout are frozen. A late-target plus
-early/mid source-distillation loss preserves the entry frame and non-target
-outputs. With three seeds and 120 updates per branch, the selected scale-0.10
-candidate reduced Parameter 1 late stage-4 SMA RMSE from **0.5325 K to 0.4238 K
-(20.4%)**. Parameter 2, HTF, state and entry outputs were unchanged to exact
-replay precision; the six checkpoints replayed successfully with zero physical
-solver calls. This is a local research candidate, not a default or public-
-release promotion. See the [bilingual adapter report](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
-and the [complete evidence summary](evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json).
+The low-cost HRO refinement adds zero-initialized, parameter-specific stage-4
+SMA readout adapters. The state transition, recurrent memory, HTF decoder and
+stage-2 decoder stay shared. A late-target plus early/mid source-distillation
+loss preserves the entry frame and non-target outputs. With three seeds and
+120 updates per branch, the selected scale-0.10 candidate reduced Parameter 1
+late stage-4 SMA RMSE from **0.5325 K to 0.4238 K (20.4%)**. Parameter 2 was
+then screened under the same protocol, and the two selected experts were
+assembled into the joint readout shown below.
 
-最新低成本 HRO 优化采用零初始化、仅面向 Parameter 1 的阶段 4 SMA 读出适配器。状态转移、循环记忆、HTF 解码器、阶段 2 解码器和 Parameter 2 读出均冻结；“后段目标 + 早中段源模型蒸馏”损失保持入口帧和非目标输出。三种子、每支 120 次更新下，强度 0.10 候选将 Parameter 1 阶段 4 SMA 后段 RMSE 从 **0.5325 K 降至 0.4238 K（20.4%）**。Parameter 2、HTF、状态和入口输出在精确回放精度内不变；六个检查点回放通过，物理求解器调用为 0。该分支是本地研究候选，不是默认模型或公开发布晋级。详见[双语适配器报告](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)和[完整证据包](evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+最新低成本 HRO 优化增加了零初始化、参数专属的阶段 4 SMA 读出适配器。状态转移、循环记忆、HTF 解码器和阶段 2 解码器保持共享；“后段目标 + 早中段源模型蒸馏”损失保持入口帧和非目标输出。三种子、每支 120 次更新下，强度 0.10 候选使 Parameter 1 阶段 4 SMA 后段 RMSE 从 **0.5325 K 降至 0.4238 K（20.4%）**。随后按相同协议筛选 Parameter 2，并将两个选定专家合并为下方的联合读出。
 
 ![Parameter 1 stage-4 SMA error map / Parameter 1 阶段 4 SMA 误差图](assets/research_v1/parameter1_stage4_sma_adapter_error_map.png)
 
@@ -138,6 +135,22 @@ physical-solver calls. See the [Parameter 2 evidence summary](evidence/local_stu
 同一冻结适配器协议随后用于 **Parameter 2**。强度 0.10 分支将阶段 4 SMA 后段 RMSE 从 **1.3922 K 降至 0.8630 K（38.0%）**，并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两组参数筛选均使用三种子、每支 120 次更新和 0 次物理求解器调用。详见[Parameter 2 证据摘要](evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
 ![Parameter 2 stage-4 SMA error map / Parameter 2 阶段 4 SMA 误差图](assets/research_v1/parameter2_stage4_sma_adapter_error_map.png)
+
+The two selected parameter-specific SMA experts were assembled into one joint
+HRO checkpoint per seed.  The merge keeps the state transition, recurrent
+memory, HTF decoder and stage-2 decoder shared, while retaining one trained
+stage-4 SMA readout for each public parameter label.  Against the shared
+composite baseline, late stage-4 SMA RMSE falls from **0.5325 K to 0.4238 K
+(20.4%)** for Parameter 1 and from **1.3922 K to 0.8630 K (38.0%)** for
+Parameter 2.  Both gains hold for all three seeds.  HTF, state and entry
+outputs match their source candidates to replay precision, with zero new
+training and zero physical-solver calls.  The [joint evidence summary](evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
+and [bilingual method report](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
+record the merge rule and verification gates.
+
+两个参数集的 SMA 专属专家头随后合并为每个种子一个联合 HRO 检查点。状态转移、循环记忆、HTF 解码器和阶段 2 解码器保持共享，同时为每个对外参数标签保留一个已训练的阶段 4 SMA 读出头。相对共享复合基线，Parameter 1 阶段 4 SMA 后段 RMSE 从 **0.5325 K 降至 0.4238 K（20.4%）**，Parameter 2 从 **1.3922 K 降至 0.8630 K（38.0%）**，三个种子均得到改善。HTF、状态和入口输出与各自源候选在回放精度内一致，没有新的训练和物理求解器调用。详见[联合证据摘要](evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[双语方法报告](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)。
+
+![Joint Parameter 1/Parameter 2 stage-4 SMA improvement / Parameter 1/Parameter 2 联合阶段 4 SMA 改善](assets/research_v1/parameter_joint_stage4_sma_adapter_error_map.png)
 
 ![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
 

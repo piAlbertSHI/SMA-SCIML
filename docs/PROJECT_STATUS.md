@@ -237,6 +237,17 @@ Parameter 1 candidate. See the [Parameter 2 evidence summary](../evidence/local_
 
 随后对 Parameter 2 运行了相同的参数专属读出筛选。强度 0.10 分支使阶段 4 SMA 后段 RMSE 降低 **38.0%**（1.3922→0.8630 K），并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两个强度均通过固定划分、三种子门禁，选定分支与 Parameter 1 候选一并登记为本地研究候选。详见[Parameter 2 证据摘要](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
+The selected Parameter 1 and Parameter 2 experts were then merged into one
+joint readout checkpoint per seed.  Relative to the shared composite baseline,
+late stage-4 SMA RMSE improved by **20.4%** for Parameter 1 and **38.0%** for
+Parameter 2, with both gains present for all three seeds.  HTF, state and entry
+outputs matched the source candidates to replay precision.  The merge required
+exact shared-backbone equality and added zero training and solver calls.  It is
+recorded as a fixed-split internal candidate in the [joint evidence summary](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
+and [adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md).
+
+随后将已选定的 Parameter 1 和 Parameter 2 专家头合并为每个种子一个联合读出检查点。相对共享复合基线，Parameter 1 和 Parameter 2 的阶段 4 SMA 后段 RMSE 分别改善 **20.4%** 和 **38.0%**，三个种子均成立。HTF、状态和入口输出与源候选在回放精度内一致。合并要求共享骨干逐项精确一致，新增训练和物理求解器调用均为 0。该结果作为固定划分的内部候选登记在[联合证据摘要](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)中。
+
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验

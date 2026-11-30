@@ -24,9 +24,9 @@ screen target                                   ── one expert trainable, one
 The adapter is a two-layer residual head selected by a one-hot parameter
 feature.  Its output is multiplied by the decoder time gate, so the entry
 field remains unchanged.  It does not alter the explicit state, recurrent
-memory, HTF field, stage-2 field, or Parameter 2 stage-4 SMA field.
+memory, HTF field, stage-2 field, or the non-target stage-4 SMA field.
 
-该架构增加一个零初始化、参数专属的阶段 4 SMA 读出适配器，并为两个对外参数标签各设置一个专家头。状态转移、循环记忆、阶段 2 和 HTF 读出全部冻结，每次筛选只训练选定参数的专家头，另一专家头保持零初始化。残差仍经过解码器时间门控，因此入口场保持不变。
+该架构增加一个零初始化、参数专属的阶段 4 SMA 读出适配器，并为两个对外参数标签各设置一个专家头。状态转移、循环记忆、阶段 2 和 HTF 读出全部冻结，每次筛选只训练选定参数的专家头，另一专家头保持冻结。残差仍经过解码器时间门控，因此入口场保持不变。
 
 ## Fixed-data screen / 固定数据筛选
 
@@ -97,6 +97,49 @@ replay-verifiable gate results.
 Parameter 2 的完整证据包见
 [`summary.json`](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)，其中包含六个分支检查点、训练历史、验证记录和可回放的门禁结果。
 
+## Joint Parameter 1/Parameter 2 readout / Parameter 1/Parameter 2 联合读出
+
+The selected Parameter 1 and Parameter 2 heads were then assembled into one
+checkpoint per seed.  The shared HRO state transition, recurrent memory, HTF
+decoder and stage-2 decoder are identical across the source checkpoints.  The
+merge copies the two independently selected SMA experts and requires exact
+equality for the shared weights.  It performs no additional optimization and
+uses no physical-solver call.
+
+随后将已选定的 Parameter 1 和 Parameter 2 SMA 专家头合并为每个种子一个
+联合检查点。两个源检查点的 HRO 状态转移、循环记忆、HTF 解码器和阶段 2 解码器
+完全一致；合并过程复制两个独立筛选得到的 SMA 专家，并对共享权重执行精确一致性
+检查。该步骤不增加优化，也不调用物理求解器。
+
+| Metric / 指标 | Shared baseline / 共享基线 | Joint readout / 联合读出 | Change / 变化 |
+|---|---:|---:|---:|
+| Parameter 1 late stage-4 SMA RMSE | 0.5325 K | 0.4238 K | −20.4% |
+| Parameter 2 late stage-4 SMA RMSE | 1.3922 K | 0.8630 K | −38.0% |
+| Parameter 1 late stage-4 HTF RMSE | 0.1720 K | 0.1720 K | unchanged |
+| Parameter 2 late stage-4 HTF RMSE | 0.3106 K | 0.3106 K | unchanged |
+| State and entry outputs | baseline | exact replay match | pass |
+
+Both SMA improvements hold for all three seeds.  The joint checkpoint is a
+compact demonstration of parameter-conditioned readout capacity.  It remains
+an internal fixed-split candidate until independent material, grid,
+long-horizon and energy-contract evidence are added.
+
+两个参数集的 SMA 改善在三个种子上均成立。联合检查点展示了参数条件化读出头
+在共享状态空间上的组合能力。在独立材料、网格、长时和能量契约证据补齐前，
+该检查点仍属于固定划分的内部候选。
+
+![Joint Parameter 1/Parameter 2 stage-4 SMA improvement / Parameter 1/Parameter 2 联合阶段 4 SMA 改善](../assets/research_v1/parameter_joint_stage4_sma_adapter_error_map.png)
+
+The complete merge evidence is summarized in
+[`summary.json`](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json).
+The verifier replays all three merged checkpoints, checks both parameter
+experts against their source candidates and confirms zero fresh training and
+solver calls.
+
+联合合并证据见
+[`summary.json`](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)。
+验证器回放三个联合检查点，将两个参数专家分别与源候选逐项对照，并确认没有新的训练和物理求解器调用。
+
 ## Evidence and boundary / 证据与边界
 
 The complete six-branch evidence bundle is summarized in
@@ -128,6 +171,12 @@ python -u -m examples.hro_parameter1_stage4_sma_adapter_screen `
 python -u -m examples.hro_parameter1_stage4_sma_adapter_screen `
   --target-parameter 2 --distilled --verify-only `
   --output evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1
+```
+
+```powershell
+python -u -m examples.merge_parameter_stage4_sma_adapters `
+  --verify-only `
+  --output evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3
 ```
 
 The verifier replayed all six candidate checkpoints, recomputed the scores and
