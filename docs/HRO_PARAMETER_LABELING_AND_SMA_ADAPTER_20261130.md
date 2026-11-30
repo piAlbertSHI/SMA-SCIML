@@ -195,6 +195,37 @@ module-isolated joint readout as the better controlled intervention.
 且一个种子的非目标 Parameter 2 后段 SMA 误差增加 **1.80%**。两个强度因此均被拒绝。
 该负面结果支持采用参数专家隔离的联合读出方案。
 
+## Parameter 1 late-stage follow-up / Parameter 1 后段跟进筛选
+
+The next low-cost screen isolated the Parameter 1 stage-4 SMA expert and
+restricted the auxiliary target to normalized time 0.60–1.00 and the
+intermediate-to-outer radial band.  The shared composite checkpoint, material-
+balanced batches, three seeds and 120 updates per branch were retained.  The
+scale-0.05 and scale-0.10 branches reduced the internal Parameter 1 late-SMA
+proxy by **11.7%** and **17.4%** on average, respectively.  Both branches kept
+the state blocks within the 5% limit and improved the target proxy for all
+three seeds.
+
+Neither branch passed the complete promotion gate.  Each had a seed-wise
+entry-field regression, a material-future protection failure and a
+Parameter 2 late-SMA protection failure.  The candidates were therefore not
+merged into the joint checkpoint.  This result supports keeping the current
+expert-head merge as the local research candidate and treating the radial
+window as a diagnostic control rather than a default training recipe.  The
+screen used no new physical-solver calls and did not open the sealed test
+cohort.  Its replay-verifiable record is in
+[`summary.json`](../evidence/local_studies/hro_recA_stage4_sma_late_20261130_r1/summary.json).
+
+下一轮低成本筛选只训练 Parameter 1 阶段 4 SMA 专家头，并将辅助目标限制在归一化时间
+0.60–1.00 与中间到外侧径向带。实验保留共享复合检查点、材料均衡批次、三个随机种子和
+每支 120 次更新。强度 0.05 和 0.10 分支分别使 Parameter 1 后段 SMA 内部代理误差均值
+下降 **11.7%** 和 **17.4%**，并且三个种子都改善目标代理。
+
+两个分支都未通过完整晋级门。每个分支均出现逐种子入口场退步、材料 future 保护失败以及
+Parameter 2 后段 SMA 保护失败，因此没有合并到联合检查点。该结果支持继续保留当前联合
+专家头作为本地研究候选，同时把径向窗口作为诊断控制，不作为默认训练方案。该筛选没有
+新的物理求解器调用，也没有打开封存测试工况。可回放记录见上述 `summary.json`。
+
 ## Evidence and boundary / 证据与边界
 
 The complete six-branch evidence bundle is summarized in
@@ -232,6 +263,12 @@ python -u -m examples.hro_parameter1_stage4_sma_adapter_screen `
 python -u -m examples.merge_parameter_stage4_sma_adapters `
   --verify-only `
   --output evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3
+```
+
+```powershell
+python -u -m examples.hro_recA_stage4_sma_late_screen `
+  --verify-only `
+  --output evidence/local_studies/hro_recA_stage4_sma_late_20261130_r1
 ```
 
 The verifier replayed all six candidate checkpoints, recomputed the scores and
