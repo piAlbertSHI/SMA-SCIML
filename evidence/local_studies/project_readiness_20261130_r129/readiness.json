@@ -1,0 +1,819 @@
+{
+  "status": "verified_project_readiness_current",
+  "evidence_status_checks": {
+    "wp2_scalar_export_join": true,
+    "wp2_failure_labels": true,
+    "wp3_transition_semantics": true,
+    "wp3_runtime_restart": true,
+    "wp3_long_horizon": true,
+    "wp4_operator_branches": true,
+    "wp5_identifiability": true,
+    "wp6_acceptance": true,
+    "release_readiness": true,
+    "git_history_safety_current": true,
+    "wp4_fluid_head_materials": true,
+    "energy_observed_readout": true,
+    "wp4_htf_time_radius": true,
+    "wp4_temporal_channel_postselection": true,
+    "wp6_hro_ensemble_uncertainty": true,
+    "wp2_valid_subset_training": true,
+    "wp4_stage_residual_scale_screen": true,
+    "wp4_coordinate_grid_transfer": true,
+    "wp3_ensemble_long_horizon": true,
+    "wp3_ensemble_12cycle": true,
+    "hro_composite_long_horizon": true,
+    "hro_composite_terminal_memory_profile": true,
+    "wp6_valid_only_conformal": true,
+    "wp5_local_thermal_tail": true,
+    "wp3_hro_case_validity": true,
+    "wp4_temporal_profile_screen": true,
+    "wp4_material_balanced_late_profile": true,
+    "wp3_material_transfer": true,
+    "wp3_material_transfer_cases": true,
+    "wp3_material_transfer_replay": true,
+    "wp2_failure_risk_oof": true,
+    "wp6_hro_conformal": true,
+    "wp3_material_context": true,
+    "wp3_material_context_residual": true,
+    "wp4_operator_material_stratified": true,
+    "energy_source_semantics_current": true,
+    "wp4_phase_context_screen": true,
+    "wp2_failure_risk_thresholds": true,
+    "wp4_time_gated_residual_screen": true,
+    "wp4_time_gated_residual_postselection": true,
+    "wp4_time_gated_residual_confirmation": true,
+    "wp4_time_gated_residual_confirmation_postselection": true,
+    "release_browser_render_smoke": true,
+    "wp4_htf_stage_propagation": true,
+    "wp4_htf4_state_weight_screen": true,
+    "release_presentation_audit": true,
+    "wp4_recas_stage4_field_weight_screen": true,
+    "wp4_recas_transition_residual_screen": true,
+    "energy_contract_matrix": true,
+    "energy_contract_manifest": true,
+    "wp2_hro_binding": true,
+    "wp6_acceptance_matrix": true,
+    "wp6_hro_uncertainty_profile": true,
+    "wp4_temporal_profile_failure_attribution": true,
+    "wp4_temporal_entry_anchor_screen": true,
+    "wp4_temporal_staged_late_screen": true,
+    "wp5_inverse_sensitivity": true,
+    "wp2_wp4_readiness_current": true,
+    "hro_refinement_readiness_current": true,
+    "hro_composite_delta_localization": true,
+    "hro_radial_gradient_audit": true,
+    "wp4_temporal_material_time_gate_screen": true,
+    "wp4_temporal_material_time_gate_attribution": true,
+    "wp4_temporal_material_additive_sma_screen": true,
+    "wp4_temporal_time_gate_screen": true,
+    "hro_radial_composite_preflight": true,
+    "wp2_wp4_existing_replay": true,
+    "wp2_wp4_archive_components": true,
+    "wp2_wp4_replay_recovery": true,
+    "wp4_fno2d_resolution_transfer": true,
+    "hro_c3s4_htf_gradient_localization": true,
+    "hro_htf_mid_proxy_gradient": true,
+    "hro_htf_early_outer_tradeoff": true,
+    "hro_htf_early_outer_matched_screen": true,
+    "hro_htf_early_outer_postselection": true,
+    "hro_htf_mid_matched_preflight": true,
+    "hro_htf_mid_matched_screen": true,
+    "hro_htf_mid_strength_screen": true,
+    "hro_htf_mid_boundary_protected_screen": true,
+    "hro_htf_mid_recas_entry_protected_screen": true,
+    "hro_htf_mid_recas_entry_weight2_screen": true,
+    "hro_htf_mid_material_stratified_screen": true,
+    "hro_htf_mid_material_stratified_light_screen": true,
+    "hro_htf_mid_material_stratified_recas_mid_protected_screen": true,
+    "hro_htf_boundary_balanced_screen": true,
+    "hro_htf_boundary_failure_attribution": true,
+    "hro_htf_mid_candidate_gradient_localization": true,
+    "hro_htf_mid_decoder_auxiliary_screen": true,
+    "hro_htf_mid_transition4_auxiliary_screen": true,
+    "hro_htf_stage4_frozen_adapter_screen": true,
+    "hro_htf_stage4_material_adapter_screen": true,
+    "hro_htf_stage4_adapter_gradient_alignment": true,
+    "hro_htf_stage4_material_future_protected_screen": true,
+    "hro_htf_stage4_material_expert_adapter_screen": true,
+    "hro_c3s4_expert_adapter_gradient": true,
+    "hro_htf_early_outer_time_gate": true,
+    "hro_c3s4_transition_memory": true,
+    "hro_parameter_joint_stage4_sma_adapter": true,
+    "hro_parameter_joint_three_cycle_audit": true,
+    "hro_parameter1_stage4_sma_late_screen": true
+  },
+  "evidence_records": {
+    "wp2_scalar_export_join": {
+      "status": "verified_wp2_scalar_export_join",
+      "sha256": "dcd4759cd636915a69dbb8d47067ac34d89b1d1665231e5b205209b1cf5f0680"
+    },
+    "wp2_failure_labels": {
+      "status": "verified_scalar63_failure_labels_reconciled",
+      "sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84"
+    },
+    "wp3_transition_semantics": {
+      "status": "verified_wp3_explicit_transition_semantics",
+      "sha256": "03ca0e0dab5260090aa5f889e55692ff867b5d0da09b76cf56bbd3282961b58e"
+    },
+    "wp3_runtime_restart": {
+      "status": "verified_hro_runtime_restart_exact",
+      "sha256": "738e51535e62a2101e8b0dd15e8e62892d49ec7afa8a668599f6c2306c4c4960"
+    },
+    "wp3_long_horizon": {
+      "status": "verified_hro_model_only_six_cycle_stability",
+      "sha256": "6efa45596e8d074c543c678064649407f38476ae6cfe891c84d91672b7ccf739"
+    },
+    "wp4_operator_branches": {
+      "status": "verified_existing_data_operator_branch_comparison",
+      "sha256": "3cfeaf77dd78d48321f1bee448da35c73f410ee0660dd4b77a6bfef5183a577f"
+    },
+    "wp5_identifiability": {
+      "status": "completed_wp5_descriptive_identifiability_interval",
+      "sha256": "87fe644033923558f74c1f057db076abf243c6c5f1f8a3a8f9a3ef75b465b1d3"
+    },
+    "wp6_acceptance": {
+      "status": "verified_wp6_conservative_acceptance_gate",
+      "sha256": "7fa286873869442d2e315a9d90719d7fdc103188c9375d73b17e18127b74bb10"
+    },
+    "release_readiness": {
+      "status": "completed_private_release_readiness_audit",
+      "sha256": "c349cb62e42622d1bbac9f50eb7f7f3abecc7cd75db47080f7c427f81ff5da4c"
+    },
+    "git_history_safety_current": {
+      "status": "completed_git_history_safety_scan",
+      "sha256": "c4f2d82050c27881c8941af15d207233c9a2f16f24364ad89e44f77aaba44a22"
+    },
+    "wp4_fluid_head_materials": {
+      "status": "completed_hro_ensemble_material_stratified_audit",
+      "sha256": "dfa3340287d920e5b34b227a5197d25d07471ec5ab7d571dafd1e0bf52844c97"
+    },
+    "energy_observed_readout": {
+      "status": "completed_archived_observed_energy_readout_audit",
+      "sha256": "b1894cb5d15323c0f37229164c2299e8a4424b0535f2587bf89057e6c4c8c030"
+    },
+    "wp4_htf_time_radius": {
+      "status": "completed_hro_ensemble_htf_time_radius_diagnostic",
+      "sha256": "6d5644fa3e83bc311aa1153443c31ab6fef3ea48e298ee6f5c1985bb59ca4aec"
+    },
+    "wp4_temporal_channel_postselection": {
+      "status": "completed_hro_temporal_channel_postselection_audit",
+      "sha256": "ba46b040c5ea1c67ac0af03733bf1729886d8e2cf136cf9bd7827294d07cd91f"
+    },
+    "wp6_hro_ensemble_uncertainty": {
+      "status": "completed_hro_ensemble_uncertainty_diagnostic",
+      "sha256": "708972afc792628adad7130e78deb522180f591258bbce5b5c85aff2ee5f1b01"
+    },
+    "wp2_valid_subset_training": {
+      "status": "completed_wp2_valid_subset_training_audit",
+      "sha256": "9aef1871e1370284415bbf4737f6064909863ffd27b6fd734a91a4f8ba1ad6b3"
+    },
+    "wp4_stage_residual_scale_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "fb098896d8b771277a3b14f0589f57ccba90318c672246502e4630e09a5b4499"
+    },
+    "wp4_coordinate_grid_transfer": {
+      "status": "completed_hro_coordinate_grid_transfer_audit",
+      "sha256": "728bebd9ed87cb1c90e20701f44ae3d4b92f616ce7c2f6921802f38e919020bf"
+    },
+    "wp3_ensemble_long_horizon": {
+      "status": "completed_hro_ensemble_long_horizon_audit",
+      "sha256": "c66be26358f23cf9ac6e498dbec54167edf96c922adc33a85cbf905421fe6bf7"
+    },
+    "wp3_ensemble_12cycle": {
+      "status": "completed_hro_ensemble_long_horizon_audit",
+      "sha256": "7732f75a0ac03cf3c32993495c005b98242219c3f1b657b634d6bca6338dfa5a"
+    },
+    "hro_composite_long_horizon": {
+      "status": "completed_hro_composite_long_horizon_audit",
+      "sha256": "32e4e5901744a2cd34051ff5080e60a416d6527af4debaf7abdf7a5ea179c627"
+    },
+    "hro_composite_terminal_memory_profile": {
+      "status": "completed_hro_terminal_memory_profile_audit",
+      "sha256": "6809a3256e2006ed672c5202407725ed5a51d1c9ed00dcca9860af415cd71c8a"
+    },
+    "wp6_valid_only_conformal": {
+      "status": "completed_wp6_valid_only_conformal_audit",
+      "sha256": "0594fb59cf3268325cbd8f47c270c94423e76550b8b10d23507ab120516087b1"
+    },
+    "wp5_local_thermal_tail": {
+      "status": "completed_wp5_local_thermal_tail_audit",
+      "sha256": "edc4afe91a5e6a2bfa1e8df572058ddb3bc07ff2f16e44abfdf8e5c7f60d4b98"
+    },
+    "wp3_hro_case_validity": {
+      "status": "verified_hro_multicycle_case_validity",
+      "sha256": "d938d4f0d20bc0eb416fc046654e1c1b6243961587d1a1c1c6cd66833559da96"
+    },
+    "wp4_temporal_profile_screen": {
+      "status": "completed_hro_temporal_profile_screening",
+      "sha256": "b08891b94b62374c6df5a3d23b854cbe8405ca8c70fdaaa2faae10892f075a37"
+    },
+    "wp4_material_balanced_late_profile": {
+      "status": "verified_hro_material_balanced_late_profile_screening",
+      "sha256": "da7b9c86a08579de12aa3421d8385ee73420ac58c0dc163fe7aac2d0c01dce59"
+    },
+    "wp3_material_transfer": {
+      "status": "completed_hro_material_transfer_audit",
+      "sha256": "8fdafd134c48f8a3edd5db25fe4a40625e365184790603f2de96537f7a09f7ae"
+    },
+    "wp3_material_transfer_cases": {
+      "status": "completed_hro_material_transfer_case_diagnostic",
+      "sha256": "3e2887ed774293038f62830fb3bb65adb574a110d237d306c9680651ed1982cf"
+    },
+    "wp3_material_transfer_replay": {
+      "status": "verified_hro_material_transfer_replay",
+      "sha256": "2ab36f0df9cedad8986fe5812a6c78681885be434b58c511ed8578e3d640debe"
+    },
+    "wp2_failure_risk_oof": {
+      "status": "completed_wp2_failure_risk_oof_audit",
+      "sha256": "907bf529ad53da0826125a5e96f24ced0f13d704a4a07637e85a660480523e06"
+    },
+    "wp6_hro_conformal": {
+      "status": "completed_wp6_hro_conformal_diagnostic",
+      "sha256": "76b3e3a73df9d6560a2eeff1d668d99e59da46eb9263afe4d96d104eb09cfb5e"
+    },
+    "wp3_material_context": {
+      "status": "completed_hro_material_context_screen",
+      "sha256": "9cac67daf8688a7c1e154a47b1b79a82173ba859ab21749fcc2347028360c51e"
+    },
+    "wp3_material_context_residual": {
+      "status": "completed_hro_material_context_screen",
+      "sha256": "e014a6fef56df7129e1849ce605bb69226e74897f334aef1bbc13cabfbcabfb8"
+    },
+    "wp4_operator_material_stratified": {
+      "status": "completed_operator_material_stratified_audit",
+      "sha256": "d52d177ac665e2e7faa54954cd099faa3dcabbe31bfd7010b134c5f38207d706"
+    },
+    "energy_source_semantics_current": {
+      "status": "completed_energy_source_semantics_audit",
+      "sha256": "e3a27f35d2337c56bf23cb59bcd16a1008e4d1a8fdf22adaeb5f1acf4be904ac"
+    },
+    "wp4_phase_context_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "85fdec57cfb3e96463be35def309e95f6fbf8ebc3320fa99c97adc7da793906f"
+    },
+    "wp2_failure_risk_thresholds": {
+      "status": "completed_wp2_failure_risk_threshold_audit",
+      "sha256": "1e06a09d18ba4a59f72795c79f13686e805cbb2f673acf1e0f9e6349109067d8"
+    },
+    "wp4_time_gated_residual_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "b7c8d5a811749968b06abed6de220fa53eab2609193ff4abf79fbc5b46b3b1a6"
+    },
+    "wp4_time_gated_residual_postselection": {
+      "status": "completed_hro_time_residual_postselection_audit",
+      "sha256": "94ca3e7e816066ca1f68ebff030509f7f4d99c5222ecedf5735d77a5b5b458fc"
+    },
+    "wp4_time_gated_residual_confirmation": {
+      "status": "completed_hro_time_residual_confirmation",
+      "sha256": "1cf0fb5395b5f496bd64ffed56c27b8028eab0786b127570d4d606bbaf9ba912"
+    },
+    "wp4_time_gated_residual_confirmation_postselection": {
+      "status": "completed_hro_time_residual_confirmation_postselection_audit",
+      "sha256": "aacfabd684d23c985597560d97919e16fc64544276d05f19355351560063f359"
+    },
+    "release_browser_render_smoke": {
+      "status": "completed_local_browser_render_smoke",
+      "sha256": "c3c31a277d89e15b3feee7c881824d297991601b680072d0b7b9862f4eda54c1"
+    },
+    "wp4_htf_stage_propagation": {
+      "status": "completed_hro_htf_stage_propagation_audit",
+      "sha256": "da9200be8764411aa82da185595f9ab280ae90b94258457769030207b16609d2"
+    },
+    "wp4_htf4_state_weight_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "ab792887fac1899054fd3dcbe862100849b5b7619049a56c29ecfe0fb461861e"
+    },
+    "release_presentation_audit": {
+      "status": "passed_presentation_audit",
+      "sha256": "99d3544412cfe638eb87ceca557f11fd6e6af1fe3f3a651da8727e535f64cd27"
+    },
+    "wp4_recas_stage4_field_weight_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "914ab94f21d8c7ebbb2f08656ece66c33a6b01cfe76e1a0098aa68a5bdc29bb4"
+    },
+    "wp4_recas_transition_residual_screen": {
+      "status": "completed_hro_decoder_head_screening",
+      "sha256": "9c1d33b0e9a34247ba988051ff3157a244c25a8ef0901840dbb381e56a690da0"
+    },
+    "energy_contract_matrix": {
+      "status": "verified_hro_energy_contract_matrix",
+      "sha256": "584acd1b6b52423b72f696b2dc693127ff2794784c3e658353dbaefc4ea40de6"
+    },
+    "energy_contract_manifest": {
+      "status": "verified_energy_contract_manifest_gate_closed",
+      "sha256": "a54befc707024eebeed4600fc5f346c4fa6e4f5283378df76a02eb1090068556"
+    },
+    "wp2_hro_binding": {
+      "status": "completed_wp2_hro_binding_boundary_audit",
+      "sha256": "e0c53f0256324c32a189d7a98d9c7d8ff92cda768692511a97f9d941c57b29cf"
+    },
+    "wp6_acceptance_matrix": {
+      "status": "verified_wp6_acceptance_matrix",
+      "sha256": "e3d822fffabc1c0c3bbd33f19ac9f7cabc596c51a0e427fbd3d9749791cf5ce6"
+    },
+    "wp6_hro_uncertainty_profile": {
+      "status": "completed_wp6_hro_uncertainty_profile",
+      "sha256": "6058fed59c47fa6cff5b03d0ec839e6e6281862405221eb7588625689e1f16b2"
+    },
+    "wp4_temporal_profile_failure_attribution": {
+      "status": "completed_hro_temporal_profile_failure_attribution",
+      "sha256": "bcc194dbb4d3a2b241805e6e08a45f4c5337722bbd6a9f6e2f30e1ee94563637"
+    },
+    "wp4_temporal_entry_anchor_screen": {
+      "status": "verified_hro_temporal_entry_anchor_screen",
+      "sha256": "c705f33212d9f9c252d5aca13b561e78ec40881c26fef14b106162b5b6b89374"
+    },
+    "wp4_temporal_staged_late_screen": {
+      "status": "verified_hro_temporal_staged_late_screen",
+      "sha256": "3a5e6a001ddc9c064fceb14af232f1b39b24a4b4f927df9b8d48d3d7a2ee7e52"
+    },
+    "wp5_inverse_sensitivity": {
+      "status": "verified_wp5_controlled_sensitivity",
+      "sha256": "e17871e9d5b3988303cc1ef26cac56b3b2218ffa4fef8f57202b35db65f78c97"
+    },
+    "wp2_wp4_readiness_current": {
+      "status": "verified_wp2_wp4_current_evidence_boundary",
+      "sha256": "68db302f46bebc4bc5cbc6df61b63d2bb669c8524f139c01f67ee6d201c1ad69"
+    },
+    "hro_refinement_readiness_current": {
+      "status": "verified_hro_refinement_readiness_boundary",
+      "sha256": "7b4980f0a85d6d3ec113f0e2d9a74719984c6e74af710914df2523244c642d1e"
+    },
+    "hro_composite_delta_localization": {
+      "status": "completed_hro_composite_candidate_delta_audit",
+      "sha256": "4aea7db0663973910465c52c335dc586106a469452a0da68a5077f822c44a5c4"
+    },
+    "hro_radial_gradient_audit": {
+      "status": "completed_hro_terminal_sma_radial_gradient_conflict_audit",
+      "sha256": "af9577b5031aafde3deb0145ae70a1a1f78a7e9d6d91779fb2660c0b67b18dd8"
+    },
+    "wp4_temporal_material_time_gate_screen": {
+      "status": "verified_hro_temporal_material_time_gate_screen",
+      "sha256": "5c01f7f074e7ce400c994245967c1095311f122148c4eee3bd2fab412b6c3dff"
+    },
+    "wp4_temporal_material_time_gate_attribution": {
+      "status": "completed_hro_temporal_profile_failure_attribution",
+      "sha256": "3e2566e0b20bb522c077239968953d5f62ffea6f918460638ec865d3d5698faf"
+    },
+    "wp4_temporal_material_additive_sma_screen": {
+      "status": "verified_hro_temporal_material_additive_sma_screen",
+      "sha256": "6743707583009735a7c1b605f99d117e3cff5abec378b637c279f09447e04acf"
+    },
+    "wp4_temporal_time_gate_screen": {
+      "status": "verified_hro_temporal_time_gate_screen",
+      "sha256": "a17bbd6a2f62715cafa0a43c4e2693f4f6a62814bf54b4cb2b242bf2a14b4b83"
+    },
+    "hro_radial_composite_preflight": {
+      "status": "completed_hro_radial_composite_preflight",
+      "sha256": "102768c6fcc0141f84af12f6b076041f4e07c49b55f94dfed64112067167603d"
+    },
+    "wp2_wp4_existing_replay": {
+      "status": "failed_before_replay",
+      "sha256": "d9967fbb295950c4e0daf4e9974f0cd27632c1037b6541f5f002201d3f8ec446"
+    },
+    "wp2_wp4_archive_components": {
+      "status": "verified_legacy_components_current_replay_missing",
+      "sha256": "ab029fbf2363f206208503caf36a09a4ead71427b47b322fe5261765b7232d93"
+    },
+    "wp2_wp4_replay_recovery": {
+      "status": "passed_learning_integrity_audit",
+      "sha256": "e9b08af41aa1cd7169ead45ebe02d45ccd31e6f58d6fe3f97c8c6498c1a91488"
+    },
+    "wp4_fno2d_resolution_transfer": {
+      "status": "completed_fno2d_resolution_transfer_diagnostic",
+      "sha256": "e9fd1996ea84029edc515cb7e27189223814635e4dbb92f146d8614f9c4fb764"
+    },
+    "hro_c3s4_htf_gradient_localization": {
+      "status": "completed_hro_c3s4_htf_gradient_localization",
+      "sha256": "0252043e5ba741cbe8a2e6c9e38f185c764fa855eb1709a875715ea069e261de"
+    },
+    "hro_htf_mid_proxy_gradient": {
+      "status": "completed_hro_htf_mid_proxy_gradient",
+      "sha256": "bc0a1dc137cce13344f3594cf22b149705ccc9b19190375355baf039f125789f"
+    },
+    "hro_htf_early_outer_tradeoff": {
+      "status": "completed_hro_htf_early_outer_tradeoff_audit",
+      "sha256": "936b2b252aa8d735592fda1cee4c5d38c3c693978a3f8383cf4f4382b3c7d6ac"
+    },
+    "hro_htf_early_outer_matched_screen": {
+      "status": "completed_hro_htf_early_outer_matched_screening_recovered",
+      "sha256": "12b0181cdd5caa3bdea01f2aec4b9d8d3b1b0e282494c83aa5a8af641fe76bee"
+    },
+    "hro_htf_early_outer_postselection": {
+      "status": "completed_hro_htf_early_outer_postselection",
+      "sha256": "c6b8ae060f5d19e952575e07d3c6b99fdce63f38904602d92b341746ad8b1e2a"
+    },
+    "hro_htf_mid_matched_preflight": {
+      "status": "preflight_hro_htf_mid_matched_screen",
+      "sha256": "77f1b84aaaeb2f7a53b57d0708b2af67ca1af3c9ccf83ddc9248f95df87c461a"
+    },
+    "hro_htf_mid_matched_screen": {
+      "status": "completed_hro_htf_mid_matched_screening",
+      "sha256": "5c416d29ed1d334a85894d2139365ecf41cd36c787046d0f107deb80a61193c1"
+    },
+    "hro_htf_mid_strength_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "072ec44dd1a32cd44992b12eb55d47703c6beae9f3d67d93da2bffab13fcbe83"
+    },
+    "hro_htf_mid_boundary_protected_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "63c15a5a15ab1e9c53bef8582be75b38e50946bf2b4013e84ba3b657fcd5067a"
+    },
+    "hro_htf_mid_recas_entry_protected_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "4f7a41980d0ec52aec24f224fcbc7a0cb7fda1d71d217011d3e4c0e9fdd0720d"
+    },
+    "hro_htf_mid_recas_entry_weight2_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "aa3e462e5d864759b2619d567907ddfa676899d2491a5f062df1eadc7b8236ff"
+    },
+    "hro_htf_mid_material_stratified_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "52de40508f74ad9126a09ae0da57bb172e7a58dce36aa9bce2705c1c378862c3"
+    },
+    "hro_htf_mid_material_stratified_light_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "cc84f04f36886fe8ec610ad188a7741e525d7d42516d37066ff9a09ddaa33d1b"
+    },
+    "hro_htf_mid_material_stratified_recas_mid_protected_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "2634385564abdd857152c99e8ca3e28df171ea223fe6b9635986af55cd874bc6"
+    },
+    "hro_htf_boundary_balanced_screen": {
+      "status": "completed_hro_htf_mid_matched_screening",
+      "sha256": "3acb93863886f275a7fb8fbf3f06d3957c9e304149a4f7a04b6b883811c8c57f"
+    },
+    "hro_htf_boundary_failure_attribution": {
+      "status": "completed_hro_htf_boundary_failure_attribution",
+      "sha256": "afc783b5d2e1eca4e9979b68a14543b46f2ecc951ce65c979eddceb5ca562dea"
+    },
+    "hro_htf_mid_candidate_gradient_localization": {
+      "status": "completed_hro_htf_mid_candidate_gradient_localization",
+      "sha256": "48fd811bb118e59a123444a1da1b14677214b84a13906923481677bf030e0264"
+    },
+    "hro_htf_mid_decoder_auxiliary_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "04b2bae2bb45cae3eeaba7bfb0dab820b8ff42067349fb940a813b4e01147a8d"
+    },
+    "hro_htf_mid_transition4_auxiliary_screen": {
+      "status": "completed_hro_htf_mid_strength_screening",
+      "sha256": "4deb2e8c2bc1bf5a57d362f6637fbf65962fa8b8cbe2cd19487f17f513870d19"
+    },
+    "hro_htf_stage4_frozen_adapter_screen": {
+      "status": "completed_hro_htf_stage4_frozen_adapter_screen",
+      "sha256": "f698784dabd20d28face0b8ee19fe26b74c0fec4adc9cf32d7819b7ca31932ef"
+    },
+    "hro_htf_stage4_material_adapter_screen": {
+      "status": "completed_hro_htf_stage4_material_adapter_screen",
+      "sha256": "df82ef0c91aa62ad36464e84df86a1f736bf62902816e53080320bf158fd00c2"
+    },
+    "hro_htf_stage4_adapter_gradient_alignment": {
+      "status": "completed_hro_htf_stage4_adapter_gradient_alignment",
+      "sha256": "3132caf3821f4e7a1e72e70037713f92dc83cc5316fd97f792b4d1ec51016762"
+    },
+    "hro_htf_stage4_material_future_protected_screen": {
+      "status": "completed_hro_htf_stage4_material_future_protected_screen",
+      "sha256": "302dfc8c5ba457561fc6e1f9c6cb67f2c5f9539a977271141a7ad91b8f906777"
+    },
+    "hro_htf_stage4_material_expert_adapter_screen": {
+      "status": "completed_hro_htf_stage4_material_expert_adapter_screen",
+      "sha256": "b80f949bc1d03877eabf33b6112d6bfce0983c06e4cb06ad812844869dc0c60e"
+    },
+    "hro_c3s4_expert_adapter_gradient": {
+      "status": "completed_hro_c3s4_expert_adapter_gradient",
+      "sha256": "5ac3b08ee457bde87c73521d9d3ee9cfac2d8d91f5c7ed089a3d602301acf783"
+    },
+    "hro_htf_early_outer_time_gate": {
+      "status": "completed_hro_htf_early_outer_time_gate",
+      "sha256": "0fb97ff4ef5fe3cccdaff5834f2ea383d5a64a031815968852d8b3d5b40f4560"
+    },
+    "hro_c3s4_transition_memory": {
+      "status": "completed_hro_c3s4_transition_memory_audit",
+      "sha256": "62b2a25eb591440d9efaaad28313328533d6de086e2d4ef523e5fa20fe5d4d7e"
+    },
+    "hro_parameter_joint_stage4_sma_adapter": {
+      "status": "completed_parameter_joint_stage4_sma_adapter_merge",
+      "sha256": "e5050861e86ce1bf6d3d6cfcd741f46c9506831d13c9d47e2c9a5cb929b1a49d"
+    },
+    "hro_parameter_joint_three_cycle_audit": {
+      "status": "completed_parameter_joint_three_cycle_audit",
+      "sha256": "31a85d064b911cdc4d5042a12536f7d887b9f565c82c04875fecf5732bd5127f"
+    },
+    "hro_parameter1_stage4_sma_late_screen": {
+      "status": "completed_hro_recA_stage4_sma_late_screen",
+      "sha256": "22d3a9b4914698172af60ac44dd809d166355b46716a2472173cfcf8c0a79094"
+    }
+  },
+  "fresh_solver_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 0,
+    "wp6_acceptance": 0,
+    "release_readiness": 0,
+    "git_history_safety_current": 0,
+    "wp4_fluid_head_materials": 0,
+    "energy_observed_readout": 0,
+    "wp4_htf_time_radius": 0,
+    "wp4_temporal_channel_postselection": 0,
+    "wp6_hro_ensemble_uncertainty": 0,
+    "wp2_valid_subset_training": 0,
+    "wp4_stage_residual_scale_screen": 0,
+    "wp4_coordinate_grid_transfer": 0,
+    "wp3_ensemble_long_horizon": 0,
+    "wp3_ensemble_12cycle": 0,
+    "hro_composite_long_horizon": 0,
+    "hro_composite_terminal_memory_profile": 0,
+    "wp6_valid_only_conformal": 0,
+    "wp5_local_thermal_tail": 0,
+    "wp3_hro_case_validity": 0,
+    "wp4_temporal_profile_screen": 0,
+    "wp4_material_balanced_late_profile": 0,
+    "wp3_material_transfer": 0,
+    "wp3_material_transfer_cases": 0,
+    "wp3_material_transfer_replay": 0,
+    "wp2_failure_risk_oof": 0,
+    "wp6_hro_conformal": 0,
+    "wp3_material_context": 0,
+    "wp3_material_context_residual": 0,
+    "wp4_operator_material_stratified": 0,
+    "energy_source_semantics_current": 0,
+    "wp4_phase_context_screen": 0,
+    "wp2_failure_risk_thresholds": 0,
+    "wp4_time_gated_residual_screen": 0,
+    "wp4_time_gated_residual_postselection": 0,
+    "wp4_time_gated_residual_confirmation": 0,
+    "wp4_time_gated_residual_confirmation_postselection": 0,
+    "release_browser_render_smoke": 0,
+    "wp4_htf_stage_propagation": 0,
+    "wp4_htf4_state_weight_screen": 0,
+    "release_presentation_audit": 0,
+    "wp4_recas_stage4_field_weight_screen": 0,
+    "wp4_recas_transition_residual_screen": 0,
+    "energy_contract_matrix": 0,
+    "energy_contract_manifest": 0,
+    "wp2_hro_binding": 0,
+    "wp6_acceptance_matrix": 0,
+    "wp6_hro_uncertainty_profile": 0,
+    "wp4_temporal_profile_failure_attribution": 0,
+    "wp4_temporal_entry_anchor_screen": 0,
+    "wp4_temporal_staged_late_screen": 0,
+    "wp5_inverse_sensitivity": 0,
+    "wp2_wp4_readiness_current": 0,
+    "hro_refinement_readiness_current": 0,
+    "hro_composite_delta_localization": 0,
+    "hro_radial_gradient_audit": 0,
+    "wp4_temporal_material_time_gate_screen": 0,
+    "wp4_temporal_material_time_gate_attribution": 0,
+    "wp4_temporal_material_additive_sma_screen": 0,
+    "wp4_temporal_time_gate_screen": 0,
+    "hro_radial_composite_preflight": 0,
+    "wp2_wp4_existing_replay": 0,
+    "wp2_wp4_archive_components": 0,
+    "wp2_wp4_replay_recovery": 0,
+    "wp4_fno2d_resolution_transfer": 0,
+    "hro_c3s4_htf_gradient_localization": 0,
+    "hro_htf_mid_proxy_gradient": 0,
+    "hro_htf_early_outer_tradeoff": 0,
+    "hro_htf_early_outer_matched_screen": 0,
+    "hro_htf_early_outer_postselection": 0,
+    "hro_htf_mid_matched_preflight": 0,
+    "hro_htf_mid_matched_screen": 0,
+    "hro_htf_mid_strength_screen": 0,
+    "hro_htf_mid_boundary_protected_screen": 0,
+    "hro_htf_mid_recas_entry_protected_screen": 0,
+    "hro_htf_mid_recas_entry_weight2_screen": 0,
+    "hro_htf_mid_material_stratified_screen": 0,
+    "hro_htf_mid_material_stratified_light_screen": 0,
+    "hro_htf_mid_material_stratified_recas_mid_protected_screen": 0,
+    "hro_htf_boundary_balanced_screen": 0,
+    "hro_htf_boundary_failure_attribution": 0,
+    "hro_htf_mid_candidate_gradient_localization": 0,
+    "hro_htf_mid_decoder_auxiliary_screen": 0,
+    "hro_htf_mid_transition4_auxiliary_screen": 0,
+    "hro_htf_stage4_frozen_adapter_screen": 0,
+    "hro_htf_stage4_material_adapter_screen": 0,
+    "hro_htf_stage4_adapter_gradient_alignment": 0,
+    "hro_htf_stage4_material_future_protected_screen": 0,
+    "hro_htf_stage4_material_expert_adapter_screen": 0,
+    "hro_c3s4_expert_adapter_gradient": 0,
+    "hro_htf_early_outer_time_gate": 0,
+    "hro_c3s4_transition_memory": 0,
+    "hro_parameter_joint_stage4_sma_adapter": 0,
+    "hro_parameter_joint_three_cycle_audit": 0,
+    "hro_parameter1_stage4_sma_late_screen": 0
+  },
+  "fresh_training_calls_by_record": {
+    "wp2_scalar_export_join": 0,
+    "wp2_failure_labels": 0,
+    "wp3_transition_semantics": 0,
+    "wp3_runtime_restart": 0,
+    "wp3_long_horizon": 0,
+    "wp4_operator_branches": 0,
+    "wp5_identifiability": 60,
+    "wp6_acceptance": 0,
+    "release_readiness": 0,
+    "git_history_safety_current": 0,
+    "wp4_fluid_head_materials": 0,
+    "energy_observed_readout": 0,
+    "wp4_htf_time_radius": 0,
+    "wp4_temporal_channel_postselection": 0,
+    "wp6_hro_ensemble_uncertainty": 0,
+    "wp2_valid_subset_training": 6,
+    "wp4_stage_residual_scale_screen": 5,
+    "wp4_coordinate_grid_transfer": 0,
+    "wp3_ensemble_long_horizon": 0,
+    "wp3_ensemble_12cycle": 0,
+    "hro_composite_long_horizon": 0,
+    "hro_composite_terminal_memory_profile": 0,
+    "wp6_valid_only_conformal": 0,
+    "wp5_local_thermal_tail": 0,
+    "wp3_hro_case_validity": 0,
+    "wp4_temporal_profile_screen": 0,
+    "wp4_material_balanced_late_profile": 9,
+    "wp3_material_transfer": 6,
+    "wp3_material_transfer_cases": 0,
+    "wp3_material_transfer_replay": 0,
+    "wp2_failure_risk_oof": 6,
+    "wp6_hro_conformal": 0,
+    "wp3_material_context": 3,
+    "wp3_material_context_residual": 3,
+    "wp4_operator_material_stratified": 0,
+    "energy_source_semantics_current": 0,
+    "wp4_phase_context_screen": 3,
+    "wp2_failure_risk_thresholds": 6,
+    "wp4_time_gated_residual_screen": 2,
+    "wp4_time_gated_residual_postselection": 0,
+    "wp4_time_gated_residual_confirmation": 0,
+    "wp4_time_gated_residual_confirmation_postselection": 0,
+    "release_browser_render_smoke": 0,
+    "wp4_htf_stage_propagation": 0,
+    "wp4_htf4_state_weight_screen": 3,
+    "release_presentation_audit": 0,
+    "wp4_recas_stage4_field_weight_screen": 3,
+    "wp4_recas_transition_residual_screen": 3,
+    "energy_contract_matrix": 0,
+    "energy_contract_manifest": 0,
+    "wp2_hro_binding": 0,
+    "wp6_acceptance_matrix": 0,
+    "wp6_hro_uncertainty_profile": 0,
+    "wp4_temporal_profile_failure_attribution": 0,
+    "wp4_temporal_entry_anchor_screen": 5,
+    "wp4_temporal_staged_late_screen": 14,
+    "wp5_inverse_sensitivity": 12,
+    "wp2_wp4_readiness_current": 0,
+    "hro_refinement_readiness_current": 0,
+    "hro_composite_delta_localization": 0,
+    "hro_radial_gradient_audit": 0,
+    "wp4_temporal_material_time_gate_screen": 9,
+    "wp4_temporal_material_time_gate_attribution": 0,
+    "wp4_temporal_material_additive_sma_screen": 9,
+    "wp4_temporal_time_gate_screen": 4,
+    "hro_radial_composite_preflight": 0,
+    "wp2_wp4_existing_replay": 0,
+    "wp2_wp4_archive_components": 0,
+    "wp2_wp4_replay_recovery": 1,
+    "wp4_fno2d_resolution_transfer": 0,
+    "hro_c3s4_htf_gradient_localization": 0,
+    "hro_htf_mid_proxy_gradient": 0,
+    "hro_htf_early_outer_tradeoff": 0,
+    "hro_htf_early_outer_matched_screen": 0,
+    "hro_htf_early_outer_postselection": 0,
+    "hro_htf_mid_matched_preflight": 0,
+    "hro_htf_mid_matched_screen": 0,
+    "hro_htf_mid_strength_screen": 0,
+    "hro_htf_mid_boundary_protected_screen": 0,
+    "hro_htf_mid_recas_entry_protected_screen": 0,
+    "hro_htf_mid_recas_entry_weight2_screen": 0,
+    "hro_htf_mid_material_stratified_screen": 0,
+    "hro_htf_mid_material_stratified_light_screen": 0,
+    "hro_htf_mid_material_stratified_recas_mid_protected_screen": 0,
+    "hro_htf_boundary_balanced_screen": 0,
+    "hro_htf_boundary_failure_attribution": 0,
+    "hro_htf_mid_candidate_gradient_localization": 0,
+    "hro_htf_mid_decoder_auxiliary_screen": 0,
+    "hro_htf_mid_transition4_auxiliary_screen": 0,
+    "hro_htf_stage4_frozen_adapter_screen": 0,
+    "hro_htf_stage4_material_adapter_screen": 6,
+    "hro_htf_stage4_adapter_gradient_alignment": 0,
+    "hro_htf_stage4_material_future_protected_screen": 6,
+    "hro_htf_stage4_material_expert_adapter_screen": 6,
+    "hro_c3s4_expert_adapter_gradient": 0,
+    "hro_htf_early_outer_time_gate": 0,
+    "hro_c3s4_transition_memory": 0,
+    "hro_parameter_joint_stage4_sma_adapter": 0,
+    "hro_parameter_joint_three_cycle_audit": 0,
+    "hro_parameter1_stage4_sma_late_screen": 0
+  },
+  "closed_scopes": [
+    "63-case scalar feature, target and HDF5 export binding",
+    "explicit state transition and runtime restart replay",
+    "six-cycle model-only finite rollout and exact restart continuation",
+    "existing-data operator branch comparison",
+    "manufactured-equation descriptive WP5 interval audit",
+    "conservative WP6 prediction acceptance gate",
+    "clean Python environment installation and offline HRO replay",
+    "material-stratified post-selection diagnostic for the fluid-separated HRO ensemble",
+    "63-case observed energy readout and archive-identity audit",
+    "c3s4 HTF time-radius propagation diagnostic",
+    "post-selection test-cohort audit of the SMA late-time profile",
+    "descriptive HRO ensemble spread and historical-error diagnostic",
+    "63-case status-to-source failure-label reconciliation",
+    "fixed-budget valid-subset scalar training comparison",
+    "single-seed stage-residual scale screening with strict late-SMA gate",
+    "continuous-coordinate grid transfer diagnostic over archived fields",
+    "three-seed six-cycle model-only ensemble stability diagnostic",
+    "three-seed 12-cycle model-only ensemble stability diagnostic",
+    "three-seed 12-cycle composite-candidate finite rollout and exact cycle-6 restart replay",
+    "terminal stage-4 hidden-memory profile with explicit four-state-first-cycle indexing",
+    "valid-only historical conformal interval diagnostic",
+    "six-stage local thermal held-tail stability audit",
+    "12-case HRO multicycle source-validity and physics-label audit",
+    "three-seed late-time field-profile screen with material-stratified rejection evidence",
+    "deterministic repair audit of material-balanced late-profile aggregation failure",
+    "bidirectional HRO material-holdout transfer audit and case decomposition",
+    "exact replay of six material-transfer checkpoints and mixed-material references",
+    "leakage-safe WP2 failure-risk OOF diagnostic with explicit rejection gate",
+    "two-case HRO conformal interval diagnostic with below-nominal coverage recorded",
+    "explicit material-context HRO architecture screen with strict-gate rejection",
+    "zero-initialized material-residual HRO repair screen with strict-gate rejection",
+    "observed-entry Graph/FNO2D material-stratified held-out audit",
+    "current hook-to-export energy semantic gap audit with source hashes",
+    "decoder-only phase-context residual screen with strict gate rejection",
+    "fixed high-recall WP2 failure-risk threshold diagnostic with acceptance closed",
+    "single-seed time-gated HTF residual screen with fixed internal gates",
+    "single-seed time-gated HTF residual post-selection replay with promotion boundary preserved",
+    "three-seed time-gated HTF residual confirmation with matched budget and exact replay",
+    "three-seed time-gated HTF residual held-out c3s4 replay with SMA trade-off preserved",
+    "real Microsoft Edge local explorer render smoke with public interaction gate open",
+    "HTF-only stage and cycle propagation audit across both fixed three-cycle materials",
+    "single-seed HTF4 state-block weighting screen with strict late-SMA and material gates",
+    "maintained prose, generated showcase-label and repository-inventory presentation audit",
+    "current-tree private release-readiness scan with zero known-pattern hits",
+    "reachable Git-history known-pattern scan with one historical absolute-path hit recorded",
+    "single-seed recAS stage-4 field-weight screen with strict late-SMA and material gates",
+    "zero-initialized recAS-gated stage-4 transition-residual screen with strict rejection",
+    "field-level energy contract matrix verification with the energy gate kept closed",
+    "semantic energy manifest structural validation with malformed declarations kept behind the closed gate",
+    "scalar-risk to HRO state-field binding boundary audit with zero cohort overlap",
+    "unified WP6 uncertainty and acceptance boundary matrix with engineering acceptance disabled",
+    "c3s4 HTF time-radius uncertainty profile with descriptive coverage limits",
+    "parameter-labeled stage-4 SMA expert merge with exact shared-backbone equality and three-seed replay",
+    "post-selection three-cycle replay of the joint Parameter 1 and Parameter 2 readout",
+    "Parameter 1 late-stage radial-window screen with entry and cross-parameter protection failure recorded",
+    "global late-time profile failure attribution with material and spatiotemporal deltas",
+    "exploratory HTF-entry anchor screen with strict state and material rejection",
+    "exploratory staged late-time screen with strict entry-gate rejection",
+    "controlled WP5 manufactured-equation noise and observation-geometry sensitivity",
+    "current WP2-WP4 evidence boundary reconciliation",
+    "composite HRO third-cycle time and radial delta localization",
+    "radial-window terminal-SMA gradient conflict diagnostic",
+    "material-conditional late-time SMA screen with strict recA protection",
+    "material-conditional temporal failure attribution replay",
+    "additive recAS late-SMA objective screen with entry-gate rejection",
+    "single-seed temporal time-gate screen with exact checkpoint replay",
+    "radial-window continuation source preflight with explicit historical source drift",
+    "legacy WP2-WP4 component inventory with current replay incompatibility recorded",
+    "current WP2-WP4 existing-data replay recovered from the adjacent archived dataset",
+    "checkpoint-only c3s4 HTF gradient localization with no selection or promotion",
+    "all-radius mid-time HTF proxy gradient alignment audit on the fitting split",
+    "early-outer HTF time-radius trade-off audit with material-stratified rejection evidence",
+    "matched early-outer HTF continuation gate rejection with exact sampling alignment",
+    "historical early-outer HTF post-selection replay with promotion boundary preserved",
+    "matched mid-time HTF source preflight with sealed historical test cohort",
+    "matched mid-time HTF continuation screen with entry and early-outer rejection evidence",
+    "matched stronger mid-time HTF dose-response screen with strict boundary-gate rejection",
+    "boundary-protected mid-time HTF screen with early-window preservation and recAS-entry rejection",
+    "recAS-entry-protected mid-time HTF screen with seed-wise material-path rejection",
+    "recAS-entry protection weight-2 screen with direction-invariance diagnostic",
+    "material-stratified HTF screens at strengths 0.05 and 0.02 with recAS-mid protection diagnostic",
+    "boundary-balanced HTF continuation screen with early-window improvement and entry-gate rejection",
+    "material- and seed-level attribution of matched HTF boundary-gate failures",
+    "three-seed FNO2D 51/101/201 point uniform-grid resolution diagnostic with interpolation boundary",
+    "frozen stage-4 HTF readout adapter screen with strict material and seed-wise rejection",
+    "material-conditioned stage-4 HTF readout adapter screen with exact replay and no promotion",
+    "stage-4 adapter future-versus-mid gradient alignment audit on the fitting cohort",
+    "material-balanced future-protected stage-4 adapter screen with strict-gate rejection",
+    "material-expert stage-4 adapter screen with material-wise future rejection",
+    "post-selection c3s4 expert-head gradient alignment audit with zero cross-material coupling",
+    "prediction-space early-outer time-gate blend audit with no strict non-regressive candidate",
+    "three-seed c3s4 transition-group gradient audit and exact controlled memory-reset replay through stage 4"
+  ],
+  "open_boundaries": [
+    "valid-subset failure-label reliability and leakage-safe scalar training policy",
+    "physical energy semantics and independent closure residual",
+    "SMA-specific parameter calibration and engineering uncertainty",
+    "independent material, geometry and grid truth",
+    "independent long-horizon truth and hidden-state physical ownership",
+    "new-design solver confirmation and engineering limits",
+    "real-browser rendering acceptance",
+    "code/data/weight licensing and ownership review",
+    "independent experimental or FE validation"
+  ],
+  "public_release_ready": false,
+  "github_visibility_change_requested": false,
+  "interpretation": "The repository has a reconciled private research and presentation package. Scientific and release boundaries remain explicit and prevent an automatic public-release decision."
+}

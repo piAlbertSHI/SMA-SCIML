@@ -1,0 +1,33 @@
+{
+  "status": "written_before_postselection_inference",
+  "experiment": "hro_time_residual_confirmation_postselection_20261130_r1",
+  "public_candidate_labels": {
+    "protected_state_reference": "Reference HRO",
+    "fluid_time_residual_025": "Time-gated HTF residual"
+  },
+  "sources": {
+    "protected_state_reference": {
+      "path": "evidence/experiments/hro_protected_state_confirmation_20261123",
+      "summary_sha256": "97939d52889303efebb6eddc6016ce98f56d59c743a88b61cfca3958752700cc"
+    },
+    "fluid_time_residual_025": {
+      "path": "evidence/experiments/hro_time_residual_confirmation_20261130_r1",
+      "summary_sha256": "1cf0fb5395b5f496bd64ffed56c27b8028eab0786b127570d4d606bbaf9ba912"
+    }
+  },
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "sealed_test_case_ids": [
+    "confirm_temporal12_02_confirm50_reca_024_r35_t175_p0756_v0981_t2p4_1c_2c",
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_10_confirm50_recas_047_r40_t200_p1584_v1019_t2p4_1c_2c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "selection_boundary": "The residual checkpoint was selected by the fixed three-seed internal confirmation before this descriptive held-out replay.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0
+}

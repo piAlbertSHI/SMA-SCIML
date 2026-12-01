@@ -164,6 +164,18 @@ contains the per-seed values and replay checks.
 
 ![Joint Parameter 1/Parameter 2 three-cycle c3s4 error map / Parameter 1/Parameter 2 三循环 c3s4 误差图](assets/research_v1/parameter_joint_three_cycle_error_map.png)
 
+The time-gated HTF residual branch completed a matched three-seed confirmation.
+On the fixed internal validation split, combined future-field RMSE improved from
+**0.6936 K** to **0.6887 K**. The held-out c3s4 replay improved HTF field RMSE
+by **0.76%**, while SMA field RMSE increased by **0.87%**. This branch remains
+an HTF propagation study and the state-priority HRO remains the public default.
+See the [confirmation report](docs/HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)
+and [replay evidence](evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json).
+
+时间门控 HTF 残差分支已完成同预算三种子确认。在固定内部验证划分上，合并后续场 RMSE 从 **0.6936 K**
+降至 **0.6887 K**。留出第三循环第四阶段回放中，HTF 场 RMSE 改善 **0.76%**，SMA 场 RMSE
+退步 **0.87%**。该分支保留为 HTF 传播研究，状态优先 HRO 继续作为公共默认方案。详见[确认报告](docs/HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)和[回放证据](evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json)。
+
 A follow-up radial-window screen focused on the Parameter 1 late stage-4 SMA
 region.  It lowered the internal proxy by **11.7%** and **17.4%** for the two
 tested strengths, but both candidates failed the seed-wise entry and

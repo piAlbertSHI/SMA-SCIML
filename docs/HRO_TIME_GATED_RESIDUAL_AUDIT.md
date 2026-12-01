@@ -21,9 +21,9 @@ The comparison used the six fit cases and two material-stratified validation cas
 | Parameter 2 combined field / Parameter 2 合并场 | 1.3269 K | **1.3166 K** | −0.78% |
 | Maximum state regression / 最大状态退步 | 0.00% | 0.29% | within 5% gate |
 
-The single-seed screen passed state, entry, material-field and late-SMA gates. The result is a research candidate only. Three-seed confirmation, 200-update replay and the fixed third-cycle post-selection audit remain required before any default-recipe decision.
+The single-seed screen passed state, entry, material-field and late-SMA gates. The result was retained as a research candidate until the matched confirmation was completed. The completed three-seed confirmation and fixed third-cycle post-selection replay are recorded in [the confirmation report](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md).
 
-单种子筛选通过状态、入口、材料场和 SMA 后段门禁。该结果只作为研究候选。任何默认方案决策前仍需完成三种子确认、200 次更新精确回放和固定第三循环选择后审计。
+单种子筛选通过状态、入口、材料场和 SMA 后段门禁。在完成同预算确认前，该结果仅作为研究候选。三种子确认、200 次更新精确回放和固定第三循环选择后审计已经完成，结果见[确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)。
 
 A preliminary single-seed replay on the four sealed historical cases gives c3s4 HTF field RMSE **1.181 K** versus **1.195 K** for the matched control. c3s4 SMA field RMSE is **1.583 K** versus **1.577 K** for the control. This is descriptive post-selection evidence from one seed and does not replace the pending confirmation.
 
@@ -38,6 +38,8 @@ The improvement is consistent with the diagnosed error pattern. A residual that 
 - [Screen summary](../evidence/experiments/hro_time_residual_screen_20261126/summary.json)
 - [Screen protocol](../evidence/experiments/hro_time_residual_screen_20261126/protocol.json)
 - [Matched confirmation runner](../examples/confirm_hro_time_residual.py)
+- [Matched three-seed confirmation](../evidence/experiments/hro_time_residual_confirmation_20261130_r1/summary.json)
+- [Confirmation post-selection audit](../evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json)
 - [Preliminary post-selection audit](../evidence/local_studies/hro_time_residual_postselection_20261126/summary.json)
 - [Model implementation](../SciML/models/v13/hierarchical_operator.py)
 - [Contract test](../SciML/tests/test_hierarchical_operator.py)

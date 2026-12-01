@@ -180,7 +180,7 @@ future 梯度因参数块分离而为 0。材料分离消除了直接跨材料�
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r127/readiness.json)。当前矩阵整合 98 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、Parameter 1/Parameter 2 联合 SMA 读出、三循环选择后审计、Parameter 1 后段径向筛选、c3s4 专家头梯度与记忆敏感性审计、早段外侧时间门控审计及 future 保护筛选和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261130_r129/readiness.json)。当前矩阵整合 100 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。hook 到 exporter 的能量审计、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、Parameter 1/Parameter 2 联合 SMA 读出、三循环选择后审计、Parameter 1 后段径向筛选、c3s4 专家头梯度与记忆敏感性审计、早段外侧时间门控审计、HTF 时间门控残差三种子确认及留出回放和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
@@ -236,6 +236,22 @@ selected branch is recorded as a local research candidate alongside the
 Parameter 1 candidate. See the [Parameter 2 evidence summary](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json).
 
 随后对 Parameter 2 运行了相同的参数专属读出筛选。强度 0.10 分支使阶段 4 SMA 后段 RMSE 降低 **38.0%**（1.3922→0.8630 K），并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两个强度均通过固定划分、三种子门禁，选定分支与 Parameter 1 候选一并登记为本地研究候选。详见[Parameter 2 证据摘要](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+
+The time-gated HTF residual then completed a matched three-seed, 200-update
+confirmation. On the fixed internal validation split, combined future-field
+RMSE improved from **0.6936 K** for the protected-state Reference HRO to
+**0.6887 K**, with HTF future-field RMSE improving from **0.7186 K** to
+**0.7115 K**. The four-case post-selection replay improved c3s4 HTF field
+RMSE by **0.76%** but worsened c3s4 SMA field RMSE by **0.87%**. It remains a
+research branch for HTF propagation and is not promoted as the public default.
+See [the confirmation report](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)
+and [the held-out audit](../evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json).
+
+随后，时间门控 HTF 残差完成了同预算三种子、每种子 200 次更新的确认。在固定内部验证划分上，
+合并后续场 RMSE 从状态保护 Reference HRO 的 **0.6936 K** 降至 **0.6887 K**，HTF 后续场 RMSE
+从 **0.7186 K** 降至 **0.7115 K**。四工况选择后回放中，第三循环第四阶段 HTF 场 RMSE 改善
+**0.76%**，SMA 场 RMSE 退步 **0.87%**。该分支保留为 HTF 传播研究，不晋级为公共默认方案。
+详见[确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)和[留出审计](../evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json)。
 
 The selected Parameter 1 and Parameter 2 experts were then merged into one
 joint readout checkpoint per seed.  Relative to the shared composite baseline,

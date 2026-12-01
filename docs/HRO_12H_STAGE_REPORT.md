@@ -70,7 +70,7 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Material-expert stage-4 screen / 材料专家阶段 4 筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
 | c3s4 expert-head gradient audit / c3s4 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
 | Early-outer time-gate audit / 早段外侧时间门控审计 | [results.json](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json) |
-| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r127/readiness.json) |
+| Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r129/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
 | Temporal figure / 时间图 | [third_cycle_temporal_error.svg](../assets/hro_protected_state/third_cycle_temporal_error.svg) |
 
@@ -94,6 +94,28 @@ The stage contains separate local commits for the plan, protected-state objectiv
 ## Continuation after the stage report / 阶段报告后的继续推进
 
 The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but Parameter 1 combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
+
+## Time-gated HTF residual confirmation / 时间门控 HTF 残差确认
+
+The selected time-gated HTF residual completed a matched three-seed, 200-update
+confirmation with the protected-state Reference HRO. Internal combined
+future-field RMSE changed from **0.6936 K** to **0.6887 K**. HTF future-field
+RMSE improved from **0.7186 K** to **0.7115 K**, while SMA future-field RMSE
+improved from **0.6686 K** to **0.6660 K**. The four-case post-selection replay
+then gave c3s4 HTF field RMSE **0.8108 K** versus **0.8170 K** for Reference HRO,
+but c3s4 SMA field RMSE **1.5366 K** versus **1.5233 K**. The HTF gain is
+consistent across seeds, while the SMA change is mixed and worsens in the mean.
+The branch remains a research-only HTF propagation study and does not replace
+the state-priority public default.
+
+选定的时间门控 HTF 残差已与状态保护 Reference HRO 完成同预算三种子、每种子 200 次更新的确认。
+内部合并后续场 RMSE 从 **0.6936 K** 变为 **0.6887 K**。HTF 后续场 RMSE 从 **0.7186 K** 降至
+**0.7115 K**，SMA 后续场 RMSE 从 **0.6686 K** 降至 **0.6660 K**。随后在 4 个工况上的选择后回放中，
+第三循环第四阶段 HTF 场 RMSE 为 **0.8108 K**，Reference HRO 为 **0.8170 K**；SMA 场 RMSE 为
+**1.5366 K**，Reference HRO 为 **1.5233 K**。HTF 收益逐种子一致，SMA 变化方向不一致且均值退步。
+因此该分支保留为 HTF 传播研究，不替换状态优先公共默认方案。
+
+详细记录见[时间门控 HTF 残差确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)。
 
 ## Stage-4 frozen HTF readout follow-up / 阶段 4 冻结 HTF 读出后续
 
