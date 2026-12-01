@@ -1,0 +1,65 @@
+{
+  "checkpoint_replay_max_abs_difference": 0.0,
+  "checkpoint_sha256": "4ce75a94ce3fb29dc4b3146b6dda91b1642cb1b4da135a4bbac22baa272b6096",
+  "fold": 3,
+  "fresh_solver_calls": 0,
+  "model": "compact_spectral",
+  "parameter_count": 6546,
+  "protocol_sha256": "54a6126366baaee2ee3ff54403b909d25bb099344dc8c84bd961ec62bc7adce4",
+  "seed": 20261121,
+  "status": "completed_fno2d_case_group_cv_fit",
+  "training_case_hashes": [
+    "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+    "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+    "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+    "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+    "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+    "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+  ],
+  "training_loss_first": 0.9977361304359172,
+  "training_loss_last": 0.7745744215975311,
+  "training_seconds": 109.22556910000276,
+  "updates": 150,
+  "validation": {
+    "by_case": {
+      "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0": {
+        "field_rmse_K": 3.8841729988457803,
+        "htf_rmse_K": 2.4552933550937492,
+        "parameter_group": 2,
+        "sma_rmse_K": 4.913769867459986
+      },
+      "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1": {
+        "field_rmse_K": 3.088829864364269,
+        "htf_rmse_K": 1.8858483072385697,
+        "parameter_group": 1,
+        "sma_rmse_K": 3.9402177635332034
+      }
+    },
+    "by_parameter": {
+      "1": {
+        "field_rmse_K": 3.088829864364269,
+        "htf_rmse_K": 1.8858483072385697,
+        "sma_rmse_K": 3.9402177635332034
+      },
+      "2": {
+        "field_rmse_K": 3.8841729988457803,
+        "htf_rmse_K": 2.4552933550937492,
+        "sma_rmse_K": 4.913769867459986
+      }
+    },
+    "entry_max_abs_error_K": 0.0,
+    "field_rmse_K": 3.5091074232595965,
+    "htf_rmse_K": 2.189165285843225,
+    "sma_rmse_K": 4.453675467207974
+  },
+  "validation_cases": [
+    {
+      "case_sha256": "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+      "parameter_group": 2
+    }
+  ]
+}

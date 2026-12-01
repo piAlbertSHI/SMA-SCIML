@@ -12,9 +12,9 @@ The repository now contains a separate regular-grid two-dimensional Fourier neur
 
 `[初始 SMA/HTF 入口场、时间坐标、空间坐标] → 1×1 升维 → 3 个频谱残差块 → 1×1 投影 → 时间门控场修正`
 
-Each spectral block keeps low temporal and spatial Fourier modes, includes separate positive and negative temporal frequencies, and adds a local `1×1` residual path. A nine-dimensional condition vector is projected into the hidden width. The output at local time zero is exactly the supplied entry field.
+Each spectral block keeps low temporal and spatial Fourier modes, includes separate positive and negative temporal frequencies, and adds a local `1×1` residual path. The condition width is configurable. The prototype architecture check uses nine archived controls; the observed-entry training protocol adds two stage indicators and therefore uses 11 condition values. The output at local time zero is exactly the supplied entry field.
 
-每个频谱块保留低频时间和空间模态，使用正负时间频率的独立参数，并加入局部 `1×1` 残差路径。9 维条件向量投影到隐藏宽度。局部时间为零时，输出严格等于给定入口场。
+每个频谱块保留低频时间和空间模态，使用正负时间频率的独立参数，并加入局部 `1×1` 残差路径。条件维度可配置。原型架构检查使用 9 个归档控制量；入口观测训练协议再加入 2 个阶段指示量，因此实际训练输入为 11 维条件。局部时间为零时，输出严格等于给定入口场。
 
 The prototype requires uniform time and spatial grids. It is a research branch for regular-grid operator comparison. The validated HRO remains the project default.
 
@@ -35,9 +35,13 @@ An observed-entry exploratory fit has now been run on 32 training fields and 20 
 
 基于 32 段训练场和 20 段留出场，已完成入口观测条件探索训练。直接使用压力原始尺度时，留出场 RMSE 为 **5.197 K**。在训练场上拟合条件标准化后，单种子 150 次更新 RMSE 降至 **3.194 K**，持久化入口基线为 **5.200 K**。三种子 150 次更新确认结果为 **3.892 ± 0.414 K**，SMA 和 HTF 留出 RMSE 分别为 **4.932 ± 0.573 K** 和 **2.440 ± 0.213 K**。单种子 300 次更新诊断达到 **2.490 K**。同一划分上的 rank-16 POD/Ridge 基线达到 **1.091 K**，SMA 和 HTF 分别为 **0.883 K** 和 **1.266 K**。由于 POD/Ridge 误差更低，FNO2D 保留为架构研究分支，暂不晋级。所有检查点均精确回放，原始尺度失败结果继续保留。
 
-The branch still requires a larger case-level training protocol, held-out field evaluation under a frozen selection rule, material and grid transfer tests, and comparisons with DeepONet and the current spatial Fourier baseline before any deployment claim. The three-seed record is in [fno2d_confirmation_20261124/summary.json](../evidence/local_studies/fno2d_confirmation_20261124/summary.json), and the same-split POD/Ridge comparison is in [fno2d_pod_comparison_20261124/summary.json](../evidence/local_studies/fno2d_pod_comparison_20261124/summary.json).
+The earlier three-seed fixed-split screen is now complemented by a four-fold, case-grouped capacity comparison using only the eight archived training cases. Its reference FNO2D reached **3.518 ± 0.271 K** pooled out-of-fold field RMSE, while same-fold POD/Ridge reached **1.685 K**. The result supports retaining the reference configuration within this small FNO2D family, but does not support promoting FNO2D over the low-rank baseline. See the [case-grouped report](FNO2D_CASE_CV_20261201.md).
 
-该分支仍需工况级训练协议、留出场评价、材料与网格迁移测试，以及与 POD/Ridge、DeepONet 和现有空间 Fourier 基线的对照，之后才可形成精度结论。
+此前的三种子固定划分筛选现由一项四折、按工况分组的容量对照补充；该对照只使用归档训练集中的 8 个工况。参考 FNO2D 的汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，同折 POD/Ridge 为 **1.685 K**。该结果只支持在小规模 FNO2D 候选中保留参考结构，不能据此让 FNO2D 替代低秩基线。详见[按工况分组报告](FNO2D_CASE_CV_20261201.md)。
+
+Independent material and mesh truth, a genuinely untouched confirmation cohort, and comparisons with DeepONet and the spatial Fourier model under this case-grouped protocol remain open. The fixed-split held-out reports above are historical evidence and were not used in the new capacity selection.
+
+独立材料与网格真值、真正未触碰的确认队列，以及在本工况分组协议下与 DeepONet 和空间 Fourier 的对照仍未完成。上文固定划分的留出报告属于历史证据，没有用于本次容量筛选。
 
 A read-only material-stratified audit of the saved observed-entry checkpoints gives FNO2D future-field RMSE of **2.652 K** for Parameter 1 and **4.883 K** for Parameter 2. Both improve on the corresponding persistence baselines of **3.887 K** and **6.331 K**, while Parameter 2 SMA remains the limiting channel. This is evidence on the recorded test materials and does not establish unseen-material transfer. The evidence is in [operator material stratification](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md).
 

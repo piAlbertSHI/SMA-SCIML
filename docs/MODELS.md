@@ -36,7 +36,7 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 | Stage-state residual model / 阶段残差状态模型 | 414 状态+12 控制 → 活动增量 | 每接口独立 Ridge(alpha=1)+426→32→32→d，SiLU；d=204/313/313/160 | 300 全批更新，AdamW .002/1e-4，clip10；残差 RMS≤1e-10 时取消该通道神经修正 |
 | DeepONet | 221 branch + (q,t) → SMA/HTF 温度 | branch 204/9/8 各经32→32→32，Tanh；拼接96→48；trunk2→32→32→48；每场latent24；20,898参数 | 400 AdamW更新，lr=.002，wd=1e-5；batch16阶段×6时刻×51位置 |
 | Fourier | 两入口场+位置+时间、221全局条件 → 两场 | lift4→12；两层spectral+local，8低频模式；GELU；投影12→16→2；7,886参数 | 与DeepONet同监督/预算；只沿空间FFT，不是二维时空FNO |
-| SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 11 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；93,618 参数（原型配置） | 32→20 入口观测场，3 seeds ×150 updates；FNO RMSE 3.892±0.414 K；51/101/201 点回放相对 101 点变化 −0.22%/+0.20%；同划分 POD/Ridge 1.091 K，暂不晋级 |
+| SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；9 维架构检查为 93,618 参数；加 2 个阶段指示量后为 11 维、93,650 参数 | 11 维入口观测拟合：3 seeds ×150 updates，RMSE 3.892±0.414 K；按工况四折筛选：8 工况、3 seeds、RMSE 3.518±0.271 K；同折 POD/Ridge 1.685 K，均未晋级 |
 | PathGraphSpaceTimeOperator | 入口 SMA/HTF 场 + 时间/径向坐标 + 条件 → 两场 | 路径图双向边；3 层度归一化消息传递；节点/邻居投影；时间门控残差；支持非均匀递增径向网格 | 3 seeds ×150 updates；同划分入口观测留出 RMSE 2.958±0.171 K；研究分支 |
 | POD/Ridge | 相同 branch → 粗网格场系数 | 每场4个SVD模态，Ridge alpha1 | 相同26×51监督；固定基底，非神经网络 |
 | PINN制造逆问题 | (x,t) → 温度，同时拟合a | 2→24 Tanh→24 Tanh→1 + log(a)，总698参数 | 12观测、128 Sobol配点；loss=10data+PDE；Adam1800 lr.003 + LBFGS≤150 |
@@ -49,6 +49,10 @@ DeepONet 的输出为 `T0_interp + s*(1-exp(-4*tau))*N`，严格承接入口初�
 场监督为26个时刻×51位置，评价为50×101原生导出网格；新坐标查询不等于已有新求解器网格真值。状态模型先给入口边界，再由场模型解码；方向记忆单向传递，不是全系统端到端可微耦合。
 
 原参数设置及权重分别在 `evidence/archive/*/protocol.json`、`checkpoints/`；方法、参数与结果分别见本页、架构文档及各基准说明。
+
+The FNO2D case-grouped capacity screen uses 11 condition values: nine archived controls and two stage indicators. Across four fixed folds, each training fit uses six complete cases and validates on two cases, balanced between **Parameter 1** and **Parameter 2**. The 93,650-parameter reference configuration ranked first among the three FNO2D sizes, but its **3.518 ± 0.271 K** pooled out-of-fold field RMSE remained above the same-fold POD/Ridge result of **1.685 K**. It remains a research branch. See the [case-grouped report](FNO2D_CASE_CV_20261201.md) for the protocol and limits.
+
+FNO2D 按工况分组的容量筛选使用 11 维条件：9 个归档控制量和 2 个阶段指示量。四个固定折中，每次拟合使用 6 个完整工况，并在另外 2 个工况上验证；Parameter 1 和 Parameter 2 各占一个验证工况。93,650 参数参考配置在三种 FNO2D 规模中排名第一，但汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，仍高于同折 POD/Ridge 的 **1.685 K**，因此继续保留为研究分支。筛选协议与结果边界见[按工况分组报告](FNO2D_CASE_CV_20261201.md)。
 
 多样性选样方法保持原网络、三个种子和 12→17→22 预算，增加“0.5 复合分数 + 0.5 最近输入距离排名”的贪心批次策略。输入尺度仅由已揭示训练样本拟合，选点不读取未揭示标签。四策略 × 三种子已全部运行，协议和结果见 [多样性实验](ACQUISITION_DIVERSITY.md)。
 

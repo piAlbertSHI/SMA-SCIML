@@ -1,0 +1,65 @@
+{
+  "checkpoint_replay_max_abs_difference": 0.0,
+  "checkpoint_sha256": "3f4bdaf1f01c233e15597fe31ccd6270804011c3a5c9b3fc1266c52e4da01999",
+  "fold": 2,
+  "fresh_solver_calls": 0,
+  "model": "reference_spectral",
+  "parameter_count": 93650,
+  "protocol_sha256": "54a6126366baaee2ee3ff54403b909d25bb099344dc8c84bd961ec62bc7adce4",
+  "seed": 20261121,
+  "status": "completed_fno2d_case_group_cv_fit",
+  "training_case_hashes": [
+    "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+    "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+    "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+    "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+    "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+    "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+  ],
+  "training_loss_first": 1.003366012824388,
+  "training_loss_last": 0.5149175400051264,
+  "training_seconds": 283.59608370000205,
+  "updates": 150,
+  "validation": {
+    "by_case": {
+      "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88": {
+        "field_rmse_K": 2.8579260381059424,
+        "htf_rmse_K": 2.132215155779663,
+        "parameter_group": 2,
+        "sma_rmse_K": 3.433531856271522
+      },
+      "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b": {
+        "field_rmse_K": 1.999659234565152,
+        "htf_rmse_K": 1.6538476660069523,
+        "parameter_group": 1,
+        "sma_rmse_K": 2.29391848294719
+      }
+    },
+    "by_parameter": {
+      "1": {
+        "field_rmse_K": 1.999659234565152,
+        "htf_rmse_K": 1.6538476660069523,
+        "sma_rmse_K": 2.29391848294719
+      },
+      "2": {
+        "field_rmse_K": 2.8579260381059424,
+        "htf_rmse_K": 2.132215155779663,
+        "sma_rmse_K": 3.433531856271522
+      }
+    },
+    "entry_max_abs_error_K": 0.0,
+    "field_rmse_K": 2.4664122013225622,
+    "htf_rmse_K": 1.9080819653375922,
+    "sma_rmse_K": 2.919863268582803
+  },
+  "validation_cases": [
+    {
+      "case_sha256": "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+      "parameter_group": 2
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "baselines": {
+    "POD_Ridge": {
+      "parameter_group_scores": {
+        "1": {
+          "field_rmse_K": 0.9575094971952041,
+          "htf_rmse_K": 1.0303983776987498,
+          "sma_rmse_K": 0.8785943646949994
+        },
+        "2": {
+          "field_rmse_K": 2.1821858555872287,
+          "htf_rmse_K": 2.1050808932402765,
+          "sma_rmse_K": 2.2566578494678033
+        }
+      },
+      "pooled_oof_scores": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 1.6850459260126975,
+        "htf_rmse_K": 1.6572698005831,
+        "sma_rmse_K": 1.7123715582837828
+      }
+    },
+    "persistence": {
+      "parameter_group_scores": {
+        "1": {
+          "field_rmse_K": 3.52991885541349,
+          "htf_rmse_K": 2.299616131401706,
+          "sma_rmse_K": 4.4308486658657635
+        },
+        "2": {
+          "field_rmse_K": 5.992404543900798,
+          "htf_rmse_K": 3.959355793294657,
+          "sma_rmse_K": 7.492751573195919
+        }
+      },
+      "pooled_oof_scores": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 4.917786053884747,
+        "htf_rmse_K": 3.23764827071278,
+        "sma_rmse_K": 6.155231353793062
+      }
+    }
+  },
+  "change_vs_reference_percent": {
+    "compact_spectral": {
+      "field_rmse_K": 20.19176877559041,
+      "htf_rmse_K": 13.365412340639216,
+      "sma_rmse_K": 22.425981010522023
+    },
+    "intermediate_spectral": {
+      "field_rmse_K": 10.062203324680596,
+      "htf_rmse_K": 5.569833312931105,
+      "sma_rmse_K": 11.44851803886966
+    },
+    "reference_spectral": {
+      "field_rmse_K": 0.0,
+      "htf_rmse_K": 0.0,
+      "sma_rmse_K": 0.0
+    }
+  },
+  "decision": "No model is promoted by this internal screen. The ranking is exploratory because it uses only eight historical training cases and no independent cohort.",
+  "fold_count": 4,
+  "fresh_solver_calls": 0,
+  "internal_neural_ranking_by_pooled_field_rmse": [
+    "reference_spectral",
+    "intermediate_spectral",
+    "compact_spectral"
+  ],
+  "models": {
+    "compact_spectral": {
+      "parameter_group_mean_sd_across_seeds": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 2.8108483325411253,
+            "sd": 0.3049761397962097,
+            "values": [
+              3.043788706279729,
+              2.9231018492027148,
+              2.4656544421409325
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 1.9732632036328213,
+            "sd": 0.15239595015775967,
+            "values": [
+              1.8428451190857376,
+              1.9361596462825206,
+              2.1407848455302054
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 3.431676554738362,
+            "sd": 0.6001199388329477,
+            "values": [
+              3.8901441160982624,
+              3.652442287803027,
+              2.7524432603137963
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 5.276499749360803,
+            "sd": 0.2986397999085806,
+            "values": [
+              5.457522768001257,
+              5.440170714123981,
+              4.931805765957172
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 3.5766928005681975,
+            "sd": 0.14568804116237158,
+            "values": [
+              3.423342747776306,
+              3.59346936021188,
+              3.7132662937164063
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 6.541376902766011,
+            "sd": 0.5549599168764063,
+            "values": [
+              6.91735744036345,
+              6.802785661392168,
+              5.903987606542417
+            ]
+          }
+        }
+      },
+      "pooled_oof_mean_sd_across_seeds": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 4.228147172922507,
+          "sd": 0.2863455592352,
+          "values": [
+            4.418665208619461,
+            4.366920071378943,
+            3.8988562387691164
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 2.8887438325164303,
+          "sd": 0.14084624937949508,
+          "values": [
+            2.7491229239241703,
+            2.8863243250433963,
+            3.0307842485817234
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 5.225880502458565,
+          "sd": 0.5420641165798644,
+          "values": [
+            5.611731248098286,
+            5.459772313044505,
+            4.606137946232901
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 4.418665208619461,
+          "htf_rmse_K": 2.7491229239241703,
+          "sma_rmse_K": 5.611731248098286
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 4.366920071378943,
+          "htf_rmse_K": 2.8863243250433963,
+          "sma_rmse_K": 5.459772313044505
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.8988562387691164,
+          "htf_rmse_K": 3.0307842485817234,
+          "sma_rmse_K": 4.606137946232901
+        }
+      },
+      "trainable_parameters": 6546
+    },
+    "intermediate_spectral": {
+      "parameter_group_mean_sd_across_seeds": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 2.5882761736715274,
+            "sd": 0.2694730806723672,
+            "values": [
+              2.7952452242685175,
+              2.6860094415183986,
+              2.2835738552276656
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 1.842964595863436,
+            "sd": 0.14522188979449616,
+            "values": [
+              1.7968848507470294,
+              1.7263732036812875,
+              2.00563573316199
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 3.145293336179325,
+            "sd": 0.536264608561457,
+            "values": [
+              3.521078891582484,
+              3.3836266049112402,
+              2.5311745120442515
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 4.824900494737977,
+            "sd": 0.4025697614792829,
+            "values": [
+              5.199225720215285,
+              4.876427810643178,
+              4.399047953355468
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 3.327758999950356,
+            "sd": 0.1407880965934267,
+            "values": [
+              3.3321612865538466,
+              3.1848213899923254,
+              3.4662943233048953
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 5.9457812850374365,
+            "sd": 0.7098276643403489,
+            "values": [
+              6.554433411049968,
+              6.116862684307682,
+              5.166047759754657
+            ]
+          }
+        }
+      },
+      "pooled_oof_mean_sd_across_seeds": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 3.8718058530425723,
+          "sd": 0.3393331446220059,
+          "values": [
+            4.174047433459765,
+            3.93663529631208,
+            3.5047348293558724
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 2.6900991985647615,
+          "sd": 0.13556785403732025,
+          "values": [
+            2.676947329184155,
+            2.5615865908203688,
+            2.8317636756897615
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 4.7572960628118155,
+          "sd": 0.6179059175543141,
+          "values": [
+            5.261111759915192,
+            4.942921104981292,
+            4.067855323538963
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 4.174047433459765,
+          "htf_rmse_K": 2.676947329184155,
+          "sma_rmse_K": 5.261111759915192
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.93663529631208,
+          "htf_rmse_K": 2.5615865908203688,
+          "sma_rmse_K": 4.942921104981292
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.5047348293558724,
+          "htf_rmse_K": 2.8317636756897615,
+          "sma_rmse_K": 4.067855323538963
+        }
+      },
+      "trainable_parameters": 23786
+    },
+    "reference_spectral": {
+      "parameter_group_mean_sd_across_seeds": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 2.1194184737866375,
+            "sd": 0.2932926055224934,
+            "values": [
+              2.1209809211630026,
+              2.4119267342652417,
+              1.8253477659316677
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 1.6615795748370152,
+            "sd": 0.13890226280933377,
+            "values": [
+              1.810402129689732,
+              1.6389633163689108,
+              1.5353732784524035
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 2.486056625181586,
+            "sd": 0.4653653690293377,
+            "values": [
+              2.3915610518424577,
+              2.9914177893640685,
+              2.0751910343382316
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 4.499366074319735,
+            "sd": 0.2868578843690691,
+            "values": [
+              4.463542738439819,
+              4.802453060756095,
+              4.232102423763291
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 3.1971439834661184,
+            "sd": 0.10618439734236075,
+            "values": [
+              3.3169191896747163,
+              3.1599621334263226,
+              3.114550627297316
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 5.49779087292842,
+            "sd": 0.4637173464791022,
+            "values": [
+              5.370705227893755,
+              6.011800904624415,
+              5.110866486267093
+            ]
+          }
+        }
+      },
+      "pooled_oof_mean_sd_across_seeds": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 3.5178342210911833,
+          "sd": 0.27127456910796205,
+          "values": [
+            3.494407950269709,
+            3.8000622345054413,
+            3.2590324784984
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 2.5481703571424084,
+          "sd": 0.11161756042047045,
+          "values": [
+            2.6720318843548156,
+            2.5170976775933043,
+            2.455381509479106
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 4.26860414703103,
+          "sd": 0.43469969580296325,
+          "values": [
+            4.157164833730743,
+            4.74817493924596,
+            3.9004726681163864
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.494407950269709,
+          "htf_rmse_K": 2.6720318843548156,
+          "sma_rmse_K": 4.157164833730743
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.8000622345054413,
+          "htf_rmse_K": 2.5170976775933043,
+          "sma_rmse_K": 4.74817493924596
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 3.2590324784984,
+          "htf_rmse_K": 2.455381509479106,
+          "sma_rmse_K": 3.9004726681163864
+        }
+      },
+      "trainable_parameters": 93650
+    }
+  },
+  "neural_fit_count": 36,
+  "official_test_labels_loaded": false,
+  "protocol": {
+    "candidate_parameter_counts": {
+      "compact_spectral": 6546,
+      "intermediate_spectral": 23786,
+      "reference_spectral": 93650
+    },
+    "fold_design": "four case-level folds, each balanced across Parameter 1 and Parameter 2",
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "updates_per_fit": 150
+  },
+  "protocol_sha256": "54a6126366baaee2ee3ff54403b909d25bb099344dc8c84bd961ec62bc7adce4",
+  "status": "completed_fno2d_case_group_capacity_cv",
+  "total_wall_seconds": 6998.275434399984,
+  "training_case_count": 8,
+  "training_condition_metadata_sha256": "90af93673a7a7b25f871e8be4c09a09e7c0448607387852a5b2f842fac4b7ef3",
+  "training_fields_sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+  "updates_per_fit": 150,
+  "verification": {
+    "max_replay_difference": 0.0,
+    "status": "verified_fno2d_case_group_capacity_cv",
+    "verified_baseline_fits": 8,
+    "verified_neural_checkpoints": 36
+  }
+}

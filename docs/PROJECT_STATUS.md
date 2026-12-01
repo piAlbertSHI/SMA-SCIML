@@ -1,6 +1,10 @@
 # 项目进度与研究路线 / Project status and research roadmap
 
-**审查日期：2026-11-28。** 原计划从数据契约和强基线出发，逐步建立可自主推演的状态模型、神经算子、逆问题与设计闭环。已完成 WP2 静态标量可靠性归档审计、54 对同工况的跨版本对照和 200 工况的加载力热场基准。两版首循环加载数据逐点一致，冷却换热差异最大。POD/Ridge 在固定预算下领跑四个加载场。独立泛化、预测能量闭合和新设计回验仍有实质缺口。 [WP2 审计](WP2_SCALAR_RELIABILITY.md) · [配对审查与加载基准](LOADING_FIELD_STUDY.md)
+**审查日期：2026-12-01。** 原计划从数据契约和强基线出发，逐步建立可自主推演的状态模型、神经算子、逆问题与设计闭环。已完成 WP2 静态标量可靠性归档审计、54 对同工况的跨版本对照和 200 工况的加载力热场基准。两版首循环加载数据逐点一致，冷却换热差异最大。POD/Ridge 在固定预算下领跑四个加载场。独立泛化、预测能量闭合和新设计回验仍有实质缺口。 [WP2 审计](WP2_SCALAR_RELIABILITY.md) · [配对审查与加载基准](LOADING_FIELD_STUDY.md)
+
+The subsequent FNO2D case-grouped capacity screen used four folds over eight training cases, three seeds and 150 updates per fit. Its 93,650-parameter reference configuration reached **3.518 ± 0.271 K** pooled out-of-fold field RMSE; same-fold POD/Ridge reached **1.685 K**. All 36 neural checkpoints and eight baseline predictions replayed with zero maximum difference. No official test labels or physical-solver runs were used, and the screen did not promote a model. It is an internal architecture comparison, not independent generalization evidence. See [the bilingual report](FNO2D_CASE_CV_20261201.md).
+
+随后完成的 FNO2D 按工况分组容量筛选使用 8 个训练工况进行四折交叉验证，三个种子分别训练，每次拟合 150 次更新。93,650 参数参考配置的汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，同折 POD/Ridge 为 **1.685 K**。36 个神经检查点和 8 个基线预测均以最大差值 0 完成回放核验。未读取正式测试标签，也未运行物理求解器；本次筛选没有晋级模型。该结果属于内部架构对照，不能作为独立泛化证据。详见[双语报告](FNO2D_CASE_CV_20261201.md)。
 
 The WP2 static scalar reliability audit, the 54-condition solver-version audit and the 200-condition loading-field benchmark are complete. First loading agrees pointwise across the paired archives. Cooling exchange shows the largest differences. POD/Ridge has the lowest loading-field errors under the fixed protocol. Independent generalization, predictive energy closure and verification of new designs remain open. [WP2 scalar audit](WP2_SCALAR_RELIABILITY.md) · [Paired audit and loading benchmark](LOADING_FIELD_STUDY.md)
 
