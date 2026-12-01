@@ -9,6 +9,10 @@ appropriate labels for a reader who has not seen the historical data schema.
 
 对外汇报中的图、表和正文统一使用 **Parameter 1**、**Parameter 2**。旧数据集键只保留在代码和审计元数据中，用于复现历史检查点，不再作为面向读者的材料名称。
 
+Here, the labels denote the two categorical conditioning groups represented in the archived HRO cohort. They are not scalar variables, and two groups do not establish interpolation to unseen parameter settings. Add another label only when a distinct, documented parameter configuration and corresponding data are available.
+
+这里的标签指归档 HRO 队列中实际存在的两个分类条件组，并非两个标量变量；两个条件组也不足以证明模型能够插值到未见参数设置。只有在获得独立记录的参数配置及其对应数据后，才增加新的标签。
+
 ## Model change / 模型改动
 
 The accepted architecture adds a zero-initialized, material-specific stage-4
