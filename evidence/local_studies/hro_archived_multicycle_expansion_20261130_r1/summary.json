@@ -1,0 +1,20 @@
+{
+  "status": "passed_archived_multicycle_state_field_contract_audit",
+  "case_count": 12,
+  "counts_by_parameter": {
+    "Parameter 1": {
+      "two_cycle_fit_candidates": 5,
+      "three_cycle_holdout_candidates": 1
+    },
+    "Parameter 2": {
+      "two_cycle_fit_candidates": 5,
+      "three_cycle_holdout_candidates": 1
+    }
+  },
+  "exact_condition_overlap_with_current_hro": 0,
+  "maximum_sma_entry_field_reconstruction_error_K": 5.684341886080802e-14,
+  "maximum_normalized_time_grid_deviation": 2.220446049250313e-16,
+  "derived_data_sha256": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0
+}

@@ -1,0 +1,77 @@
+{
+  "status": "written_before_archived_multicycle_expansion_audit",
+  "experiment": "hro_archived_multicycle_expansion_20261130_r1",
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "group_definition": "Two categorical condition groups; continuous design variables remain explicit inputs.",
+  "data_policy": {
+    "existing_archived_data_only": true,
+    "fresh_physical_solver_calls": 0,
+    "training_or_model_selection": false,
+    "github_push": false
+  },
+  "source_data": {
+    "archive": "../../gx101r1/SciML/datasets/v1.1-paper220",
+    "archive_manifest_sha256": "361eecb77e0c3b062c4925663497c2be9074c1c0914d7021240f17c394e8c2a6",
+    "current_hro_state": "data/historical12_state.npz",
+    "current_hro_state_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "current_physics_fingerprint": "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279",
+    "archived_case_index_sha256": "588854b761bb5f59ffe5f43e949beb840b699a2025a024f17ba4bdb5f2629254",
+    "archived_cycle_index_sha256": "ce9244b18316265ce3527a866b3412cf113e66733f16657b75fd3e2e23e0a76f",
+    "archived_fields_sha256": "63c8a1abd8227587fa511423a4760c358211eef9c4234bf118d7b5d341106173",
+    "current_source_manifest_sha256": "2c1a9e812e8f49c315e1bd84ed59daf7da827cfe285fe10e3cf6b977be730a1c",
+    "current_condition_count": 12
+  },
+  "eligibility": {
+    "required_case_flags": [
+      "run_ok",
+      "physics_ok",
+      "observation_contract_ok",
+      "paper_grade_valid"
+    ],
+    "required_physics_fingerprint_match": true,
+    "required_zero_condition_id_overlap": true,
+    "source_request_sidecars_hash_verified": true,
+    "raw_mat_artifact_hash_reverified": false,
+    "field_archive_manifest_hash_verified": true,
+    "fit_cases": "all valid two-cycle cases in the historical development archive",
+    "reserved_holdout": "all valid three-cycle cases in the historical development archive"
+  },
+  "expected_inventory": {
+    "two_cycle_cases": 10,
+    "three_cycle_cases": 2,
+    "each_parameter_group_cases": 6,
+    "public_display_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ]
+  },
+  "state_contract": {
+    "dimension": 515,
+    "expected_two_cycle_transitions_per_case": 9,
+    "expected_three_cycle_transitions_per_case": 14,
+    "exact_inactive_channel_ownership": true,
+    "maximum_sma_entry_reconstruction_error_K": 1e-09
+  },
+  "field_contract": {
+    "channels": [
+      "SMA strip temperature",
+      "HTF internal temperature"
+    ],
+    "field_shape_per_channel": [
+      50,
+      101
+    ],
+    "field_stages": [
+      2,
+      4
+    ],
+    "cycle_stage_grid_uniform_tolerance": 1e-10
+  },
+  "source_code_sha256": {
+    "examples/audit_historical_multicycle_expansion.py": "c087f2f044b5aebab601499645c234ca63078da6ba7620862d75d438f07ca369",
+    "SciML/models/v12/learning_historical_rollout.py": "44d0fccb57adcd24cac167cd33d5aafd834e724984018fc80731fe5e3fd714da"
+  }
+}

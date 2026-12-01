@@ -1,0 +1,22 @@
+{
+  "status": "cross_validated_parameter_conditioned_htf_readout",
+  "fit_case_count": 4,
+  "fit_case_id_sha256": [
+    "24594dcd99eece297579c4359579b89e38ac2631350c46d992dc446b5ca91377",
+    "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+    "9b9ae87d7beea5648792c5d0bde77b39f1792fc3aa495ce7fbb69a9b5f38d43a",
+    "b926426542c3339b7af7f24fe1ba0767f7af2ee980c4c52d054a3c934bc2eddd"
+  ],
+  "seed": 20261121,
+  "updates": 120,
+  "fresh_solver_calls": 0,
+  "training_seconds": 28.390357600001153,
+  "zero_initialized_replay_max_abs": 0.0,
+  "trainable_parameter_names": [
+    "decoder.fluid_time_residual_output.0.weight",
+    "decoder.fluid_time_residual_output.0.bias",
+    "decoder.fluid_time_residual_output.2.weight",
+    "decoder.fluid_time_residual_output.2.bias"
+  ],
+  "adapter_sha256": "f48c338676e9ef161d4c009bbfd3c37a7e2f2fa04d08a7215fd5ef2efc3a2d12"
+}

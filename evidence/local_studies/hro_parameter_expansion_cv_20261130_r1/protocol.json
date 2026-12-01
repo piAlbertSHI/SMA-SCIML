@@ -1,0 +1,104 @@
+{
+  "status": "written_before_parameter_expansion_cross_validation",
+  "experiment": "hro_parameter_expansion_cv_20261130_r1",
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "group_definition": "Two categorical condition groups; the underlying physical variables remain continuous model inputs.",
+  "objective": "Test whether a frozen stage-4 HTF residual readout transfers to new conditions within each current Parameter group.",
+  "data_policy": {
+    "existing_archived_data_only": true,
+    "fresh_solver_calls": 0,
+    "fresh_backbone_training": 0,
+    "training_or_selection_on_three_cycle_cases": false,
+    "github_push": false
+  },
+  "source_data_sha256": {
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae",
+    "parameter_routed_reference_checkpoints": {
+      "20261121": "06eed87cba85f8d45b9653400394e560c6e2f1fc63c72a5fef745eb21d7aed24",
+      "20261122": "13842a660fb8751067f992fb569259bbfbf94ff1ff6024985426d36ba45918ba",
+      "20261123": "a55d0795412b9f0f8cb877980431b51726a15fbcbb60bfdfd89ab3f39955d2d9"
+    },
+    "frozen_backbone_checkpoints": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    }
+  },
+  "cohort": {
+    "Parameter 1": {
+      "condition_hashes": [
+        "73593b19579330984144d922ec4343c4eb21b0fb1a5aa0da034d34674ddbf97a",
+        "923994fed09a4dfc6d73e7376c5457191b73d847be794e1303c250dd4a6e061b",
+        "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+        "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+        "e0fda06dd87d1d2f693d5572f05fc5408eb4185effec04ea6ce4ace8cf70142c"
+      ],
+      "condition_count": 5
+    },
+    "Parameter 2": {
+      "condition_hashes": [
+        "24594dcd99eece297579c4359579b89e38ac2631350c46d992dc446b5ca91377",
+        "2e5a583ddec3b6e242f6a6bd991b8d598acfac95473946b74bc209999ebc76b8",
+        "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+        "9b9ae87d7beea5648792c5d0bde77b39f1792fc3aa495ce7fbb69a9b5f38d43a",
+        "b926426542c3339b7af7f24fe1ba0767f7af2ee980c4c52d054a3c934bc2eddd"
+      ],
+      "condition_count": 5
+    }
+  },
+  "cross_validation": {
+    "method": "leave-one-condition-out within each Parameter group",
+    "folds_per_group": 5,
+    "fit_conditions_per_fold": 4,
+    "validation_conditions_per_fold": 1,
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "updates_per_fit": 120,
+    "learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "adapter": "zero-initialized time-gated HTF residual head; scale 0.25; normalized-time squared gate",
+    "trainable_scope": "decoder.fluid_time_residual_output only",
+    "target": "cycle-2, stage-4 HTF field",
+    "selection_gates": {
+      "per_parameter_late_htf_pooled_rmse_improves": true,
+      "late_htf_fold_improvement_minimum": 4,
+      "per_parameter_future_htf_pooled_rmse_non_regressive": true,
+      "future_htf_fold_improvement_minimum": 4,
+      "seeds_improved_per_fold_minimum": 2,
+      "state_and_sma_exact_invariance_tolerance": 1e-12,
+      "entry_htf_exact_time_gate_tolerance": 1e-12
+    }
+  },
+  "locked_three_cycle_replay": {
+    "case_hashes_by_parameter": {
+      "Parameter 1": "acad98a6ef5bd1e793861311eed8ab0f8c3d4d44fd154f8186d90debe6db17c6",
+      "Parameter 2": "48ecc8c5a868a44bd274d770fea9a1974f9b910958d96f2b49321ec560a5731f"
+    },
+    "one_case_per_parameter": true,
+    "used_only_after_cv_gate_and_final_fit": true,
+    "selection_or_promotion_use": false,
+    "interpretation": "Descriptive post-selection check only; two cases cannot establish independent generalization.",
+    "dataset_export_pipeline_differs_from_current_hro": true,
+    "raw_mat_source_hash_reverified": false
+  },
+  "source_sha256": {
+    "examples/hro_parameter_expansion_cv.py": "1c6d5e8533f7dc435265628b262eec4c313f0e1c6f2129193f7e6980ec9d8859",
+    "examples/hro_parameter_time_gate_head_bank.py": "467b073e362b6b6630cd25c3b0d023b158b496303b1c3a7e32919763cbdf0ffe",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88",
+    "SciML/models/v13/parameter_routed_hro.py": "d226c43014761c63b1a1a3597549d01a69728bb9fdab431488d0af684631c0e3"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}

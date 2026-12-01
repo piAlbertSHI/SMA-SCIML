@@ -1,0 +1,387 @@
+{
+  "status": "passed_archived_multicycle_state_field_contract_audit",
+  "archive": "v1.1-paper220",
+  "archive_manifest_sha256": "361eecb77e0c3b062c4925663497c2be9074c1c0914d7021240f17c394e8c2a6",
+  "archive_manifest_artifacts_checked": 7,
+  "current_hro_state_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "current_hro_physics_fingerprint": "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279",
+  "archived_physics_fingerprint": "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279",
+  "archived_pipeline_fingerprint": "90a5bed4c056daf3d8f2382c23b2e62982c85cd1fedf1c25fcd5bf7a2a587d3e",
+  "case_count": 12,
+  "cycle_counts": {
+    "two_cycle": 10,
+    "three_cycle": 2
+  },
+  "counts_by_parameter": {
+    "Parameter 1": {
+      "two_cycle_fit_candidates": 5,
+      "three_cycle_holdout_candidates": 1
+    },
+    "Parameter 2": {
+      "two_cycle_fit_candidates": 5,
+      "three_cycle_holdout_candidates": 1
+    }
+  },
+  "exact_condition_overlap_with_current_hro": 0,
+  "source_validity": {
+    "run_ok": "true for all 12 selected cases",
+    "physics_ok": "true for all 12 selected cases",
+    "observation_contract_ok": "true for all 12 selected cases",
+    "paper_grade_valid": "true for all 12 selected cases"
+  },
+  "source_request_sidecar_hashes_checked": 12,
+  "source_mat_artifact_hashes_checked": 0,
+  "source_mat_artifacts_available": 0,
+  "source_artifact_hashes_declared_in_index": 12,
+  "source_case_hashes": {
+    "temporal12_01_paper220_reca_056_r42_t210_p0906_v1021_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "3bd801c299206ebef07c5ea881da51b0b2f5d3313d117c853766a2cc28251631",
+      "source_request_sha256": "fc03802978adaf4a6df6bd9f22cb1156f0ced32b23bfc91fb5d9c3874edf77c6",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/73593b19579330984144"
+    },
+    "temporal12_02_paper220_reca_096_r35_t175_p0897_v1213_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "9f2a21c97c8cb650bdfebd52cc4c046989dc34268d81f7238c4d85e8d56d7d68",
+      "source_request_sha256": "f3206ca09c451ce5856bf6ad738351e2247bb8a2b03c14ca847818fb35f6c63c",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/9daa27634fd94a55ee30"
+    },
+    "temporal12_03_paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "0ac3716803c149744b1e411fddb6e10d42cb94ab5e35957542b0802605ba4b26",
+      "source_request_sha256": "61b78850cf8146105c2ce79d7746d143aa1a2fbeb2e937b53e7ed03d74626b0e",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/923994fed09a4dfc6d73"
+    },
+    "temporal12_04_paper220_reca_099_r32_t160_p0882_v0961_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "48c485b955391f1c087bc509bb764c6767e269d660f8807b01e7b13a8c9ae5ef",
+      "source_request_sha256": "672da5a49345983ff9ae1e20e6cf6a8681cb7634883a219731ce8e1cc1b86285",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/e0fda06dd87d1d2f693d"
+    },
+    "temporal12_05_paper220_reca_107_r40_t200_p0897_v0971_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "95020661bd50a9ecca2aa43d1ab75a7339c900816bb7f1ddf853915e3a678d04",
+      "source_request_sha256": "81f3042a7b936337e9ea8847b920d2a175f371df9bc8b078c630b4ddb74cba7a",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/b034c6f65d59fcb47be4"
+    },
+    "temporal12_06_paper220_reca_100_r40_t200_p0827_v1230_t2p4_1c_3c": {
+      "source_artifact_sha256_declared": "703a19e354000c6ce3efc06a366d641e7514363d7d845fae62ee7bdc73dd0370",
+      "source_request_sha256": "32b58a50282e485b3e3631bc25ef0b5c3a7f5a021d8c982569f23a4ca3189bc7",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/acad98a6ef5bd1e79386"
+    },
+    "temporal12_07_paper220_recas_131_r40_t200_p1526_v1171_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "6674f096b0a8c5e6fbd7c7434eb53e7cb1a772fc0a99a1f2fa0ea42833fffc83",
+      "source_request_sha256": "1617035fd1088a9bee78079e73c0eb1842a1ce5b1cd8271ba369d384be90fa3f",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/b926426542c3339b7af7"
+    },
+    "temporal12_08_paper220_recas_177_r35_t175_p1421_v0759_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "0037b383ee15bbeb092e07402de69f8843707260e780db466e9f6821804057eb",
+      "source_request_sha256": "3f68740130e5db4f81112371f3e79cc77c0aafb9449702adbf3d3a2d8eafe2f8",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/24594dcd99eece297579"
+    },
+    "temporal12_09_paper220_recas_217_r32_t160_p1439_v0906_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "72a00ba43aa1bed6956742469a755a0509a31167c4afc23620d3114f00d38a0a",
+      "source_request_sha256": "ca2949acdea2ebf3bf8473551592253c5c7b081464e02976fc95fc23ac362783",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/9b9ae87d7beea5648792"
+    },
+    "temporal12_10_paper220_recas_125_r42_t210_p1616_v0766_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "53be9cd4249175b58e42a9a6fb53d52842e89bfa24a3b87881436eb4c3d898ec",
+      "source_request_sha256": "2a46a4e9c62fef96deb7518bf926206b2269665f2b8ee9bc1e4f9ecf96bc2a9f",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/2e5a583ddec3b6e242f6"
+    },
+    "temporal12_11_paper220_recas_173_r38_t190_p1560_v0853_t2p4_1c_2c": {
+      "source_artifact_sha256_declared": "20500ac5c626b33cc04aea80eb7ed3321d0268382a022dc14b4b6cd708275b33",
+      "source_request_sha256": "7cefb5e20473d317e95b6abca2e78e7f368021d8d68d3da21b0b7b5b6c50a41a",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/4b417dd1008a835c0654"
+    },
+    "temporal12_12_paper220_recas_151_r40_t200_p1485_v0753_t2p4_1c_3c": {
+      "source_artifact_sha256_declared": "c9df702bf4250fe04bde92a8f682a290336030a14a573f1228448ae7101878b2",
+      "source_request_sha256": "a7153c32a1c398b26b53e7a0e00e46a7292e435899b1a99c680405f5be11725a",
+      "source_artifact_file_available": false,
+      "hdf5_group": "/cases/48ecc8c5a868a44bd274"
+    }
+  },
+  "transition_counts": {
+    "two_cycle_per_case": 9,
+    "three_cycle_per_case": 14,
+    "total_reconstructed": 118
+  },
+  "field_samples": {
+    "two_cycle": 40,
+    "three_cycle": 12,
+    "tensor_shape_per_channel": [
+      50,
+      101
+    ],
+    "channels": [
+      "SMA strip temperature",
+      "HTF internal temperature"
+    ]
+  },
+  "state_checks": {
+    "dimension": 515,
+    "maximum_first_mechanics_vs_declared_rest": 0.0,
+    "maximum_sma_entry_field_reconstruction_error_K": 5.684341886080802e-14,
+    "maximum_inactive_state_change": 0.0,
+    "restart_transition_count": 14
+  },
+  "grid_checks": {
+    "mechanical_shape_per_time": [
+      50,
+      51
+    ],
+    "thermal_shape_per_field": [
+      50,
+      101
+    ],
+    "maximum_normalized_mechanical_grid_deviation": 1.1102230246251565e-16,
+    "maximum_normalized_sma_grid_deviation": 2.220446049250313e-16,
+    "maximum_normalized_htf_grid_deviation": 1.1102230246251565e-16,
+    "maximum_normalized_time_grid_deviation": 2.220446049250313e-16
+  },
+  "physical_input_ranges": {
+    "radius_m": {
+      "minimum": 0.032,
+      "maximum": 0.042,
+      "unique_values": 5
+    },
+    "thickness_m": {
+      "minimum": 0.00016,
+      "maximum": 0.00021,
+      "unique_values": 5
+    },
+    "pressure_Pa": {
+      "minimum": 827000.0,
+      "maximum": 1616000.0,
+      "unique_values": 11
+    },
+    "flush_volume_target_ratio": {
+      "minimum": 0.753,
+      "maximum": 1.23,
+      "unique_values": 12
+    },
+    "exchange_duration_s": {
+      "minimum": 2.4,
+      "maximum": 2.4,
+      "unique_values": 1
+    },
+    "Parameter 1 indicator": {
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unique_values": 2
+    },
+    "Parameter 2 indicator": {
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unique_values": 2
+    },
+    "T_load": {
+      "minimum": 0.1,
+      "maximum": 0.1,
+      "unique_values": 1
+    },
+    "T_unload": {
+      "minimum": 0.1,
+      "maximum": 0.1,
+      "unique_values": 1
+    }
+  },
+  "fit_and_holdout_policy": {
+    "eligible_fit_cases": "all 10 archived two-cycle cases, five per Parameter group",
+    "reserved_temporal_holdout": "both archived three-cycle cases, one per Parameter group",
+    "current_hro_validation_cases": "not included in this derived archive pack",
+    "sealed_or_previously_opened_test_cases_used_for_selection": false
+  },
+  "interpretation": "The archived cohort is structurally eligible for a separate HRO expansion screen: physics fingerprints match, condition IDs are disjoint, source flags pass, state transitions reconstruct with exact inactive-channel ownership, and field/time grids match the current model's 515-state and 50x101 contracts. The export pipeline fingerprint differs, so the derived pack must retain its provenance. Source request sidecars and the HDF5 manifest were verified, but the raw MAT artifacts referenced by the case index are not locally available. This audit does not establish predictive accuracy.",
+  "not_established": [
+    "parameter interpolation or a new Parameter group",
+    "independent material or grid transfer",
+    "energy closure or performance prediction",
+    "independent experimental or finite-element agreement"
+  ],
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "source_code_sha256": {
+    "examples/audit_historical_multicycle_expansion.py": "c087f2f044b5aebab601499645c234ca63078da6ba7620862d75d438f07ca369",
+    "SciML/models/v12/learning_historical_rollout.py": "44d0fccb57adcd24cac167cd33d5aafd834e724984018fc80731fe5e3fd714da",
+    "SciML/models/v12/learning_boundary_state.py": "213f8bc6aff1b2735a4e04025bbdf63c37cbca7f13d3e550a65fe172e2514401",
+    "SciML/evaluation/inspect_learning_state_contract.py": "31991fcac12da19596ee3bb85e8459a0dda130805cc50e1d810ab3a80213dfdd",
+    "SciML/models/v11/state_space.py": "55705e9d85b52e38806bbd48bbcad22b0f7fd0906f8d37fdfdb413ecd6497d68"
+  },
+  "derived_data": {
+    "path": "derived_multicycle_cases.npz",
+    "sha256": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "arrays": {
+      "2cycle_case_ids": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U64"
+      },
+      "2cycle_condition_ids": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U40"
+      },
+      "2cycle_parameter_labels": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U16"
+      },
+      "2cycle_initial": {
+        "shape": [
+          10,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "2cycle_control": {
+        "shape": [
+          10,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "2cycle_state_before": {
+        "shape": [
+          10,
+          9,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "2cycle_state_after": {
+        "shape": [
+          10,
+          9,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "2cycle_transition_cycle": {
+        "shape": [
+          10,
+          9
+        ],
+        "dtype": "int64"
+      },
+      "2cycle_transition_stage": {
+        "shape": [
+          10,
+          9
+        ],
+        "dtype": "int64"
+      },
+      "2cycle_field_truth": {
+        "shape": [
+          10,
+          4,
+          2,
+          50,
+          101
+        ],
+        "dtype": "float64"
+      },
+      "2cycle_field_cycle_stage": {
+        "shape": [
+          4,
+          2
+        ],
+        "dtype": "int64"
+      },
+      "parameter_control_names": {
+        "shape": [
+          9
+        ],
+        "dtype": "<U40"
+      },
+      "3cycle_case_ids": {
+        "shape": [
+          2
+        ],
+        "dtype": "<U64"
+      },
+      "3cycle_condition_ids": {
+        "shape": [
+          2
+        ],
+        "dtype": "<U40"
+      },
+      "3cycle_parameter_labels": {
+        "shape": [
+          2
+        ],
+        "dtype": "<U16"
+      },
+      "3cycle_initial": {
+        "shape": [
+          2,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "3cycle_control": {
+        "shape": [
+          2,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "3cycle_state_before": {
+        "shape": [
+          2,
+          14,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "3cycle_state_after": {
+        "shape": [
+          2,
+          14,
+          515
+        ],
+        "dtype": "float64"
+      },
+      "3cycle_transition_cycle": {
+        "shape": [
+          2,
+          14
+        ],
+        "dtype": "int64"
+      },
+      "3cycle_transition_stage": {
+        "shape": [
+          2,
+          14
+        ],
+        "dtype": "int64"
+      },
+      "3cycle_field_truth": {
+        "shape": [
+          2,
+          6,
+          2,
+          50,
+          101
+        ],
+        "dtype": "float64"
+      },
+      "3cycle_field_cycle_stage": {
+        "shape": [
+          6,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  }
+}
