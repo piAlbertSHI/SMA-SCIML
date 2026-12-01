@@ -19,7 +19,7 @@ from .multicycle_multistep import ROOT
 
 DEFAULT_STUDY = ROOT / "evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1"
 DEFAULT_ARCHIVE = ROOT / "evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/derived_multicycle_cases.npz"
-DEFAULT_FIGURE = ROOT / "assets/research_v1/hro_parameter_sma_condition_cv_20261201.png"
+DEFAULT_FIGURE = ROOT / "assets/research_v1/hro_parameter_sma_condition_cv_20261201_parameter_labels.png"
 PARAMETERS = ("Parameter 1", "Parameter 2")
 METRICS = (
     ("c2s4_sma_late_K", "Cycle 2 · late SMA"),
@@ -126,7 +126,7 @@ def plot(study: Path = DEFAULT_STUDY, archive: Path = DEFAULT_ARCHIVE,
              "Candidate versus reference RMSE change · negative values indicate improvement · row labels: R (mm) / t (µm) · P (MPa) / V (flush ratio)",
              ha="left", va="top", fontsize=9.3, color="#4B5960")
     fig.text(0.075, 0.045,
-             "Leave-one-condition-out within each Parameter Set · four fit conditions · three seeds · archived data only",
+             "Leave-one-condition-out · Parameter 1 and Parameter 2 · four fit conditions · three seeds · archived data only",
              ha="left", fontsize=8.8, color="#4B5960")
     colorbar = fig.colorbar(last_image, cax=colorbar_axis, ticks=(-60, -40, -20, 0, 20, 40, 60))
     colorbar.set_label("RMSE change (%)", fontsize=9)

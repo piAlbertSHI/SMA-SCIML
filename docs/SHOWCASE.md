@@ -47,6 +47,14 @@ A case-grouped capacity screen then compared three FNO2D sizes on the eight arch
 
 随后按工况分组的容量筛选在归档训练集中的 8 个工况上比较了三种 FNO2D 规模。参考配置有 **93,650 个参数**，因为 11 维条件输入是在 9 个归档控制量上增加了 2 个阶段指示量。四个参数平衡的工况级折和三个种子给出 **3.518 ± 0.271 K** 的汇总折外 RMSE；同折 POD/Ridge 基线为 **1.685 K**。该配置在所测 FNO2D 中表现最好，但没有取代 POD/Ridge。筛选只使用 8 个工况，不能视为独立确认。报告使用对外名称 **Parameter 1** 和 **Parameter 2**。完整协议和结果见[报告](FNO2D_CASE_CV_20261201.md)。
 
+### Matched case-grouped field models / 同折工况分组场模型对照
+
+![Case-grouped field errors for MLP, Fourier-feature operator, DeepONet and reference baselines](../assets/research_v1/operator_case_grouped_parity_20261201_r2.png)
+
+On the same four complete-case folds, a dense field MLP reached **0.840 ± 0.019 K** full-field RMSE, a Fourier-feature operator **0.867 ± 0.021 K**, and DeepONet **1.014 ± 0.013 K**. The matched POD/Ridge baseline was **1.685 K**. Neural error bars show variation across three initializations. This screen uses eight archived training cases, not an untouched confirmation cohort; the MLP is also much larger than the two branch-trunk models. The [bilingual protocol and model details](OPERATOR_CASE_GROUPED_PARITY_20261201.md) document input scaling, exact entry preservation and the limits of the comparison.
+
+在相同四折完整工况上，稠密场 MLP 的全场 RMSE 为 **0.840 ± 0.019 K**，Fourier 特征算子为 **0.867 ± 0.021 K**，DeepONet 为 **1.014 ± 0.013 K**；同折 POD/Ridge 为 **1.685 K**。神经模型误差线表示三个随机初始化之间的差异。本筛选仅使用 8 个归档训练工况，没有未触碰的确认队列；MLP 参数量也显著高于两个分支—干路模型。[双语协议与模型说明](OPERATOR_CASE_GROUPED_PARITY_20261201.md)进一步记录了输入标准化、精确入口保持和比较边界。
+
 <a id="results"></a>
 
 ## 2. Performance prediction / 循环性能预测

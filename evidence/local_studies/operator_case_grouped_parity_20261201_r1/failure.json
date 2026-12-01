@@ -1,0 +1,17 @@
+{
+  "status": "failed_before_first_fit_replay_completed",
+  "failure_stage": "checkpoint replay for dense_mlp, fold 1, seed 20261121",
+  "diagnosis": "The replay path selected the normalized training-input array (24 rows) instead of the validation-input array (8 rows), so reconstruction failed with a batch-shape broadcasting error.",
+  "repair": "Changed replay input selection to use the validation array and advanced the new run to a fresh r2 directory. The failed r1 directory and its partial artifacts were preserved.",
+  "partial_fit_artifacts": [
+    "neural/dense_mlp/fold_01/seed_20261121/model.pt",
+    "neural/dense_mlp/fold_01/seed_20261121/training_state.pt",
+    "neural/dense_mlp/fold_01/seed_20261121/training_history.json"
+  ],
+  "partial_fit_metrics_published": false,
+  "training_fields_sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+  "protocol_sha256": "8dbdea246762b93ebaf0c9cb4d767d0d67f71879e102e4ee522a213b5e2a1ec7",
+  "official_test_labels_loaded": false,
+  "fresh_solver_calls": 0,
+  "exit_code": 1
+}

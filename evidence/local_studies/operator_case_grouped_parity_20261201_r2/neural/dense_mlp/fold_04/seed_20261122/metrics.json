@@ -1,0 +1,65 @@
+{
+  "checkpoint_replay_max_abs_difference": 0.0,
+  "checkpoint_sha256": "82df5e24a1fb099904c40b5501573eb821ff1e631f5dc01f0da4b72da4da17f5",
+  "fold": 4,
+  "fresh_solver_calls": 0,
+  "model": "dense_mlp",
+  "parameter_count": 1346804,
+  "protocol_sha256": "d94ad82c2ec8c5c7333fc01fbe748a2959e0eb7f7d9f1798ddd56328597436aa",
+  "seed": 20261122,
+  "status": "completed_case_grouped_operator_fit",
+  "training_case_hashes": [
+    "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+    "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+    "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+    "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+    "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+    "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+  ],
+  "training_loss_first": 1.0033238287023367,
+  "training_loss_last": 0.006310249515809233,
+  "training_seconds": 6.989927399990847,
+  "updates": 150,
+  "validation": {
+    "by_case": {
+      "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c": {
+        "field_rmse_K": 0.44382079153892673,
+        "htf_rmse_K": 0.38328158625605946,
+        "parameter_group": 1,
+        "sma_rmse_K": 0.49704025555433407
+      },
+      "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811": {
+        "field_rmse_K": 0.8919970234959503,
+        "htf_rmse_K": 0.8636184232303921,
+        "parameter_group": 2,
+        "sma_rmse_K": 0.9195001897271807
+      }
+    },
+    "by_parameter": {
+      "1": {
+        "field_rmse_K": 0.44382079153892673,
+        "htf_rmse_K": 0.38328158625605946,
+        "sma_rmse_K": 0.49704025555433407
+      },
+      "2": {
+        "field_rmse_K": 0.8919970234959503,
+        "htf_rmse_K": 0.8636184232303921,
+        "sma_rmse_K": 0.9195001897271807
+      }
+    },
+    "entry_max_abs_error_K": 0.0,
+    "field_rmse_K": 0.7044982558274628,
+    "htf_rmse_K": 0.6681098544797517,
+    "sma_rmse_K": 0.7390972921577508
+  },
+  "validation_cases": [
+    {
+      "case_sha256": "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+      "parameter_group": 2
+    }
+  ]
+}

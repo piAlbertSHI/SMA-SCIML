@@ -1,0 +1,188 @@
+{
+  "data_contract": {
+    "official_test_labels_loaded": false,
+    "parameter_group_case_counts": {
+      "1": 4,
+      "2": 4
+    },
+    "physical_solver_calls": 0,
+    "training_case_count": 8,
+    "training_condition_metadata_sha256": "90af93673a7a7b25f871e8be4c09a09e7c0448607387852a5b2f842fac4b7ef3",
+    "training_field_count": 32,
+    "training_fields_sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "evaluation": {
+    "design": "Exact four balanced complete-case folds used by the verified FNO2D screen.",
+    "entry_contract": "observed entry field is passed to each model and hard-preserved by a shared time gate",
+    "primary_metric": "pooled out-of-fold full-field RMSE across both channels and all time-space nodes",
+    "promotion_permitted": false,
+    "scaler_fit_role": "training cases within each fold only",
+    "strata": [
+      "Parameter 1",
+      "Parameter 2",
+      "SMA",
+      "HTF",
+      "held-out case"
+    ],
+    "training_validation_case_overlap": false
+  },
+  "fold_assignment": [
+    {
+      "fold": 1,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "training_case_hashes": [
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+          "parameter_group": 2
+        }
+      ]
+    }
+  ],
+  "models": {
+    "deeponet": {
+      "family": "end-to-end branch-trunk neural operator",
+      "hidden": 128,
+      "input": "11 normalized conditions plus 202 normalized entry-field values",
+      "latent": 64,
+      "parameters_per_fit": 85696,
+      "target": "channel-scaled residual field with exact zero correction at local time zero"
+    },
+    "dense_mlp": {
+      "family": "fully connected fixed-grid field regressor",
+      "hidden": 128,
+      "input": "11 normalized conditions plus 202 normalized entry-field values",
+      "parameters_per_fit": 1346804,
+      "target": "channel-scaled residual field with exact zero correction at local time zero"
+    },
+    "fourier_feature_operator": {
+      "family": "end-to-end branch-trunk operator with Fourier coordinate features",
+      "fourier_bands": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "hidden": 128,
+      "input": "11 normalized conditions plus 202 normalized entry-field values",
+      "latent": 64,
+      "parameters_per_fit": 88256,
+      "target": "channel-scaled residual field with exact zero correction at local time zero"
+    }
+  },
+  "post_run_provenance_correction": {
+    "original_protocol_sha256": "8c09d0d68e56e1a568bc4c8e45c8eb5e1e4d118f8d39fff472c276534a86b454",
+    "original_training_runner_sha256": "84d9889fbb32587ad3a9d46ee233d5a822676e567816ea8e4fb098de05c6bfe2",
+    "corrected_runner_sha256": "f474e50c7509f21817803c1d7b0490a6ba22a6f0bceaede6fdaa43ad573925cd",
+    "correction": "Renamed the mislabeled mlp_model_source hash to fno2d_reference_model_source; the hash refers to the FNO2D reference implementation.",
+    "model_computation_or_training_behavior_changed": false,
+    "training_or_solver_rerun": false
+  },
+  "purpose": "Matched architecture comparison on the existing eight-case training cohort; internal screening only.",
+  "reference_fno2d_study": {
+    "path": "evidence/local_studies/fno2d_case_cv_20261201_r1",
+    "protocol_sha256": "54a6126366baaee2ee3ff54403b909d25bb099344dc8c84bd961ec62bc7adce4",
+    "reference_status": "verified_fno2d_case_group_capacity_cv",
+    "summary_sha256": "c3178602e50ba7e4cce5c8edb1ba50346feec8107af1e550ee1a0feff587101f",
+    "verification_sha256": "b0ceca8ccddbe2d9d5467f5b915d7afb7d2da4d8e66593026becb03126a1ec3a"
+  },
+  "selection_rule": "Describe all candidates and retain negative results; the internal fold winner is not eligible for promotion or deployment claims.",
+  "source_sha256": {
+    "fno2d_reference_model_source": "2b16b4ba148c95e9ee88b4295bb5a8921965b749da3160b9e235449d12603aaa",
+    "reference_protocol": "54a6126366baaee2ee3ff54403b909d25bb099344dc8c84bd961ec62bc7adce4",
+    "reference_runner": "e798fbea655320dd5f9f2294079f53deb74fe6d6cd3a11128c742b65696b9a2d",
+    "runner": "f474e50c7509f21817803c1d7b0490a6ba22a6f0bceaede6fdaa43ad573925cd",
+    "training_fields_archive": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+    "training_runner_at_fit": "84d9889fbb32587ad3a9d46ee233d5a822676e567816ea8e4fb098de05c6bfe2"
+  },
+  "status": "prepared_case_grouped_operator_parity",
+  "training": {
+    "batching": "full-batch training rows within each fold",
+    "dtype": "CPU float64",
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "scale_definition": "condition and entry-field scales use only fold training rows; residual channel scales use only fold training fields",
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "updates_per_fit": 150,
+    "weight_decay": 1e-05
+  }
+}

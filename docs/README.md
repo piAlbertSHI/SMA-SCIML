@@ -19,6 +19,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | HRO spatial supervision / HRO 空间监督 | [Curvature and channel-weight ablation / 曲率与通道权重消融](HRO_SPATIAL_SUPERVISION.md) |
 | HRO memory sensitivity / HRO 记忆敏感性 | [Inference-only memory ablation / 只推理记忆消融](HRO_MEMORY_SENSITIVITY.md) |
 | HRO material split / HRO 材料分组 | [Parameter 1/Parameter 2 audit / Parameter 1/Parameter 2 审计](HRO_MATERIAL_SPLIT.md) |
+| Parameter-group readouts and expansion / 参数组读出与扩展 | [Naming, validation and data limits / 命名、验证与数据边界](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md) |
 | HRO field-entry consistency / HRO 场入口一致性 | [Entry-versus-future audit / 入口与未来场审计](HRO_FIELD_ENTRY_CONSISTENCY.md) |
 | Time-gated HTF residual / 时间门控 HTF 残差 | [Three-seed confirmation and held-out replay / 三种子确认与留出回放](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md) |
 | Parameter-conditioned HTF readout / 参数条件 HTF 读出 | [Cycle-routed head-bank screen and expansion scope / 循环路由专家头筛选与扩展边界](HRO_PARAMETER_TIME_GATE_HEAD_BANK_20261130.md) |
@@ -32,6 +33,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | Operator research and compatible physics / 算子研究与兼容物理模型 | [Design and data expansion / 设计与数据扩充](HRO_RESEARCH_DESIGN.md) |
 | Model families and settings / 模型家族与设置 | [Model catalogue / 模型目录](MODELS.md) |
 | Two-dimensional space-time FNO branch / 二维时空 FNO 分支 | [Architecture and contract verification / 架构与契约验证](FNO2D_RESEARCH_BRANCH.md) |
+| Case-grouped operator comparison / 工况分组算子对照 | [MLP, DeepONet, Fourier features, POD/Ridge and FNO2D / MLP、DeepONet、Fourier 特征、POD/Ridge 与 FNO2D](OPERATOR_CASE_GROUPED_PARITY_20261201.md) |
 | Graph space-time operator branch / 图时空算子分支 | [Path-graph message passing contract / 路径图消息传递契约](GRAPH_OPERATOR_RESEARCH_BRANCH.md) |
 | Autonomous multi-cycle prediction / 自主多循环预测 | [Operator benchmark / 算子基准](MULTICYCLE_BENCHMARK.md) |
 | Residual-cascade training comparison / 残差级联训练对照 | [One-step and multi-step fine-tuning / 单步与多步微调](MULTICYCLE_MULTISTEP.md) |

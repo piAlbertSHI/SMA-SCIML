@@ -37,6 +37,9 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 | DeepONet | 221 branch + (q,t) → SMA/HTF 温度 | branch 204/9/8 各经32→32→32，Tanh；拼接96→48；trunk2→32→32→48；每场latent24；20,898参数 | 400 AdamW更新，lr=.002，wd=1e-5；batch16阶段×6时刻×51位置 |
 | Fourier | 两入口场+位置+时间、221全局条件 → 两场 | lift4→12；两层spectral+local，8低频模式；GELU；投影12→16→2；7,886参数 | 与DeepONet同监督/预算；只沿空间FFT，不是二维时空FNO |
 | SpaceTimeFNO2d | 入口 SMA/HTF 场 + 均匀时间/空间坐标 + 条件 → 两场 | 1×1 lift；3 个二维频谱残差块；时间正负频率、局部1×1支路；硬入口门控；9 维架构检查为 93,618 参数；加 2 个阶段指示量后为 11 维、93,650 参数 | 11 维入口观测拟合：3 seeds ×150 updates，RMSE 3.892±0.414 K；按工况四折筛选：8 工况、3 seeds、RMSE 3.518±0.271 K；同折 POD/Ridge 1.685 K，均未晋级 |
+| Dense field MLP / 稠密场 MLP | 11 个控制量 + 202 个入口场值 → 50×101×2 残差场 | `213→128→128→10,100`；GELU；固定网格输出；共享时间门精确保留入口；1,346,804 参数 | 四折完整工况筛选；3 seeds ×150 updates；CPU float64；全场 RMSE `0.840±0.019 K`；未晋级 |
+| DeepONet (case-grouped screen) / DeepONet（工况分组筛选） | 同上；分支输入 + `(t,r)` 坐标 → 双通道残差场 | branch `213→128→128→128`；trunk `3→128→128→64`；每通道 64 维内积读出；85,696 参数 | 相同四折与训练预算；全场 RMSE `1.014±0.013 K`；入口精确保留 |
+| Fourier-feature operator / Fourier 特征算子 | 同上；分支输入 + Fourier 编码时空坐标 → 双通道残差场 | branch `213→128→128→128`；23 维 Fourier trunk `23→128→128→64`；每通道 64 维内积读出；88,256 参数 | 相同四折与训练预算；全场 RMSE `0.867±0.021 K`；入口精确保留 |
 | PathGraphSpaceTimeOperator | 入口 SMA/HTF 场 + 时间/径向坐标 + 条件 → 两场 | 路径图双向边；3 层度归一化消息传递；节点/邻居投影；时间门控残差；支持非均匀递增径向网格 | 3 seeds ×150 updates；同划分入口观测留出 RMSE 2.958±0.171 K；研究分支 |
 | POD/Ridge | 相同 branch → 粗网格场系数 | 每场4个SVD模态，Ridge alpha1 | 相同26×51监督；固定基底，非神经网络 |
 | PINN制造逆问题 | (x,t) → 温度，同时拟合a | 2→24 Tanh→24 Tanh→1 + log(a)，总698参数 | 12观测、128 Sobol配点；loss=10data+PDE；Adam1800 lr.003 + LBFGS≤150 |
@@ -51,6 +54,8 @@ DeepONet 的输出为 `T0_interp + s*(1-exp(-4*tau))*N`，严格承接入口初�
 原参数设置及权重分别在 `evidence/archive/*/protocol.json`、`checkpoints/`；方法、参数与结果分别见本页、架构文档及各基准说明。
 
 The FNO2D case-grouped capacity screen uses 11 condition values: nine archived controls and two stage indicators. Across four fixed folds, each training fit uses six complete cases and validates on two cases, balanced between **Parameter 1** and **Parameter 2**. The 93,650-parameter reference configuration ranked first among the three FNO2D sizes, but its **3.518 ± 0.271 K** pooled out-of-fold field RMSE remained above the same-fold POD/Ridge result of **1.685 K**. It remains a research branch. See the [case-grouped report](FNO2D_CASE_CV_20261201.md) for the protocol and limits.
+
+A matched-data screen also compared a dense fixed-grid field MLP, DeepONet and a Fourier-feature coordinate operator. The models share four complete-case folds, three seeds and 150 updates per fit, with report-facing groups **Parameter 1** and **Parameter 2**. Their full-field RMSE values were **0.840 ± 0.019 K**, **1.014 ± 0.013 K** and **0.867 ± 0.021 K**. The MLP had about 15 times as many parameters as either branch-trunk operator, and the candidate entry scaling differs from the FNO2D reference. These are internal screening results, not a default-model selection. See the [full protocol and comparison](OPERATOR_CASE_GROUPED_PARITY_20261201.md).
 
 FNO2D 按工况分组的容量筛选使用 11 维条件：9 个归档控制量和 2 个阶段指示量。四个固定折中，每次拟合使用 6 个完整工况，并在另外 2 个工况上验证；Parameter 1 和 Parameter 2 各占一个验证工况。93,650 参数参考配置在三种 FNO2D 规模中排名第一，但汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，仍高于同折 POD/Ridge 的 **1.685 K**，因此继续保留为研究分支。筛选协议与结果边界见[按工况分组报告](FNO2D_CASE_CV_20261201.md)。
 

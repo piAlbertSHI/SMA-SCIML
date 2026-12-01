@@ -6,6 +6,8 @@ The subsequent FNO2D case-grouped capacity screen used four folds over eight tra
 
 随后完成的 FNO2D 按工况分组容量筛选使用 8 个训练工况进行四折交叉验证，三个种子分别训练，每次拟合 150 次更新。93,650 参数参考配置的汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，同折 POD/Ridge 为 **1.685 K**。36 个神经检查点和 8 个基线预测均以最大差值 0 完成回放核验。未读取正式测试标签，也未运行物理求解器；本次筛选没有晋级模型。该结果属于内部架构对照，不能作为独立泛化证据。详见[双语报告](FNO2D_CASE_CV_20261201.md)。
 
+在同一四折、三种子和每次 150 次更新预算下，新增的 MLP、DeepONet 与 Fourier 特征算子全场 RMSE 分别为 **0.840 ± 0.019 K**、**1.014 ± 0.013 K** 和 **0.867 ± 0.021 K**，同折 POD/Ridge 为 **1.685 K**。36 个检查点通过独立回放核验，最大差值 `5.68e-14`；未读取正式测试标签，也未运行物理求解器。输入标准化在不同架构间不完全相同，MLP 参数量也明显更大，因此结果仅用于内部筛选。详见[完整对照报告](OPERATOR_CASE_GROUPED_PARITY_20261201.md)。
+
 The WP2 static scalar reliability audit, the 54-condition solver-version audit and the 200-condition loading-field benchmark are complete. First loading agrees pointwise across the paired archives. Cooling exchange shows the largest differences. POD/Ridge has the lowest loading-field errors under the fixed protocol. Independent generalization, predictive energy closure and verification of new designs remain open. [WP2 scalar audit](WP2_SCALAR_RELIABILITY.md) · [Paired audit and loading benchmark](LOADING_FIELD_STUDY.md)
 
 The current WP2-WP4 archive and low-cost model evidence has been reconciled in a [readiness audit](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json). The audit preserves four open boundaries, including unseen-material/generalization evidence, port-level energy closure, linked failure labels and the HTF-field trade-off in the confirmed state-priority spatial recipe.

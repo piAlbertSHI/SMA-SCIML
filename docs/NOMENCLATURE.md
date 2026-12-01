@@ -11,7 +11,7 @@
 | State/field baseline / 状态与场基线 | Residual MLP + DeepONet; shortened to **residual cascade** in figures | 残差级联系统 |
 | Baseline training variants / 基线训练方案 | One-step training; one-step fine-tuning; multi-step fine-tuning | 单步训练；单步微调；多步微调 |
 | Linear state reference / 线性状态参考 | Affine state baseline | 仿射状态基线 |
-| Field references / 场参考 | DeepONet; spatial Fourier operator; POD/Ridge | DeepONet；空间 Fourier 算子；POD/Ridge |
+| Field references / 场参考 | Dense field MLP; DeepONet; Fourier-feature operator; space-time FNO2D; POD/Ridge | 稠密场 MLP；DeepONet；Fourier 特征算子；时空 FNO2D；POD/Ridge |
 | Scalar predictor / 标量预测器 | Performance surrogate ensemble | 性能代理集成 |
 | Data configurations / 数据配置 | **Parameter 1**; **Parameter 2** | 参数 1；参数 2 |
 
