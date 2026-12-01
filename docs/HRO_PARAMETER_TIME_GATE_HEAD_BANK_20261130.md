@@ -47,6 +47,29 @@ The figure shows the three-seed mean change in pointwise absolute error for the 
 
 图中显示每个参数组唯一内部验证工况的逐点绝对误差变化（三种子平均）；负值代表误差下降。这些验证工况参与了模型筛选，因此该图不构成独立验证证据。
 
+## Three-cycle post-selection replay / 三循环选择后回放
+
+The fixed routed readout was then replayed, without fitting, on the archived two-case three-cycle cohort used by an earlier audit. The table reports mean cycle-3 stage-4 future-field RMSE across the three seeds.
+
+随后未再训练模型，而是将固定路由读出回放到早前审计使用过的两个归档三循环工况上。下表为第三循环阶段 4 未来场 RMSE 的三种子均值。
+
+| Parameter group / 参数组 | HTF reference → routed / HTF 参考 → 路由 | Change; seeds improved / 变化；改善种子数 | SMA reference → routed / SMA 参考 → 路由 |
+|---|---:|---:|---:|
+| Parameter 1 | 0.6112 → 0.5755 K | −5.8%; 3/3 | 1.4993 → 1.4993 K |
+| Parameter 2 | 1.0714 → 1.0087 K | −5.9%; 3/3 | 1.6437 → 1.6437 K |
+
+State, SMA, stage-2 HTF, field-entry HTF and cycle-1 stage-4 HTF outputs remained unchanged within **1.14×10⁻¹³ K**.
+
+状态、SMA、阶段 2 HTF、场入口 HTF 及第一循环阶段 4 HTF 输出的最大差异为 **1.14×10⁻¹³ K**。
+
+This is descriptive post-selection evidence from one case per Parameter group on a historical test cohort that had already been opened. The three seeds measure initialization variation, not independent case variation. The result was not used to tune or promote the candidate; independent multicycle confirmation remains outstanding.
+
+以上仅是每个 Parameter 组各一个工况的选择后描述性结果，且历史测试队列已被早前审计打开。三个随机种子反映初始化差异，不代表独立工况抽样。此结果没有用于调参或晋级候选；仍需独立多循环数据确认。
+
+The source-bound replay is recorded in [`protocol.json`](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/protocol.json) and [`summary.json`](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json). Exact replay can be checked with `python -m examples.audit_hro_parameter_routed_three_cycle --verify-only`.
+
+带源码和检查点哈希的回放记录见 [`protocol.json`](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/protocol.json) 和 [`summary.json`](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json)。可运行 `python -m examples.audit_hro_parameter_routed_three_cycle --verify-only` 精确复核。
+
 ## Evidence boundary and next data / 证据边界与后续数据
 
 This head-bank study uses two display labels, **Parameter 1** and **Parameter 2**, for the categorical conditioning groups in its fixed HRO cohort. The labels identify groups; they do not mean that the model has identified two scalar values or learned interpolation between unseen settings. The broader project archive contains additional configurations, so this two-label screen does not imply that only two physical configurations exist.
@@ -57,9 +80,9 @@ For a larger study, add **Parameter 3** and later labels only for explicitly def
 
 若扩展研究，可为有明确定义且具备匹配兼容轨迹的工况组增加 **Parameter 3** 等标签。另一个已归档的 63 例单循环温度场队列覆盖 5 种几何组合、62 个压力水平、62 个冲洗比水平和 3 种换热时长。它与多循环 HRO 队列的物理实现指纹不同，也不含重复循环轨迹。项目已有的配对归档研究还显示，求解器归档变化会影响冷却换热场。因此，这批数据适合单独开展工况覆盖或迁移研究；在完成针对这两个队列的兼容性审计前，不应直接混入多循环训练集。对于大量连续变化的设计，更适合依据已记录的物理输入对读出头做条件化，而不是每个取值单独训练一个专家头。详见[配对归档审计](LOADING_FIELD_STUDY.md)。
 
-The validation contains only one case per group and covers two cycles. The historical test split was previously opened by a separate audit and was excluded here. Third-cycle performance, unseen-material or unseen-parameter transfer, independent-grid validation, and experimental/FE agreement remain unverified. The composed route is retained as a local research candidate; it does not replace the current default or authorize a performance or COP claim.
+The internal validation contains only one case per group and covers two cycles. The separate third-cycle post-selection replay is limited to one previously opened case per group. Unseen-material or unseen-parameter transfer, independent-grid validation, and experimental/FE agreement remain unverified. The composed route is retained as a local research candidate; it does not replace the current default or authorize a performance or COP claim.
 
-每个参数组只有一个验证工况，且本次只核验到两个循环。历史测试集曾被另一项审计打开，本实验将其排除。第三循环表现、未见材料或参数迁移、独立网格验证以及实验/FE 一致性均尚未验证。该组合路由仅保留为本地研究候选，不替换当前默认模型，也不支持性能或 COP 结论。
+内部验证每个参数组只有一个工况，且只覆盖两个循环。单独的第三循环选择后回放每组也仅包含一个此前已打开的工况。未见材料或参数迁移、独立网格验证以及实验/FE 一致性仍未验证。该组合路由仅保留为本地研究候选，不替换当前默认模型，也不支持性能或 COP 结论。
 
 The replay-verifiable record is [`cycle_routed_audit.json`](../evidence/local_studies/hro_parameter_time_gate_head_bank_20261130_r1/cycle_routed_audit.json). The full training and checkpoint manifest is in [`summary.json`](../evidence/local_studies/hro_parameter_time_gate_head_bank_20261130_r1/summary.json). The overall Parameter naming and SMA adapter decision is documented in [HRO parameter labeling and SMA adapter](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md).
 

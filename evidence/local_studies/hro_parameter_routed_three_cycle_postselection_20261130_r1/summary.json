@@ -1,0 +1,391 @@
+{
+  "status": "completed_parameter_routed_three_cycle_postselection_diagnostic",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "historical_test_cohort_opened_by_prior_audits": true,
+  "sealed_test_cases_opened": true,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "per_seed": {
+    "20261121": {
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_id_sha256": "06e995831c1b9c96811a997d8c30e88a41b87cd06ce8762a92ecbb8df2720f5e",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.3936397886981653,
+                "candidate_rmse_K": 1.3936397886981653,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.6020364252646582,
+                "candidate_rmse_K": 0.5422577717705792,
+                "relative_change": -0.09929408086528979
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.3818890444322571,
+                "candidate_rmse_K": 1.3818890444322571,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.6657696066328902,
+                "candidate_rmse_K": 0.6013218118646643,
+                "relative_change": -0.09680194789030505
+              }
+            }
+          }
+        },
+        "Parameter 2": {
+          "case_id_sha256": "2e3159adb60bc6cc054b2d17d847f9476f7482db17c10c2b85d8022d0a781039",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.6313553046660974,
+                "candidate_rmse_K": 1.6313553046660974,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 1.218909688638651,
+                "candidate_rmse_K": 1.0927238139289266,
+                "relative_change": -0.10352356362894788
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.6503172991098378,
+                "candidate_rmse_K": 1.6503172991098378,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 1.1877807615746099,
+                "candidate_rmse_K": 1.0874975230687949,
+                "relative_change": -0.08442908131705396
+              }
+            }
+          }
+        }
+      },
+      "invariance_max_abs": {
+        "states": 0.0,
+        "sma_fields": 0.0,
+        "stage2_htf": 0.0,
+        "field_entry_htf": 5.684341886080802e-14,
+        "cycle1_stage4_htf": 0.0
+      }
+    },
+    "20261122": {
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_id_sha256": "06e995831c1b9c96811a997d8c30e88a41b87cd06ce8762a92ecbb8df2720f5e",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.7851890460904787,
+                "candidate_rmse_K": 1.7851890460904787,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.5076259348361405,
+                "candidate_rmse_K": 0.4860028249666385,
+                "relative_change": -0.04259654281943226
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.7059978611208373,
+                "candidate_rmse_K": 1.7059978611208373,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.6108532663643274,
+                "candidate_rmse_K": 0.5917938554838849,
+                "relative_change": -0.0312012915865707
+              }
+            }
+          }
+        },
+        "Parameter 2": {
+          "case_id_sha256": "2e3159adb60bc6cc054b2d17d847f9476f7482db17c10c2b85d8022d0a781039",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.4960598923519397,
+                "candidate_rmse_K": 1.4960598923519397,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.9733810422569505,
+                "candidate_rmse_K": 0.9385471529816517,
+                "relative_change": -0.03578648829499542
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.5037275901459548,
+                "candidate_rmse_K": 1.5037275901459548,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 1.0867282544742616,
+                "candidate_rmse_K": 1.039547211292603,
+                "relative_change": -0.04341567727479756
+              }
+            }
+          }
+        }
+      },
+      "invariance_max_abs": {
+        "states": 0.0,
+        "sma_fields": 0.0,
+        "stage2_htf": 0.0,
+        "field_entry_htf": 1.1368683772161603e-13,
+        "cycle1_stage4_htf": 0.0
+      }
+    },
+    "20261123": {
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_id_sha256": "06e995831c1b9c96811a997d8c30e88a41b87cd06ce8762a92ecbb8df2720f5e",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.476919346963166,
+                "candidate_rmse_K": 1.476919346963166,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.534541190250768,
+                "candidate_rmse_K": 0.5114469548762234,
+                "relative_change": -0.04320384620633344
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.40998832646919,
+                "candidate_rmse_K": 1.40998832646919,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.5570250526022059,
+                "candidate_rmse_K": 0.5333533372800807,
+                "relative_change": -0.04249667983789973
+              }
+            }
+          }
+        },
+        "Parameter 2": {
+          "case_id_sha256": "2e3159adb60bc6cc054b2d17d847f9476f7482db17c10c2b85d8022d0a781039",
+          "cycles": {
+            "cycle_2_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.4559052096868745,
+                "candidate_rmse_K": 1.4559052096868745,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 1.0117232254041895,
+                "candidate_rmse_K": 1.0088458539340666,
+                "relative_change": -0.0028440302623016223
+              }
+            },
+            "cycle_3_stage4_future_field": {
+              "sma_K": {
+                "reference_rmse_K": 1.7770285086880406,
+                "candidate_rmse_K": 1.7770285086880406,
+                "relative_change": 0.0
+              },
+              "htf_K": {
+                "reference_rmse_K": 0.9398011435612659,
+                "candidate_rmse_K": 0.8990010416869806,
+                "relative_change": -0.04341354780616469
+              }
+            }
+          }
+        }
+      },
+      "invariance_max_abs": {
+        "states": 0.0,
+        "sma_fields": 0.0,
+        "stage2_htf": 0.0,
+        "field_entry_htf": 1.1368683772161603e-13,
+        "cycle1_stage4_htf": 0.0
+      }
+    }
+  },
+  "aggregate": {
+    "Parameter 1": {
+      "case_count": 1,
+      "cycles": {
+        "cycle_2_stage4_future_field": {
+          "sma_K": {
+            "reference_mean_K": 1.5519160605839366,
+            "reference_seed_sd_K": 0.20626702482838824,
+            "candidate_mean_K": 1.5519160605839366,
+            "candidate_seed_sd_K": 0.20626702482838824,
+            "relative_change_of_means": 0.0,
+            "seeds_improved": 0,
+            "seed_values_reference_K": [
+              1.3936397886981653,
+              1.7851890460904787,
+              1.476919346963166
+            ],
+            "seed_values_candidate_K": [
+              1.3936397886981653,
+              1.7851890460904787,
+              1.476919346963166
+            ]
+          },
+          "htf_K": {
+            "reference_mean_K": 0.5480678501171888,
+            "reference_seed_sd_K": 0.048637054506771776,
+            "candidate_mean_K": 0.5132358505378137,
+            "candidate_seed_sd_K": 0.028170105976807976,
+            "relative_change_of_means": -0.06355417412630071,
+            "seeds_improved": 3,
+            "seed_values_reference_K": [
+              0.6020364252646582,
+              0.5076259348361405,
+              0.534541190250768
+            ],
+            "seed_values_candidate_K": [
+              0.5422577717705792,
+              0.4860028249666385,
+              0.5114469548762234
+            ]
+          }
+        },
+        "cycle_3_stage4_future_field": {
+          "sma_K": {
+            "reference_mean_K": 1.4992917440074283,
+            "reference_seed_sd_K": 0.17956323830847057,
+            "candidate_mean_K": 1.4992917440074283,
+            "candidate_seed_sd_K": 0.17956323830847057,
+            "relative_change_of_means": 0.0,
+            "seeds_improved": 0,
+            "seed_values_reference_K": [
+              1.3818890444322571,
+              1.7059978611208373,
+              1.40998832646919
+            ],
+            "seed_values_candidate_K": [
+              1.3818890444322571,
+              1.7059978611208373,
+              1.40998832646919
+            ]
+          },
+          "htf_K": {
+            "reference_mean_K": 0.6112159751998077,
+            "reference_seed_sd_K": 0.05437318434768747,
+            "candidate_mean_K": 0.5754896682095433,
+            "candidate_seed_sd_K": 0.03680079178966665,
+            "relative_change_of_means": -0.05845119964115053,
+            "seeds_improved": 3,
+            "seed_values_reference_K": [
+              0.6657696066328902,
+              0.6108532663643274,
+              0.5570250526022059
+            ],
+            "seed_values_candidate_K": [
+              0.6013218118646643,
+              0.5917938554838849,
+              0.5333533372800807
+            ]
+          }
+        }
+      }
+    },
+    "Parameter 2": {
+      "case_count": 1,
+      "cycles": {
+        "cycle_2_stage4_future_field": {
+          "sma_K": {
+            "reference_mean_K": 1.5277734689016373,
+            "reference_seed_sd_K": 0.09192386610796305,
+            "candidate_mean_K": 1.5277734689016373,
+            "candidate_seed_sd_K": 0.09192386610796305,
+            "relative_change_of_means": 0.0,
+            "seeds_improved": 0,
+            "seed_values_reference_K": [
+              1.6313553046660974,
+              1.4960598923519397,
+              1.4559052096868745
+            ],
+            "seed_values_candidate_K": [
+              1.6313553046660974,
+              1.4960598923519397,
+              1.4559052096868745
+            ]
+          },
+          "htf_K": {
+            "reference_mean_K": 1.0680046520999305,
+            "reference_seed_sd_K": 0.13208625322753526,
+            "candidate_mean_K": 1.0133722736148816,
+            "candidate_seed_sd_K": 0.07718793332871332,
+            "relative_change_of_means": -0.051153689618888554,
+            "seeds_improved": 3,
+            "seed_values_reference_K": [
+              1.218909688638651,
+              0.9733810422569505,
+              1.0117232254041895
+            ],
+            "seed_values_candidate_K": [
+              1.0927238139289266,
+              0.9385471529816517,
+              1.0088458539340666
+            ]
+          }
+        },
+        "cycle_3_stage4_future_field": {
+          "sma_K": {
+            "reference_mean_K": 1.6436911326479444,
+            "reference_seed_sd_K": 0.13677089449320895,
+            "candidate_mean_K": 1.6436911326479444,
+            "candidate_seed_sd_K": 0.13677089449320895,
+            "relative_change_of_means": 0.0,
+            "seeds_improved": 0,
+            "seed_values_reference_K": [
+              1.6503172991098378,
+              1.5037275901459548,
+              1.7770285086880406
+            ],
+            "seed_values_candidate_K": [
+              1.6503172991098378,
+              1.5037275901459548,
+              1.7770285086880406
+            ]
+          },
+          "htf_K": {
+            "reference_mean_K": 1.0714367198700459,
+            "reference_seed_sd_K": 0.12469501197090825,
+            "candidate_mean_K": 1.0086819253494597,
+            "candidate_seed_sd_K": 0.09796545452655836,
+            "relative_change_of_means": -0.058570696109983666,
+            "seeds_improved": 3,
+            "seed_values_reference_K": [
+              1.1877807615746099,
+              1.0867282544742616,
+              0.9398011435612659
+            ],
+            "seed_values_candidate_K": [
+              1.0874975230687949,
+              1.039547211292603,
+              0.8990010416869806
+            ]
+          }
+        }
+      }
+    }
+  },
+  "invariance_max_abs": {
+    "states": 0.0,
+    "sma_fields": 0.0,
+    "stage2_htf": 0.0,
+    "field_entry_htf": 1.1368683772161603e-13,
+    "cycle1_stage4_htf": 0.0
+  },
+  "invariance_within_1e_12": true,
+  "candidate_decision": "retain_as_unpromoted_c2_candidate_pending_independent_multicycle_data"
+}

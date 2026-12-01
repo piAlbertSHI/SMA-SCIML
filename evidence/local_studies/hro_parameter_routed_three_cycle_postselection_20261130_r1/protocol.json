@@ -1,0 +1,66 @@
+{
+  "status": "written_before_parameter_routed_three_cycle_replay",
+  "experiment": "hro_parameter_routed_three_cycle_postselection_20261130_r1",
+  "comparison": "joint SMA reference versus the fixed Parameter-routed HTF readout",
+  "cohort": "two archived three-cycle cases, one per Parameter group",
+  "case_id_sha256_by_parameter": {
+    "Parameter 1": "06e995831c1b9c96811a997d8c30e88a41b87cd06ce8762a92ecbb8df2720f5e",
+    "Parameter 2": "2e3159adb60bc6cc054b2d17d847f9476f7482db17c10c2b85d8022d0a781039"
+  },
+  "metrics": "cycle-2 and cycle-3 stage-4 future-field RMSE; field-entry time is excluded",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "historical_test_cohort_opened_by_prior_audits": true,
+  "sealed_test_cases_opened": true,
+  "interpretation_limit": "Descriptive post-selection replay only; this previously opened two-case cohort is not independent validation and cannot promote or select the candidate.",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "source_code_sha256": {
+    "examples/audit_hro_parameter_routed_three_cycle.py": "55ebc6b18c9bb0c190a0e8fd588736c28f60ba5f93be4e6e42461c8234dccbef",
+    "examples/hro_parameter_time_gate_head_bank.py": "467b073e362b6b6630cd25c3b0d023b158b496303b1c3a7e32919763cbdf0ffe",
+    "examples/multicycle_multistep.py": "cc17a04c5f61241c7ed0b529fd6e16440921101bb2748089ecc270616ef07235",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88",
+    "SciML/models/v13/parameter_routed_hro.py": "d226c43014761c63b1a1a3597549d01a69728bb9fdab431488d0af684631c0e3"
+  },
+  "source_checkpoint_sha256": {
+    "joint_reference": {
+      "20261121": "06eed87cba85f8d45b9653400394e560c6e2f1fc63c72a5fef745eb21d7aed24",
+      "20261122": "13842a660fb8751067f992fb569259bbfbf94ff1ff6024985426d36ba45918ba",
+      "20261123": "a55d0795412b9f0f8cb877980431b51726a15fbcbb60bfdfd89ab3f39955d2d9"
+    },
+    "parameter_adapters": {
+      "Parameter 1": {
+        "20261121": "adc2014d538bd6208becabd1e95912ab13db23d5af72896cb4e966ac49e9ce1f",
+        "20261122": "657134f26096bdba7607ce470f9be08cac9f362d89c8fb8c0b3e0c2a4b6d25d8",
+        "20261123": "b6abc249d4197a30deda040fb84d27842909a8e6c2b997a6b8fb3b3a95e35dc7"
+      },
+      "Parameter 2": {
+        "20261121": "200bb1a4d29a3d5af314b6841b7a8ba81a86cfacec4a5514592ca728f85f0d66",
+        "20261122": "176dd4adc20e82f7dd81d0c92c6aff4a3eeffa8936ee7a896c6ce8e560323d3f",
+        "20261123": "afef266f76a15ab278711d53a183b42ec2e58151de98db6f1f1dd5087d09f9b7"
+      }
+    }
+  },
+  "parameter_features": {
+    "Parameter 1": [
+      1.0,
+      0.0
+    ],
+    "Parameter 2": [
+      0.0,
+      1.0
+    ]
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}
