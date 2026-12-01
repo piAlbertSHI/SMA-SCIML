@@ -55,6 +55,12 @@ On the same four complete-case folds, a dense field MLP reached **0.840 ± 0.019
 
 在相同四折完整工况上，稠密场 MLP 的全场 RMSE 为 **0.840 ± 0.019 K**，Fourier 特征算子为 **0.867 ± 0.021 K**，DeepONet 为 **1.014 ± 0.013 K**；同折 POD/Ridge 为 **1.685 K**。神经模型误差线表示三个随机初始化之间的差异。本筛选仅使用 8 个归档训练工况，没有未触碰的确认队列；MLP 参数量也显著高于两个分支—干路模型。[双语协议与模型说明](OPERATOR_CASE_GROUPED_PARITY_20261201.md)进一步记录了输入标准化、精确入口保持和比较边界。
 
+The original FNO2D fit used raw-unit entry temperatures, so its **3.518 ± 0.271 K** score was not preprocessing-matched to these models. A follow-up standardized the controls, entry fields and residual targets within each training fold, using the same folds, three seeds and 150 updates per fit. FNO2D then reached **1.933 ± 0.229 K**, a **45.1%** reduction, while remaining above POD/Ridge and all three neural candidates. This resolves the input-scale mismatch; it does not establish FNO2D superiority or independent generalization. The [matched-input comparison figure](../assets/research_v1/operator_case_grouped_fno2d_normalized_20261201_r1.png) and [full report](OPERATOR_CASE_GROUPED_PARITY_20261201.md) show the result and its limits.
+
+原始 FNO2D 使用物理单位的入口温度，因此其 **3.518 ± 0.271 K** 分数与上述模型的预处理并不匹配。后续实验在每个训练折内标准化控制量、入口场和残差目标，并使用相同折分配、三个种子及每次拟合 150 次更新。FNO2D 全场 RMSE 随后降至 **1.933 ± 0.229 K**，改善 **45.1%**，但仍高于 POD/Ridge 和三个神经候选。这一结果修正了输入尺度差异，不能据此认定 FNO2D 更优，也不能证明独立泛化。详见[匹配输入尺度对照图](../assets/research_v1/operator_case_grouped_fno2d_normalized_20261201_r1.png)和[完整报告](OPERATOR_CASE_GROUPED_PARITY_20261201.md)。
+
+![Matched-input FNO2D comparison across case-grouped folds / 按工况分组折展示的匹配输入尺度 FNO2D 对照](../assets/research_v1/operator_case_grouped_fno2d_normalized_20261201_r1.png)
+
 <a id="results"></a>
 
 ## 2. Performance prediction / 循环性能预测

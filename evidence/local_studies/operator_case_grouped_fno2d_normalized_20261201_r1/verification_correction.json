@@ -1,0 +1,20 @@
+{
+  "audit_runner_sha256": "a119ced38a84b4bd3b6dbb0e6e15cc940213e642a12987f52beaecf6f0e609bf",
+  "audit_utility_path": "examples/bind_normalized_fno2d_verification_correction.py",
+  "audit_utility_sha256": "5ebc4ef3876e36b43048ab23161caf2d45c76abe4fe91b9239f00cd1d8bee135",
+  "fit_scope": "Only the verifier was extended after the 12 registered fits completed. Model architecture, optimizer, loss, scales used during fitting, fold assignment, seed, update count and fitted checkpoints were not changed or rerun.",
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "official_test_labels_loaded": false,
+  "pre_correction_artifact_manifest_sha256": "19fbfddd39ee1d67e1154e1ee7d5864ad787a80c3ab72e7f7f839a11feece580",
+  "pre_correction_summary_sha256": "93008261d69c365f6645ade967d1ed1173da208f65038080803500cc0731b81f",
+  "protocol_sha256": "93f812efa2b59a3ae6538ae21efd7a5da14f7189bb46fa0c5a344d7a53092415",
+  "status": "bound_post_run_verification_hardening",
+  "training_runner_sha256": "7a84ff533caec7f9b69fc0d2fee0698c1ee56154176813bbb7ca5509088f4f54",
+  "verification_extensions": [
+    "recompute every fold-local condition, entry-field and residual-target scale from fit rows",
+    "validate source, reference-evidence and complete-fold-assignment hashes",
+    "validate checkpoint metadata, training-case manifests, update histories and saved optimizer/RNG state",
+    "replay every checkpoint, reconstruct pooled metrics, and regenerate the complete artifact inventory"
+  ]
+}

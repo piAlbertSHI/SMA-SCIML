@@ -34,6 +34,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | Model families and settings / 模型家族与设置 | [Model catalogue / 模型目录](MODELS.md) |
 | Two-dimensional space-time FNO branch / 二维时空 FNO 分支 | [Architecture and contract verification / 架构与契约验证](FNO2D_RESEARCH_BRANCH.md) |
 | Case-grouped operator comparison / 工况分组算子对照 | [MLP, DeepONet, Fourier features, POD/Ridge and FNO2D / MLP、DeepONet、Fourier 特征、POD/Ridge 与 FNO2D](OPERATOR_CASE_GROUPED_PARITY_20261201.md) |
+| Matched-input FNO2D follow-up / 匹配输入尺度的 FNO2D 后续对照 | [Four-fold, three-seed comparison / 四折、三种子对照](../evidence/local_studies/operator_case_grouped_fno2d_normalized_20261201_r1/summary.json) |
 | Graph space-time operator branch / 图时空算子分支 | [Path-graph message passing contract / 路径图消息传递契约](GRAPH_OPERATOR_RESEARCH_BRANCH.md) |
 | Autonomous multi-cycle prediction / 自主多循环预测 | [Operator benchmark / 算子基准](MULTICYCLE_BENCHMARK.md) |
 | Residual-cascade training comparison / 残差级联训练对照 | [One-step and multi-step fine-tuning / 单步与多步微调](MULTICYCLE_MULTISTEP.md) |
