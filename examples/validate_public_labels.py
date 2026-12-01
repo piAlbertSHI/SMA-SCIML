@@ -11,6 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INTERNAL_PARAMETER = re.compile(r"(?i)\brecas?\b")
 INTERNAL_VERSION = re.compile(r"(?i)\bV(?:12|13)\b")
+GENERIC_MODEL_LABEL = re.compile(
+    r"(?i)\b(?:new|old)\s+(?:neural\s+)?models?\b|新模型|旧模型|新神经权重|旧神经模型"
+)
 
 
 def _visible_text(line: str) -> str:
@@ -45,7 +48,11 @@ def run() -> dict:
             if in_fence:
                 continue
             visible = _visible_text(line)
-            if INTERNAL_PARAMETER.search(visible) or INTERNAL_VERSION.search(visible):
+            if (
+                INTERNAL_PARAMETER.search(visible)
+                or INTERNAL_VERSION.search(visible)
+                or GENERIC_MODEL_LABEL.search(visible)
+            ):
                 violations.append({
                     "file": path.relative_to(ROOT).as_posix(),
                     "line": line_number,
@@ -70,11 +77,19 @@ def run() -> dict:
                 "line": None,
                 "text": visible[start:end],
             })
+        for match in GENERIC_MODEL_LABEL.finditer(visible):
+            start = max(0, match.start() - 80)
+            end = min(len(visible), match.end() + 80)
+            violations.append({
+                "file": path.relative_to(ROOT).as_posix(),
+                "line": None,
+                "text": visible[start:end],
+            })
     result = {
         "status": "passed_public_label_audit" if not violations else "failed_public_label_audit",
         "files_scanned": len(paths) + len(asset_paths),
         "violations": violations,
-        "rule": "Visible report prose uses Parameter 1, Parameter 2 and later public labels; internal keys and link destinations are technical provenance.",
+        "rule": "Visible report prose uses Parameter 1, Parameter 2 and later public labels; generic model labels and internal keys are reserved for technical provenance.",
     }
     return result
 

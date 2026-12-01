@@ -2,15 +2,15 @@
 
 # Formal HRO multi-cycle benchmark / HRO 正式多循环训练报告
 
-**The first fixed-budget training run improves all three third-cycle primary metrics over the three archived neural references. It also exposes early-cycle and state-component regressions.** Three seeds × 200 updates took **403.6 s for training, 426.4 s including evaluation**, on CPU float64 with one compute thread. No physical simulations were run and no test-based retraining was performed.
+**The first fixed-budget training run improves all three third-cycle primary metrics over the three archived Reference models. It also exposes early-cycle and state-component regressions.** Three seeds × 200 updates took **403.6 s for training, 426.4 s including evaluation**, on CPU float64 with one compute thread. No physical simulations were run and no test-based retraining was performed.
 
-**首轮固定预算训练在第三循环三项主要指标上均优于三种旧神经模型，同时暴露了早期循环及部分状态分量的退步。** 三种子各 200 次更新，CPU float64 单计算线程，训练 **403.6 秒**、含评价 **426.4 秒**。未运行物理仿真，也未根据测试结果追加训练。
+**首轮固定预算训练在第三循环三项主要指标上均优于三种 Reference 神经模型，同时暴露了早期循环及部分状态分量的退步。** 三种子各 200 次更新，CPU float64 单计算线程，训练 **403.6 秒**、含评价 **426.4 秒**。未运行物理仿真，也未根据测试结果追加训练。
 
 ## Model and protocol / 模型与训练协议
 
-The **3,106,989-parameter** [hierarchical operator](../../docs/HIERARCHICAL_OPERATOR.md) combines two spatial CNNs (width128; dilations1/2/4), 16 latent tokens, three eight-head attention blocks, GRU256, five FiLM state-transition heads and a coordinate-attention field decoder. The frozen Ridge prior and training scalers come from the reference model; all new neural weights start fresh. State and field branches are jointly supervised; decoded fields do not feed back into the explicit state.
+The **3,106,989-parameter** [hierarchical operator](../../docs/HIERARCHICAL_OPERATOR.md) combines two spatial CNNs (width128; dilations1/2/4), 16 latent tokens, three eight-head attention blocks, GRU256, five FiLM state-transition heads and a coordinate-attention field decoder. The frozen Ridge prior and training scalers come from the reference model; all HRO neural weights start fresh. State and field branches are jointly supervised; decoded fields do not feed back into the explicit state.
 
-**3,106,989 参数**的分层算子由双空间 CNN（宽度128、膨胀率1/2/4）、16 个潜 token、三层八头注意力、GRU256、五个 FiLM 状态头及坐标注意力场解码器构成。保留旧模型冻结的 Ridge 先验与训练归一化尺度，新神经权重全部重新初始化。状态和场联合监督；解码场不直接回写显式状态。
+**3,106,989 参数**的分层算子由双空间 CNN（宽度128、膨胀率1/2/4）、16 个潜 token、三层八头注意力、GRU256、五个 FiLM 状态头及坐标注意力场解码器构成。保留 Reference 冻结的 Ridge 先验与训练归一化尺度，HRO 神经权重全部重新初始化。状态和场联合监督；解码场不直接回写显式状态。
 
 | Item / 项目 | Fixed setting / 固定设置 |
 |---|---|
@@ -24,9 +24,9 @@ The **3,106,989-parameter** [hierarchical operator](../../docs/HIERARCHICAL_OPER
 | Selection / 选择 | Final update only, all three seeds reported; no early stopping or test-based hyperparameter choice / 只取末次更新，报告全部种子，无测试集选参 |
 | Test rollout / 测试推进 | Initial state +9 controls+horizon; 14 transitions for three cycles; 50×101 field grid, omit time0 in field RMSE / 初态、控制与长度，三循环14步，场误差排除零时刻 |
 
-The initial state uses the observed first mechanical frame plus declared thermal defaults. Normalization and field scales use training data only. This **historical corpus is separate from the main63 profile** and has already been examined in earlier work; it is not a new untouched confirmation set. Old references have different training budgets and separately trained field decoders. This is a practical system comparison, **not an equal-budget architecture ablation**.
+The initial state uses the observed first mechanical frame plus declared thermal defaults. Normalization and field scales use training data only. This **historical corpus is separate from the main63 profile** and has already been examined in earlier work; it is not a new untouched confirmation set. Reference models have different training budgets and separately trained field decoders. This is a practical system comparison, **not an equal-budget architecture ablation**.
 
-初态使用首个力学观测帧及声明的热初值，归一化及场尺度仅来自训练数据。**本历史数据与主63工况配置分开**，此前已分析过，不能称新的独立确认集。旧模型的预算与场解码训练方式不同，本轮是完整系统对比，**不是同预算架构消融**。
+初态使用首个力学观测帧及声明的热初值，归一化及场尺度仅来自训练数据。**本历史数据与主63工况配置分开**，此前已分析过，不能称新的独立确认集。Reference 模型的预算与场解码训练方式不同，本轮是完整系统对比，**不是同预算架构消融**。
 
 ## Third-cycle primary results / 第三循环主要结果
 
@@ -92,9 +92,9 @@ The atlases reveal spatial oscillations. Full-grid training diagnostics give gra
 
 [Animation / 动画](../../docs/../assets/v13_formal_v1/hro_comparison.gif) · [Offline explorer / 离线交互](../../docs/../assets/v13_formal_v1/explorer.html) · [Source hashes / 素材来源哈希](../../docs/../assets/v13_formal_v1/manifest.json)
 
-Both cases use the first preset seeds, never the best seed. Each band covers one exchange segment's local time; mechanical-stage durations are omitted. Temperature limits and absolute-error limits are shared between models within each field/case. The HTML contains rounded stored arrays, not live inference; mock DOM/canvas checks pass, while actual browser QA remains pending under this environment's local-file restriction.
+Both cases use the first preset seeds, never the best seed. Each band covers one exchange segment's local time; mechanical-stage durations are omitted. Temperature limits and absolute-error limits are shared between Reference and HRO within each field/case. The HTML contains rounded stored arrays, not live inference; mock DOM/canvas checks pass, while actual browser QA remains pending under this environment's local-file restriction.
 
-两个工况均使用预定首个种子，没有挑最佳种子。每条带为单段换热的局部时间，省略力学阶段时长；每个场/工况内新旧模型共用温度及绝对误差色标。HTML 播放四位小数保存数据，不是实时推理；模拟 DOM/canvas 逻辑检查通过，本环境本地文件限制下真实浏览器验收待完成。
+两个工况均使用预定首个种子，没有挑最佳种子。每条带为单段换热的局部时间，省略力学阶段时长；每个场/工况内 Reference 与 HRO 共用温度及绝对误差色标。HTML 播放四位小数保存数据，不是实时推理；模拟 DOM/canvas 逻辑检查通过，本环境本地文件限制下真实浏览器验收待完成。
 
 ## Evidence and reuse / 证据与后续使用
 
@@ -105,10 +105,10 @@ python -m examples.formal_gallery --output demo-output-hro
 python -m examples.formal_hierarchical --output run-output-hro-formal
 ```
 
-Each seed directory under [the experiment](../../docs/../evidence/experiments/v13_formal_v1/summary.json) retains `model.pt`, optimizer/scheduler/RNG state, all200 update logs, `test_predictions.npz` and `evaluation.json`. Checkpoints are self-contained and can be loaded with `HierarchicalStateOperator.load(...)`. The parent's `summary.json` is the formal evaluation record; the nested trainer summaries describe training/execution only. The original three-update execution experiment and all old reports remain unchanged.
+Each seed directory under [the experiment](../../docs/../evidence/experiments/v13_formal_v1/summary.json) retains `model.pt`, optimizer/scheduler/RNG state, all200 update logs, `test_predictions.npz` and `evaluation.json`. Checkpoints are self-contained and can be loaded with `HierarchicalStateOperator.load(...)`. The parent's `summary.json` is the formal evaluation record; the nested trainer summaries describe training/execution only. The original three-update execution experiment and all historical reports remain unchanged.
 
-实验各种子目录保留权重、优化器/调度器/随机数状态、全部200次训练日志、测试预测和逐工况评价。权重自包含，可用 `HierarchicalStateOperator.load(...)` 读取。父目录 `summary.json` 为正式评价记录，内部训练器摘要仅记录训练/运行检查。原三次更新检查和所有旧报告保留。
+实验各种子目录保留权重、优化器/调度器/随机数状态、全部200次训练日志、测试预测和逐工况评价。权重自包含，可用 `HierarchicalStateOperator.load(...)` 读取。父目录 `summary.json` 为正式评价记录，内部训练器摘要仅记录训练/运行检查。原三次更新检查和所有历史报告保留。
 
-The verification command replays all12 new model/case combinations, recomputes every saved test metric, checks the nine old prediction sets and confirms training-case membership. Local replay difference is exactly0. Cross-platform replay tolerance is1e-8. No independent experimental validation, PDE closure or energy-conservation guarantee is claimed.
+The verification command replays all12 HRO/case combinations, recomputes every saved test metric, checks the nine Reference prediction sets and confirms training-case membership. Local replay difference is exactly0. Cross-platform replay tolerance is1e-8. No independent experimental validation, PDE closure or energy-conservation guarantee is claimed.
 
-核验覆盖12组新模型/测试工况组合，重算全部保存指标，检查9组旧预测及训练工况归属。本机回放差值为0，跨平台容差1e-8。尚未宣称独立实验验证、PDE 闭合或能量守恒保证。
+核验覆盖12组 HRO/测试工况组合，重算全部保存指标，检查9组 Reference 预测及训练工况归属。本机回放差值为0，跨平台容差1e-8。尚未宣称独立实验验证、PDE 闭合或能量守恒保证。
