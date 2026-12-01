@@ -1,0 +1,56 @@
+{
+  "fold": 2,
+  "fresh_solver_calls": 0,
+  "model": "POD_Ridge",
+  "status": "completed_pod_ridge_outer_fold_baseline",
+  "training_case_hashes": [
+    "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+    "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+    "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+    "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+    "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+    "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+  ],
+  "validation": {
+    "by_case": {
+      "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88": {
+        "field_rmse_K": 1.4652526118827824,
+        "htf_rmse_K": 1.3981770051742772,
+        "parameter_group": 2,
+        "sma_rmse_K": 1.5293892557032434
+      },
+      "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b": {
+        "field_rmse_K": 0.7395315968352689,
+        "htf_rmse_K": 0.9399803914752763,
+        "parameter_group": 1,
+        "sma_rmse_K": 0.458531164783193
+      }
+    },
+    "by_parameter": {
+      "1": {
+        "field_rmse_K": 0.7395315968352689,
+        "htf_rmse_K": 0.9399803914752763,
+        "sma_rmse_K": 0.458531164783193
+      },
+      "2": {
+        "field_rmse_K": 1.4652526118827824,
+        "htf_rmse_K": 1.3981770051742772,
+        "sma_rmse_K": 1.5293892557032434
+      }
+    },
+    "entry_max_abs_error_K": 0.0,
+    "field_rmse_K": 1.1605757621428767,
+    "htf_rmse_K": 1.191314835414242,
+    "sma_rmse_K": 1.129000071864026
+  },
+  "validation_cases": [
+    {
+      "case_sha256": "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+      "parameter_group": 2
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "by_channel": {
+    "HTF temperature": {
+      "compact_fno2d_mean_rmse_K": 1.5834641229947595,
+      "compact_fno2d_seed_sd_K": 0.10099685867131582,
+      "mean_change_vs_pod_ridge_K": -0.07380567758833845,
+      "mean_change_vs_pod_ridge_percent": -4.453449737777793,
+      "pod_ridge_rmse_K": 1.657269800583098,
+      "seed_values_K": [
+        1.4928367050559728,
+        1.5652139365534314,
+        1.692341727374874
+      ]
+    },
+    "SMA temperature": {
+      "compact_fno2d_mean_rmse_K": 1.8156530660355152,
+      "compact_fno2d_seed_sd_K": 0.09078292366271165,
+      "mean_change_vs_pod_ridge_K": 0.10328150775172973,
+      "mean_change_vs_pod_ridge_percent": 6.031489325555195,
+      "pod_ridge_rmse_K": 1.7123715582837855,
+      "seed_values_K": [
+        1.761929193679778,
+        1.9204691450351612,
+        1.7645608593916062
+      ]
+    }
+  },
+  "by_parameter_time_channel": {
+    "Parameter 1": {
+      "early_post_entry_0_to_0_2": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.7466252870928634,
+          "compact_fno2d_seed_sd_K": 0.30547966335925975,
+          "mean_change_vs_pod_ridge_K": -0.3295157062297738,
+          "mean_change_vs_pod_ridge_percent": -15.871547611148507,
+          "pod_ridge_rmse_K": 2.076140993322637,
+          "seed_values_K": [
+            1.404715297155933,
+            1.8424737323330742,
+            1.992686831789583
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 0.825833071553479,
+          "compact_fno2d_seed_sd_K": 0.1232033806668247,
+          "mean_change_vs_pod_ridge_K": 0.059123154793748856,
+          "mean_change_vs_pod_ridge_percent": 7.711280824906397,
+          "pod_ridge_rmse_K": 0.7667099167597301,
+          "seed_values_K": [
+            0.9086381468619885,
+            0.8846131802762218,
+            0.6842478875222265
+          ]
+        }
+      },
+      "late_0_6_to_1": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 0.6170452321615795,
+          "compact_fno2d_seed_sd_K": 0.11579989178870818,
+          "mean_change_vs_pod_ridge_K": 0.3884953292288259,
+          "mean_change_vs_pod_ridge_percent": 169.98271460352942,
+          "pod_ridge_rmse_K": 0.22854990293275354,
+          "seed_values_K": [
+            0.7479835838565808,
+            0.5281031787780026,
+            0.575048933850155
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.434868934786931,
+          "compact_fno2d_seed_sd_K": 0.3110845859318186,
+          "mean_change_vs_pod_ridge_K": 0.5486159422804682,
+          "mean_change_vs_pod_ridge_percent": 61.902859219566196,
+          "pod_ridge_rmse_K": 0.8862529925064628,
+          "seed_values_K": [
+            1.544714278470871,
+            1.6761288416993316,
+            1.0837636841905907
+          ]
+        }
+      },
+      "middle_0_2_to_0_6": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 0.8837594650545916,
+          "compact_fno2d_seed_sd_K": 0.13507477458241476,
+          "mean_change_vs_pod_ridge_K": 0.06987719905394707,
+          "mean_change_vs_pod_ridge_percent": 8.58566428745502,
+          "pod_ridge_rmse_K": 0.8138822660006445,
+          "seed_values_K": [
+            0.7573747514910395,
+            1.0261059301415234,
+            0.8677977135312118
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.1974762281418603,
+          "compact_fno2d_seed_sd_K": 0.2709070645876647,
+          "mean_change_vs_pod_ridge_K": 0.2594751971979259,
+          "mean_change_vs_pod_ridge_percent": 27.662570577007717,
+          "pod_ridge_rmse_K": 0.9380010309439344,
+          "seed_values_K": [
+            1.1263125321502392,
+            1.49686185534319,
+            0.969254296932152
+          ]
+        }
+      }
+    },
+    "Parameter 2": {
+      "early_post_entry_0_to_0_2": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 3.4004478132022977,
+          "compact_fno2d_seed_sd_K": 0.378512541832996,
+          "mean_change_vs_pod_ridge_K": -0.41601030731519684,
+          "mean_change_vs_pod_ridge_percent": -10.900428988823485,
+          "pod_ridge_rmse_K": 3.8164581205174946,
+          "seed_values_K": [
+            2.991588747328647,
+            3.4710960226497423,
+            3.7386586696285025
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.6297939345286838,
+          "compact_fno2d_seed_sd_K": 0.15628404108711413,
+          "mean_change_vs_pod_ridge_K": -0.06295685955545594,
+          "mean_change_vs_pod_ridge_percent": -3.719204254724251,
+          "pod_ridge_rmse_K": 1.6927507940841398,
+          "seed_values_K": [
+            1.5000014310643743,
+            1.803272556063073,
+            1.586107816458604
+          ]
+        }
+      },
+      "late_0_6_to_1": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.0277612035393655,
+          "compact_fno2d_seed_sd_K": 0.23195667834124903,
+          "mean_change_vs_pod_ridge_K": 0.2966085224498486,
+          "mean_change_vs_pod_ridge_percent": 40.56724814410331,
+          "pod_ridge_rmse_K": 0.7311526810895169,
+          "seed_values_K": [
+            1.2745199191829966,
+            0.8141792802466339,
+            0.9945844111884663
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 2.321375604361619,
+          "compact_fno2d_seed_sd_K": 0.11250266766361765,
+          "mean_change_vs_pod_ridge_K": 0.01489358005861563,
+          "mean_change_vs_pod_ridge_percent": 0.6457271247590324,
+          "pod_ridge_rmse_K": 2.3064820243030035,
+          "seed_values_K": [
+            2.2518395364527897,
+            2.261115212693674,
+            2.451172063938394
+          ]
+        }
+      },
+      "middle_0_2_to_0_6": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.907672670194901,
+          "compact_fno2d_seed_sd_K": 0.11859141145765184,
+          "mean_change_vs_pod_ridge_K": -0.08968083159190465,
+          "mean_change_vs_pod_ridge_percent": -4.489982945516524,
+          "pod_ridge_rmse_K": 1.9973535017868056,
+          "seed_values_K": [
+            1.8628036463511979,
+            1.8180625441548985,
+            2.042151820078607
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 2.4463963664731994,
+          "compact_fno2d_seed_sd_K": 0.1098816184663842,
+          "mean_change_vs_pod_ridge_K": -0.02786512588895329,
+          "mean_change_vs_pod_ridge_percent": -1.1261997155503023,
+          "pod_ridge_rmse_K": 2.4742614923621526,
+          "seed_values_K": [
+            2.3264643966275083,
+            2.5422261497655874,
+            2.470498553026503
+          ]
+        }
+      }
+    }
+  },
+  "by_radial_band": {
+    "inner_0_to_1_3": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.5865418307844636,
+          "compact_fno2d_seed_sd_K": 0.2847133175436738,
+          "mean_change_vs_pod_ridge_K": -0.2490631933589913,
+          "mean_change_vs_pod_ridge_percent": -13.568452367644356,
+          "pod_ridge_rmse_K": 1.835605024143455,
+          "seed_values_K": [
+            1.3281346522998154,
+            1.5397312990948944,
+            1.8917595409586812
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.6989062231094845,
+          "compact_fno2d_seed_sd_K": 0.06421555691173347,
+          "mean_change_vs_pod_ridge_K": 0.24378429520626588,
+          "mean_change_vs_pod_ridge_percent": 16.753530445215038,
+          "pod_ridge_rmse_K": 1.4551219279032186,
+          "seed_values_K": [
+            1.768030620933849,
+            1.6875819451143783,
+            1.6411061032802254
+          ]
+        }
+      },
+      "normalized_radius_range": [
+        0.0,
+        0.33
+      ],
+      "radial_index_range": [
+        0,
+        33
+      ]
+    },
+    "middle_1_3_to_2_3": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.563905497234444,
+          "compact_fno2d_seed_sd_K": 0.07638304617680063,
+          "mean_change_vs_pod_ridge_K": -0.0404029758261546,
+          "mean_change_vs_pod_ridge_percent": -2.5184044405797024,
+          "pod_ridge_rmse_K": 1.6043084730605985,
+          "seed_values_K": [
+            1.477678254482794,
+            1.5909562204024954,
+            1.6230820168180422
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 2.08338401556194,
+          "compact_fno2d_seed_sd_K": 0.16282163586579787,
+          "mean_change_vs_pod_ridge_K": -0.021410950000257944,
+          "mean_change_vs_pod_ridge_percent": -1.0172463518098085,
+          "pod_ridge_rmse_K": 2.104794965562198,
+          "seed_values_K": [
+            1.948583940611341,
+            2.2642855506088537,
+            2.0372825554656253
+          ]
+        }
+      },
+      "normalized_radius_range": [
+        0.34,
+        0.66
+      ],
+      "radial_index_range": [
+        34,
+        66
+      ]
+    },
+    "outer_2_3_to_1": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.5866110851545159,
+          "compact_fno2d_seed_sd_K": 0.05999572049681575,
+          "mean_change_vs_pod_ridge_K": 0.07290781858380768,
+          "mean_change_vs_pod_ridge_percent": 4.816519868453484,
+          "pod_ridge_rmse_K": 1.5137032665707082,
+          "seed_values_K": [
+            1.6543534207197395,
+            1.5652985182915324,
+            1.540181316452275
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.6374222297275,
+          "compact_fno2d_seed_sd_K": 0.11610114361198544,
+          "mean_change_vs_pod_ridge_K": 0.1231023793880266,
+          "mean_change_vs_pod_ridge_percent": 8.129219158055022,
+          "pod_ridge_rmse_K": 1.5143198503394735,
+          "seed_values_K": [
+            1.5526242121906295,
+            1.7697459165013267,
+            1.5898965604905442
+          ]
+        }
+      },
+      "normalized_radius_range": [
+        0.67,
+        1.0
+      ],
+      "radial_index_range": [
+        67,
+        100
+      ]
+    }
+  },
+  "by_stage_cycle": {
+    "cycle_1_stage_2": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.7793761657999072,
+          "compact_fno2d_seed_sd_K": 0.34438609453772145,
+          "mean_change_vs_pod_ridge_K": -0.33681456150276023,
+          "mean_change_vs_pod_ridge_percent": -15.916077750329706,
+          "pod_ridge_rmse_K": 2.1161907273026674,
+          "seed_values_K": [
+            1.4619632319575468,
+            1.7306252776257969,
+            2.145539987816378
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.5432005828507263,
+          "compact_fno2d_seed_sd_K": 0.21377010665968516,
+          "mean_change_vs_pod_ridge_K": 0.0031184748983661414,
+          "mean_change_vs_pod_ridge_percent": 0.2024875740237242,
+          "pod_ridge_rmse_K": 1.5400821079523601,
+          "seed_values_K": [
+            1.3531705915383103,
+            1.5017820404649793,
+            1.774649116548889
+          ]
+        }
+      },
+      "record_count": 8
+    },
+    "cycle_1_stage_4": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.6398767118850424,
+          "compact_fno2d_seed_sd_K": 0.11668791718069398,
+          "mean_change_vs_pod_ridge_K": 0.13116194540045223,
+          "mean_change_vs_pod_ridge_percent": 8.693621108121619,
+          "pod_ridge_rmse_K": 1.5087147664845901,
+          "seed_values_K": [
+            1.7382647539645721,
+            1.6704066828287827,
+            1.5109586988617723
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.9881354008035281,
+          "compact_fno2d_seed_sd_K": 0.2145161933256382,
+          "mean_change_vs_pod_ridge_K": 0.10709503044416868,
+          "mean_change_vs_pod_ridge_percent": 5.693393514127987,
+          "pod_ridge_rmse_K": 1.8810403703593594,
+          "seed_values_K": [
+            2.0669109670930617,
+            2.152126586128328,
+            1.7453686491891944
+          ]
+        }
+      },
+      "record_count": 8
+    },
+    "cycle_2_stage_2": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.5206591479599052,
+          "compact_fno2d_seed_sd_K": 0.22369303575091723,
+          "mean_change_vs_pod_ridge_K": -0.15277551478311469,
+          "mean_change_vs_pod_ridge_percent": -9.129458005410973,
+          "pod_ridge_rmse_K": 1.6734346627430199,
+          "seed_values_K": [
+            1.3209810102782502,
+            1.4786001715624324,
+            1.7623962620390328
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.4546323861027532,
+          "compact_fno2d_seed_sd_K": 0.263112911744159,
+          "mean_change_vs_pod_ridge_K": 0.003914704697524751,
+          "mean_change_vs_pod_ridge_percent": 0.26984607327131815,
+          "pod_ridge_rmse_K": 1.4507176814052285,
+          "seed_values_K": [
+            1.3156110711275182,
+            1.2901917456384102,
+            1.7580943415423311
+          ]
+        }
+      },
+      "record_count": 8
+    },
+    "cycle_2_stage_4": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.3265801298216908,
+          "compact_fno2d_seed_sd_K": 0.10632697812673252,
+          "mean_change_vs_pod_ridge_K": 0.1302082159509761,
+          "mean_change_vs_pod_ridge_percent": 10.883590164675748,
+          "pod_ridge_rmse_K": 1.1963719138707147,
+          "seed_values_K": [
+            1.4178695411999223,
+            1.3520347124920564,
+            1.2098361357730938
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 2.1370222423766454,
+          "compact_fno2d_seed_sd_K": 0.35516820407732813,
+          "mean_change_vs_pod_ridge_K": 0.20981757001344836,
+          "mean_change_vs_pod_ridge_percent": 10.887145149776112,
+          "pod_ridge_rmse_K": 1.927204672363197,
+          "seed_values_K": [
+            2.1409235969546594,
+            2.490223698351479,
+            1.7799194318237972
+          ]
+        }
+      },
+      "record_count": 8
+    }
+  },
+  "by_time": {
+    "early_post_entry_0_to_0_2": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 2.7038131593736128,
+          "compact_fno2d_seed_sd_K": 0.33570120820603777,
+          "mean_change_vs_pod_ridge_K": -0.36829637723300346,
+          "mean_change_vs_pod_ridge_percent": -11.988386899765802,
+          "pod_ridge_rmse_K": 3.0721095366066162,
+          "seed_values_K": [
+            2.3369668695990606,
+            2.7787782434725004,
+            2.9956943650492764
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.2939389350101254,
+          "compact_fno2d_seed_sd_K": 0.10980134003679456,
+          "mean_change_vs_pod_ridge_K": -0.020071975776044138,
+          "mean_change_vs_pod_ridge_percent": -1.5275349398761962,
+          "pod_ridge_rmse_K": 1.3140109107861695,
+          "seed_values_K": [
+            1.240086201666634,
+            1.420269761377862,
+            1.2214608419858801
+          ]
+        }
+      },
+      "normalized_time_range": [
+        0.02040816326530612,
+        0.18367346938775508
+      ],
+      "time_index_range": [
+        1,
+        9
+      ]
+    },
+    "entry": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 0.0,
+          "compact_fno2d_seed_sd_K": 0.0,
+          "mean_change_vs_pod_ridge_K": 0.0,
+          "mean_change_vs_pod_ridge_percent": null,
+          "pod_ridge_rmse_K": 0.0,
+          "seed_values_K": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 0.0,
+          "compact_fno2d_seed_sd_K": 0.0,
+          "mean_change_vs_pod_ridge_K": 0.0,
+          "mean_change_vs_pod_ridge_percent": null,
+          "pod_ridge_rmse_K": 0.0,
+          "seed_values_K": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "normalized_time_range": [
+        0.0,
+        0.0
+      ],
+      "time_index_range": [
+        0,
+        0
+      ]
+    },
+    "late_0_6_to_1": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 0.847846915072652,
+          "compact_fno2d_seed_sd_K": 0.18198517305233813,
+          "mean_change_vs_pod_ridge_K": 0.3061739043018735,
+          "mean_change_vs_pod_ridge_percent": 56.52375108484742,
+          "pod_ridge_rmse_K": 0.5416730107707785,
+          "seed_values_K": [
+            1.0449594408667657,
+            0.6862145684180561,
+            0.8123667359331339
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.9387507617360853,
+          "compact_fno2d_seed_sd_K": 0.04804818545913651,
+          "mean_change_vs_pod_ridge_K": 0.1915667852814673,
+          "mean_change_vs_pod_ridge_percent": 10.964316744147018,
+          "pod_ridge_rmse_K": 1.747183976454618,
+          "seed_values_K": [
+            1.930922512692275,
+            1.9902323858096447,
+            1.8950973867063359
+          ]
+        }
+      },
+      "normalized_time_range": [
+        0.6122448979591836,
+        1.0
+      ],
+      "time_index_range": [
+        30,
+        49
+      ]
+    },
+    "middle_0_2_to_0_6": {
+      "by_channel": {
+        "HTF temperature": {
+          "compact_fno2d_mean_rmse_K": 1.4890281115245447,
+          "compact_fno2d_seed_sd_K": 0.0743763399614888,
+          "mean_change_vs_pod_ridge_K": -0.03606620588837495,
+          "mean_change_vs_pod_ridge_percent": -2.3648508473597563,
+          "pod_ridge_rmse_K": 1.5250943174129197,
+          "seed_values_K": [
+            1.4219096207311195,
+            1.4761850822865308,
+            1.5689896315559844
+          ]
+        },
+        "SMA temperature": {
+          "compact_fno2d_mean_rmse_K": 1.9301111068570294,
+          "compact_fno2d_seed_sd_K": 0.13726744255083165,
+          "mean_change_vs_pod_ridge_K": 0.05903977381837833,
+          "mean_change_vs_pod_ridge_percent": 3.1553994108015404,
+          "pod_ridge_rmse_K": 1.871071333038651,
+          "seed_values_K": [
+            1.8277057351846988,
+            2.0860859534704486,
+            1.8765416319159407
+          ]
+        }
+      },
+      "normalized_time_range": [
+        0.2040816326530612,
+        0.5918367346938775
+      ],
+      "time_index_range": [
+        10,
+        29
+      ]
+    }
+  },
+  "channels": [
+    "SMA temperature",
+    "HTF temperature"
+  ],
+  "compact_screen_protocol_sha256": "0c131a35a1df14b43f1017aa3e9ecb4fd6f3e5083f3c8ecc6f60a33488b7f7e1",
+  "compact_screen_summary_sha256": "378a37c6a8eb49888df749672b390fb17166079e5c90eb50bb693d5a3a76b004",
+  "compact_screen_verification_sha256": "ef3ffa3badfd80989d2807257941d2a2924e0286bda72ddcd499f0cf59f735cd",
+  "entry_max_abs_error_K": 0.0,
+  "fold_count": 4,
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "held_out_case_count": 8,
+  "held_out_record_count": 32,
+  "interpretation_boundary": "Descriptive localization on the same historical case-grouped out-of-fold cohort; not an independent test or model-selection result.",
+  "official_test_labels_loaded": false,
+  "overall_field": {
+    "compact_fno2d_mean_rmse_K": 1.7045445786141091,
+    "compact_fno2d_seed_sd_K": 0.06307642493660046,
+    "mean_change_vs_pod_ridge_K": 0.01949865260141137,
+    "mean_change_vs_pod_ridge_percent": 1.157158526091373,
+    "pod_ridge_rmse_K": 1.6850459260126978,
+    "seed_values_K": [
+      1.6329353801518671,
+      1.7518699158632143,
+      1.7288284398272458
+    ]
+  },
+  "partition_definition": {
+    "parameter_groups": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "radial": "normalized radial coordinate in [0, 1/3], (1/3, 2/3] and (2/3, 1]",
+    "stage_cycle": "archived Stage 2/Stage 4 crossed with Cycle 1/Cycle 2",
+    "time": "normalized grid time in (0, 0.2], (0.2, 0.6] and (0.6, 1], plus the exact entry point"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "status": "completed_pod_ridge_compact_fno_error_localization",
+  "training_condition_metadata_sha256": "90af93673a7a7b25f871e8be4c09a09e7c0448607387852a5b2f842fac4b7ef3",
+  "training_fields_sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+}

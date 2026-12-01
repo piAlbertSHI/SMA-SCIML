@@ -1,0 +1,168 @@
+{
+  "data_contract": {
+    "official_test_labels_loaded": false,
+    "official_test_labels_used_for_selection": false,
+    "physical_solver_calls": 0,
+    "training_case_count": 8,
+    "training_condition_metadata_sha256": "90af93673a7a7b25f871e8be4c09a09e7c0448607387852a5b2f842fac4b7ef3",
+    "training_field_count": 32,
+    "training_fields_sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "evaluation": {
+    "design": "The exact same four complete-case outer folds as the verified residual screen.",
+    "group_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "independent_generalization_claim_permitted": false,
+    "promotion_permitted": false
+  },
+  "fold_assignment": [
+    {
+      "fold": 1,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "training_case_hashes": [
+        "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+          "parameter_group": 2
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "training_case_hashes": [
+        "04cfd866405fc9b4886715fb151b26df392ba3b02cd33ab38badb27724fa66d0",
+        "3199a2c58abea0945de2f6b504e67f8737df563804be700129f13a7eac5e07d1",
+        "329530faf692745734a06a2e6172058f3890a736a6fbd3394ad6fe3e2855fdc7",
+        "55e395bb87a38bc2e67bde261b7395f7e190d042dcbc9633f7d5f8118c0acc88",
+        "c479e0656bda9748f73790c719bd9e72e2ed22e9ac6e0289eccf808f65f5339b",
+        "c8f14e478b44c37c4fad8a4e673d5243ee5fd1ea2c7e9eae38eb79729394c52b"
+      ],
+      "validation_cases": [
+        {
+          "case_sha256": "11cfe0e68f8034addab6c3c0dbcc8d729dab484ae191cb39881613b98117778c",
+          "parameter_group": 1
+        },
+        {
+          "case_sha256": "691c1ca9dad3806111f98a81d9f45ad52f0c0c5fd617f346d7021ab12ae0d811",
+          "parameter_group": 2
+        }
+      ]
+    }
+  ],
+  "model": {
+    "base": {
+      "family": "POD/Ridge residual subspace regression",
+      "rank": 16,
+      "ridge_alpha": 1.0
+    },
+    "comparison_roles": [
+      "POD/Ridge base",
+      "reference-size FNO2D residual corrector",
+      "compact FNO2D residual corrector"
+    ],
+    "corrector": {
+      "configuration": {
+        "condition_dim": 11,
+        "layers": 2,
+        "modes_space": 6,
+        "modes_time": 4,
+        "output_channels": 2,
+        "width": 8
+      },
+      "family": "regular-grid space-time Fourier neural operator",
+      "trainable_parameters": 6546
+    }
+  },
+  "output_path": "evidence/local_studies/pod_ridge_compact_fno_residual_20261201_r2",
+  "purpose": "Test the over-capacity hypothesis for FNO2D residual correction using the compact configuration.",
+  "reference_screen_hashes": {
+    "protocol_sha256": "996dfb7b746afaf8fb4045f7faa9d6a7c57cec2ca58ea7e99af4882284398ecf",
+    "summary_sha256": "caef472af933c2251e3b241979c7b2182d846875c498558658c3814781f7f43c",
+    "verification_sha256": "2c0929e058aa9e090b31b9cb7ab02ac1c2befc7ab0a97687970bba1d1f5e514a"
+  },
+  "residual_target_contract": {
+    "entry_contract": "the POD/Ridge base and gated FNO2D correction preserve the observed entry field exactly",
+    "neural_training_target": "truth minus a POD/Ridge prediction from a leave-one-complete-training-case-out model",
+    "outer_validation_base": "POD/Ridge fitted to the six outer training cases only"
+  },
+  "source_sha256": {
+    "fno2d_model": "2b16b4ba148c95e9ee88b4295bb5a8921965b749da3160b9e235449d12603aaa",
+    "residual_screen_runner": "1c48d71cb5a0d836993d113d4f06f544f548ae98d7c629e8937704fa4d73aae3",
+    "runner": "e3513ded7e448e42a0c9efe7ef9c71efdd0f25c3b8d5907124eddc3b12fa68d2",
+    "training_fields_archive": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "status": "prepared_pod_ridge_compact_fno_residual_followup",
+  "training": {
+    "batching": "full batch",
+    "dtype": "CPU float64",
+    "estimated_cpu_minutes": {
+      "high": 15,
+      "low": 8
+    },
+    "fit_count": 12,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "updates_per_fit": 150,
+    "weight_decay": 1e-05
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "analysis_source_sha256": "d4bacd3e2213065bfdb1ea6fc333f18b972759865cf9aa9e4d263460bff1fa6a",
+  "data_contract": {
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "group_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "official_test_labels_loaded": false
+  },
+  "input_protocol_sha256": "0c131a35a1df14b43f1017aa3e9ecb4fd6f3e5083f3c8ecc6f60a33488b7f7e1",
+  "input_summary_sha256": "378a37c6a8eb49888df749672b390fb17166079e5c90eb50bb693d5a3a76b004",
+  "input_verification_sha256": "ef3ffa3badfd80989d2807257941d2a2924e0286bda72ddcd499f0cf59f735cd",
+  "output_path": "evidence/local_studies/pod_ridge_compact_fno_localization_20261201_r1",
+  "purpose": "Locate where compact FNO2D residual predictions change matched POD/Ridge errors without fitting a model.",
+  "status": "prepared_pod_ridge_compact_fno_error_localization"
+}

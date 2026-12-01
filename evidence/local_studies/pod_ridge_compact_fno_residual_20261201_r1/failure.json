@@ -1,0 +1,18 @@
+{
+  "status": "completed_fits_failed_aggregation",
+  "date": "2026-12-01",
+  "stage": "summary aggregation",
+  "exit_code": 1,
+  "cause": "The shared fitter saved all 12 FNO2D branches under corrections/FNO2D, while the follow-up aggregator looked under corrections/compact_fno2d_residual.",
+  "completed_artifacts": {
+    "neural_fits": 12,
+    "checkpoints": 12,
+    "validation_predictions": 12,
+    "training_states": 12,
+    "training_histories": 12,
+    "per_fit_metrics": 12
+  },
+  "official_test_labels_loaded": false,
+  "fresh_solver_calls": 0,
+  "disposition": "Preserved as failed-run evidence; not used for reported metrics. The output key was aligned to the shared FNO2D family key and the complete protocol was rerun in pod_ridge_compact_fno_residual_20261201_r2, which passed independent verification."
+}
