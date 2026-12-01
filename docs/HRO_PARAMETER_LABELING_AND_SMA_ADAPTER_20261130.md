@@ -277,3 +277,6 @@ python -u -m examples.hro_recA_stage4_sma_late_screen `
 
 The verifier replayed all six candidate checkpoints, recomputed the scores and
 reported zero fresh solver calls.
+
+The later cycle-routed HTF readout screen, its parameter-set expansion boundary
+and a three-seed error map are documented in [the HTF head-bank report](HRO_PARAMETER_TIME_GATE_HEAD_BANK_20261130.md).

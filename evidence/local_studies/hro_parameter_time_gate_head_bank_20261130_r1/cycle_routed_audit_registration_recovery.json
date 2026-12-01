@@ -1,0 +1,11 @@
+{
+  "status": "recovered_cycle_routed_audit_registration",
+  "original_failure": "Scientific audit JSON was complete, but the shared write helper used exclusive-create mode for an existing summary.json.",
+  "repair": "Registered the existing audit output and retained the first failure record; no model training, physical solving, or score recomputation was performed.",
+  "completed_audit": "cycle_routed_audit.json",
+  "completed_audit_sha256": "223438cd6072d9c6812cba16db9b782e9b5d2bb71136d43645270504a1488a53",
+  "repair_source_sha256": "44885f25c3125761a38021246bdb64c6a2bac283b7fa55cea366c1d31e6f10f0",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "historical_test_cases_read": false
+}

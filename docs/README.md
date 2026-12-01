@@ -21,6 +21,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | HRO material split / HRO 材料分组 | [Parameter 1/Parameter 2 audit / Parameter 1/Parameter 2 审计](HRO_MATERIAL_SPLIT.md) |
 | HRO field-entry consistency / HRO 场入口一致性 | [Entry-versus-future audit / 入口与未来场审计](HRO_FIELD_ENTRY_CONSISTENCY.md) |
 | Time-gated HTF residual / 时间门控 HTF 残差 | [Three-seed confirmation and held-out replay / 三种子确认与留出回放](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md) |
+| Parameter-conditioned HTF readout / 参数条件 HTF 读出 | [Cycle-routed head-bank screen and expansion scope / 循环路由专家头筛选与扩展边界](HRO_PARAMETER_TIME_GATE_HEAD_BANK_20261130.md) |
 | WP2–WP4 readiness / WP2–WP4 就绪审计 | [Current evidence boundary / 当前证据边界](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json) |
 | Modal fields and two-phase optimization / 模态场与双阶段优化 | [Architecture, training and benchmark / 架构、训练与基准](HRO_MODAL.md) |
 | SMA field error diagnosis / SMA 场误差诊断 | [Conditional residual readout and local validation / 条件残差读出与本地验证](HRO_SMA_DIAGNOSIS.md) |

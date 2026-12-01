@@ -19,9 +19,9 @@ Use the full method name at first mention and the defined acronym afterward. Fig
 
 首次出现使用完整方法名，后续可使用定义过的缩写。图例可以使用 HRO 和 Residual cascade，但图注须给出完整名称。训练方案应明确命名，不能以开发序号代替方法名称。软件发布版本仍可用于依赖约束和不可变溯源记录。
 
-Public-facing reports use **Parameter 1** and **Parameter 2** for the two current archived parameter sets. The same scheme extends to **Parameter 3** and later sets when new, independently documented data are added. The historical dataset keys remain only in machine-readable provenance and audit records where exact replay requires them. Figures, tables, captions and narrative text should use the public labels.
+Public-facing reports use **Parameter 1** and **Parameter 2** for the two current archived parameter sets. These numbers are categorical display labels; they do not encode an ordering, a distance, or scalar parameter values. The same scheme extends to **Parameter 3** and later sets when new, independently documented data are added. For continuously varying design inputs, use the recorded physical values in the model rather than creating one categorical label per value. The historical dataset keys remain only in machine-readable provenance and audit records where exact replay requires them. Figures, tables, captions and narrative text should use the public labels.
 
-对外报告当前统一使用 **Parameter 1** 和 **Parameter 2** 表示两个归档参数集。后续新增且有独立数据说明的参数集沿用 **Parameter 3** 及递增编号。历史数据键只在需要精确回放的机器可读溯源和审计记录中保留。图、表、图注和正文统一使用对外标签。
+对外报告当前统一使用 **Parameter 1** 和 **Parameter 2** 表示两个归档参数集。数字只是类别展示标签，不表示顺序、距离或标量参数值。后续新增且有独立数据说明的参数集沿用 **Parameter 3** 及递增编号。连续变化的设计输入应使用模型中记录的实际物理数值，而不是为每个数值创建单独类别。历史数据键只在需要精确回放的机器可读溯源和审计记录中保留。图、表、图注和正文统一使用对外标签。
 
 Documents address researchers and software users: explain the problem, mathematical or computational method, evaluation conditions, results, limitations and usage. Keep personal preparation notes, task status and tooling-specific execution commentary out of maintained project pages.
 

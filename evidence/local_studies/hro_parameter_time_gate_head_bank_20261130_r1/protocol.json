@@ -1,0 +1,100 @@
+{
+  "status": "written_before_parameter_time_gate_head_bank_screen",
+  "experiment": "hro_parameter_time_gate_head_bank_20261130_r1",
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "group_definition": "Parameter 1 and Parameter 2 are dataset condition groups, not individual scalar parameters.",
+  "existing_data_only": true,
+  "source_roots": {
+    "frozen_backbone": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010",
+    "joint_sma_readout": "evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3"
+  },
+  "source_checkpoint_sha256": {
+    "frozen_backbone": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "joint_sma_readout": {
+      "20261121": "06eed87cba85f8d45b9653400394e560c6e2f1fc63c72a5fef745eb21d7aed24",
+      "20261122": "13842a660fb8751067f992fb569259bbfbf94ff1ff6024985426d36ba45918ba",
+      "20261123": "a55d0795412b9f0f8cb877980431b51726a15fbcbb60bfdfd89ab3f39955d2d9"
+    }
+  },
+  "checkpoint_compatibility": {
+    "20261121": {
+      "common_tensors": 188,
+      "added_sma_head_tensors": 16
+    },
+    "20261122": {
+      "common_tensors": 188,
+      "added_sma_head_tensors": 16
+    },
+    "20261123": {
+      "common_tensors": 188,
+      "added_sma_head_tensors": 16
+    }
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "updates_per_branch": 120,
+  "learning_rate": 0.0003,
+  "fit_case_ids_by_parameter": {
+    "Parameter 1": [
+      "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+      "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+      "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c"
+    ],
+    "Parameter 2": [
+      "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+      "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+      "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+    ]
+  },
+  "validation_case_ids_by_parameter": {
+    "Parameter 1": [
+      "confirm_temporal12_03_confirm50_reca_019_r38_t190_p0929_v1077_t2p0_1c_2c"
+    ],
+    "Parameter 2": [
+      "confirm_temporal12_08_confirm50_recas_030_r35_t175_p1192_v1038_t2p0_1c_2c"
+    ]
+  },
+  "branches": {
+    "shared_time_gated": "both parameter groups",
+    "parameter_1_time_gated": "Parameter 1",
+    "parameter_2_time_gated": "Parameter 2"
+  },
+  "adapter": {
+    "architecture": "zero-initialized time-gated HTF residual decoder head",
+    "core_time_gate": "normalized_time squared; exact zero correction at field entry",
+    "residual_scale": 0.25,
+    "trainable_scope": "decoder.fluid_time_residual_output only",
+    "frozen_scope": "state transition, recurrent memory, encoders, attention, and shared decoder",
+    "training_target": "cycle-2 stage-4 HTF field",
+    "loss": "late-time HTF MSE + 0.5 mid-time MSE + 0.75 early outer-radius MSE",
+    "validation_composition": "route HTF stage-4 outputs by Parameter label and preserve the audited joint SMA channel; all stage-2 HTF outputs remain from the reference"
+  },
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "fresh_solver_calls": 0,
+  "fresh_training_branches": 9,
+  "historical_test_split": "Previously opened by an earlier three-cycle audit; no test files or scores are read in this screen.",
+  "test_cases_read": false,
+  "candidate_promoted": false,
+  "source_code_sha256": {
+    "examples/hro_parameter_time_gate_head_bank.py": "467b073e362b6b6630cd25c3b0d023b158b496303b1c3a7e32919763cbdf0ffe",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}
