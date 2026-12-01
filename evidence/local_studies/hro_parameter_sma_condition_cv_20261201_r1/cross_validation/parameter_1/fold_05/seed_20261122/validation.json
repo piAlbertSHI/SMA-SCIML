@@ -1,0 +1,38 @@
+{
+  "parameter_label": "Parameter 1",
+  "heldout_condition_sha256": "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+  "reference": {
+    "c1s4_sma_future_K": 0.37172636159303496,
+    "c1s4_sma_late_K": 0.32184314723696245,
+    "c1s4_htf_future_K": 0.6274906143956858,
+    "c2s4_sma_future_K": 0.3611173144707551,
+    "c2s4_sma_late_K": 0.4365663224346652,
+    "c2s4_htf_future_K": 0.4820257930889082,
+    "c2s4_full_field_future_K": 0.42588412744170284
+  },
+  "candidate": {
+    "c1s4_sma_future_K": 0.6083173169124938,
+    "c1s4_sma_late_K": 0.7111287053605453,
+    "c1s4_htf_future_K": 0.6274906143956858,
+    "c2s4_sma_future_K": 0.41718917648961895,
+    "c2s4_sma_late_K": 0.5793329939507654,
+    "c2s4_htf_future_K": 0.4820257930889082,
+    "c2s4_full_field_future_K": 0.45077470768837363
+  },
+  "invariance": {
+    "state_max_abs": 5.684341886080802e-14,
+    "htf_all_fields_max_abs": 5.684341886080802e-14,
+    "stage2_sma_max_abs": 5.684341886080802e-14,
+    "entry_sma_max_abs": 5.684341886080802e-14,
+    "other_parameter_set_sma_max_abs": 1.1368683772161603e-13
+  },
+  "fold": 5,
+  "seed": 20261122,
+  "fit_condition_hashes": [
+    "73593b19579330984144d922ec4343c4eb21b0fb1a5aa0da034d34674ddbf97a",
+    "923994fed09a4dfc6d73e7376c5457191b73d847be794e1303c250dd4a6e061b",
+    "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+    "e0fda06dd87d1d2f693d5572f05fc5408eb4185effec04ea6ce4ace8cf70142c"
+  ],
+  "training_seconds": 64.59602359999553
+}

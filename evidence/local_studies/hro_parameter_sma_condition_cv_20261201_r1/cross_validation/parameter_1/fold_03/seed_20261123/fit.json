@@ -1,0 +1,33 @@
+{
+  "parameter_label": "Parameter 1",
+  "seed": 20261123,
+  "updates": 120,
+  "scale": 0.1,
+  "fit_condition_hashes": [
+    "73593b19579330984144d922ec4343c4eb21b0fb1a5aa0da034d34674ddbf97a",
+    "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+    "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+    "e0fda06dd87d1d2f693d5572f05fc5408eb4185effec04ea6ce4ace8cf70142c"
+  ],
+  "source_checkpoint_sha256": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a",
+  "data_sha256": {
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae",
+    "source_checkpoints": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "source_candidate": "composite_projection_010"
+  },
+  "trainable_parameter_names": [
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.0.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.0.bias",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.2.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.0.2.bias"
+  ],
+  "zero_initialized_replay_max_abs": 0.0,
+  "fresh_solver_calls": 0,
+  "training_seconds": 65.48566109999956,
+  "adapter_sha256": "ec2e83a589c186ca38871f71683c4863d628afa497e4d9cf8583909104527aa9"
+}

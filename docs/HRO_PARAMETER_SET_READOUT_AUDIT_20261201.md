@@ -20,11 +20,34 @@ The preferred future naming rule is **Parameter Set 1, Parameter Set 2, ...** in
 
 For the leave-one-condition-out adapter audit, the fold is the held-out **condition**, not an individual seed. Three seed results are pooled within each condition before counting folds; at least two of three seeds must improve within each passing fold. The overall gate requires at least four improved late-HTF and future-HTF condition folds in each Parameter group, non-regressive future-field scores, and exact preservation of the registered state, SMA, entry, and protected HTF outputs. The corrected audit replayed all 30 saved branches and found no new training or solver calls.
 
+### Stage-4 SMA readout: held-out condition evaluation
+
+The next study trained a zero-initialized, two-expert residual decoder for the cycle-2, stage-4 SMA field. The selected expert was routed by Parameter Set; the state backbone and other field outputs stayed frozen. Each leave-one-condition-out fold fit four conditions and held one out, with three seeds and 120 AdamW updates per branch (learning rate `3e-4`, weight decay `1e-4`, gradient clipping `1.0`). The residual scale was `0.1`; late-time SMA supervision was combined with source-model distillation before normalized time `0.60` at weight `0.5`. The ten archived two-cycle conditions were used; there was no fresh backbone training or physical solver call. Total wall time was 36.5 minutes.
+
+| Parameter set | Cycle-2 late SMA RMSE, reference → candidate | Pooled change | Late-SMA folds improved / seed-stable | Cycle-1 full SMA | Cycle-2 full SMA | Cycle-2 full field | Group gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Parameter 1 | 0.8244 → 0.6693 K | −18.82% | 3/5 · 3/5 | +0.13% · 2/5 non-regressive | −15.02% · 3/5 | −10.51% · 3/5 | Fail |
+| Parameter 2 | 1.5576 → 1.1930 K | −23.41% | 4/5 · 4/5 | −3.71% · 4/5 non-regressive | −11.71% · 4/5 | −6.12% · 4/5 | Pass |
+
+The changes compare candidate and reference RMSE; negative values indicate lower error. Fold counts pool the three seed-level RMSE values within each held-out condition. The overall two-set gate failed because Parameter 1 missed the four-of-five fold and seed-stability thresholds, and its first-cycle SMA and full-field scores were non-regressive in only two and three folds, respectively. Parameter 2 passed its registered group gate, but that does not promote the joint readout.
+
+The largest regressions localize to three held-out conditions:
+
+| Parameter set / fold | Radius | Wall thickness | Peak pressure | Flush-volume target ratio | Cycle-2 late SMA | Cycle-2 full SMA | Cycle-1 full SMA | Cycle-2 full field | Late-SMA seeds improved |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Parameter 1 / 4 | 32 mm | 160 µm | 0.882 MPa | 0.961 | +58.9% | +26.0% | +46.0% | +14.1% | 0/3 |
+| Parameter 1 / 5 | 40 mm | 200 µm | 0.897 MPa | 0.971 | +21.9% | +5.0% | +47.0% | +1.9% | 0/3 |
+| Parameter 2 / 1 | 40 mm | 200 µm | 1.526 MPa | 1.171 | +67.1% | +48.2% | +52.8% | +34.8% | 0/3 |
+
+![Held-out SMA error changes by parameter set and condition](../assets/research_v1/hro_parameter_sma_condition_cv_20261201.png)
+
+Parameter 1 fold 4 is the smallest radius/thickness condition within that set. Parameter 2 fold 1 has the largest flush-volume target ratio within its set. The controls vary together across only five conditions per set, so these are failure locations, not evidence that any one control caused the regression. All 30 saved branches were replayed; the maximum difference in protected outputs was `1.14e-13`, below the `1e-12` tolerance. No default HRO weights were changed.
+
 ### Can the model add more parameter sets?
 
-The compatible archived expansion contains **10 two-cycle conditions** (five per Parameter group) and **two three-cycle conditions** (one per group). The physics fingerprint, state contract and field grid match the current HRO; condition IDs are disjoint from current HRO cases. The condition-level cross-validation did not use the three-cycle cases, although separate post-selection audits have since examined those same historical cases, so they are no longer independent test data. The legacy raw MAT files are not locally available, although the source request sidecars and archive manifest were checked. The derived export pipeline also differs from the current HRO pipeline. The archive therefore supports two current groups, not a third independent group.
+The compatible archived expansion contains **10 two-cycle conditions** (five per Parameter group) and **two three-cycle conditions** (one per group). The physics fingerprint, state contract and field grid match the current HRO; condition IDs are disjoint from current HRO cases. The condition-level cross-validation did not use the three-cycle cases, although separate post-selection audits have since examined those same historical cases, so they are no longer independent test data. The legacy raw MAT files are not locally available, although the source request sidecars and archive manifest were checked. The derived export pipeline also differs from the current HRO pipeline. The ten two-cycle conditions vary geometry and operating controls within the same two documented Parameter Sets; those continuous variations do not constitute additional material Parameter Sets. The archive therefore supports two current groups, not a third independent group.
 
-The inference wrapper in [`parameter_routed_hro.py`](../SciML/models/v13/parameter_routed_hro.py) accepts an explicit label-to-feature/checkpoint mapping. The current learned material context is two-dimensional (the present protocol encodes the two groups as `[1, 0]` and `[0, 1]`), and the registered training screen defines exactly those two groups. Adding a label alone would not create a trained or physically meaningful third condition. A valid extension needs additional compatible conditions plus an updated material-conditioning and training protocol. For a larger study, the preferred architecture is to condition on documented continuous constitutive parameters and keep the set label as metadata; this would still require held-out parameter-set validation before claiming transfer.
+The inference wrapper in [`parameter_routed_hro.py`](../SciML/models/v13/parameter_routed_hro.py) accepts an explicit label-to-feature/checkpoint mapping. The current learned material context is two-dimensional (the present protocol encodes the two groups as `[1, 0]` and `[0, 1]`), and the registered training screen defines exactly those two groups. Adding a label alone would not create a trained or physically meaningful third condition. A valid extension needs additional compatible conditions plus an updated material-conditioning and training protocol. For a larger study, the preferred architecture is to condition on documented continuous constitutive parameters and keep the set label as metadata; this would still require held-out parameter-set validation before claiming transfer. If another independently sourced set becomes available, the neutral display convention can continue with **Parameter Set 3** in prose and **Parameter 3** in figures; no new set should be assigned by splitting or renaming existing conditions.
 
 Further tuning on these same five-condition folds would convert them into development data and would not provide new generalization evidence. Keep the current default HRO unchanged, retain the SMA readout as an unpromoted local candidate, and resume expansion when independent conditions for another parameter set are available. No physical simulations or GitHub updates were made in this audit.
 
@@ -35,6 +58,8 @@ Further tuning on these same five-condition folds would convert them into develo
 - [Parameter-conditioned HTF screen](../evidence/local_studies/hro_parameter_time_gate_head_bank_20261130_r1/summary.json)
 - [Selected routed HTF post-selection diagnostic](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json)
 - [Parameter-conditioned SMA readout screen](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
+- [SMA held-out condition study and replay evidence](../evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1/summary.json)
+- [SMA condition CV figure source](../examples/plot_hro_parameter_sma_condition_cv.py)
 - [Historical c3s4 SMA readout replay](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
 - [Archived cohort compatibility audit](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)
 
@@ -58,11 +83,34 @@ Further tuning on these same five-condition folds would convert them into develo
 
 HTF 留一工况审计中的一折指一个留出**工况**，不是单个随机种子。每个工况先汇总三个种子的结果再统计折数；每个通过的工况折至少要有三个种子中的两个改善。总门槛要求每个 Parameter 组的后段 HTF 和 future HTF 至少各有四个工况折改善、future 场不退步，并精确保留登记的状态、SMA、入口和受保护 HTF 输出。修正后的审计重放了全部 30 个保存分支，没有新增训练或物理求解调用。
 
+### 阶段 4 SMA 读出头：留出工况评估
+
+后续研究训练了一个零初始化的双专家残差解码头，用于第二循环第四阶段的 SMA 场。模型按 Parameter Set 路由到对应专家；状态骨干和其他温度场输出保持冻结。每个留一工况折使用 4 个工况拟合、1 个工况留出，每个分支使用 3 个种子和 120 次 AdamW 更新（学习率 `3e-4`、权重衰减 `1e-4`、梯度裁剪阈值 `1.0`）。残差尺度为 `0.1`；归一化时间 `0.60` 之前加入权重为 `0.5` 的源模型蒸馏项，后段加强 SMA 监督。本研究仅使用归档中的 10 个两循环工况，没有重新训练骨干，也没有调用物理求解器；总运行时间为 36.5 分钟。
+
+| 参数集 | 第二循环后段 SMA RMSE，参考 → 候选 | 汇总变化 | 后段 SMA 改善折 / 种子稳定折 | 第一循环全段 SMA | 第二循环全段 SMA | 第二循环全场 | 组内门槛 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Parameter 1 | 0.8244 → 0.6693 K | −18.82% | 3/5 · 3/5 | +0.13% · 2/5 未退步 | −15.02% · 3/5 | −10.51% · 3/5 | 未通过 |
+| Parameter 2 | 1.5576 → 1.1930 K | −23.41% | 4/5 · 4/5 | −3.71% · 4/5 未退步 | −11.71% · 4/5 | −6.12% · 4/5 | 通过 |
+
+变化量为候选相对参考模型的 RMSE 变化，负数表示误差降低。统计工况折时，先在每个留出工况内汇总三个种子的 RMSE。双参数集总门槛未通过：Parameter 1 的后段 SMA 改善折数和种子稳定折数均未达到至少 4/5；其第一循环 SMA 和全场不退步的工况折也分别只有 2/5 和 3/5。Parameter 2 通过了组内门槛，但这不代表联合读出头可以晋级。
+
+最大退步集中在以下三个留出工况：
+
+| 参数集 / 折 | 半径 | 壁厚 | 峰值压力 | 目标冲洗体积比 | 第二循环后段 SMA | 第二循环全段 SMA | 第一循环全段 SMA | 第二循环全场 | 后段 SMA 改善种子 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Parameter 1 / 4 | 32 mm | 160 µm | 0.882 MPa | 0.961 | +58.9% | +26.0% | +46.0% | +14.1% | 0/3 |
+| Parameter 1 / 5 | 40 mm | 200 µm | 0.897 MPa | 0.971 | +21.9% | +5.0% | +47.0% | +1.9% | 0/3 |
+| Parameter 2 / 1 | 40 mm | 200 µm | 1.526 MPa | 1.171 | +67.1% | +48.2% | +52.8% | +34.8% | 0/3 |
+
+![各参数集和留出工况的 SMA 误差变化](../assets/research_v1/hro_parameter_sma_condition_cv_20261201.png)
+
+Parameter 1 第 4 折是该组半径和壁厚最小的工况；Parameter 2 第 1 折的目标冲洗体积比是该组最大值。每组仅有 5 个工况，且几何、压力与冲洗比共同变化，因此这些结果定位了退步工况，但不能据此认定某个单独控制量是原因。全部 30 个已保存分支均完成回放；受保护输出最大差值为 `1.14e-13`，低于 `1e-12` 容差。默认 HRO 权重没有改动。
+
 ### 是否可以增加更多参数集？
 
-兼容归档扩展包含 **10 个两循环工况**（每个 Parameter 组 5 个）和 **2 个三循环工况**（每组 1 个）。物理指纹、状态契约和场网格与当前 HRO 匹配，工况 ID 与当前 HRO 工况不重叠。按工况交叉验证没有使用三循环工况，但项目中另有选择后的审计已检查过这些历史工况，因此它们不再是独立测试数据。旧索引中的原始 MAT 文件本地不可用，但已核对源请求旁文件和归档清单；派生数据的导出流程也与当前 HRO 流程不同。因此现有归档支持两个参数组，不能提供独立的第三组。
+兼容归档扩展包含 **10 个两循环工况**（每个 Parameter 组 5 个）和 **2 个三循环工况**（每组 1 个）。物理指纹、状态契约和场网格与当前 HRO 匹配，工况 ID 与当前 HRO 工况不重叠。按工况交叉验证没有使用三循环工况，但项目中另有选择后的审计已检查过这些历史工况，因此它们不再是独立测试数据。旧索引中的原始 MAT 文件本地不可用，但已核对源请求旁文件和归档清单；派生数据的导出流程也与当前 HRO 流程不同。这 10 个两循环工况是在同样两个已记录 Parameter Set 内改变几何和运行控制；连续变量变化不能构成新的材料参数集。因此现有归档支持两个参数组，不能提供独立的第三组。
 
-推理包装器 [`parameter_routed_hro.py`](../SciML/models/v13/parameter_routed_hro.py) 接受显式的“标签—特征/检查点”映射。当前材料条件向量维度为 2（现行协议用 `[1, 0]` 和 `[0, 1]` 编码两个参数组），登记的训练筛选也只定义了这两组。只增加一个标签不会自动产生已训练或有物理意义的第三种条件。有效扩展需要新增兼容工况，并同步更新材料条件编码和训练协议。若后续扩展到更多参数集，建议让模型读取有文档依据的连续本构参数，并将参数集标签保留为元数据；即使如此，也必须使用留出的参数集验证后才能声称迁移能力。
+推理包装器 [`parameter_routed_hro.py`](../SciML/models/v13/parameter_routed_hro.py) 接受显式的“标签—特征/检查点”映射。当前材料条件向量维度为 2（现行协议用 `[1, 0]` 和 `[0, 1]` 编码两个参数组），登记的训练筛选也只定义了这两组。只增加一个标签不会自动产生已训练或有物理意义的第三种条件。有效扩展需要新增兼容工况，并同步更新材料条件编码和训练协议。若后续获得独立且兼容的第三组，可在正文命名为 **Parameter Set 3**，图表中简称 **Parameter 3**；不能通过拆分或重命名现有工况来凑出新组。扩展到更多参数集时，建议模型读取有记录依据的连续本构参数，并将参数集名称保留作元数据；声称迁移能力前仍需用留出的参数集验证。
 
 若继续针对相同的每组五个工况折调参，这些折就会转为开发数据，不能产生新的泛化证据。当前默认 HRO 保持不变；SMA 读出头保留为未晋级的本地候选。取得另一参数集的独立兼容工况后再继续扩展。本次审计没有运行物理仿真，也没有更新 GitHub。
 
@@ -73,5 +121,7 @@ HTF 留一工况审计中的一折指一个留出**工况**，不是单个随机
 - [参数条件 HTF 筛选](../evidence/local_studies/hro_parameter_time_gate_head_bank_20261130_r1/summary.json)
 - [HTF 路由头选择后诊断](../evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json)
 - [参数条件 SMA 读出筛选](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
+- [SMA 留出工况训练与回放证据](../evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1/summary.json)
+- [SMA 留出工况图表脚本](../examples/plot_hro_parameter_sma_condition_cv.py)
 - [历史 c3s4 SMA 读出回放](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
 - [归档工况兼容性审计](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)

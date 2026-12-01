@@ -1,0 +1,33 @@
+{
+  "parameter_label": "Parameter 2",
+  "seed": 20261123,
+  "updates": 120,
+  "scale": 0.1,
+  "fit_condition_hashes": [
+    "24594dcd99eece297579c4359579b89e38ac2631350c46d992dc446b5ca91377",
+    "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+    "9b9ae87d7beea5648792c5d0bde77b39f1792fc3aa495ce7fbb69a9b5f38d43a",
+    "b926426542c3339b7af7f24fe1ba0767f7af2ee980c4c52d054a3c934bc2eddd"
+  ],
+  "source_checkpoint_sha256": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a",
+  "data_sha256": {
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae",
+    "source_checkpoints": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "source_candidate": "composite_projection_010"
+  },
+  "trainable_parameter_names": [
+    "decoder.material_solid_stage_expert_residual_outputs.1.1.0.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.1.0.bias",
+    "decoder.material_solid_stage_expert_residual_outputs.1.1.2.weight",
+    "decoder.material_solid_stage_expert_residual_outputs.1.1.2.bias"
+  ],
+  "zero_initialized_replay_max_abs": 0.0,
+  "fresh_solver_calls": 0,
+  "training_seconds": 64.71995469999092,
+  "adapter_sha256": "65d733925890f59aafa1969137b56a44096304e7d3725c33287c2065cac3d4dc"
+}
