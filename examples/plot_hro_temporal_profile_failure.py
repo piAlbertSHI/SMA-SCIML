@@ -18,6 +18,7 @@ DEFAULT_SOURCE = ROOT / "evidence/local_studies/hro_temporal_profile_failure_att
 DEFAULT_OUTPUT = ROOT / "assets/research_v1"
 CANDIDATES = ("protected_state_late_light", "protected_state_late_moderate")
 PANELS = (("recA", "sma"), ("recA", "htf"), ("recAS", "sma"), ("recAS", "htf"))
+PUBLIC_LABELS = {"recA": "Parameter 1", "recAS": "Parameter 2"}
 BIN_LABELS = ("0–.2", ".2–.4", ".4–.6", ".6–.8", ".8–1.0")
 
 
@@ -58,7 +59,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
                 if column_index == 0
                 else "Normalized time"
             )
-            axis.set_title(f"{material} · {channel.upper()}")
+            axis.set_title(f"{PUBLIC_LABELS[material]} · {channel.upper()}")
             for time_index in range(matrix.shape[0]):
                 for radius_index in range(matrix.shape[1]):
                     axis.text(

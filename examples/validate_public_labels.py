@@ -18,8 +18,23 @@ def _visible_text(line: str) -> str:
     return re.sub(r"\]\((?:<[^>]*>|[^)]*)\)", "]", line)
 
 
+def _asset_visible_text(path: Path) -> str:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    text = re.sub(r"<metadata.*?</metadata>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<script.*?</script>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<style.*?</style>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return text
+
+
 def run() -> dict:
-    paths = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+    paths = [
+        ROOT / "README.md",
+        ROOT / "archive/README.md",
+        ROOT / "archive/presentation/training-report.md",
+        *sorted((ROOT / "docs").glob("*.md")),
+    ]
     violations = []
     for path in paths:
         in_fence = False
@@ -36,9 +51,28 @@ def run() -> dict:
                     "line": line_number,
                     "text": line,
                 })
+    asset_paths = sorted((ROOT / "assets").rglob("*.svg")) + sorted((ROOT / "assets").rglob("*.html"))
+    for path in asset_paths:
+        visible = _asset_visible_text(path)
+        for match in INTERNAL_PARAMETER.finditer(visible):
+            start = max(0, match.start() - 80)
+            end = min(len(visible), match.end() + 80)
+            violations.append({
+                "file": path.relative_to(ROOT).as_posix(),
+                "line": None,
+                "text": visible[start:end],
+            })
+        for match in INTERNAL_VERSION.finditer(visible):
+            start = max(0, match.start() - 80)
+            end = min(len(visible), match.end() + 80)
+            violations.append({
+                "file": path.relative_to(ROOT).as_posix(),
+                "line": None,
+                "text": visible[start:end],
+            })
     result = {
         "status": "passed_public_label_audit" if not violations else "failed_public_label_audit",
-        "files_scanned": len(paths),
+        "files_scanned": len(paths) + len(asset_paths),
         "violations": violations,
         "rule": "Visible report prose uses Parameter 1, Parameter 2 and later public labels; internal keys and link destinations are technical provenance.",
     }

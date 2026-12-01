@@ -15,6 +15,7 @@ from SciML.models.v12.multistep_historical import sha
 
 DEFAULT_SOURCE = ROOT / "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json"
 DEFAULT_OUTPUT = ROOT / "assets/research_v1"
+PUBLIC_LABELS = {"recA": "Parameter 1", "recAS": "Parameter 2"}
 
 
 def _coverage(row: dict[str, object], key: str) -> np.ndarray:
@@ -40,10 +41,11 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
                 vmax=1.0,
                 cmap="viridis",
             )
-            axis.set_yticks([0], [row["material"]])
+            public_label = PUBLIC_LABELS.get(row["material"], str(row["material"]))
+            axis.set_yticks([0], [public_label])
             axis.set_xticks(range(5), ["0–.2", ".2–.4", ".4–.6", ".6–.8", ".8–1.0"])
             axis.set_xlabel(label)
-            axis.set_title(f"{row['material']} · {label.lower()}")
+            axis.set_title(f"{public_label} · {label.lower()}")
             for index, item in enumerate(row[key]):
                 axis.text(index, 0, f"{100 * item['two_sigma_coverage']:.0f}%", ha="center", va="center", color="white", fontsize=10, fontweight="bold")
             axis.tick_params(axis="y", length=0)

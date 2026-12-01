@@ -113,7 +113,7 @@ Parameter 2 分别增加 **35.7%**、**38.7%**，而全 future RMSE 下降；描
 材料差异：内部 `c2s4` HTF 入口 Parameter 1 下降 **10.9%**，Parameter 2 却上升 **10.7%**。
 下一轮应同时设置逐材料入口和中段门禁。
 
-The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r126/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
+The current machine-readable boundary is recorded in [readiness.json](../evidence/local_studies/project_readiness_20261130_r127/readiness.json). The terminal-memory record is [summary.json](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json). The evidence contains zero new physical-solver calls. The historical test cohort is opened only for post-selection audits.
 
 The matched-control early-outer HTF continuation is now audited on the internal
 split. The auxiliary branch used exactly the same per-seed checkpoint, optimizer

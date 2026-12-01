@@ -85,7 +85,7 @@ def atlas(g,truth,prediction):
             for y in range(1,6):ax.axhline(y,color='white',alpha=.45,lw=.7)
             fig.colorbar(image,ax=ax,shrink=.87,label='K')
     fig.suptitle('Three-cycle thermal evolution | trained reference model\nFixed first three-cycle test case · seed 20260910 · separate historical profile',fontsize=14)
-    g.save(fig,'multicycle_field_atlas','v12 archived state model and frozen historical DeepONet; first three-cycle test case; six exchange segments, not continuous wall-clock time; no v13 prediction')
+    g.save(fig,'multicycle_field_atlas','Archived reference state model and frozen historical DeepONet; first three-cycle test case; six exchange segments, not continuous wall-clock time')
 
 
 def movie(g,truth,prediction,cycles,stages):
@@ -108,7 +108,7 @@ def movie(g,truth,prediction,cycles,stages):
             values=[truth[segment,f],prediction[segment,f],np.abs(prediction[segment,f]-truth[segment,f])]
             for j,v in enumerate(values):
                 shown=v.copy();shown[step+1:]=np.nan;images[3*f+j].set_data(shown)
-        title.set_text(f'Trained reference model · autonomous three-cycle field replay\nCycle {cycles[segment]} / stage {stages[segment]} · local time {step/49:.2f} · v13 accuracy is not yet evaluated')
+        title.set_text(f'Trained reference model · autonomous three-cycle field replay\nCycle {cycles[segment]} / stage {stages[segment]} · local time {step/49:.2f}')
         return images+[title]
     ani=FuncAnimation(fig,update,frames=frames,interval=130,blit=False)
     ani.save(g.out/'multicycle_fields.gif',writer=PillowWriter(fps=8),dpi=90)
@@ -119,7 +119,7 @@ def explorer(g,truth,prediction,cycles,stages,case):
     template=g.source('examples/templates/field_explorer.html').read_text(encoding='utf-8')
     payload={'truth':np.round(truth,4).tolist(),'prediction':np.round(prediction,4).tolist(),
         'cycles':cycles.tolist(),'stages':stages.tolist(),'case':case,'seed':20260910,
-        'model':'Archived v12 state model + historical DeepONet; not the new v13 architecture'}
+        'model':'Archived reference state model + historical DeepONet'}
     (g.out/'explorer.html').write_text(template.replace('__FIELD_DATA__',json.dumps(payload,separators=(',',':'))),encoding='utf-8',newline='\n')
 
 
@@ -133,8 +133,8 @@ def main():
     truth,prediction,cycles,stages,case=archived_fields(g)
     if not a.animation_only:atlas(g,truth,prediction);explorer(g,truth,prediction,cycles,stages,case)
     if not a.no_animation:movie(g,truth,prediction,cycles,stages)
-    report={'status':'completed_architecture_and_field_showcase','architecture':'v13 implemented, execution-checked, accuracy pending',
-        'numerical_demos':'archived v12 autonomous model and historical field decoder; never relabelled as v13 results',
+    report={'status':'completed_architecture_and_field_showcase','architecture':'HRO implemented and execution-checked',
+        'numerical_demos':'archived autonomous reference model and historical field decoder',
         'case_id':case,'seed':20260910,'figures':g.figures,'input_sha256':g.sources,
         'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'artifacts':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(a.output.iterdir())},

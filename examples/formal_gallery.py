@@ -1,4 +1,4 @@
-"""Source-bound v12/v13 temperature atlases and animation from the formal run."""
+"""Generate temperature atlases and animation from the formal operator run."""
 import argparse
 import json
 from pathlib import Path
@@ -40,7 +40,7 @@ def panels(case,atlas=False):
         lo=min(x.min() for x in (a,b,c));hi=max(x.max() for x in (a,b,c))
         bound=max(np.abs(b-a).max(),np.abs(c-a).max())
         for j,(value,title) in enumerate(zip((a,b,c,np.abs(b-a),np.abs(c-a)),
-                                             ('Numerical reference','v12 prediction','v13 prediction','v12 absolute error','v13 absolute error'))):
+                                             ('Numerical reference','Reference prediction','HRO prediction','Reference absolute error','HRO absolute error'))):
             ax=axes[f,j]
             grid=value.reshape(300,101) if atlas else np.full((50,101),np.nan)
             im=ax.imshow(grid,origin='lower',aspect='auto',extent=(0,1,0,6 if atlas else 1),
@@ -59,8 +59,9 @@ def panels(case,atlas=False):
 
 def atlas(g,case,index):
     fig,_=panels(case,True)
-    fig.suptitle('Autonomous three-cycle prediction | '+('recA' if index==0 else 'recAS')+' held-out case\n'
-                 'Same initial conditions and controls | v12 seed 20260910 · v13 seed 20261121',fontsize=15)
+    parameter_label = 'Parameter 1' if index == 0 else 'Parameter 2'
+    fig.suptitle('Autonomous three-cycle prediction | '+parameter_label+' held-out case\n'
+                 'Same initial conditions and controls | reference seed 20260910 · HRO seed 20261121',fontsize=15)
     g.save(fig,f'field_atlas_{index+1}',f"{case['case']}; six exchange segments with local time; first preset seeds, not selected by error; shared limits for both model errors")
 
 
@@ -73,29 +74,29 @@ def movie(g,case):
             a,b,c=[case[k][s,f] for k in ('truth','old','new')]
             for j,value in enumerate((a,b,c,np.abs(b-a),np.abs(c-a))):
                 shown=value.copy();shown[t+1:]=np.nan;images[f*5+j].set_data(shown)
-        title.set_text('Autonomous thermal prediction | reference · old v12 · trained v13\n'
-                       f"Cycle {case['cycles'][s]} / stage {case['stages'][s]} · local time {t/49:.2f} | fixed recA case and first preset seeds")
+        title.set_text('Autonomous thermal prediction | reference · trained HRO\n'
+                       f"Cycle {case['cycles'][s]} / stage {case['stages'][s]} · local time {t/49:.2f} | fixed Parameter 1 case and preset seeds")
         return images+[title]
     frames=[(s,t) for s in range(6) for t in list(range(0,50,6))+[49]]
     animation=FuncAnimation(fig,update,frames=frames,interval=150,blit=False)
-    animation.save(g.out/'v13_comparison.gif',writer=PillowWriter(fps=7),dpi=90)
+    animation.save(g.out/'hro_comparison.gif',writer=PillowWriter(fps=7),dpi=90)
     plt.close(fig)
 
 
 def explorer(g,case,selection):
     template=g.source('examples/templates/field_explorer.html').read_text(encoding='utf-8')
     replacements={
-        'Trained reference model · frozen numerical evidence':'Trained v13 operator · fixed-budget historical benchmark',
-        'These are archived v12 results; the new v13 architecture has passed execution checks and is awaiting accuracy evaluation.':
-        'These are v13 predictions after 200 joint-training updates. The fixed seed and case were declared before training; all three seeds and both three-cycle cases are reported separately.',
-        '此处为已训练的 v12 参考模型结果；新增 v13 架构已通过运行验证，精度尚待评价。':
-        '此处为 v13 完成 200 次联合训练后的预测，工况及种子在训练前固定；正式报告另外覆盖全部三种子及两个三循环工况。'}
+        'Trained reference model · frozen numerical evidence':'Trained HRO operator · fixed-budget historical benchmark',
+        'These are archived reference-model results; the HRO architecture has passed execution checks and is documented alongside this explorer.':
+        'These are HRO predictions after 200 joint-training updates. The fixed seed and case were declared before training; all three seeds and both three-cycle cases are reported separately.',
+        '此处为已归档的参考模型结果；HRO 架构已通过运行验证，并与本演示共同记录。':
+        '此处为 HRO 完成 200 次联合训练后的预测，工况及种子在训练前固定；正式报告另外覆盖全部三种子及两个三循环工况。'}
     for old,new in replacements.items():
         assert old in template
         template=template.replace(old,new)
     payload={'truth':np.round(case['truth'],4).tolist(),'prediction':np.round(case['new'],4).tolist(),
              'cycles':case['cycles'].tolist(),'stages':case['stages'].tolist(),'case':case['case'],
-             'seed':selection['new_seed'],'model':'v13 HierarchicalStateOperator | 200 updates | autonomous state and field prediction'}
+             'seed':selection['new_seed'],'model':'HRO HierarchicalStateOperator | 200 updates | autonomous state and field prediction'}
     (g.out/'explorer.html').write_text(template.replace('__FIELD_DATA__',json.dumps(payload,separators=(',',':'))),encoding='utf-8',newline='\n')
 
 
@@ -109,7 +110,7 @@ def main():
     for i,case in enumerate(cases):atlas(g,case,i)
     explorer(g,cases[0],selection)
     if not a.no_animation:movie(g,cases[0])
-    report={'status':'completed_formal_v13_demonstrations','selection':selection,'figures':g.figures,
+    report={'status':'completed_formal_demonstrations','selection':selection,'figures':g.figures,
         'input_sha256':g.sources,'generator_sha256':sha(Path(__file__)),
         'artifacts':{p.name:sha(p) for p in sorted(a.output.iterdir())},'fresh_training_calls':0,'fresh_solver_calls':0}
     (a.output/'manifest.json').write_text(json.dumps(report,indent=2),encoding='utf-8',newline='\n')

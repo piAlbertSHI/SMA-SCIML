@@ -1,5 +1,5 @@
 {
-  "status": "completed_formal_v13_demonstrations",
+  "status": "completed_formal_demonstrations",
   "selection": {
     "case_id": "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
     "new_seed": 20261121,
@@ -10,7 +10,7 @@
   "figures": [
     {
       "name": "architecture",
-      "scope": "Implemented v13 architecture; 04  JOINT OUTPUTS; parameters read from preserved execution summary"
+      "scope": "Hierarchical Recurrent Operator architecture; 04  JOINT OUTPUTS; parameters read from preserved execution summary"
     },
     {
       "name": "field_atlas_1",
@@ -28,18 +28,18 @@
     "evidence/experiments/v13_formal_v1/s20261121/test_predictions.npz": "862e31b289c38e773723de0ab3b4deca3725e7aad145b00d699821ed62eb52c9",
     "evidence/experiments/multicycle_multistep_v1/s20260910/archived_one_step.npz": "507147d8cfb1b1aaffa6d24f7c389446ee7cbb507e86671ef69b042e2f4097d1",
     "evidence/architecture/v13_execution_v1/summary.json": "d7930822efef341ca76e3d1705794c1a4c4c9fa9f2d38db06bb1d545e467b97b",
-    "examples/templates/field_explorer.html": "10e580e18e66b754db31c7db3961d669dec269a3896a5d49f91c099823fc5883"
+    "examples/templates/field_explorer.html": "bf608efb76acf1114be0a6d0965b1e659241cdf148d407b1218da1269a615392"
   },
-  "generator_sha256": "1196d56126135fd92a8baf57a3139754d8b954b849b1840f15c220163c6b1d9b",
+  "generator_sha256": "f4612baf184d730f13b3436c64f624bff38763b68dbe6def3ba0b4fb9b565ec2",
   "artifacts": {
-    "architecture.png": "342e1c354f048dfa0f85cbaae68c00edb2538589dbd214dc320add920f3085b4",
-    "architecture.svg": "1e3a6bbd915c7b8550259062609071f5f56f93c170e9e77bd41d1a30db61bdea",
-    "explorer.html": "fb1d89cba2ef88d7bf9ecbc26674e1482cc470b8d1a98b47b0b56dcceb49d841",
-    "field_atlas_1.png": "4159562ab0fda7a10c283fd510a1e277443e11a81ebe251a1f7787e3828a47a3",
-    "field_atlas_1.svg": "8b2c3fad225f3415b3c7388043b5626e661db255426fbd9e1429471a83ec8e6d",
-    "field_atlas_2.png": "5dd2377eb98b4b480e10bb2d471262b4aedd7ff21d174938426ba6323436fca4",
-    "field_atlas_2.svg": "170508327014b61896976552cd5b7ab0da9aa547d9f39b02f8be084c937c14b2",
-    "v13_comparison.gif": "dbe609f68041e9a779abc9fa78be3c4f617569fe8c682d53f1045fd2c344f1c1"
+    "architecture.png": "86209504de19fc9d443ecf54f905b779134ba6460050c5b898be959b78da2120",
+    "architecture.svg": "0dcf2f09148a675a6e1f1846340a904dc67ef383e6e173c8c078ef540d5afcd0",
+    "explorer.html": "4857b315d401cb328cc8605c8afab9a906fdb9337210fd1c2004d58df888f514",
+    "field_atlas_1.png": "cba8dd9bf590e4a6bf290db452378a83a860ecc104d12d3979259fe320504507",
+    "field_atlas_1.svg": "7a33bbc848d8f66843259c624fdb41e10ffa25e3a294612d871c5b369ce0aad9",
+    "field_atlas_2.png": "7dc9c849e7da851edbe518606216d0085bfc453d5b94be4e2f2070f01ac41a70",
+    "field_atlas_2.svg": "b6f57a5a1ce96093f2b744729433c7d928652d31de2a64e45818ed70cd24dc6c",
+    "hro_comparison.gif": "026b41487a49f9600df72d4dfa47a37ea88945fd7de561ef82fde98eb2e6914f"
   },
   "fresh_training_calls": 0,
   "fresh_solver_calls": 0

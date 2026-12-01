@@ -161,7 +161,7 @@ def run(output):
             np.savez_compressed(dest/'test_predictions.npz',**arrays)
             report = {'seed':seed,**cohorts(arrays,d),'training_diagnostics':train_diagnostics(model)}
             write(dest/'evaluation.json',report);reports.append(report)
-    result = {'status':'completed_fixed_budget_v13_comparison','fresh_solver_calls':0,
+    result = {'status':'completed_fixed_budget_hro_comparison','fresh_solver_calls':0,
         'new':aggregate(reports,SEEDS),'references':old,'affine_state_only':affine,
         'training_seconds_by_seed':training_seconds,'total_training_seconds':sum(training_seconds),
         'training_and_evaluation_seconds':time.perf_counter()-started,

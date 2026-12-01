@@ -1,6 +1,6 @@
 > Archived development report. For the current project documentation, see the [documentation index](../../docs/README.md).
 
-# Formal v13 multi-cycle benchmark / v13 正式多循环训练报告
+# Formal HRO multi-cycle benchmark / HRO 正式多循环训练报告
 
 **The first fixed-budget training run improves all three third-cycle primary metrics over the three archived neural references. It also exposes early-cycle and state-component regressions.** Three seeds × 200 updates took **403.6 s for training, 426.4 s including evaluation**, on CPU float64 with one compute thread. No physical simulations were run and no test-based retraining was performed.
 
@@ -8,7 +8,7 @@
 
 ## Model and protocol / 模型与训练协议
 
-The **3,106,989-parameter** [hierarchical operator](../../docs/HIERARCHICAL_OPERATOR.md) combines two spatial CNNs (width128; dilations1/2/4), 16 latent tokens, three eight-head attention blocks, GRU256, five FiLM state-transition heads and a coordinate-attention field decoder. The frozen Ridge prior and training scalers come from the old model; all new neural weights start fresh. State and field branches are jointly supervised; decoded fields do not feed back into the explicit state.
+The **3,106,989-parameter** [hierarchical operator](../../docs/HIERARCHICAL_OPERATOR.md) combines two spatial CNNs (width128; dilations1/2/4), 16 latent tokens, three eight-head attention blocks, GRU256, five FiLM state-transition heads and a coordinate-attention field decoder. The frozen Ridge prior and training scalers come from the reference model; all new neural weights start fresh. State and field branches are jointly supervised; decoded fields do not feed back into the explicit state.
 
 **3,106,989 参数**的分层算子由双空间 CNN（宽度128、膨胀率1/2/4）、16 个潜 token、三层八头注意力、GRU256、五个 FiLM 状态头及坐标注意力场解码器构成。保留旧模型冻结的 Ridge 先验与训练归一化尺度，新神经权重全部重新初始化。状态和场联合监督；解码场不直接回写显式状态。
 
@@ -36,17 +36,17 @@ Cycle3/stage4; RMSE in K. Pool the two three-cycle cases within each seed, then 
 
 | Model / 模型 | SMA state / 状态 | SMA future field / 未来场 | Fluid future field / 流体未来场 |
 |---|---:|---:|---:|
-| v12 original / 原单步 | 1.5432 ±0.1156 | 2.0764 ±0.0320 | 0.9893 ±0.2517 |
-| v12 one-step continuation / 单步续训 | 1.5163 ±0.0974 | 2.0602 ±0.0496 | 0.9839 ±0.2512 |
-| v12 multi-step continuation / 多步续训 | 1.5334 ±0.1126 | 2.0686 ±0.0483 | 0.9845 ±0.2494 |
-| **v13 joint operator / 联合算子** | **1.1200 ±0.0610** | **1.5999 ±0.1184** | **0.7750 ±0.0204** |
+| Reference original / 原单步参考 | 1.5432 ±0.1156 | 2.0764 ±0.0320 | 0.9893 ±0.2517 |
+| Reference one-step continuation / 参考单步续训 | 1.5163 ±0.0974 | 2.0602 ±0.0496 | 0.9839 ±0.2512 |
+| Reference multi-step continuation / 参考多步续训 | 1.5334 ±0.1126 | 2.0686 ±0.0483 | 0.9845 ±0.2494 |
+| **HRO joint operator / HRO 联合算子** | **1.1200 ±0.0610** | **1.5999 ±0.1184** | **0.7750 ±0.0204** |
 | Affine state only / 仅仿射状态 | 1.1761 | — | — |
 
-v13 improves on the original neural reference by **27.4% /22.9% /21.7%**, and on the affine SMA state baseline by **4.8%**. The affine prior is identical across the three old seeds, verified numerically. Each v13 SMA-state score beats1.1761K, but two cases do not establish statistical significance or general superiority.
+HRO improves on the original neural reference by **27.4% /22.9% /21.7%**, and on the affine SMA state baseline by **4.8%**. The affine prior is identical across the three reference seeds, verified numerically. Each HRO SMA-state score beats1.1761K, but two cases do not establish statistical significance or general superiority.
 
-相比原神经模型改善 **27.4% /22.9% /21.7%**，相比仿射 SMA 状态基线改善 **4.8%**。三个旧种子的仿射先验已核对完全一致；v13 三个种子的 SMA 状态分数均低于1.1761K，但两个工况不足以证明统计显著性或普遍优势。
+HRO 相比原神经模型改善 **27.4% /22.9% /21.7%**，相比仿射 SMA 状态基线改善 **4.8%**。三个参考种子的仿射先验已核对完全一致；HRO 三个种子的 SMA 状态分数均低于1.1761K，但两个工况不足以证明统计显著性或普遍优势。
 
-| v13 seed / 种子 | SMA state K | SMA field K | Fluid field K |
+| HRO seed / 种子 | SMA state K | SMA field K | Fluid field K |
 |---|---:|---:|---:|
 | 20261121 | 1.1697 | 1.6478 | 0.7983 |
 | 20261122 | 1.0519 | 1.4651 | 0.7661 |
@@ -58,10 +58,10 @@ Per-case means over three seeds follow; they are not pooled RMSEs. The full case
 
 | Case / 工况 | Model | SMA state K | SMA field K | Fluid field K |
 |---|---|---:|---:|---:|
-| recA, historical06 | v12 | 1.5346 | 1.7226 | 0.6711 |
-| recA, historical06 | v13 | 1.0128 | 1.4405 | 0.4744 |
-| recAS, historical12 | v12 | 1.5515 | 2.3753 | 1.2260 |
-| recAS, historical12 | v13 | 1.2176 | 1.7387 | 0.9878 |
+| Parameter 1, historical06 | Reference | 1.5346 | 1.7226 | 0.6711 |
+| Parameter 1, historical06 | HRO | 1.0128 | 1.4405 | 0.4744 |
+| Parameter 2, historical12 | Reference | 1.5515 | 2.3753 | 1.2260 |
+| Parameter 2, historical12 | HRO | 1.2176 | 1.7387 | 0.9878 |
 
 ## Multi-cycle tradeoffs / 多循环取舍
 
@@ -71,14 +71,14 @@ SMA state RMSE at each cycle end, **using the same two three-cycle cases through
 
 | Model | Cycle1 K | Cycle2 K | Cycle3 K |
 |---|---:|---:|---:|
-| Original v12 | 0.3171 | 0.6268 | 1.5432 |
-| v12 one-step continuation | 0.3105 | 0.6117 | 1.5163 |
-| v12 multi-step continuation | 0.3198 | 0.6214 | 1.5334 |
-| v13 | 0.5489 | 0.8936 | 1.1200 |
+| Original reference | 0.3171 | 0.6268 | 1.5432 |
+| Reference one-step continuation | 0.3105 | 0.6117 | 1.5163 |
+| Reference multi-step continuation | 0.3198 | 0.6214 | 1.5334 |
+| HRO | 0.5489 | 0.8936 | 1.1200 |
 
-The new model starts less accurately but accumulates less additional SMA-state error from cycle2 to3. At the third-cycle endpoint, HTF2/HTF4 state RMSE rises **0.1334→0.2420K /0.1675→0.3340K**, phase RMSE rises **0.02379→0.03755**, and transverse displacement RMSE rises **2.180e-4→2.890e-4m** relative to original v12. Directional-memory error decreases **0.1198→0.0946K**. Boundary state error and future-field error are different quantities; lower field error does not imply all boundary states improved.
+The HRO starts less accurately but accumulates less additional SMA-state error from cycle2 to3. At the third-cycle endpoint, HTF2/HTF4 state RMSE rises **0.1334→0.2420K /0.1675→0.3340K**, phase RMSE rises **0.02379→0.03755**, and transverse displacement RMSE rises **2.180e-4→2.890e-4m** relative to the original reference. Directional-memory error decreases **0.1198→0.0946K**. Boundary state error and future-field error are different quantities; lower field error does not imply all boundary states improved.
 
-新模型早期更不准确，但第二至第三循环的 SMA 状态误差增量更小。第三循环末，相比原 v12，HTF2/HTF4 状态误差升至 **0.1334→0.2420K /0.1675→0.3340K**，相分数误差 **0.02379→0.03755**，横向位移误差 **2.180e-4→2.890e-4m**；方向记忆误差则从 **0.1198降至0.0946K**。边界状态误差与未来场误差是不同指标，场改善不等于边界全部改善。
+HRO 早期更不准确，但第二至第三循环的 SMA 状态误差增量更小。第三循环末，相比原参考模型，HTF2/HTF4 状态误差升至 **0.1334→0.2420K /0.1675→0.3340K**，相分数误差 **0.02379→0.03755**，横向位移误差 **2.180e-4→2.890e-4m**；方向记忆误差则从 **0.1198降至0.0946K**。边界状态误差与未来场误差是不同指标，场改善不等于边界全部改善。
 
 The atlases reveal spatial oscillations. Full-grid training diagnostics give gradient losses **89.68/86.36/141.44**, contributing **0.897/0.864/1.414** after the0.01 weighting, while full-grid state losses remain near0.01. This directly identifies spatial smoothness as unfinished. Fixed sparse spatial queries and the flexible coordinate decoder are plausible contributors, **not isolated causal findings**. Future work should compare spatial-query jitter/density, decoder regularization and state/field loss balance using case-level validation within the eight training cases; no such tuning was performed here.
 
@@ -86,11 +86,11 @@ The atlases reveal spatial oscillations. Full-grid training diagnostics give gra
 
 ## Visual evidence / 可视证据
 
-![recA field comparison / recA 场对照](../../docs/../assets/v13_formal_v1/field_atlas_1.png)
+![Parameter 1 field comparison / Parameter 1 场对照](../../docs/../assets/v13_formal_v1/field_atlas_1.png)
 
-![recAS field comparison / recAS 场对照](../../docs/../assets/v13_formal_v1/field_atlas_2.png)
+![Parameter 2 field comparison / Parameter 2 场对照](../../docs/../assets/v13_formal_v1/field_atlas_2.png)
 
-[Animation / 动画](../../docs/../assets/v13_formal_v1/v13_comparison.gif) · [Offline explorer / 离线交互](../../docs/../assets/v13_formal_v1/explorer.html) · [Source hashes / 素材来源哈希](../../docs/../assets/v13_formal_v1/manifest.json)
+[Animation / 动画](../../docs/../assets/v13_formal_v1/hro_comparison.gif) · [Offline explorer / 离线交互](../../docs/../assets/v13_formal_v1/explorer.html) · [Source hashes / 素材来源哈希](../../docs/../assets/v13_formal_v1/manifest.json)
 
 Both cases use the first preset seeds, never the best seed. Each band covers one exchange segment's local time; mechanical-stage durations are omitted. Temperature limits and absolute-error limits are shared between models within each field/case. The HTML contains rounded stored arrays, not live inference; mock DOM/canvas checks pass, while actual browser QA remains pending under this environment's local-file restriction.
 
@@ -100,9 +100,9 @@ Both cases use the first preset seeds, never the best seed. Each band covers one
 
 ```bash
 python -m examples.formal_hierarchical --verify-only
-python -m examples.formal_gallery --output demo-output-v13
+python -m examples.formal_gallery --output demo-output-hro
 # Optional new run: fixed 3 × 200 updates, no physics / 可选新训练，无物理仿真
-python -m examples.formal_hierarchical --output run-output-v13-formal
+python -m examples.formal_hierarchical --output run-output-hro-formal
 ```
 
 Each seed directory under [the experiment](../../docs/../evidence/experiments/v13_formal_v1/summary.json) retains `model.pt`, optimizer/scheduler/RNG state, all200 update logs, `test_predictions.npz` and `evaluation.json`. Checkpoints are self-contained and can be loaded with `HierarchicalStateOperator.load(...)`. The parent's `summary.json` is the formal evaluation record; the nested trainer summaries describe training/execution only. The original three-update execution experiment and all old reports remain unchanged.

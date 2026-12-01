@@ -72,7 +72,7 @@ def cases(g, reports, protocol):
     fig,axes=plt.subplots(2,3,figsize=(13,7),layout='constrained')
     case_ids=protocol['fixed_three_cycle_cases']
     for row,case_id in enumerate(case_ids):
-        material='recA' if '_reca_' in case_id else 'recAs'
+        material='Parameter 1' if '_reca_' in case_id else 'Parameter 2'
         for col,(category,metric,title) in enumerate(SPECS):
             ax=axes[row,col]
             values=np.array([[r['modes'][m]['per_three_cycle_case'][case_id][category]['c3s4'][metric] for m in MODES] for r in reports])

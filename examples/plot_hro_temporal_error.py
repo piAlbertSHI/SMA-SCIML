@@ -12,6 +12,7 @@ from SciML.models.v12.multistep_historical import sha
 
 DEFAULT_INPUT = ROOT / 'evidence/local_studies/hro_protected_state_confirmation_20261123/temporal_error.json'
 DEFAULT_OUTPUT = ROOT / 'assets/hro_protected_state'
+PUBLIC_LABELS = {'recA': 'Parameter 1', 'recAS': 'Parameter 2'}
 
 
 def run(source=DEFAULT_INPUT, output=DEFAULT_OUTPUT):
@@ -27,7 +28,7 @@ def run(source=DEFAULT_INPUT, output=DEFAULT_OUTPUT):
             for model, color, label in (('protected_state', '#238b8d', 'Protected state'), ('formal_reference', '#4c2a85', 'Formal reference')):
                 mean = np.asarray(data['aggregate'][model][material][channel]['mean'])
                 ax.plot(tau, mean, color=color, linewidth=2, label=label)
-            ax.set_title(f'{material} · {channel.replace("_K", "").upper()}')
+            ax.set_title(f'{PUBLIC_LABELS[material]} · {channel.replace("_K", "").upper()}')
             ax.set_ylabel('RMSE (K)')
             ax.grid(alpha=.22)
             if row == 1:
