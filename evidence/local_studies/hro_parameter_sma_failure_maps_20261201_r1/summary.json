@@ -1,0 +1,349 @@
+{
+  "status": "completed_saved_sma_failure_map_audit",
+  "experiment": "hro_parameter_sma_failure_maps_20261201_r1",
+  "interpretation_scope": "Post-CV residual diagnosis on already inspected held-out conditions; descriptive only, not an independent test or a model-selection gate.",
+  "source_study": "$PROJECT_ROOT\\evidence\\local_studies\\hro_parameter_sma_condition_cv_20261201_r1",
+  "source_study_summary_sha256": "30b8786aab104eae2c5bffbae6b1c0264f52d2a9728a78aedb49b6e6518ab385",
+  "source_cv_protocol_sha256": "39046340072bdd9b44e3b6ed3d4b7329397e2a78a72110519f769bb54e52e8dd",
+  "source_archived_data_sha256": {
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae",
+    "source_checkpoints": {
+      "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+      "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+      "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+    },
+    "source_candidate": "composite_projection_010"
+  },
+  "fresh_training_branches": 0,
+  "fresh_solver_calls": 0,
+  "independent_test_performed": false,
+  "conditions": [
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 4,
+      "heldout_condition_sha256": "e0fda06dd87d1d2f693d5572f05fc5408eb4185effec04ea6ce4ace8cf70142c",
+      "controls": {
+        "radius_mm": 32.0,
+        "wall_thickness_um": 160.0,
+        "peak_pressure_MPa": 0.882,
+        "flush_volume_target_ratio": 0.961
+      }
+    },
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 5,
+      "heldout_condition_sha256": "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+      "controls": {
+        "radius_mm": 40.0,
+        "wall_thickness_um": 200.0,
+        "peak_pressure_MPa": 0.897,
+        "flush_volume_target_ratio": 0.971
+      }
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 1,
+      "heldout_condition_sha256": "b926426542c3339b7af7f24fe1ba0767f7af2ee980c4c52d054a3c934bc2eddd",
+      "controls": {
+        "radius_mm": 40.0,
+        "wall_thickness_um": 200.0,
+        "peak_pressure_MPa": 1.526,
+        "flush_volume_target_ratio": 1.171
+      }
+    }
+  ],
+  "metrics": {
+    "parameter_1_fold_04": {
+      "cycle_1": {
+        "reference_full_sma_rmse_K": 0.49400037450379614,
+        "candidate_full_sma_rmse_K": 0.7210965468900205,
+        "full_sma_relative_change": 0.4597085024770142,
+        "reference_late_sma_rmse_K": 0.49157915274899266,
+        "candidate_late_sma_rmse_K": 0.9366057601650573,
+        "late_sma_relative_change": 0.9053000008796173,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.37659818438297293,
+          "late_worse_cell_fraction": 0.7683168316831683,
+          "future_mean_delta_rmse_K": 0.16638333391028595,
+          "future_worse_cell_fraction": 0.5704182663164276,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 0.32016415445921104,
+              "late_worse_cell_fraction": 0.772,
+              "early_mid_mean_delta_rmse_K": -0.10288915320778157,
+              "early_mid_worse_cell_fraction": 0.09866666666666667
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.23726715596946218,
+              "late_worse_cell_fraction": 0.6790909090909091,
+              "early_mid_mean_delta_rmse_K": 0.034668890605152554,
+              "early_mid_worse_cell_fraction": 0.47575757575757577
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 0.8086961515656939,
+              "late_worse_cell_fraction": 0.9976190476190476,
+              "early_mid_mean_delta_rmse_K": 0.1312158451995782,
+              "early_mid_worse_cell_fraction": 0.653968253968254
+            }
+          }
+        }
+      },
+      "cycle_2": {
+        "reference_full_sma_rmse_K": 0.551421466384116,
+        "candidate_full_sma_rmse_K": 0.6948365292522022,
+        "full_sma_relative_change": 0.2600824806631381,
+        "reference_late_sma_rmse_K": 0.5450702519272356,
+        "candidate_late_sma_rmse_K": 0.8663757276400665,
+        "late_sma_relative_change": 0.589475346667284,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.28033177531910736,
+          "late_worse_cell_fraction": 0.7569306930693069,
+          "future_mean_delta_rmse_K": 0.10838117061080131,
+          "future_worse_cell_fraction": 0.6356839765609213,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 0.19498739728398837,
+              "late_worse_cell_fraction": 0.778,
+              "early_mid_mean_delta_rmse_K": -0.03320579575504694,
+              "early_mid_worse_cell_fraction": 0.328
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.23918686942795644,
+              "late_worse_cell_fraction": 0.7218181818181818,
+              "early_mid_mean_delta_rmse_K": 0.061500608817705193,
+              "early_mid_worse_cell_fraction": 0.706060606060606
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 0.48969269317107333,
+              "late_worse_cell_fraction": 0.8238095238095238,
+              "early_mid_mean_delta_rmse_K": -0.16898957226138042,
+              "early_mid_worse_cell_fraction": 0.326984126984127
+            }
+          }
+        }
+      }
+    },
+    "parameter_1_fold_05": {
+      "cycle_1": {
+        "reference_full_sma_rmse_K": 0.3984146735107205,
+        "candidate_full_sma_rmse_K": 0.5858671814851606,
+        "full_sma_relative_change": 0.4704959943434315,
+        "reference_late_sma_rmse_K": 0.30576664349126637,
+        "candidate_late_sma_rmse_K": 0.6513450398349373,
+        "late_sma_relative_change": 1.130203060732299,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.3131075399140357,
+          "late_worse_cell_fraction": 0.8138613861386138,
+          "future_mean_delta_rmse_K": 0.17037859299131813,
+          "future_worse_cell_fraction": 0.6706405334410992,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 0.18947176122395273,
+              "late_worse_cell_fraction": 0.872,
+              "early_mid_mean_delta_rmse_K": 0.007234389021699189,
+              "early_mid_worse_cell_fraction": 0.5506666666666666
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.203312685279544,
+              "late_worse_cell_fraction": 0.7163636363636363,
+              "early_mid_mean_delta_rmse_K": 0.02013999411844033,
+              "early_mid_worse_cell_fraction": 0.3981818181818182
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 0.7478509433497077,
+              "late_worse_cell_fraction": 1.0,
+              "early_mid_mean_delta_rmse_K": 0.27312641908885804,
+              "early_mid_worse_cell_fraction": 0.9603174603174603
+            }
+          }
+        }
+      },
+      "cycle_2": {
+        "reference_full_sma_rmse_K": 0.37851818341004756,
+        "candidate_full_sma_rmse_K": 0.39734345025977647,
+        "full_sma_relative_change": 0.04973411496412994,
+        "reference_late_sma_rmse_K": 0.40388715312518814,
+        "candidate_late_sma_rmse_K": 0.49231112182051284,
+        "late_sma_relative_change": 0.21893236269368788,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.08414705279559336,
+          "late_worse_cell_fraction": 0.6683168316831684,
+          "future_mean_delta_rmse_K": 0.008391875249689706,
+          "future_worse_cell_fraction": 0.5071731662962214,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 0.0479788904788472,
+              "late_worse_cell_fraction": 0.634,
+              "early_mid_mean_delta_rmse_K": -0.03178978026486926,
+              "early_mid_worse_cell_fraction": 0.38
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.0706877939090157,
+              "late_worse_cell_fraction": 0.6781818181818182,
+              "early_mid_mean_delta_rmse_K": 0.0070630879666439906,
+              "early_mid_worse_cell_fraction": 0.4509090909090909
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 0.1624548288279946,
+              "late_worse_cell_fraction": 0.6833333333333333,
+              "early_mid_mean_delta_rmse_K": -0.1845355809249125,
+              "early_mid_worse_cell_fraction": 0.20793650793650795
+            }
+          }
+        }
+      }
+    },
+    "parameter_2_fold_01": {
+      "cycle_1": {
+        "reference_full_sma_rmse_K": 1.119093812463699,
+        "candidate_full_sma_rmse_K": 1.7098457817149957,
+        "full_sma_relative_change": 0.5278842244250719,
+        "reference_late_sma_rmse_K": 0.9066588762950624,
+        "candidate_late_sma_rmse_K": 1.9730371936594888,
+        "late_sma_relative_change": 1.176162661884518,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.8891353211265918,
+          "late_worse_cell_fraction": 0.7797029702970297,
+          "future_mean_delta_rmse_K": 0.525692977584414,
+          "future_worse_cell_fraction": 0.769852495453627,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 1.1385822061242903,
+              "late_worse_cell_fraction": 0.984,
+              "early_mid_mean_delta_rmse_K": 0.3454506032304651,
+              "early_mid_worse_cell_fraction": 0.856
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.36157626296763135,
+              "late_worse_cell_fraction": 0.6027272727272728,
+              "early_mid_mean_delta_rmse_K": 0.050398369981785554,
+              "early_mid_worse_cell_fraction": 0.5963636363636363
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 1.9738770389266098,
+              "late_worse_cell_fraction": 1.0,
+              "early_mid_mean_delta_rmse_K": 0.735485610312309,
+              "early_mid_worse_cell_fraction": 0.9666666666666667
+            }
+          }
+        }
+      },
+      "cycle_2": {
+        "reference_full_sma_rmse_K": 1.2411199476393666,
+        "candidate_full_sma_rmse_K": 1.8396167656164708,
+        "full_sma_relative_change": 0.4822231881096233,
+        "reference_late_sma_rmse_K": 1.2237210610896723,
+        "candidate_late_sma_rmse_K": 2.0444753924981476,
+        "late_sma_relative_change": 0.670703771885423,
+        "spatiotemporal_error_change": {
+          "late_mean_delta_rmse_K": 0.6516757662710452,
+          "late_worse_cell_fraction": 0.7980198019801981,
+          "future_mean_delta_rmse_K": 0.4880706320839225,
+          "future_worse_cell_fraction": 0.8387553041018387,
+          "mean_delta_rmse_by_radius_region": {
+            "center": {
+              "late_mean_delta_rmse_K": 0.3972905939369635,
+              "late_worse_cell_fraction": 0.878,
+              "early_mid_mean_delta_rmse_K": 0.09019269874549034,
+              "early_mid_worse_cell_fraction": 0.56
+            },
+            "middle": {
+              "late_mean_delta_rmse_K": 0.26092626407223485,
+              "late_worse_cell_fraction": 0.6845454545454546,
+              "early_mid_mean_delta_rmse_K": 0.37628556660664497,
+              "early_mid_worse_cell_fraction": 0.9151515151515152
+            },
+            "outer": {
+              "late_mean_delta_rmse_K": 1.9779068105227888,
+              "late_worse_cell_fraction": 1.0,
+              "early_mid_mean_delta_rmse_K": 0.6516838116757765,
+              "early_mid_worse_cell_fraction": 0.9666666666666667
+            }
+          }
+        }
+      }
+    }
+  },
+  "time_radius_conventions": {
+    "normalized_time_grid": [
+      0.0,
+      0.02040816326530612,
+      0.04081632653061224,
+      0.061224489795918366,
+      0.08163265306122448,
+      0.1020408163265306,
+      0.12244897959183673,
+      0.14285714285714285,
+      0.16326530612244897,
+      0.18367346938775508,
+      0.2040816326530612,
+      0.22448979591836732,
+      0.24489795918367346,
+      0.26530612244897955,
+      0.2857142857142857,
+      0.3061224489795918,
+      0.32653061224489793,
+      0.3469387755102041,
+      0.36734693877551017,
+      0.3877551020408163,
+      0.4081632653061224,
+      0.42857142857142855,
+      0.44897959183673464,
+      0.4693877551020408,
+      0.4897959183673469,
+      0.5102040816326531,
+      0.5306122448979591,
+      0.5510204081632653,
+      0.5714285714285714,
+      0.5918367346938775,
+      0.6122448979591836,
+      0.6326530612244897,
+      0.6530612244897959,
+      0.673469387755102,
+      0.6938775510204082,
+      0.7142857142857142,
+      0.7346938775510203,
+      0.7551020408163265,
+      0.7755102040816326,
+      0.7959183673469387,
+      0.8163265306122448,
+      0.836734693877551,
+      0.8571428571428571,
+      0.8775510204081632,
+      0.8979591836734693,
+      0.9183673469387754,
+      0.9387755102040816,
+      0.9591836734693877,
+      0.9795918367346939,
+      1.0
+    ],
+    "late_time_start_inclusive": 0.6,
+    "normalized_radius_grid": [
+      0.0,
+      1.0
+    ],
+    "pointwise_rms": "Square root of the mean squared prediction error across the three saved seeds at each cycle-time-radius point.",
+    "delta_sign": "candidate pointwise RMS minus reference pointwise RMS; positive values indicate larger candidate error.",
+    "radius_bins": [
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.25,
+        0.8
+      ],
+      [
+        0.8,
+        1.000001
+      ]
+    ]
+  },
+  "wall_seconds": 18.646470599996974,
+  "source_code_sha256": "adc508e9c97fff78627a8b017c74bd148bf0afb846b687da24bef91baed5a7d7",
+  "artifacts": {
+    "failure_maps.png": "5d14c0c58530dffafd1557cde1e6ab3ce5dbacff7ab3dd1e43831cce7a48e5ba",
+    "failure_profiles.npz": "291ab45c154ec714243f14559fce4ea35a8640105c3b8c955dfb04f8a8e6e67d"
+  }
+}

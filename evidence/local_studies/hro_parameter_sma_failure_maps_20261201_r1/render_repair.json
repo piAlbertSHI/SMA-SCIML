@@ -1,0 +1,40 @@
+{
+  "status": "completed_corrected_sma_failure_map_render",
+  "interpretation_scope": "Post-CV residual diagnosis on already inspected held-out conditions; descriptive only, not an independent test or a model-selection gate.",
+  "source_summary_sha256": "ed6e1b98d347c9dd8bac1b49cced89a1a2a1b0d6f8624c8136920a73b48492b1",
+  "source_profiles_sha256": "291ab45c154ec714243f14559fce4ea35a8640105c3b8c955dfb04f8a8e6e67d",
+  "source_audit_script_sha256": "adc508e9c97fff78627a8b017c74bd148bf0afb846b687da24bef91baed5a7d7",
+  "preserved_original_figure": {
+    "path": "failure_maps.png",
+    "sha256_before_and_after": "5d14c0c58530dffafd1557cde1e6ab3ce5dbacff7ab3dd1e43831cce7a48e5ba",
+    "matches_original_audit_record": true
+  },
+  "corrected_figure": {
+    "path": "failure_maps_corrected.png",
+    "sha256": "840af08e0a98a6274b95e8a5b40967a9ab8e52b0d34ac8a177d24c9c6a5697aa"
+  },
+  "corrected_plot_script": {
+    "path": "examples/plot_hro_parameter_sma_failure_maps_corrected.py",
+    "sha256": "455cd588cde5af46789dcbbfac9980955f3253335425d062b3e2a3a80f45b940"
+  },
+  "cycle_to_array_slot_mapping": [
+    {
+      "cycle": 1,
+      "array_slot_zero_based": 1
+    },
+    {
+      "cycle": 2,
+      "array_slot_zero_based": 3
+    }
+  ],
+  "array_layout": "output_slot × normalized_time × normalized_radius",
+  "figure_details": {
+    "shared_symmetric_color_limit_K": 2.1409410757666403,
+    "panel_count": 6
+  },
+  "rendered_from_saved_profiles_only": true,
+  "new_model_inference": 0,
+  "fresh_training_branches": 0,
+  "fresh_solver_calls": 0,
+  "original_artifacts_overwritten": false
+}

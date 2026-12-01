@@ -43,6 +43,18 @@ The largest regressions localize to three held-out conditions:
 
 Parameter 1 fold 4 is the smallest radius/thickness condition within that set. Parameter 2 fold 1 has the largest flush-volume target ratio within its set. The controls vary together across only five conditions per set, so these are failure locations, not evidence that any one control caused the regression. All 30 saved branches were replayed; the maximum difference in protected outputs was `1.14e-13`, below the `1e-12` tolerance. No default HRO weights were changed.
 
+### Spatial diagnosis of the three SMA regressions
+
+The saved three-seed pointwise RMS maps localize the regressions differently. For Parameter 1, folds 4 and 5 have their largest late-time increases in the outer-radius band (`r/R ≥ 0.80`): the mean candidate-minus-reference error changes are `+0.809 K` and `+0.748 K` in cycle 1, with `99.8%` and `100%` of outer-band late-time cells worse. Fold 5 also shows broad outer-radius degradation before normalized time `0.60` (`+0.273 K` on average; `96.0%` of cells worse), so its error is not confined to the late interval. Parameter 1 fold 4 has a smaller, more localized early/mid improvement near the center, which does not offset its late and outer-radius regression.
+
+Parameter 2 fold 1 is more broadly affected. During cycle 1 after normalized time `0.60`, mean error increases are `+1.139 K` at the center, `+0.362 K` in the middle band and `+1.974 K` at the outer radius; all outer-band cells are worse. The same outer-radius pattern persists in cycle 2 (`+1.978 K`, with `100%` of late-time cells worse), alongside positive changes in the center and middle bands. Thus this fold reflects a broad two-cycle mismatch with a strong outer-radius component, rather than a late-only local failure.
+
+The corrected figure below is rendered from the saved profiles without new model inference. It uses output slots 1 and 3 for cycles 1 and 2, respectively. The original `failure_maps.png` is retained unchanged for audit traceability, but its cycle-panel indexing was wrong; use `failure_maps_corrected.png` for interpretation. The repair record binds the old and corrected image hashes, both plotting-script hashes, and the slot mapping. These maps are descriptive post-CV diagnostics on already inspected folds, not independent validation or a causal attribution. Geometry and operating controls co-vary in this small cohort.
+
+![Corrected spatial diagnosis of held-out SMA regressions](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_maps_corrected.png)
+
+Evidence: [diagnostic summary](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json), [render repair record](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json), [saved pointwise maps](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz), and [corrected plotting script](../examples/plot_hro_parameter_sma_failure_maps_corrected.py).
+
 ### Can the model add more parameter sets?
 
 The compatible archived expansion contains **10 two-cycle conditions** (five per Parameter group) and **two three-cycle conditions** (one per group). The physics fingerprint, state contract and field grid match the current HRO; condition IDs are disjoint from current HRO cases. The condition-level cross-validation did not use the three-cycle cases, although separate post-selection audits have since examined those same historical cases, so they are no longer independent test data. The legacy raw MAT files are not locally available, although the source request sidecars and archive manifest were checked. The derived export pipeline also differs from the current HRO pipeline. The ten two-cycle conditions vary geometry and operating controls within the same two documented Parameter Sets; those continuous variations do not constitute additional material Parameter Sets. The archive therefore supports two current groups, not a third independent group.
@@ -105,6 +117,18 @@ HTF 留一工况审计中的一折指一个留出**工况**，不是单个随机
 ![各参数集和留出工况的 SMA 误差变化](../assets/research_v1/hro_parameter_sma_condition_cv_20261201.png)
 
 Parameter 1 第 4 折是该组半径和壁厚最小的工况；Parameter 2 第 1 折的目标冲洗体积比是该组最大值。每组仅有 5 个工况，且几何、压力与冲洗比共同变化，因此这些结果定位了退步工况，但不能据此认定某个单独控制量是原因。全部 30 个已保存分支均完成回放；受保护输出最大差值为 `1.14e-13`，低于 `1e-12` 容差。默认 HRO 权重没有改动。
+
+### 三个 SMA 退步工况的时空定位
+
+由保存的三种子逐点 RMS 图可见，Parameter 1 与 Parameter 2 的退步分布不同。Parameter 1 第 4、5 折在外侧半径带（`r/R ≥ 0.80`）的后段恶化最明显：第一循环候选相对参考的平均误差分别增加 `0.809 K` 和 `0.748 K`，该区域后段分别有 `99.8%` 和 `100%` 的时空格点误差变大。第 5 折在归一化时间 `0.60` 之前也有较广的外侧恶化（平均增加 `0.273 K`，`96.0%` 的格点变差），所以其退步并非只发生在后段。Parameter 1 第 4 折中心附近的早中段改善较小且局部，不能抵消后段和外侧区域的恶化。
+
+Parameter 2 第 1 折的影响范围更广。第一循环归一化时间 `0.60` 之后，中心、中间带和外侧半径的平均误差分别增加 `1.139 K`、`0.362 K` 和 `1.974 K`；外侧后段所有格点均变差。第二循环仍出现相同外侧模式（平均增加 `1.978 K`，后段 `100%` 的格点变差），同时中心和中间带也为正向误差变化。因此该折表现为跨两个循环的广泛失配，并伴随显著外侧恶化，而非只在后段局部失效。
+
+下图由已保存的误差剖面直接绘制，没有重新推理模型。循环 1 和循环 2 分别取输出槽位 1 与 3。原始 `failure_maps.png` 保留用于审计追溯，但其循环面板索引有误；解读时应使用 `failure_maps_corrected.png`。修复记录绑定原图和修正图哈希、两份绘图脚本哈希及槽位映射。这些图仅用于描述已经检查过的交叉验证留出折，不构成独立验证，也不能用于因果归因；小样本中几何与运行控制共同变化。
+
+![修正后的 SMA 留出退步时空定位](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_maps_corrected.png)
+
+证据：[诊断汇总](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json)、[绘图修复记录](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json)、[保存的逐点误差图](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz)和[修正绘图脚本](../examples/plot_hro_parameter_sma_failure_maps_corrected.py)。
 
 ### 是否可以增加更多参数集？
 
