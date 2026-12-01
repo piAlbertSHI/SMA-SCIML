@@ -7,6 +7,10 @@ the matched early-outer HTF continuation. The audit uses autograd for local
 gradient measurements and compares parameter movement against the composite
 source.
 
+The archived cases represent **Material Parameter Set 1** and **Material
+Parameter Set 2**; the report and figures use the short labels Parameter 1 and
+Parameter 2.
+
 The historical c3s4 cohort contains one Parameter 1 and one Parameter 2 case. The audit
 opens that cohort for diagnosis after the matched internal screen. It does not
 recompute selection, train a checkpoint, or call a physical solver. The
@@ -62,28 +66,39 @@ respectively. The matched control reaches approximately 0.0226, 0.0130,
 0.0096, and 0.0085. This localizes the trade-off to the transition, memory,
 and field-decoding paths rather than to the mechanical encoder alone.
 
-## Decision and next protocol
+## Mid-time HTF screen: completed result
 
-The audit supports a mid-time HTF continuation objective as the next low-cost
-candidate family. A future matched screen should use the same source,
-optimizer state, RNG state, three seeds, and per-step sampling sequence. It
-should protect the joint and entry objectives, target the `c2s4` HTF window
-from normalized time `0.20` to `0.60` over all radii, and keep the existing
-per-material entry, mid-time, state, and future-field gates. Suggested
-strengths are 0.02 and 0.05. This recommendation is a protocol proposal only.
+The registered matched screen has now been completed and replay-audited. It
+used three seeds, 120 updates per branch, the fixed six-case fit/two-case
+internal-validation split, and identical sampling for the continuation control
+and auxiliary branch. The physical solver was not called.
 
-The draft protocol is
-`evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json`.
-It specifies one 0.02 candidate plus its matched control across three seeds and
-120 updates per branch. The estimated CPU budget is 20–25 minutes with six
-new training branches, zero physical simulations, and no historical test
-opening. Launch requires explicit approval.
+The 0.02 all-radius mid-time objective reduced pooled internal-validation
+mid-window HTF RMSE from **0.2728 K to 0.2600 K** (**4.7%**), but failed the
+registered per-group entry, early-outer, and future-field gates. Strength 0.05
+reduced the pooled mid-window RMSE further to **0.2457 K** (**9.9%**), while
+also failing the strict per-seed and per-group gates. Follow-up screens added
+boundary protection, parameter-specific weighting, or decoder/transition
+auxiliary objectives; none passed every protected gate. The continuation
+reference therefore remains unchanged.
 
-The prepared runner is
-`examples/hro_htf_mid_matched_screen.py`. Its source preflight passed with the
-registered three checkpoints, three optimizer states, data hashes, six/two
-case split, zero solver calls, and no historical-test access. The experiment
-output directory remains absent until launch approval.
+A separate post-selection audit of the Parameter-routed HTF readout found a
+**5.85%** lower c3s4 future HTF RMSE for Parameter 1 and a **5.86%** reduction
+for Parameter 2, each on one historical condition across three seeds. The
+entry and protected outputs remained invariant to numerical precision. These
+two cases had already been opened for post-selection diagnostics, and the
+corresponding condition-level cross-validation failed its overall gate
+(Parameter 1 improved in 3/5 folds; Parameter 2 in 4/5, with one severe
+regression in each group). This is descriptive evidence only; it does not
+justify promotion or establish independent transfer. The detailed parameter
+audit is in [HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md).
+
+The completed run and all follow-up gates are recorded in
+`evidence/local_studies/hro_htf_mid_matched_20261128_r1/` and the related
+`hro_htf_mid_*_20261128_r1` / `hro_htf_mid_*_20261129_r1` study folders. No
+further strength-only sweep is registered against the same two-case
+validation split; another such sweep would be development tuning, not new
+transfer evidence.
 
 ## Exact replay
 
@@ -155,6 +170,9 @@ record is bound into the current readiness matrix.
 的早段外侧 HTF 续训。审计只用 autograd 测量局部梯度，并把参数变化相对于复合
 来源检查点进行定位。
 
+归档工况对应 **Material Parameter Set 1** 和 **Material Parameter Set 2**；报告和图表中
+分别简写为 Parameter 1 与 Parameter 2。
+
 历史 `c3s4` 队列包含一个 Parameter 1 工况和一个 Parameter 2 工况。匹配内部筛选完成后，本审计
 打开该队列用于诊断，不重新计算筛选、不训练检查点、不调用物理求解器。检查点、数据
 哈希、目标定义和回放证据位于
@@ -200,22 +218,29 @@ record is bound into the current readiness matrix.
 0.0277、0.0174、0.0111 和 0.0100。匹配普通续训约为 0.0226、0.0130、0.0096
 和 0.0085。取舍集中在状态转移、记忆和场解码路径，而不是机械编码器单一路径。
 
-## 决策与下一协议
+## 中段 HTF 筛选：已完成结果
 
-本审计支持把中段 HTF 续训目标作为下一轮低成本候选族。后续匹配筛选应复用同一来源、
-优化器状态、随机状态、三个种子和逐步采样序列。目标可采用 `c2s4` 归一化时间
-`0.20–0.60` 的全半径 HTF 窗口，保护联合目标和入口目标，并保留逐材料入口、
-中段、状态和 future 场门禁。建议强度为 0.02 和 0.05。本建议只形成协议草案。
+登记的匹配筛选已完成并通过回放审计。实验使用三个随机种子、每分支 120 次更新、固定的
+6 个拟合工况和 2 个内部验证工况；普通续训对照与辅助目标分支使用相同的逐步采样序列，
+没有调用物理求解器。
 
-协议草案位于
-`evidence/local_studies/hro_htf_mid_matched_protocol_20261128_r1/next_stage_protocol.json`。
-当前草案只包含一个 0.02 候选及其匹配对照，三个种子、每个分支 120 次更新。预计
-CPU 时间为 20–25 分钟，共 6 个新训练分支，0 次物理仿真，不打开历史测试集。启动前
-需要明确批准。
+强度 0.02 的全半径中段目标使内部验证的汇总 HTF RMSE 从 **0.2728 K 降至 0.2600 K**
+（**4.7%**），但未通过逐参数组入口、早段外侧和 future 场门。强度 0.05 将中段 RMSE
+进一步降至 **0.2457 K**（**9.9%**），但仍未通过严格的逐种子和逐参数组门。后续筛选
+分别加入边界保护、参数组权重或解码器/转移辅助目标，仍无候选通过全部保护门。因此继续
+使用原有续训参考模型。
 
-待运行脚本为 `examples/hro_htf_mid_matched_screen.py`。来源预检已通过，登记的三个
-检查点、三个优化器状态、数据哈希、6/2 工况切分、0 次求解器调用和历史测试隔离均已
-核对。获得批准前不会创建实验输出目录。
+另一个选择后的参数路由 HTF 审计显示，在两个历史工况上，Parameter 1 的 c3s4 future
+HTF RMSE 降低 **5.85%**，Parameter 2 降低 **5.86%**，均统计三个种子。入口和受保护
+输出在数值精度内保持不变。但这两个工况此前已用于选择后的诊断；对应的按工况交叉验证
+未通过总体门槛（Parameter 1 有 3/5 折改善，Parameter 2 有 4/5 折改善，且每组均有
+一个严重退步折）。因此这些只能作为描述性证据，不能用于候选晋级或证明独立迁移。详细
+参数审计见[参数组读出审计](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md)。
+
+完成的运行及后续门控记录在
+`evidence/local_studies/hro_htf_mid_matched_20261128_r1/`，相关后续筛选记录在
+`hro_htf_mid_*_20261128_r1` 和 `hro_htf_mid_*_20261129_r1` 目录。当前不再针对相同的
+两个验证工况登记单纯改变强度的扫描；这样的扫描属于开发调参，不能产生新的迁移证据。
 
 ## 精确回放
 

@@ -287,4 +287,50 @@ own internal screen and the same strict gates.
 The machine-readable time-gate audit is
 [here](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json).
 
+## Parameter-conditioned readout update (1 December 2026)
+
+The archive contains **Material Parameter Set 1** and **Material Parameter Set 2**,
+shown as Parameter 1 and Parameter 2. A joint stage-4 SMA residual readout passed its
+three-seed internal screen with exact state and protected-head invariance. Its
+post-selection c3s4 replay reduced SMA field RMSE by **2.29%** for Parameter 1
+and **5.86%** for Parameter 2 while leaving HTF RMSE exactly unchanged. This
+uses one previously opened historical three-cycle case per group, so it remains
+a local diagnostic candidate and is not independent transfer evidence.
+
+The stage-4 HTF time-gated head bank did not pass as a joint candidate. Its
+corrected leave-one-condition-out audit improved late HTF error in 3/5 folds for
+Parameter 1 and 4/5 for Parameter 2, but each group had a severe held-out
+regression. The overall gate failed and the default model remains unchanged.
+The compatible expansion archive provides ten two-cycle conditions (five per
+group) and two historical three-cycle cases (one per group); it provides no
+independent third parameter group. Do not create a third group by relabeling or
+splitting these sparse conditions.
+
+The preferred display is **Material Parameter Set 1/2** at first mention and
+**Parameter 1/2** in figures. The runtime router accepts an explicit label and
+feature mapping, but each route still needs a trained adapter and a feature
+vector compatible with the current two-dimensional material context. A larger
+study needs more compatible data and an updated conditioning protocol. See
+the [parameter-set readout audit](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md)
+for the full architecture, results, and evidence boundaries.
+
+## 参数条件读出更新（2026 年 12 月 1 日）
+
+当前归档含 **Material Parameter Set 1** 和 **Material Parameter Set 2**，展示名称为
+Parameter 1 和 Parameter 2。联合阶段 4 SMA 残差读出头通过了三种子内部筛选，状态及受保护读出头
+保持精确不变。选择后的 c3s4 回放显示，Parameter 1 和 Parameter 2 的 SMA 场 RMSE
+分别降低 **2.29%** 和 **5.86%**，HTF RMSE 精确不变。该回放使用每组一个此前已打开的
+历史三循环工况，因此仍是本地诊断候选，不能作为独立迁移证据。
+
+阶段 4 HTF 时间门读出头未能作为联合候选通过门槛。修正后的留一工况交叉验证显示，
+Parameter 1 的后段 HTF 在 5 折中改善 3 折，Parameter 2 改善 4 折，但每组都存在一个
+严重留出退步工况。总体门槛失败，默认模型保持不变。兼容扩展归档包含 10 个两循环工况
+（每组 5 个）和 2 个历史三循环工况（每组 1 个），不含独立的第三个参数组。不要通过
+重新命名或拆分这些稀疏工况来创建第三组。
+
+建议首次写作使用 **Material Parameter Set 1/2**，图例简写为 **Parameter 1/2**。
+推理路由器接受显式标签和特征映射，但每条路由仍需要已训练的适配器，以及与当前二维材料
+条件空间兼容的特征向量。扩大研究需要更多兼容数据和更新后的条件编码协议。完整架构、
+结果和证据边界见[参数集读出审计](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md)。
+
 Open boundaries remain unseen-material and independent-grid generalization, long-horizon physical truth, hidden-state storage ownership, port-level energy closure, new-design solver confirmation, independent experiment or FE validation, default-model promotion, and public-release review.
