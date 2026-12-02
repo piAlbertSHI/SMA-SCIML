@@ -1,0 +1,283 @@
+{
+  "status": "completed_hro_parameter_sma_support_distance_audit",
+  "interpretation_scope": "Descriptive analysis of the already inspected ten-condition internal CV cohort; not an independent risk calibration, model-selection gate, or causal analysis.",
+  "source_study": "evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1",
+  "source_hashes": {
+    "summary.json": "30b8786aab104eae2c5bffbae6b1c0264f52d2a9728a78aedb49b6e6518ab385",
+    "protocol.json": "39046340072bdd9b44e3b6ed3d4b7329397e2a78a72110519f769bb54e52e8dd",
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae"
+  },
+  "cohort": {
+    "conditions": 10,
+    "conditions_per_parameter_set": 5,
+    "three_cycle_cases_used": false,
+    "internal_cv_labels_reused": true,
+    "official_test_labels_loaded": false
+  },
+  "distance_definition": {
+    "metric": "Euclidean distance after feature-wise standardization",
+    "features": [
+      "radius_mm",
+      "wall_thickness_um",
+      "peak_pressure_MPa",
+      "flush_volume_target_ratio"
+    ],
+    "standardization": "mean and population standard deviation computed from the four fold-training conditions only",
+    "nearest_neighbor": "nearest of the four fold-training conditions within the same Parameter Set",
+    "distance_ranks_are_within_parameter_set": true,
+    "limitations": [
+      "Only five conditions are available per Parameter Set.",
+      "Feature-wise scaling does not model correlation among controls.",
+      "A control can be inside every training min-max range and still be far from the observed joint support."
+    ]
+  },
+  "records": [
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 1,
+      "heldout_condition_sha256": "73593b19579330984144d922ec4343c4eb21b0fb1a5aa0da034d34674ddbf97a",
+      "controls": {
+        "radius_mm": 42.0,
+        "wall_thickness_um": 210.0,
+        "peak_pressure_MPa": 0.906,
+        "flush_volume_target_ratio": 1.021
+      },
+      "nearest_training_condition_sha256": "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+      "nearest_training_distance_in_fold_sd_units": 1.375570394719669,
+      "median_training_distance_in_fold_sd_units": 3.866694928472622,
+      "controls_outside_training_univariate_ranges": [
+        "radius_mm",
+        "wall_thickness_um",
+        "peak_pressure_MPa"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.4422447066041252,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": 0.0360287176663614,
+      "c2s4_sma_future_rmse_relative_change": -0.29688876236888506,
+      "c2s4_full_field_future_rmse_relative_change": -0.16849935227595392,
+      "within_group_distance_rank_high_to_low": 4
+    },
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 2,
+      "heldout_condition_sha256": "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+      "controls": {
+        "radius_mm": 35.0,
+        "wall_thickness_um": 175.0,
+        "peak_pressure_MPa": 0.897,
+        "flush_volume_target_ratio": 1.213
+      },
+      "nearest_training_condition_sha256": "923994fed09a4dfc6d73e7376c5457191b73d847be794e1303c250dd4a6e061b",
+      "nearest_training_distance_in_fold_sd_units": 2.2445853243502616,
+      "median_training_distance_in_fold_sd_units": 3.5270053986607053,
+      "controls_outside_training_univariate_ranges": [
+        "flush_volume_target_ratio"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.29037883816989907,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.1554571537618774,
+      "c2s4_sma_future_rmse_relative_change": -0.17677819471659484,
+      "c2s4_full_field_future_rmse_relative_change": -0.1382838258545549,
+      "within_group_distance_rank_high_to_low": 3
+    },
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 3,
+      "heldout_condition_sha256": "923994fed09a4dfc6d73e7376c5457191b73d847be794e1303c250dd4a6e061b",
+      "controls": {
+        "radius_mm": 38.0,
+        "wall_thickness_um": 190.0,
+        "peak_pressure_MPa": 0.874,
+        "flush_volume_target_ratio": 1.164
+      },
+      "nearest_training_condition_sha256": "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+      "nearest_training_distance_in_fold_sd_units": 2.916269468870044,
+      "median_training_distance_in_fold_sd_units": 3.2131686719904886,
+      "controls_outside_training_univariate_ranges": [
+        "peak_pressure_MPa"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.4158753731204009,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.2514831985779101,
+      "c2s4_sma_future_rmse_relative_change": -0.25587202448021396,
+      "c2s4_full_field_future_rmse_relative_change": -0.20260065247728043,
+      "within_group_distance_rank_high_to_low": 2
+    },
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 4,
+      "heldout_condition_sha256": "e0fda06dd87d1d2f693d5572f05fc5408eb4185effec04ea6ce4ace8cf70142c",
+      "controls": {
+        "radius_mm": 32.0,
+        "wall_thickness_um": 160.0,
+        "peak_pressure_MPa": 0.882,
+        "flush_volume_target_ratio": 0.961
+      },
+      "nearest_training_condition_sha256": "9daa27634fd94a55ee30479e74a88ed17fdd20d924c7f1200477e2299a3e37e9",
+      "nearest_training_distance_in_fold_sd_units": 3.2749889963507,
+      "median_training_distance_in_fold_sd_units": 4.239685542317583,
+      "controls_outside_training_univariate_ranges": [
+        "radius_mm",
+        "wall_thickness_um",
+        "flush_volume_target_ratio"
+      ],
+      "late_c2s4_sma_rmse_relative_change": 0.5894753466672913,
+      "late_c2s4_sma_improved_seeds": 0,
+      "c1s4_sma_future_rmse_relative_change": 0.45970850247701045,
+      "c2s4_sma_future_rmse_relative_change": 0.260082480663143,
+      "c2s4_full_field_future_rmse_relative_change": 0.14089985811637207,
+      "within_group_distance_rank_high_to_low": 1
+    },
+    {
+      "parameter_label": "Parameter 1",
+      "fold": 5,
+      "heldout_condition_sha256": "b034c6f65d59fcb47be4d478ba84269ab0d915037fc9594ecf69d14f0da012a9",
+      "controls": {
+        "radius_mm": 40.0,
+        "wall_thickness_um": 200.0,
+        "peak_pressure_MPa": 0.897,
+        "flush_volume_target_ratio": 0.971
+      },
+      "nearest_training_condition_sha256": "73593b19579330984144d922ec4343c4eb21b0fb1a5aa0da034d34674ddbf97a",
+      "nearest_training_distance_in_fold_sd_units": 1.1580756917230617,
+      "median_training_distance_in_fold_sd_units": 2.8899960121110757,
+      "controls_outside_training_univariate_ranges": [],
+      "late_c2s4_sma_rmse_relative_change": 0.21893236269366811,
+      "late_c2s4_sma_improved_seeds": 0,
+      "c1s4_sma_future_rmse_relative_change": 0.4704959943434277,
+      "c2s4_sma_future_rmse_relative_change": 0.04973411496411684,
+      "c2s4_full_field_future_rmse_relative_change": 0.01939996934632915,
+      "within_group_distance_rank_high_to_low": 5
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 1,
+      "heldout_condition_sha256": "b926426542c3339b7af7f24fe1ba0767f7af2ee980c4c52d054a3c934bc2eddd",
+      "controls": {
+        "radius_mm": 40.0,
+        "wall_thickness_um": 200.0,
+        "peak_pressure_MPa": 1.526,
+        "flush_volume_target_ratio": 1.171
+      },
+      "nearest_training_condition_sha256": "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+      "nearest_training_distance_in_fold_sd_units": 5.24534245098328,
+      "median_training_distance_in_fold_sd_units": 6.057087210500653,
+      "controls_outside_training_univariate_ranges": [
+        "flush_volume_target_ratio"
+      ],
+      "late_c2s4_sma_rmse_relative_change": 0.6707037718854207,
+      "late_c2s4_sma_improved_seeds": 0,
+      "c1s4_sma_future_rmse_relative_change": 0.5278842244250697,
+      "c2s4_sma_future_rmse_relative_change": 0.48222318810962195,
+      "c2s4_full_field_future_rmse_relative_change": 0.34808278699226447,
+      "within_group_distance_rank_high_to_low": 1
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 2,
+      "heldout_condition_sha256": "24594dcd99eece297579c4359579b89e38ac2631350c46d992dc446b5ca91377",
+      "controls": {
+        "radius_mm": 35.0,
+        "wall_thickness_um": 175.0,
+        "peak_pressure_MPa": 1.421,
+        "flush_volume_target_ratio": 0.759
+      },
+      "nearest_training_condition_sha256": "9b9ae87d7beea5648792c5d0bde77b39f1792fc3aa495ce7fbb69a9b5f38d43a",
+      "nearest_training_distance_in_fold_sd_units": 1.5200898497307864,
+      "median_training_distance_in_fold_sd_units": 3.1104619838310206,
+      "controls_outside_training_univariate_ranges": [
+        "peak_pressure_MPa",
+        "flush_volume_target_ratio"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.42234078860868896,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.2341949079198824,
+      "c2s4_sma_future_rmse_relative_change": -0.32197736715726855,
+      "c2s4_full_field_future_rmse_relative_change": -0.1558688084394778,
+      "within_group_distance_rank_high_to_low": 5
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 3,
+      "heldout_condition_sha256": "9b9ae87d7beea5648792c5d0bde77b39f1792fc3aa495ce7fbb69a9b5f38d43a",
+      "controls": {
+        "radius_mm": 32.0,
+        "wall_thickness_um": 160.0,
+        "peak_pressure_MPa": 1.439,
+        "flush_volume_target_ratio": 0.906
+      },
+      "nearest_training_condition_sha256": "24594dcd99eece297579c4359579b89e38ac2631350c46d992dc446b5ca91377",
+      "nearest_training_distance_in_fold_sd_units": 1.8766469086085635,
+      "median_training_distance_in_fold_sd_units": 4.259796936413011,
+      "controls_outside_training_univariate_ranges": [
+        "radius_mm",
+        "wall_thickness_um"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.5084979576512547,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.20779467683926145,
+      "c2s4_sma_future_rmse_relative_change": -0.27410289332960547,
+      "c2s4_full_field_future_rmse_relative_change": -0.1368441396365544,
+      "within_group_distance_rank_high_to_low": 3
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 4,
+      "heldout_condition_sha256": "2e5a583ddec3b6e242f6a6bd991b8d598acfac95473946b74bc209999ebc76b8",
+      "controls": {
+        "radius_mm": 42.0,
+        "wall_thickness_um": 210.0,
+        "peak_pressure_MPa": 1.616,
+        "flush_volume_target_ratio": 0.766
+      },
+      "nearest_training_condition_sha256": "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+      "nearest_training_distance_in_fold_sd_units": 2.176020834568109,
+      "median_training_distance_in_fold_sd_units": 3.9444659531536606,
+      "controls_outside_training_univariate_ranges": [
+        "radius_mm",
+        "wall_thickness_um",
+        "peak_pressure_MPa"
+      ],
+      "late_c2s4_sma_rmse_relative_change": -0.46655986772478153,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.010379739469550953,
+      "c2s4_sma_future_rmse_relative_change": -0.2753002734410812,
+      "c2s4_full_field_future_rmse_relative_change": -0.13995364700088464,
+      "within_group_distance_rank_high_to_low": 2
+    },
+    {
+      "parameter_label": "Parameter 2",
+      "fold": 5,
+      "heldout_condition_sha256": "4b417dd1008a835c06549c8fa50550648990131141f801ece34cbbb920fff7b0",
+      "controls": {
+        "radius_mm": 38.0,
+        "wall_thickness_um": 190.0,
+        "peak_pressure_MPa": 1.56,
+        "flush_volume_target_ratio": 0.853
+      },
+      "nearest_training_condition_sha256": "2e5a583ddec3b6e242f6a6bd991b8d598acfac95473946b74bc209999ebc76b8",
+      "nearest_training_distance_in_fold_sd_units": 1.6829972023741628,
+      "median_training_distance_in_fold_sd_units": 2.121940046819226,
+      "controls_outside_training_univariate_ranges": [],
+      "late_c2s4_sma_rmse_relative_change": -0.5505296533707702,
+      "late_c2s4_sma_improved_seeds": 3,
+      "c1s4_sma_future_rmse_relative_change": -0.1991175106111821,
+      "c2s4_sma_future_rmse_relative_change": -0.21067026306088255,
+      "c2s4_full_field_future_rmse_relative_change": -0.09287433279966151,
+      "within_group_distance_rank_high_to_low": 4
+    }
+  ],
+  "summary": {
+    "late_sma_regressed_folds": 3,
+    "regressed_folds_ranked_farthest_within_group": 2,
+    "regression_folds": [
+      "Parameter 1 fold 4",
+      "Parameter 1 fold 5",
+      "Parameter 2 fold 1"
+    ],
+    "decision": "Nearest-training-condition distance flags some, but not all, failed folds; it is not adequate as a standalone abstention rule.",
+    "model_training_calls": 0,
+    "physical_solver_calls": 0
+  }
+}

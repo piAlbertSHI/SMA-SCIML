@@ -1,0 +1,37 @@
+{
+  "status": "prepared_hro_parameter_sma_support_distance_audit",
+  "purpose": "Measure fold-local distance between each held-out condition and the same-Parameter-Set fitting conditions.",
+  "data_policy": {
+    "reuse_existing_two_cycle_archive": true,
+    "reuse_existing_internal_cv_metrics": true,
+    "new_model_training_calls": 0,
+    "fresh_physical_solver_calls": 0,
+    "three_cycle_cases_used": false,
+    "official_test_labels_loaded": false,
+    "github_push": false
+  },
+  "distance_definition": {
+    "metric": "Euclidean distance after feature-wise standardization",
+    "features": [
+      "radius_mm",
+      "wall_thickness_um",
+      "peak_pressure_MPa",
+      "flush_volume_target_ratio"
+    ],
+    "standardization": "mean and population standard deviation computed from the four fold-training conditions only",
+    "nearest_neighbor": "nearest of the four fold-training conditions within the same Parameter Set",
+    "distance_ranks_are_within_parameter_set": true,
+    "limitations": [
+      "Only five conditions are available per Parameter Set.",
+      "Feature-wise scaling does not model correlation among controls.",
+      "A control can be inside every training min-max range and still be far from the observed joint support."
+    ]
+  },
+  "source_study": "evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1",
+  "source_hashes": {
+    "summary.json": "30b8786aab104eae2c5bffbae6b1c0264f52d2a9728a78aedb49b6e6518ab385",
+    "protocol.json": "39046340072bdd9b44e3b6ed3d4b7329397e2a78a72110519f769bb54e52e8dd",
+    "derived_multicycle_cases.npz": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit.json": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae"
+  }
+}

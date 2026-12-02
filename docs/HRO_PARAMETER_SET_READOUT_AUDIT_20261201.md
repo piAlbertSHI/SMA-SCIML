@@ -55,6 +55,27 @@ The corrected figure below is rendered from the saved profiles without new model
 
 Evidence: [diagnostic summary](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json), [render repair record](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json), [saved pointwise maps](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz), and [corrected plotting script](../examples/plot_hro_parameter_sma_failure_maps_corrected.py).
 
+### Fold-local input-support diagnostic
+
+To check whether the three failed late-SMA folds simply lie far from their fitting data, a verify-only audit measured each held-out condition's nearest-neighbor distance among the four fitting conditions in its own Parameter Set. The four controls were standardized using only that fold's fitting conditions. The same existing ten-condition CV labels and metrics were reused; no model was trained, no three-cycle condition was opened, and no physical solver was run.
+
+| Parameter Set / fold | Nearest distance (within-group rank) | Controls outside training ranges | Late cycle-2 SMA RMSE change | Improved seeds |
+|---|---:|---|---:|---:|
+| Parameter 1 / 1 | 1.376 (4/5) | radius, wall thickness, peak pressure | −44.2% | 3/3 |
+| Parameter 1 / 2 | 2.245 (3/5) | flush-volume ratio | −29.0% | 3/3 |
+| Parameter 1 / 3 | 2.916 (2/5) | peak pressure | −41.6% | 3/3 |
+| Parameter 1 / 4 | **3.275 (1/5)** | radius, wall thickness, flush-volume ratio | **+58.9%** | 0/3 |
+| Parameter 1 / 5 | 1.158 (5/5) | None | **+21.9%** | 0/3 |
+| Parameter 2 / 1 | **5.245 (1/5)** | flush-volume ratio | **+67.1%** | 0/3 |
+| Parameter 2 / 2 | 1.520 (5/5) | peak pressure, flush-volume ratio | −42.2% | 3/3 |
+| Parameter 2 / 3 | 1.877 (3/5) | radius, wall thickness | −50.8% | 3/3 |
+| Parameter 2 / 4 | 2.176 (2/5) | radius, wall thickness, peak pressure | −46.7% | 3/3 |
+| Parameter 2 / 5 | 1.683 (4/5) | None | −55.1% | 3/3 |
+
+The nearest-distance score ranks conditions **within** each Parameter Set; its scale is estimated separately in every fold. Two of the three regressions are the farthest conditions in their group, but Parameter 1 fold 3 is also the second-farthest and improves in every seed. More importantly, Parameter 1 fold 5 regresses while having the shortest nearest-neighbor distance and staying inside all four individual training ranges. Input distance therefore identifies some sparse-support failures but cannot explain all regressions or serve as a stand-alone prediction-rejection rule. With five conditions per group and correlated controls, this is a diagnostic only; it does not calibrate uncertainty or establish the cause of failure.
+
+Keep the current model decision unchanged and avoid another parameter sweep on these same folds. A support-aware rejection rule would need independent calibration conditions and a frozen coverage-risk evaluation. The [protocol, complete distances and source hashes](../evidence/local_studies/hro_parameter_sma_support_distance_20261201_r1/summary.json), [verification](../evidence/local_studies/hro_parameter_sma_support_distance_20261201_r1/verification.json), and [analysis script](../examples/audit_hro_parameter_sma_support_distance.py) preserve this audit.
+
 ### Can the model support more parameter groups?
 
 The compatible archived expansion contains **10 two-cycle conditions** (five for each of Parameter 1 and Parameter 2) and **two three-cycle conditions** (one for each). The physics fingerprint, state contract and field grid match the current HRO; condition IDs are disjoint from current HRO cases. The condition-level cross-validation did not use the three-cycle cases, although separate post-selection audits have since examined those same historical cases, so they are no longer independent test data. The legacy raw MAT files are not locally available, although the source request sidecars and archive manifest were checked. The derived export pipeline also differs from the current HRO pipeline. The ten two-cycle conditions vary geometry and operating controls within the same two groups; those continuous variations do not constitute a new categorical group. The archive therefore supports Parameter 1 and Parameter 2, but not an independent Parameter 3.
@@ -129,6 +150,27 @@ Parameter 2 第 1 折的影响范围更广。第一循环归一化时间 `0.60` 
 ![修正后的 SMA 留出退步时空定位](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_maps_corrected.png)
 
 证据：[诊断汇总](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json)、[绘图修复记录](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json)、[保存的逐点误差图](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz)和[修正绘图脚本](../examples/plot_hro_parameter_sma_failure_maps_corrected.py)。
+
+### 折内输入支持度诊断
+
+为检查三个后段 SMA 退步折是否只是远离拟合数据，本次只核验审计计算了每个留出工况到同一 Parameter 组四个拟合工况的最近邻距离。四个控制量仅使用该折的拟合工况均值和标准差进行标准化。分析复用了已有十工况交叉验证标签与指标；没有训练模型、打开三循环工况或调用物理求解器。
+
+| 参数组 / 折 | 最近邻距离（组内排名） | 超出拟合工况范围的控制量 | 第二循环后段 SMA RMSE 变化 | 改善种子 |
+|---|---:|---|---:|---:|
+| Parameter 1 / 1 | 1.376（4/5） | 半径、壁厚、峰值压力 | −44.2% | 3/3 |
+| Parameter 1 / 2 | 2.245（3/5） | 目标冲洗体积比 | −29.0% | 3/3 |
+| Parameter 1 / 3 | 2.916（2/5） | 峰值压力 | −41.6% | 3/3 |
+| Parameter 1 / 4 | **3.275（1/5）** | 半径、壁厚、目标冲洗体积比 | **+58.9%** | 0/3 |
+| Parameter 1 / 5 | 1.158（5/5） | 无 | **+21.9%** | 0/3 |
+| Parameter 2 / 1 | **5.245（1/5）** | 目标冲洗体积比 | **+67.1%** | 0/3 |
+| Parameter 2 / 2 | 1.520（5/5） | 峰值压力、目标冲洗体积比 | −42.2% | 3/3 |
+| Parameter 2 / 3 | 1.877（3/5） | 半径、壁厚 | −50.8% | 3/3 |
+| Parameter 2 / 4 | 2.176（2/5） | 半径、壁厚、峰值压力 | −46.7% | 3/3 |
+| Parameter 2 / 5 | 1.683（4/5） | 无 | −55.1% | 3/3 |
+
+最近邻距离只在各 Parameter 组内排序，因为每折分别估计其标准化尺度。三个退步折中有两个是组内距离最远的工况，但 Parameter 1 第 3 折同样是距离第二远的工况，却在全部种子上改善。更关键的是，Parameter 1 第 5 折虽然最近邻距离最小、四个控制量均处于训练范围内，仍然退步。因此输入距离能标出部分稀疏支持域的失败，却不能解释所有退步，也不能单独作为预测拒绝规则。每组仅有五个工况且控制量相关，这只能作为诊断；不能据此校准不确定性或确认退步原因。
+
+模型决策保持不变，不再针对相同折做参数扫描。若建立支持域拒绝规则，需要独立校准工况，并预先冻结覆盖率—风险评价。[协议、完整距离与源哈希](../evidence/local_studies/hro_parameter_sma_support_distance_20261201_r1/summary.json)、[核验记录](../evidence/local_studies/hro_parameter_sma_support_distance_20261201_r1/verification.json)和[分析脚本](../examples/audit_hro_parameter_sma_support_distance.py)保留此次审计。
 
 ### 是否可以扩展到更多参数组？
 

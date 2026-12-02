@@ -50,6 +50,21 @@ The 12-fit follow-up took **13.7 minutes**. Its independent replay checked every
 
 A descriptive localization of those same out-of-fold predictions shows that the channel-level change is time-dependent. Over normalized time **0.0–0.2** after entry, HTF RMSE fell from **3.07 to 2.70 K** (−12.0%) and SMA RMSE changed from **1.31 to 1.29 K** (−1.5%). Over **0.6–1.0**, HTF RMSE rose from **0.54 to 0.85 K** (+56.5%) and SMA RMSE from **1.75 to 1.94 K** (+11.0%). The late HTF increase appeared in both report-facing parameter groups; Parameter 1 also had a late SMA increase (**0.89 to 1.43 K**). By archived stage, the HTF correction improved both Stage 2 cycle blocks (−15.9% and −9.1%) and worsened both Stage 4 blocks (+8.7% and +10.9%). These are post hoc descriptions of the same eight-case cohort, not independent validation. They point to late-time, stage-dependent correction as the next WP4 hypothesis to test, while further uniform capacity reduction has no measured support.
 
+### Late Stage-4 radial diagnosis
+
+A verify-only replay localized the late HTF error to radial nodes 75–100 in Stage 4. For **Parameter 2**, the mean outer-band RMSE over normalized time 0.6–1.0 was **1.490 K** for POD/Ridge in cycle 1 and **1.503 K** in cycle 2. The compact FNO2D, late-weighted FNO2D and fold-local learned gate remained between **1.836 and 2.053 K** across the two cycles:
+
+| Predictor | Cycle 1 RMSE (K) | Cycle 1 correction alignment α | Cycle 2 RMSE (K) | Cycle 2 correction alignment α |
+|---|---:|---:|---:|---:|
+| POD/Ridge | **1.490** | — | **1.503** | — |
+| Compact FNO2D residual | 2.053 | −0.517 | 1.870 | −0.570 |
+| Late-weighted FNO2D residual | 1.985 | −0.592 | 1.858 | −0.542 |
+| Fold-local learned gate | 2.000 | −0.548 | 1.836 | −0.598 |
+
+Each score pools the existing four-fold, eight-case out-of-fold cohort and three neural seeds. The alignment statistic is the projection of the correction onto the direction that would cancel the POD/Ridge residual, divided by correction energy. Negative values mean the correction has a component in the same direction as the baseline error. All three residual variants therefore worsened this region on average; the late weight and learned gate did not repair it. This is descriptive evidence from the already examined cohort, not an independent test. Retain POD/Ridge as the reference for this region and do not promote the neural correction. Any future regional gate requires a separate, fold-safe selection protocol.
+
+The localization recomputed **36** group–cycle–radius records from saved predictions, with zero training calls, zero solver calls and no official test-label access. See the [protocol](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/protocol.json), [summary](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/summary.json), [verification](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json), and [analysis entry point](../examples/pod_ridge_late_htf_radial_diagnostic.py).
+
 ### Integrity and limits
 
 The screen completed 48 neural fits in **28.8 minutes** of wall time. A separate verify-only audit rebuilt the leave-one-case-out POD targets, recomputed the pooled metrics, checked the baseline predictions and replayed all 48 neural checkpoints. The maximum replay difference was **3.41 × 10⁻¹³ K**, below the `1e-12` tolerance. Training-state, history, prediction and checkpoint hashes matched. No official test labels were loaded and no physical solver was run.
@@ -119,6 +134,21 @@ Parameter 1 和 Parameter 2 是两个归档参数组的报告用名称。该小�
 这次 12 拟合后续筛选耗时 **13.7 分钟**。独立回放检查了全部检查点并重新计算折外汇总指标，最大预测差值为 **3.41 × 10⁻¹³ K**。没有运行物理求解器，也没有读取正式测试标签。
 
 对同一组折外预测进行的误差定位表明，通道误差变化依赖时间段。入口后的归一化时间 **0.0–0.2** 内，HTF RMSE 从 **3.07 降至 2.70 K**（−12.0%），SMA 从 **1.31 变为 1.29 K**（−1.5%）。后段 **0.6–1.0** 内，HTF RMSE 从 **0.54 升至 0.85 K**（+56.5%），SMA 从 **1.75 升至 1.94 K**（+11.0%）。HTF 后段增加出现在两个报告用参数组；Parameter 1 的 SMA 后段误差也由 **0.89 升至 1.43 K**。按归档阶段，HTF 校正改善了两个 Stage 2 循环块（−15.9% 和 −9.1%），但使两个 Stage 4 块退步（+8.7% 和 +10.9%）。这些结果是同一 8 工况队列上的事后描述，不是独立验证。它们为下一步 WP4 提供了“后期、分阶段校正”的待验证假设；当前没有证据支持继续统一缩小模型规模。
+
+### 阶段 4 后段径向诊断
+
+只核验回放将 HTF 后段误差定位在第四阶段径向节点 75–100。对 **Parameter 2**，归一化时间 0.6–1.0 的外侧带 RMSE 在第一循环为 POD/Ridge **1.490 K**，第二循环为 **1.503 K**。紧凑 FNO2D、后段加权 FNO2D 和折内学习门控在两个循环上的误差仍为 **1.836–2.053 K**：
+
+| 预测器 | 第一循环 RMSE (K) | 第一循环校正方向 α | 第二循环 RMSE (K) | 第二循环校正方向 α |
+|---|---:|---:|---:|---:|
+| POD/Ridge | **1.490** | — | **1.503** | — |
+| 紧凑 FNO2D 残差 | 2.053 | −0.517 | 1.870 | −0.570 |
+| 后段加权 FNO2D 残差 | 1.985 | −0.592 | 1.858 | −0.542 |
+| 折内学习门控 | 2.000 | −0.548 | 1.836 | −0.598 |
+
+每个分数汇总既有四折、8 工况折外预测和三个神经网络种子。方向统计量是校正量在“抵消 POD/Ridge 残差”的方向上的投影除以校正能量；负数表示校正包含与基线误差同向的分量。三个残差方案在该区域平均均会增大误差；后段加权和学习门控都未修复这一点。这仍是已分析队列上的描述性结果，并非独立测试。该区域继续以 POD/Ridge 作为参考，不晋级神经校正；若后续增加分区门控，必须采用独立且无折间泄漏的选择协议。
+
+该定位从保存预测重新计算 **36** 条组别—循环—径向指标，没有新增训练、求解器调用或正式测试标签访问。详见[协议](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/protocol.json)、[汇总](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/summary.json)、[核验](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json)及[分析脚本](../examples/pod_ridge_late_htf_radial_diagnostic.py)。
 
 ### 完整性与边界
 
