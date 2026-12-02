@@ -1,0 +1,18 @@
+{
+  "status": "verified_wp2_parameter_stratified_train_role_cv",
+  "protocol_sha256": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+  "summary_sha256": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+  "prediction_bundle_sha256": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+  "data_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+  "label_audit_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+  "training_ids_confined_to_original_train_role": true,
+  "valid_train_cases_scored_once": 29,
+  "invalid_cases_scored": 0,
+  "checkpoint_replays_exact": true,
+  "exact_checkpoint_replay_count": 24,
+  "ridge_and_mean_baselines_recomputed": true,
+  "metrics_recomputed_from_oof_predictions": true,
+  "calibration_or_test_rows_used": false,
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0
+}

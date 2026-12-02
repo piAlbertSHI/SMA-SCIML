@@ -93,6 +93,28 @@ The comparison is recorded in [summary.json](../evidence/local_studies/wp2_valid
 
 对比结果记录在 [summary.json](../evidence/local_studies/wp2_valid_subset_training_20261125/summary.json)。该实验使用 6 次新的纯学习拟合，没有调用求解器。
 
+## Parameter-group-stratified OOF within the train role / 训练角色内按参数组分层 OOF
+
+A follow-up kept the historical calibration and test roles untouched and used only the original 37 training cases. The reconciled labels contain 29 valid cases (25 Parameter 1, 4 Parameter 2) and 8 invalid cases in this role. Four fixed folds each hold out one valid Parameter 2 case and six or seven valid Parameter 1 cases. Every valid training-role case is scored once; invalid cases are never scored. Each fold compares two policies: fit on all available training-role rows, including the eight invalid records, or fit on valid records only. Both policies use the same three-member MLP ensemble (7 → 32 → 32 → 6, SiLU, 300 epochs, AdamW, three seeds) and a standardized Ridge baseline with $\alpha=1$. Input and target scaling are fitted within each fold and policy. The first five columns are the formal WP2 targets; the algebraically related total-work target is retained only as an auxiliary output.
+
+| Formal target | All-row MLP RMSE | Valid-only MLP RMSE | All-row Ridge RMSE | Valid-only Ridge RMSE |
+|---|---:|---:|---:|---:|
+| $Q_{cool}$ (J) | 0.516 ± 0.085 | 0.619 ± 0.105 | 0.866 | 0.901 |
+| $W_{pump}$ (J) | 1.41×10⁻⁴ ± 0.19×10⁻⁴ | 1.91×10⁻⁴ ± 0.21×10⁻⁴ | 1.71×10⁻⁴ | 1.65×10⁻⁴ |
+| COP | 0.0500 ± 0.0020 | 0.1053 ± 0.0081 | 0.1021 | 0.0960 |
+| SCP (W/kg) | 27.81 ± 1.91 | 45.86 ± 2.99 | 54.72 | 59.10 |
+| Maximum temperature span (K) | 0.0688 ± 0.0108 | 0.0816 ± 0.0193 | 0.1124 | 0.1197 |
+
+MLP entries are mean ± sample standard deviation across the three seeds; this is seed variation, not a confidence interval across designs. The all-row MLP has lower pooled RMSE than Ridge for all five formal targets. The valid-only MLP improves over Ridge on cooling capacity, SCP and temperature span, but not on pump work or COP. Its pooled RMSE is higher than the all-row MLP on all five targets. That difference is confounded: the all-row policy has eight more training records in every fold, and those records are precisely the invalid cases. This screen therefore does not identify whether the change comes from sample count or label quality, and it does not promote either policy. The four Parameter 2 validation cases are too few to establish material transfer.
+
+The run completed 24 neural fits in 14.72 seconds, with zero solver calls. Checkpoint replay was exact for all 24 fits, and an independent pass recomputed the Ridge and train-mean predictions and all reported metrics. The historical calibration and test cases were not used. See the [protocol](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/protocol.json), [summary](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json), [verification](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json) and [training entry point](../examples/wp2_parameter_stratified_scalar_cv.py).
+
+后续对照保留了历史校准集和测试集，只使用原训练角色中的 37 个工况。标签对账显示，该角色包含 29 个有效工况（Parameter 1 为 25 个，Parameter 2 为 4 个）和 8 个无效工况。四个固定折每次留出一个有效 Parameter 2 工况和 6–7 个有效 Parameter 1 工况，所有有效训练角色工况均恰好评分一次，无效工况不参与评分。每折对比两种策略：使用该折全部可用训练记录（包括 8 条无效记录），或仅使用有效记录。两种策略均采用相同的三成员 MLP 集成（7 → 32 → 32 → 6、SiLU、300 轮、AdamW、三个种子），并与标准化 Ridge（$\alpha=1$）对比。输入和目标的标准化参数在每个折、每种策略的训练子集中单独拟合。前五列是 WP2 正式目标；与 COP 代数相关的总功目标只作为辅助输出保留。
+
+表中 MLP 数值为三个种子的均值 ± 样本标准差；该标准差表示种子差异，不是工况总体置信区间。全记录 MLP 的五个正式目标汇总 RMSE 均低于 Ridge。有效记录 MLP 在制冷量、SCP 和最大温差上优于 Ridge，但在泵功和 COP 上没有超过 Ridge。有效记录 MLP 的五项汇总 RMSE 均高于全记录 MLP。这个差异存在混杂：每折全记录策略比有效记录策略多 8 个训练样本，而多出的正是无效工况。因此该筛选无法区分样本数量和标签质量的影响，也不据此晋升任何策略。Parameter 2 的验证样本只有 4 个，不足以证明材料迁移。
+
+本轮在 14.72 秒内完成 24 次神经拟合，物理求解器调用为零。24 个检查点回放均精确；独立复核重新计算了 Ridge、训练均值预测及全部指标。历史校准集和测试集均未使用。详见[协议](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/protocol.json)、[结果摘要](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json)和[训练入口](../examples/wp2_parameter_stratified_scalar_cv.py)。
+
 ## Leakage-safe failure-risk diagnostic / 无泄漏失败风险诊断
 
 A separate diagnostic fit a class-balanced Logistic model to the five physical design features and two material indicators. Standardization and fitting were repeated inside each of five training folds. The 37-case training OOF result reached ROC-AUC **0.832**, average precision **0.491** and Brier score **0.149**. The frozen model was then evaluated on the untouched roles. The calibration role contains **13 valid and 0 invalid cases**, so calibration metrics are unavailable. The 13-case test role contains one invalid case and gives ROC-AUC **0.417**, average precision **0.125** and balanced accuracy **0.417**. The invalid test case `paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c` was missed at the fixed 0.5 threshold.
