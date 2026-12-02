@@ -17,3 +17,11 @@ The archive has 63 cases and 126 exchange stages. Its operator outputs include t
 The audit therefore keeps the physics gate unchanged and rejects an autonomous field-to-COP claim. A future field-to-performance model needs a declared port/storage boundary, flow and pressure channels, a work convention and an independent closure residual. / 因此审计保持物理门不变，并拒绝自主场到 COP 的结论。后续场到性能模型需要声明端口/储能边界、流量与压力通道、功的定义以及独立闭合残差。
 
 The archived stage-level diagnostics and counterexamples remain the source evidence. / 阶段诊断和反例仍以归档证据为准。 [Stage quadrature diagnostics / 阶段积分诊断](../evidence/archive/field-energy-information-r1/stage_quadrature_diagnostics.json) · [Readout counterexamples / 读出反例](../evidence/archive/field-energy-information-r1/readout_counterexamples.json)
+
+The 2026-12-02 exporter audit confirms that the hook already computes the missing semantic boundary fields, but
+the legacy exporter and archived 63-case HDF5 do not retain them. See the [WP4 export increment audit](../evidence/local_studies/wp4_export_increment_20261202_r1/audit.json)
+and its [field matrix](../evidence/local_studies/wp4_export_increment_20261202_r1/field_matrix.csv). This narrows
+the next physical-data increment without opening the energy gate.
+
+2026-12-02 导出审计确认：hook 已经计算缺失的语义边界字段，但旧版导出器和 63 工况 HDF5 归档没有保留它们。
+详见[WP4 导出增量审计](../evidence/local_studies/wp4_export_increment_20261202_r1/audit.json)及[字段矩阵](../evidence/local_studies/wp4_export_increment_20261202_r1/field_matrix.csv)。这使下一次物理数据增量的范围更加明确，但不会开启能量门。

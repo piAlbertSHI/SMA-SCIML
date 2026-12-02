@@ -1,0 +1,17 @@
+name,tier,description,hook_present,exporter_present,archive_present,hook_lines,exporter_lines,action
+Q_environment_J,required,environment heat term,True,False,False,"1049,1809,4595,7048",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_internal_pipe_fluid_method,required,internal-fluid method,True,False,False,"1059,1819,4600,6763,7049",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_internal_pipe_fluid_sign_convention,required,internal-fluid sign convention,True,False,False,"1060,1820,4601,6765",,add to exporter exchange_artifact/energy_artifact and preserve type
+sma_htf_mass_flow_direction,required,signed mass-flow direction,True,False,False,"564,1403,4619",,add to exporter exchange_artifact/energy_artifact and preserve type
+stage2_sma_in_from_cold_T_K,required,stage-2 SMA inlet owner probe,True,False,False,"656,1801,4620,7039",,add to exporter exchange_artifact/energy_artifact and preserve type
+stage2_sma_out_to_hot_T_K,required,stage-2 SMA outlet owner probe,True,False,False,"657,1802,4621,7040",,add to exporter exchange_artifact/energy_artifact and preserve type
+stage4_sma_in_from_hot_T_K,required,stage-4 SMA inlet owner probe,True,False,False,"658,1803,4622,7041",,add to exporter exchange_artifact/energy_artifact and preserve type
+stage4_sma_out_to_chip_T_K,required,stage-4 SMA outlet owner probe,True,False,False,"659,1804,4623,7042",,add to exporter exchange_artifact/energy_artifact and preserve type
+pipe_energy_carryover_model,required,restart pipe-energy ownership model,True,False,False,"1053,1813,4599",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_internal_pipe_fluid_temperature_estimate_J,recommended_adjacent,internal-fluid energy estimate,True,False,False,7047,,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_internal_pipe_fluid_stage2_J,recommended_adjacent,stage-2 internal-fluid energy,True,False,False,"1069,1829,4631,7056",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_internal_pipe_fluid_stage4_J,recommended_adjacent,stage-4 internal-fluid energy,True,False,False,"1076,1836,4638,7063",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_environment_stage2_J,recommended_adjacent,stage-2 environment heat,True,False,False,"1070,1830,4632,7057",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_environment_stage4_J,recommended_adjacent,stage-4 environment heat,True,False,False,"1077,1837,4639,7064",,add to exporter exchange_artifact/energy_artifact and preserve type
+Q_pipe_carryover_to_next_stage_J,recommended_adjacent,pipe energy carried to next active stage,True,False,False,"923,1697,4507,5547",,add to exporter exchange_artifact/energy_artifact and preserve type
+sma_fluid_T_carryover_diagnostic_K,recommended_adjacent,carryover temperature diagnostic,True,False,False,"1057,1817",,add to exporter exchange_artifact/energy_artifact and preserve type

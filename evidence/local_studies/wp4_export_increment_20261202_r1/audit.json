@@ -1,0 +1,231 @@
+{
+  "status": "verified_wp4_export_increment_open",
+  "schema": "wp4_export_increment_v1",
+  "source_hashes": {
+    "Run_Simulink_Exchange_Hook.m": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+    "SciML/builders/Export_SCIML_V11_Case.m": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+    "fields.h5": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28"
+  },
+  "required_field_count": 9,
+  "required_source_present_exporter_missing": [
+    "Q_environment_J",
+    "Q_internal_pipe_fluid_method",
+    "Q_internal_pipe_fluid_sign_convention",
+    "sma_htf_mass_flow_direction",
+    "stage2_sma_in_from_cold_T_K",
+    "stage2_sma_out_to_hot_T_K",
+    "stage4_sma_in_from_hot_T_K",
+    "stage4_sma_out_to_chip_T_K",
+    "pipe_energy_carryover_model"
+  ],
+  "required_archive_missing": [
+    "Q_environment_J",
+    "Q_internal_pipe_fluid_method",
+    "Q_internal_pipe_fluid_sign_convention",
+    "sma_htf_mass_flow_direction",
+    "stage2_sma_in_from_cold_T_K",
+    "stage2_sma_out_to_hot_T_K",
+    "stage4_sma_in_from_hot_T_K",
+    "stage4_sma_out_to_chip_T_K",
+    "pipe_energy_carryover_model"
+  ],
+  "all_required_hook_fields_present": true,
+  "all_required_exporter_fields_present": false,
+  "all_required_archive_fields_present": false,
+  "field_matrix": [
+    {
+      "name": "Q_environment_J",
+      "tier": "required",
+      "description": "environment heat term",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1049,1809,4595,7048",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_method",
+      "tier": "required",
+      "description": "internal-fluid method",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1059,1819,4600,6763,7049",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_sign_convention",
+      "tier": "required",
+      "description": "internal-fluid sign convention",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1060,1820,4601,6765",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "sma_htf_mass_flow_direction",
+      "tier": "required",
+      "description": "signed mass-flow direction",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "564,1403,4619",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "stage2_sma_in_from_cold_T_K",
+      "tier": "required",
+      "description": "stage-2 SMA inlet owner probe",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "656,1801,4620,7039",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "stage2_sma_out_to_hot_T_K",
+      "tier": "required",
+      "description": "stage-2 SMA outlet owner probe",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "657,1802,4621,7040",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "stage4_sma_in_from_hot_T_K",
+      "tier": "required",
+      "description": "stage-4 SMA inlet owner probe",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "658,1803,4622,7041",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "stage4_sma_out_to_chip_T_K",
+      "tier": "required",
+      "description": "stage-4 SMA outlet owner probe",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "659,1804,4623,7042",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "pipe_energy_carryover_model",
+      "tier": "required",
+      "description": "restart pipe-energy ownership model",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1053,1813,4599",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_temperature_estimate_J",
+      "tier": "recommended_adjacent",
+      "description": "internal-fluid energy estimate",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "7047",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_stage2_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-2 internal-fluid energy",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1069,1829,4631,7056",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_stage4_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-4 internal-fluid energy",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1076,1836,4638,7063",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_environment_stage2_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-2 environment heat",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1070,1830,4632,7057",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_environment_stage4_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-4 environment heat",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1077,1837,4639,7064",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_pipe_carryover_to_next_stage_J",
+      "tier": "recommended_adjacent",
+      "description": "pipe energy carried to next active stage",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "923,1697,4507,5547",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "sma_fluid_T_carryover_diagnostic_K",
+      "tier": "recommended_adjacent",
+      "description": "carryover temperature diagnostic",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1057,1817",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    }
+  ],
+  "minimum_increment": {
+    "exporter_targets": [
+      "exchange_artifact: semantic stage fields and stage-specific port probes",
+      "energy_artifact: environment, internal-fluid method/sign and carryover metadata",
+      "select_fields: preserve numeric/string/logical values without coercing missing metadata"
+    ],
+    "post_export_checks": [
+      "verify both stage2_hold_exchange and stage4_cooldown_exchange paths",
+      "verify field types and finite numeric values where applicable",
+      "bind port-owner and flow-sign declarations in ENERGY_CONTRACT_MANIFEST_TEMPLATE.json",
+      "assemble an independently sourced signed residual from exported terms"
+    ]
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "energy_gate_passed": false,
+  "autonomous_field_to_COP_claim": false,
+  "interpretation": "The current hook computes all required semantic fields, while the exporter and archived HDF5 omit them. This is a source-to-export contract gap. The minimum next increment is exporter-only and cannot by itself open the autonomous field-to-energy gate."
+}

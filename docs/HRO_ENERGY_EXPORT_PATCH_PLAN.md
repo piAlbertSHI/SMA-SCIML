@@ -35,3 +35,40 @@ This increment should be accompanied by an independent residual assembled from t
 The repository provides [`EnergyContractManifest`](../SciML/evaluation/energy_contract_manifest.py) and a blank [manifest template](ENERGY_CONTRACT_MANIFEST_TEMPLATE.json). Empty strings keep the gate closed. A manifest becomes complete only after all semantic declarations and four stage-port ownership entries are filled.
 
 仓库提供 [`EnergyContractManifest`](../SciML/evaluation/energy_contract_manifest.py) 以及空白[manifest 模板](ENERGY_CONTRACT_MANIFEST_TEMPLATE.json)。空字符串会保持能量门关闭。只有所有语义声明和 4 个阶段端口归属均填写后，manifest 才会 complete。
+
+## Current exporter increment audit / 当前导出增量审计
+
+The reproducible read-only audit is [audit.json](../evidence/local_studies/wp4_export_increment_20261202_r1/audit.json),
+with the field-level matrix in [field_matrix.csv](../evidence/local_studies/wp4_export_increment_20261202_r1/field_matrix.csv).
+It binds the current source pair and the archived dataset to these hashes:
+
+| Bound artifact | SHA-256 prefix | Result |
+|---|---|---|
+| `Run_Simulink_Exchange_Hook.m` | `24fe55e48987aec4…` | all 9 required semantic fields are present in the hook |
+| `Export_SCIML_V11_Case.m` | `e585ca4b5cc3dad7…` | none of the 9 required semantic fields is whitelisted |
+| archived `fields.h5` | `4d9979f58e44cff4…` | none of the 9 required semantic fields is stored |
+
+The required set is `Q_environment_J`, the internal-fluid method and sign convention, the signed mass-flow
+direction, the two stage-2 SMA port probes, the two stage-4 SMA port probes, and `pipe_energy_carryover_model`.
+The hook also exposes seven adjacent diagnostics (stage-specific environment and internal-fluid terms, carryover
+energy and temperature), which are recorded in the matrix as recommended additions.
+
+必需字段包括 `Q_environment_J`、内部流体方法和符号约定、有符号质量流量方向、两个阶段 2 SMA 端口探针、
+两个阶段 4 SMA 端口探针以及 `pipe_energy_carryover_model`。hook 还提供 7 个相邻诊断字段（分阶段环境热、
+内部流体项、管路承接能量和承接温度），矩阵中将其列为推荐的同步补充项。
+
+The source locations are concrete: the exporter builds the exchange record in `exchange_artifact` around lines
+239–286 and the aggregate energy whitelist in `energy_artifact` around lines 290–298. The hook assembles the
+semantic closure and port ownership around lines 7039–7064. The next exporter-only change should add the fields
+through the existing `select_fields` type-preserving path, then export one fresh case before any manifest is filled.
+
+源代码位置已经确定：导出器在约第 239–286 行的 `exchange_artifact` 构建换热记录，在约第 290–298 行的
+`energy_artifact` 定义聚合能量白名单；hook 在约第 7039–7064 行组装语义闭合项和端口归属。下一步只需通过
+现有保持类型的 `select_fields` 路径加入字段，先导出一个新工况并核验 HDF5，再填写 manifest。
+
+The audit status is intentionally **open**: it reports 9 source-to-export omissions, makes no solver call, and does
+not change the HRO input contract. Exporting the fields is necessary but cannot by itself establish an independently
+sourced signed residual or authorize an autonomous field-to-COP claim.
+
+当前审计状态明确保持 **open**：已确认 9 项源代码到导出器的遗漏，没有调用求解器，也没有改变 HRO 输入契约。
+导出这些字段是必要条件，但不能单独建立独立来源的有符号残差，也不能授权自主场到 COP 的结论。

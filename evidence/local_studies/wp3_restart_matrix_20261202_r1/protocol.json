@@ -1,0 +1,64 @@
+{
+  "status": "written_before_wp3_restart_matrix_audit",
+  "schema": "wp3_restart_matrix_v1",
+  "state_snapshot": "data/historical12_state.npz",
+  "state_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "case_count": 12,
+  "case_labels": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05",
+    "case_06",
+    "case_07",
+    "case_08",
+    "case_09",
+    "case_10",
+    "case_11",
+    "case_12"
+  ],
+  "parameter_labels": [
+    "Parameter 1",
+    "Parameter 1",
+    "Parameter 1",
+    "Parameter 1",
+    "Parameter 1",
+    "Parameter 1",
+    "Parameter 2",
+    "Parameter 2",
+    "Parameter 2",
+    "Parameter 2",
+    "Parameter 2",
+    "Parameter 2"
+  ],
+  "cycle_counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3
+  ],
+  "checkpoint_sha256": {
+    "20261121": "9f05842555433b4547230b9a20c44c450ac957b8936218f94f35eec58ccc73ff",
+    "20261122": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+    "20261123": "112cb031a3965cffdba2477b64257f68e88927e26116edc8726cda5bf2f9086a"
+  },
+  "checkpoint_paths": {
+    "20261121": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010/s20261121/model.pt",
+    "20261122": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010/s20261122/model.pt",
+    "20261123": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010/s20261123/model.pt"
+  },
+  "source_code_sha256": "3e43b9f19cffa033f83860dd6e2b4e56f5849c2b67cbd2fd84a3ffab7b84d7c0",
+  "model_only": true,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "physical_restart_semantics_closed": false
+}

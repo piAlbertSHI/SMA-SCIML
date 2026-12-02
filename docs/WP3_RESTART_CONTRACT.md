@@ -33,3 +33,30 @@ The audit separates two different memory concepts. The 515-dimensional explicit 
 The template is [restart contract template](../docs/RESTART_CONTRACT_MANIFEST_TEMPLATE.json). The validator rejects incomplete ownership declarations and never infers hidden storage from array continuity.
 
 模板见[重启契约模板](RESTART_CONTRACT_MANIFEST_TEMPLATE.json)。验证器拒绝不完整的归属声明，不会从数组连续性推断隐藏储能。
+
+## Full-cohort runtime restart matrix / 全体工况运行时重启矩阵
+
+The read-only matrix audit [summary.json](../evidence/local_studies/wp3_restart_matrix_20261202_r1/summary.json)
+extends the single-case runtime check to all 12 sealed HRO cases, all available cycle boundaries, and three
+existing composite checkpoints. It serialized **42** cycle-boundary payloads in total. Every payload contains the
+515-dimensional explicit state, the 256-dimensional learned hidden vector, the cycle marker and the next-stage
+marker. The resumed state and hidden trajectories matched uninterrupted execution with a maximum absolute
+difference of **0.0** for every checkpoint and case. No training or physical-solver call was made, and no sealed
+labels were used to select a model.
+
+全体矩阵审计 [summary.json](../evidence/local_studies/wp3_restart_matrix_20261202_r1/summary.json) 将单工况运行时检查扩展到封存的 12 个 HRO 工况、所有可用循环边界和 3 个已有复合检查点，共序列化 **42** 个循环边界重启载荷。每个载荷均包含 515 维显式状态、256 维学习型隐状态、循环标记和下一阶段标记。所有检查点和工况的重启状态与隐状态轨迹均与不切分运行逐点一致，最大绝对差异为 **0.0**。该审计没有训练、没有物理求解器调用，也没有使用封存标签进行模型选择。
+
+Replacing the persisted hidden vector with zeros changed all 42 continuations. The largest observed zero-hidden
+diagnostic differences were 0.250164 in the explicit state and 0.576933 in the hidden vector. This confirms that
+the learned hidden vector is required by the runtime continuation path; it does not assign that vector a physical
+storage meaning. The case mix is balanced between **Parameter 1** and **Parameter 2** (six cases each).
+
+将持久化隐状态清零后，42 个续接结果全部发生变化。清零隐状态诊断中的最大显式状态差异为 0.250164，
+最大隐状态差异为 0.576933。这证明学习型隐状态是运行时连续路径所必需的，但不能据此赋予它物理储能
+含义。该矩阵中的工况在 **Parameter 1** 和 **Parameter 2** 之间各有 6 个。
+
+The matrix closes the learned-model runtime serialization coverage for the tested checkpoints. Physical restart
+ownership, inactive-field semantics and the port-level energy contract remain separate open gates.
+
+该矩阵闭合了所测试检查点的学习型运行时序列化覆盖范围。物理重启归属、非活动字段语义和端口级能量契约
+仍是独立的开放门禁。

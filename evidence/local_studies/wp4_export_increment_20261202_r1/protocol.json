@@ -1,0 +1,34 @@
+{
+  "status": "written_before_wp4_export_increment_audit",
+  "schema": "wp4_export_increment_v1",
+  "solver_repo": "$SOURCE_REPOSITORY_ROOT",
+  "dataset_root": "$SOURCE_REPOSITORY_ROOT\\SciML\\datasets\\v12-learning-existing63-20260910",
+  "source_hashes": {
+    "Run_Simulink_Exchange_Hook.m": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+    "SciML/builders/Export_SCIML_V11_Case.m": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+    "fields.h5": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28"
+  },
+  "required_fields": [
+    "Q_environment_J",
+    "Q_internal_pipe_fluid_method",
+    "Q_internal_pipe_fluid_sign_convention",
+    "sma_htf_mass_flow_direction",
+    "stage2_sma_in_from_cold_T_K",
+    "stage2_sma_out_to_hot_T_K",
+    "stage4_sma_in_from_hot_T_K",
+    "stage4_sma_out_to_chip_T_K",
+    "pipe_energy_carryover_model"
+  ],
+  "recommended_adjacent_fields": [
+    "Q_internal_pipe_fluid_temperature_estimate_J",
+    "Q_internal_pipe_fluid_stage2_J",
+    "Q_internal_pipe_fluid_stage4_J",
+    "Q_environment_stage2_J",
+    "Q_environment_stage4_J",
+    "Q_pipe_carryover_to_next_stage_J",
+    "sma_fluid_T_carryover_diagnostic_K"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "energy_gate_passed": false
+}

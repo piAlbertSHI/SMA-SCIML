@@ -2,6 +2,10 @@
 
 **审查日期：2026-12-02。** 原计划从数据契约和强基线出发，逐步建立可自主推演的状态模型、神经算子、逆问题与设计闭环。已完成 WP2 静态标量可靠性归档审计、54 对同工况的跨版本对照和 200 工况的加载力热场基准。两版首循环加载数据逐点一致，冷却换热差异最大。POD/Ridge 在固定预算下领跑四个加载场。独立泛化、预测能量闭合和新设计回验仍有实质缺口。 [WP2 审计](WP2_SCALAR_RELIABILITY.md) · [配对审查与加载基准](LOADING_FIELD_STUDY.md)
 
+本轮 WP3–WP4 严格续接审计已完成。WP3 使用 3 个已有 HRO 检查点覆盖封存的 12 个工况和 42 个循环边界，序列化显式状态与学习型隐状态后全部精确续接；清零隐状态会改变全部 42 个续接轨迹。WP4 源代码到导出审计确认 hook 中的 9 个必需语义字段仍未进入旧版 exporter 和 63 工况 HDF5，因此物理重启归属、独立能量闭合和自主场到 COP 门禁继续开放。详见[WP3–WP4 续接审计](WP3_WP4_AUDIT_20261202.md)。
+
+The latest WP3–WP4 continuation audit passed exact learned-runtime restart serialization for 3 existing HRO checkpoints across 12 sealed cases and 42 cycle boundaries. Zeroing the persisted hidden vector changed every continuation. The WP4 source-to-export audit found all 9 required semantic fields in the hook but none in the legacy exporter or archived 63-case HDF5. Physical restart ownership, independent energy closure and autonomous field-to-COP prediction therefore remain open. See the [WP3–WP4 continuation audit](WP3_WP4_AUDIT_20261202.md).
+
 The subsequent FNO2D case-grouped capacity screen used four folds over eight training cases, three seeds and 150 updates per fit. Its 93,650-parameter reference configuration reached **3.518 ± 0.271 K** pooled out-of-fold field RMSE; same-fold POD/Ridge reached **1.685 K**. All 36 neural checkpoints and eight baseline predictions replayed with zero maximum difference. No official test labels or physical-solver runs were used, and the screen did not promote a model. It is an internal architecture comparison, not independent generalization evidence. See [the bilingual report](FNO2D_CASE_CV_20261201.md).
 
 随后完成的 FNO2D 按工况分组容量筛选使用 8 个训练工况进行四折交叉验证，三个种子分别训练，每次拟合 150 次更新。93,650 参数参考配置的汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，同折 POD/Ridge 为 **1.685 K**。36 个神经检查点和 8 个基线预测均以最大差值 0 完成回放核验。未读取正式测试标签，也未运行物理求解器；本次筛选没有晋级模型。该结果属于内部架构对照，不能作为独立泛化证据。详见[双语报告](FNO2D_CASE_CV_20261201.md)。
