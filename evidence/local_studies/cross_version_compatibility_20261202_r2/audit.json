@@ -1,0 +1,2599 @@
+{
+  "status": "completed_read_only_dataset_version_compatibility_audit",
+  "audit_source_sha256": {
+    "examples/audit_dataset_version_compatibility.py": "2eca8781d884a7c81c77f0899a23359739bd6b920f8e964f44c4864ad064e9a6",
+    "tools/compare_solver_archives.py": "3a98267f069fa8429df4e514e577f0687cb645045d4cc6d363b8660efd3640e3",
+    "tools/audit_project_corpora.py": "e8d7b876277b6b2fe6f5c9105d24c5fb61faae847bcf11906462f04ae08f9ac1"
+  },
+  "dataset_versions": {
+    "historical": {
+      "directory": "v1.1-paper220",
+      "case_rows": 229,
+      "manifest_sha256": "361eecb77e0c3b062c4925663497c2be9074c1c0914d7021240f17c394e8c2a6",
+      "source_content_sha256": "fdafdce79c4a6f808eeff63253bdef593ddb221bf1b12d7b484627a6a369bb20"
+    },
+    "current": {
+      "directory": "v12-learning-existing63-20260910",
+      "case_rows": 63,
+      "manifest_sha256": "368d0c2cbb3345debad966a164a9f0ec00da574b683e6cb9f599b9b9d5593447",
+      "source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c"
+    }
+  },
+  "overlap": {
+    "case_id_count": 57,
+    "by_public_parameter": {
+      "Parameter 1": 52,
+      "Parameter 2": 5
+    },
+    "registered_input_mismatches": 0,
+    "request_case_spec_matches": 57,
+    "request_hashes_verified": 114,
+    "different_request_hash_pairs": 57,
+    "same_request_config_hash_pairs": 57,
+    "request_hashes_match_each_dataset_config": 57,
+    "same_solver_compatibility_commit_pairs": 57,
+    "same_constitutive_parameter_pairs": 57,
+    "raw_mat_artifacts_present": {
+      "historical": 0,
+      "current": 0,
+      "overlap_count": 57
+    }
+  },
+  "quality_partition": {
+    "accepted_in_both": 54,
+    "accepted_in_both_by_public_parameter": {
+      "Parameter 1": 49,
+      "Parameter 2": 5
+    },
+    "historical_invalid_current_accepted": 3,
+    "other_gate_conflicts": 0,
+    "historical_invalid_current_accepted_cases": [
+      {
+        "case_id": "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+        "public_parameter": "Parameter 1",
+        "historical_flags": {
+          "physics_ok": "False",
+          "paper_grade_valid": "False",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "current_flags": {
+          "physics_ok": "True",
+          "paper_grade_valid": "True",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "old_accepted": false,
+        "current_accepted": true,
+        "stage_fields": {
+          "stage1_loading": {
+            "u_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "w_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "sma_K": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "phase_fraction": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "pressure_MPa": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage2_hold_exchange": {
+            "sma_K": {
+              "future_rms": 0.07073387880625047,
+              "max_abs": 0.13429021787840156
+            },
+            "htf_K": {
+              "future_rms": 0.10528814031377975,
+              "max_abs": 0.20162467353600277
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.003780252852496445,
+              "max_abs": 0.07624659670135792
+            },
+            "pressure_command_MPa": {
+              "future_rms": 8.698758686003817e-07,
+              "max_abs": 9.144623792124718e-07
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.0004478013781650531,
+              "max_abs": 0.056694455671618016
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.12237752385211365,
+              "max_abs": 0.160029739705692
+            },
+            "hot_sink_K": {
+              "future_rms": 0.0013524968643017614,
+              "max_abs": 0.0019069494258587838
+            },
+            "cold_sink_K": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage3_unloading": {
+            "u_mm": {
+              "future_rms": 0.0007257389215881073,
+              "max_abs": 0.0013825545107839232
+            },
+            "w_mm": {
+              "future_rms": 0.013183467679680264,
+              "max_abs": 0.022515699963753466
+            },
+            "sma_K": {
+              "future_rms": 0.061520757355811466,
+              "max_abs": 0.08363750664312875
+            },
+            "phase_fraction": {
+              "future_rms": 0.0034274465839384074,
+              "max_abs": 0.004722199627065549
+            },
+            "pressure_MPa": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage4_cooldown_exchange": {
+            "sma_K": {
+              "future_rms": 0.2932934313154708,
+              "max_abs": 0.6273515395069467
+            },
+            "htf_K": {
+              "future_rms": 0.5520630582523467,
+              "max_abs": 1.5975763268465357
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.060962528306620294,
+              "max_abs": 0.16306854200159798
+            },
+            "pressure_command_MPa": {
+              "future_rms": 0.0026664971590532674,
+              "max_abs": 0.003156763993911281
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.0007964922332200635,
+              "max_abs": 0.056322303649380956
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.6648975499225409,
+              "max_abs": 1.3024612762930587
+            },
+            "hot_sink_K": {
+              "future_rms": 0.0002984792203544284,
+              "max_abs": 0.0006995835793759397
+            },
+            "cold_sink_K": {
+              "future_rms": 0.0832397023216138,
+              "max_abs": 0.13317850855474944
+            }
+          }
+        }
+      },
+      {
+        "case_id": "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+        "public_parameter": "Parameter 1",
+        "historical_flags": {
+          "physics_ok": "False",
+          "paper_grade_valid": "False",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "current_flags": {
+          "physics_ok": "True",
+          "paper_grade_valid": "True",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "old_accepted": false,
+        "current_accepted": true,
+        "stage_fields": {
+          "stage1_loading": {
+            "u_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "w_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "sma_K": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "phase_fraction": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "pressure_MPa": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage2_hold_exchange": {
+            "sma_K": {
+              "future_rms": 0.001448316722342359,
+              "max_abs": 0.00243990790022508
+            },
+            "htf_K": {
+              "future_rms": 0.002672832736140659,
+              "max_abs": 0.014009806890555865
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.0001097189667345099,
+              "max_abs": 0.09569599162449036
+            },
+            "pressure_command_MPa": {
+              "future_rms": 1.506492317497827e-07,
+              "max_abs": 2.0131983873884762e-07
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.00031325760835148757,
+              "max_abs": 0.056687175779757126
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.002644218592186328,
+              "max_abs": 0.008361253543682778
+            },
+            "hot_sink_K": {
+              "future_rms": 8.35020690350361e-05,
+              "max_abs": 0.00013032137235313712
+            },
+            "cold_sink_K": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage3_unloading": {
+            "u_mm": {
+              "future_rms": 6.0470134892666045e-06,
+              "max_abs": 1.1637429928976206e-05
+            },
+            "w_mm": {
+              "future_rms": 0.00013087159734382335,
+              "max_abs": 0.00023435564970819556
+            },
+            "sma_K": {
+              "future_rms": 0.0005600297703197042,
+              "max_abs": 0.0011018272397791407
+            },
+            "phase_fraction": {
+              "future_rms": 2.661793556632439e-05,
+              "max_abs": 3.7964269511997495e-05
+            },
+            "pressure_MPa": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage4_cooldown_exchange": {
+            "sma_K": {
+              "future_rms": 0.30007904131115637,
+              "max_abs": 0.6053798139521973
+            },
+            "htf_K": {
+              "future_rms": 0.502399799749384,
+              "max_abs": 1.6405996561116467
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.10695949148093276,
+              "max_abs": 0.3086139746151929
+            },
+            "pressure_command_MPa": {
+              "future_rms": 0.002429227125545025,
+              "max_abs": 0.0028154047570156087
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.0031008102483474553,
+              "max_abs": 0.05656645438051555
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.7156419370160758,
+              "max_abs": 1.5230460020630971
+            },
+            "hot_sink_K": {
+              "future_rms": 0.00015443540620203855,
+              "max_abs": 0.0001585221882010046
+            },
+            "cold_sink_K": {
+              "future_rms": 0.05533141868827244,
+              "max_abs": 0.10310829579680103
+            }
+          }
+        }
+      },
+      {
+        "case_id": "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+        "public_parameter": "Parameter 1",
+        "historical_flags": {
+          "physics_ok": "False",
+          "paper_grade_valid": "False",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "current_flags": {
+          "physics_ok": "True",
+          "paper_grade_valid": "True",
+          "observation_contract_ok": "True",
+          "pump_work_available": "True"
+        },
+        "old_accepted": false,
+        "current_accepted": true,
+        "stage_fields": {
+          "stage1_loading": {
+            "u_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "w_mm": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "sma_K": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "phase_fraction": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            },
+            "pressure_MPa": {
+              "future_rms": 0.0,
+              "max_abs": 0.0
+            }
+          },
+          "stage2_hold_exchange": {
+            "sma_K": {
+              "future_rms": 0.049359443151617596,
+              "max_abs": 0.09440738740573806
+            },
+            "htf_K": {
+              "future_rms": 0.0735679589096966,
+              "max_abs": 0.13966816851569774
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.0037664850412281905,
+              "max_abs": 0.07624659678840037
+            },
+            "pressure_command_MPa": {
+              "future_rms": 8.728727620550959e-07,
+              "max_abs": 9.130608431108869e-07
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.00019020037956496262,
+              "max_abs": 0.05669445574579868
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.08597955074584518,
+              "max_abs": 0.11084370819173728
+            },
+            "hot_sink_K": {
+              "future_rms": 0.0009057850106810651,
+              "max_abs": 0.00128926880660174
+            },
+            "cold_sink_K": {
+              "future_rms": 5.684341886080802e-14,
+              "max_abs": 5.684341886080802e-14
+            }
+          },
+          "stage3_unloading": {
+            "u_mm": {
+              "future_rms": 0.000405099273832803,
+              "max_abs": 0.0007571892543479196
+            },
+            "w_mm": {
+              "future_rms": 0.010569824332031415,
+              "max_abs": 0.020448508140985533
+            },
+            "sma_K": {
+              "future_rms": 0.04705883741540705,
+              "max_abs": 0.08868226797477519
+            },
+            "phase_fraction": {
+              "future_rms": 0.0021274594000489267,
+              "max_abs": 0.00330185385792639
+            },
+            "pressure_MPa": {
+              "future_rms": 4.470576300492639e-07,
+              "max_abs": 1.607573138051599e-06
+            }
+          },
+          "stage4_cooldown_exchange": {
+            "sma_K": {
+              "future_rms": 0.24479626570005125,
+              "max_abs": 0.5250396707936602
+            },
+            "htf_K": {
+              "future_rms": 0.46941195457108187,
+              "max_abs": 1.3732418170377514
+            },
+            "mass_flow_g_per_s": {
+              "future_rms": 0.058915437003732994,
+              "max_abs": 0.15545915672501143
+            },
+            "pressure_command_MPa": {
+              "future_rms": 0.0026714079448061545,
+              "max_abs": 0.003167299431998733
+            },
+            "htf_inlet_K": {
+              "future_rms": 0.0008214518402869825,
+              "max_abs": 0.05641776316593905
+            },
+            "htf_outlet_K": {
+              "future_rms": 0.5214935714660109,
+              "max_abs": 0.9817635140448715
+            },
+            "hot_sink_K": {
+              "future_rms": 0.00018459814806581575,
+              "max_abs": 0.0004611542836414628
+            },
+            "cold_sink_K": {
+              "future_rms": 0.0730524993643889,
+              "max_abs": 0.11193464523154262
+            }
+          }
+        }
+      }
+    ]
+  },
+  "implementation_identity": {
+    "physics_fingerprints": {
+      "old": {
+        "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279": 57
+      },
+      "current": {
+        "ffe15b88ce05a4adb452baa7548bdbf89061cdf55f43b4f10df2ead92bd481b7": 57
+      }
+    },
+    "pipeline_fingerprints": {
+      "old": {
+        "05e56974ca604efdc253df6d2c5cc4b454e9ddc38372a878335ff82506a2d6c4": 57
+      },
+      "current": {
+        "ee7d97b03890ff32d7edcc2870a6a030492e1fb1a74c19dd62527183caaac6ec": 57
+      }
+    },
+    "changed_implementation_sources": {
+      "Build_Simulink_Exchange_Params.m": [
+        {
+          "old": "1c4bcdd33237ebfd051b46cc60076a5afef8e30f59fe0b23ba9903f2201afbdc",
+          "new": "7892bc09a5652cd47920169637cffff7b42bace1a42ed0d8f03cf73a667b618d",
+          "case_count": 57
+        }
+      ],
+      "Configure_Exchange_Consistency_Initialization.m": [
+        {
+          "old": null,
+          "new": "f8a913939935aa08a99f04703993e471f0ebf411ea5488f8fbdc62682e01ed67",
+          "case_count": 57
+        }
+      ],
+      "Configure_Exchange_Pipe_Initial_Pressure.m": [
+        {
+          "old": null,
+          "new": "8793342adba6255d6f295e76140b5541b0ca7c08202eb2b4ee7d66996a7dacaf",
+          "case_count": 57
+        }
+      ],
+      "Run_GlobalXi_Simulink_Cycles.m": [
+        {
+          "old": "5fc18f15a2c048d2a4dd70e184e5c9691f9b9ef14fe1fa38e294d52d3454b88a",
+          "new": "8cf73c18909d0e5f84338192a1b2ee5fd9e3001a99b05683dfe52c593424e292",
+          "case_count": 57
+        }
+      ],
+      "Run_SCIML_V11_Pilot.m": [
+        {
+          "old": "907221d08e4092257cdd14059160cf4d8a0ce8f458628735ed5ef87452dd3253",
+          "new": "02fab3307e01737e38516c1d956053827666802910df81e20c362ec209eb0605",
+          "case_count": 57
+        }
+      ],
+      "Run_Simulink_Exchange_Hook.m": [
+        {
+          "old": "db07382e6f63f25baf606a8acec36e6c1989b0159dae8cb86fe5f883406c318b",
+          "new": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+          "case_count": 57
+        }
+      ]
+    },
+    "unchanged_implementation_sources": {
+      "Export_SCIML_V11_Case.m": [
+        {
+          "old": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+          "new": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+          "case_count": 57
+        }
+      ],
+      "GlobalXi_TimeStep_Core.m": [
+        {
+          "old": "dc280283e60e2804e3f2488a146ae9d53aa586a8aa9663b51066695669e9b940",
+          "new": "dc280283e60e2804e3f2488a146ae9d53aa586a8aa9663b51066695669e9b940",
+          "case_count": 57
+        }
+      ],
+      "Validate_SCIML_Observation_Contract.m": [
+        {
+          "old": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+          "new": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+          "case_count": 57
+        }
+      ],
+      "nixunhuan_solver101_internal.slx": [
+        {
+          "old": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+          "new": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+          "case_count": 57
+        }
+      ],
+      "wp1_v11_paper220.json": [
+        {
+          "old": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+          "new": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+          "case_count": 57
+        }
+      ]
+    },
+    "changed_run_options": {
+      "exchange_options.actual_flush_pressure_control_enable_for_target_duty": [
+        {
+          "old": false,
+          "new": true,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.actual_flush_pressure_max_attempts": [
+        {
+          "old": 1,
+          "new": 4,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.consistency_initialization_mode": [
+        {
+          "old": null,
+          "new": "state_based_v1",
+          "case_count": 57
+        }
+      ],
+      "exchange_options.exchange_startup_closed_valve_opening": [
+        {
+          "old": null,
+          "new": 0.01,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.exchange_startup_ramp_s_cooldown": [
+        {
+          "old": null,
+          "new": 0.02,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.exchange_startup_ramp_s_hold": [
+        {
+          "old": null,
+          "new": 0.02,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.pipe_pressure_initialization_mode": [
+        {
+          "old": null,
+          "new": "tank_pressure_v1",
+          "case_count": 57
+        }
+      ],
+      "exchange_options.simulink_init_adaptive_fallback_enabled": [
+        {
+          "old": null,
+          "new": false,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.simulink_init_retry_count": [
+        {
+          "old": null,
+          "new": 0,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.simulink_solver_abstol": [
+        {
+          "old": 0.001,
+          "new": 0.0001,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.simulink_solver_max_step": [
+        {
+          "old": 0.05,
+          "new": 0.005,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.simulink_solver_reltol": [
+        {
+          "old": 0.01,
+          "new": 0.001,
+          "case_count": 57
+        }
+      ],
+      "exchange_options.strict_simulink_diagnostics": [
+        {
+          "old": null,
+          "new": true,
+          "case_count": 57
+        }
+      ],
+      "solver_options.enable_load_refinement": [
+        {
+          "old": null,
+          "new": true,
+          "case_count": 57
+        }
+      ],
+      "solver_options.load_refinement_Nt_values": [
+        {
+          "old": null,
+          "new": [
+            960,
+            1920,
+            3840,
+            7680,
+            15360,
+            30720
+          ],
+          "case_count": 57
+        }
+      ]
+    },
+    "source_hash_reconciliation": {
+      "historical_snapshot": {
+        "policy": "strict hash match against the preserved historical source snapshot",
+        "all_sources_match": true,
+        "sources": {
+          "SciML/configs/wp1_v11_paper220.json": {
+            "request_sha256": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+            "workspace_sha256": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+            "matches_request_fingerprint": true
+          },
+          "Build_Simulink_Exchange_Params.m": {
+            "request_sha256": "1c4bcdd33237ebfd051b46cc60076a5afef8e30f59fe0b23ba9903f2201afbdc",
+            "workspace_sha256": "1c4bcdd33237ebfd051b46cc60076a5afef8e30f59fe0b23ba9903f2201afbdc",
+            "matches_request_fingerprint": true
+          },
+          "GlobalXi_TimeStep_Core.m": {
+            "request_sha256": "dc280283e60e2804e3f2488a146ae9d53aa586a8aa9663b51066695669e9b940",
+            "workspace_sha256": "dc280283e60e2804e3f2488a146ae9d53aa586a8aa9663b51066695669e9b940",
+            "matches_request_fingerprint": true
+          },
+          "Run_GlobalXi_Simulink_Cycles.m": {
+            "request_sha256": "5fc18f15a2c048d2a4dd70e184e5c9691f9b9ef14fe1fa38e294d52d3454b88a",
+            "workspace_sha256": "5fc18f15a2c048d2a4dd70e184e5c9691f9b9ef14fe1fa38e294d52d3454b88a",
+            "matches_request_fingerprint": true
+          },
+          "Run_Simulink_Exchange_Hook.m": {
+            "request_sha256": "db07382e6f63f25baf606a8acec36e6c1989b0159dae8cb86fe5f883406c318b",
+            "workspace_sha256": "db07382e6f63f25baf606a8acec36e6c1989b0159dae8cb86fe5f883406c318b",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Export_SCIML_V11_Case.m": {
+            "request_sha256": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+            "workspace_sha256": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Run_SCIML_V11_Pilot.m": {
+            "request_sha256": "907221d08e4092257cdd14059160cf4d8a0ce8f458628735ed5ef87452dd3253",
+            "workspace_sha256": "907221d08e4092257cdd14059160cf4d8a0ce8f458628735ed5ef87452dd3253",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Validate_SCIML_Observation_Contract.m": {
+            "request_sha256": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+            "workspace_sha256": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+            "matches_request_fingerprint": true
+          },
+          "nixunhuan_solver101_internal.slx": {
+            "request_sha256": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+            "workspace_sha256": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+            "matches_request_fingerprint": true
+          }
+        }
+      },
+      "current_workspace": {
+        "policy": "report matches and mismatches only; the live workspace may have changed after the archived runs",
+        "all_sources_match": false,
+        "sources": {
+          "SciML/configs/wp1_v11_paper220.json": {
+            "request_sha256": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+            "workspace_sha256": "1acdddd504d06d6b7e811cddb0ddb3c135517bdad4615e03a837a6117a2634f6",
+            "matches_request_fingerprint": true
+          },
+          "Build_Simulink_Exchange_Params.m": {
+            "request_sha256": "7892bc09a5652cd47920169637cffff7b42bace1a42ed0d8f03cf73a667b618d",
+            "workspace_sha256": "7892bc09a5652cd47920169637cffff7b42bace1a42ed0d8f03cf73a667b618d",
+            "matches_request_fingerprint": true
+          },
+          "Configure_Exchange_Consistency_Initialization.m": {
+            "request_sha256": "f8a913939935aa08a99f04703993e471f0ebf411ea5488f8fbdc62682e01ed67",
+            "workspace_sha256": "f8a913939935aa08a99f04703993e471f0ebf411ea5488f8fbdc62682e01ed67",
+            "matches_request_fingerprint": true
+          },
+          "Configure_Exchange_Pipe_Initial_Pressure.m": {
+            "request_sha256": "8793342adba6255d6f295e76140b5541b0ca7c08202eb2b4ee7d66996a7dacaf",
+            "workspace_sha256": "8793342adba6255d6f295e76140b5541b0ca7c08202eb2b4ee7d66996a7dacaf",
+            "matches_request_fingerprint": true
+          },
+          "GlobalXi_TimeStep_Core.m": {
+            "request_sha256": "dc280283e60e2804e3f2488a146ae9d53aa586a8aa9663b51066695669e9b940",
+            "workspace_sha256": "9df709a51c9b49305f02211087d7130436df998078c86e5b4c5cd95b88c111e4",
+            "matches_request_fingerprint": false
+          },
+          "Run_GlobalXi_Simulink_Cycles.m": {
+            "request_sha256": "8cf73c18909d0e5f84338192a1b2ee5fd9e3001a99b05683dfe52c593424e292",
+            "workspace_sha256": "4088f535448ab6cc71fd21a352ba403026be23229baff0711fad0531ec371f96",
+            "matches_request_fingerprint": false
+          },
+          "Run_Simulink_Exchange_Hook.m": {
+            "request_sha256": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+            "workspace_sha256": "24fe55e48987aec452af38b1afe7ad4ad3d722e8b036ec124f1d26ee6904ea92",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Export_SCIML_V11_Case.m": {
+            "request_sha256": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+            "workspace_sha256": "e585ca4b5cc3dad761a52613f1fd805aae89e8819f45f45e671e4d090b420f6d",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Run_SCIML_V11_Pilot.m": {
+            "request_sha256": "02fab3307e01737e38516c1d956053827666802910df81e20c362ec209eb0605",
+            "workspace_sha256": "02fab3307e01737e38516c1d956053827666802910df81e20c362ec209eb0605",
+            "matches_request_fingerprint": true
+          },
+          "SciML/builders/Validate_SCIML_Observation_Contract.m": {
+            "request_sha256": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+            "workspace_sha256": "f44eb875506ac10f12e49f5b33cfe99cb61468442ac82ae0149b283d11d8e66d",
+            "matches_request_fingerprint": true
+          },
+          "nixunhuan_solver101_internal.slx": {
+            "request_sha256": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+            "workspace_sha256": "17df6ba77ca6ee3521e4c406f6fea648273802aeaf970305806635f1fca133a6",
+            "matches_request_fingerprint": true
+          }
+        }
+      },
+      "interpretation": "Hash-verified request sidecars bind source fingerprints to each archived run. The live current workspace is not assumed to be an immutable copy of the source used for those runs."
+    },
+    "core_material_parameters_changed": false,
+    "causal_attribution_limit": "Several solver and exchange settings changed together. The paired archive establishes association, not the separate causal contribution of each setting."
+  },
+  "accepted_pair_field_differences": {
+    "stage1_loading": {
+      "u_mm": {
+        "count": 54,
+        "exact_count": 54,
+        "mean_future_rms": 0.0,
+        "median_future_rms": 0.0,
+        "max_future_rms": 0.0,
+        "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+      },
+      "w_mm": {
+        "count": 54,
+        "exact_count": 54,
+        "mean_future_rms": 0.0,
+        "median_future_rms": 0.0,
+        "max_future_rms": 0.0,
+        "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+      },
+      "sma_K": {
+        "count": 54,
+        "exact_count": 54,
+        "mean_future_rms": 0.0,
+        "median_future_rms": 0.0,
+        "max_future_rms": 0.0,
+        "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+      },
+      "phase_fraction": {
+        "count": 54,
+        "exact_count": 54,
+        "mean_future_rms": 0.0,
+        "median_future_rms": 0.0,
+        "max_future_rms": 0.0,
+        "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+      },
+      "pressure_MPa": {
+        "count": 54,
+        "exact_count": 54,
+        "mean_future_rms": 0.0,
+        "median_future_rms": 0.0,
+        "max_future_rms": 0.0,
+        "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+      }
+    },
+    "stage2_hold_exchange": {
+      "sma_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.023383528886049307,
+        "median_future_rms": 0.0022906557368725534,
+        "max_future_rms": 0.08360651845296768,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "htf_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.04619065385909368,
+        "median_future_rms": 0.01620693433439449,
+        "max_future_rms": 0.13474134985764027,
+        "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+      },
+      "mass_flow_g_per_s": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.006785589202302247,
+        "median_future_rms": 0.0002559466019077427,
+        "max_future_rms": 0.025973994475716654,
+        "max_case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c"
+      },
+      "pressure_command_MPa": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 1.5237200380291167e-06,
+        "median_future_rms": 1.987675611984917e-07,
+        "max_future_rms": 5.607939771013987e-06,
+        "max_case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c"
+      },
+      "htf_inlet_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0002588365079349532,
+        "median_future_rms": 0.00016166479814642742,
+        "max_future_rms": 0.001319667983627263,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "htf_outlet_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.060876117544824526,
+        "median_future_rms": 0.023845241270448996,
+        "max_future_rms": 0.1780958005887087,
+        "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+      },
+      "hot_sink_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0005914154034039943,
+        "median_future_rms": 9.708377033506792e-05,
+        "max_future_rms": 0.002078860962989568,
+        "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+      },
+      "cold_sink_K": {
+        "count": 54,
+        "exact_count": 20,
+        "mean_future_rms": 4.210623619319112e-14,
+        "median_future_rms": 5.684341886080802e-14,
+        "max_future_rms": 1.1368683772161603e-13,
+        "max_case_id": "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c"
+      }
+    },
+    "stage3_unloading": {
+      "u_mm": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.00022229006592684955,
+        "median_future_rms": 9.777918781448226e-06,
+        "max_future_rms": 0.0009318235464991985,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "w_mm": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.004894976214224877,
+        "median_future_rms": 0.00020274606536462448,
+        "max_future_rms": 0.016302031458303425,
+        "max_case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c"
+      },
+      "sma_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.022651765039600064,
+        "median_future_rms": 0.0007578911355740224,
+        "max_future_rms": 0.14027168067230128,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "phase_fraction": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0009418552155953788,
+        "median_future_rms": 3.913650256251229e-05,
+        "max_future_rms": 0.004446843194731235,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "pressure_MPa": {
+        "count": 54,
+        "exact_count": 52,
+        "mean_future_rms": 2.184017019046892e-08,
+        "median_future_rms": 0.0,
+        "max_future_rms": 5.968758706969371e-07,
+        "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+      }
+    },
+    "stage4_cooldown_exchange": {
+      "sma_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.12750937121219716,
+        "median_future_rms": 0.03476890764467409,
+        "max_future_rms": 0.5707202253461932,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "htf_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.21315021292863748,
+        "median_future_rms": 0.03784027399476339,
+        "max_future_rms": 1.0437074941565656,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "mass_flow_g_per_s": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.03296957315500598,
+        "median_future_rms": 0.014385695368272562,
+        "max_future_rms": 0.10804262539302173,
+        "max_case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c"
+      },
+      "pressure_command_MPa": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0008883571512471265,
+        "median_future_rms": 2.908619053347718e-06,
+        "max_future_rms": 0.0027119482066431506,
+        "max_case_id": "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c"
+      },
+      "htf_inlet_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0010247157326399988,
+        "median_future_rms": 0.0004984097955339005,
+        "max_future_rms": 0.0035327134763561995,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "htf_outlet_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.28538354103284513,
+        "median_future_rms": 0.059919334768098804,
+        "max_future_rms": 1.2321006482892114,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "hot_sink_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.0002042415987675831,
+        "median_future_rms": 0.00015329024915797772,
+        "max_future_rms": 0.0006807868820183093,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      },
+      "cold_sink_K": {
+        "count": 54,
+        "exact_count": 0,
+        "mean_future_rms": 0.02831738226121366,
+        "median_future_rms": 0.006004398777972465,
+        "max_future_rms": 0.1573403721078195,
+        "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+      }
+    }
+  },
+  "accepted_pair_field_differences_by_public_parameter": {
+    "Parameter 1": {
+      "stage1_loading": {
+        "u_mm": {
+          "count": 49,
+          "exact_count": 49,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+        },
+        "w_mm": {
+          "count": 49,
+          "exact_count": 49,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+        },
+        "sma_K": {
+          "count": 49,
+          "exact_count": 49,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+        },
+        "phase_fraction": {
+          "count": 49,
+          "exact_count": 49,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+        },
+        "pressure_MPa": {
+          "count": 49,
+          "exact_count": 49,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c"
+        }
+      },
+      "stage2_hold_exchange": {
+        "sma_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.021407201623058942,
+          "median_future_rms": 0.0021099007433852007,
+          "max_future_rms": 0.06691373709625163,
+          "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+        },
+        "htf_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.04345593320157927,
+          "median_future_rms": 0.01611323997374645,
+          "max_future_rms": 0.1143983872313837,
+          "max_case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c"
+        },
+        "mass_flow_g_per_s": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.006432395488914955,
+          "median_future_rms": 0.00022758393421055403,
+          "max_future_rms": 0.025973994475716654,
+          "max_case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c"
+        },
+        "pressure_command_MPa": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 1.4482154856682846e-06,
+          "median_future_rms": 1.9322810510162699e-07,
+          "max_future_rms": 5.607939771013987e-06,
+          "max_case_id": "paper220_reca_075_r42_t210_p0746_v1235_t2p8_1c"
+        },
+        "htf_inlet_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.00024215354681735303,
+          "median_future_rms": 0.00015242889008233528,
+          "max_future_rms": 0.0010836134118661059,
+          "max_case_id": "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c"
+        },
+        "htf_outlet_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.05731566777395724,
+          "median_future_rms": 0.02191840432436341,
+          "max_future_rms": 0.15920392538860134,
+          "max_case_id": "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c"
+        },
+        "hot_sink_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.0005568626365150494,
+          "median_future_rms": 9.458455175624054e-05,
+          "max_future_rms": 0.0017873315034731183,
+          "max_case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c"
+        },
+        "cold_sink_K": {
+          "count": 49,
+          "exact_count": 18,
+          "mean_future_rms": 4.2922581588773396e-14,
+          "median_future_rms": 5.684341886080802e-14,
+          "max_future_rms": 1.1368683772161603e-13,
+          "max_case_id": "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c"
+        }
+      },
+      "stage3_unloading": {
+        "u_mm": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.00021345031323050621,
+          "median_future_rms": 9.200314415297002e-06,
+          "max_future_rms": 0.0007335007871735211,
+          "max_case_id": "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c"
+        },
+        "w_mm": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.0050714674331790695,
+          "median_future_rms": 0.00019272386758124516,
+          "max_future_rms": 0.016302031458303425,
+          "max_case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c"
+        },
+        "sma_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.01859845050442903,
+          "median_future_rms": 0.0007133526380501671,
+          "max_future_rms": 0.056492045453152236,
+          "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+        },
+        "phase_fraction": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.0008972277494749584,
+          "median_future_rms": 3.7660591564453695e-05,
+          "max_future_rms": 0.003133242642762204,
+          "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+        },
+        "pressure_MPa": {
+          "count": 49,
+          "exact_count": 47,
+          "mean_future_rms": 2.406875898541473e-08,
+          "median_future_rms": 0.0,
+          "max_future_rms": 5.968758706969371e-07,
+          "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+        }
+      },
+      "stage4_cooldown_exchange": {
+        "sma_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.11547031097757443,
+          "median_future_rms": 0.03428061178293047,
+          "max_future_rms": 0.3330119865175124,
+          "max_case_id": "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c"
+        },
+        "htf_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.19423142165940244,
+          "median_future_rms": 0.03640625415309373,
+          "max_future_rms": 0.5635978643775914,
+          "max_case_id": "paper220_reca_044_r35_t175_p1029_v0984_t2p4_1c"
+        },
+        "mass_flow_g_per_s": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.032293890356396036,
+          "median_future_rms": 0.013559326895098088,
+          "max_future_rms": 0.10463027297421401,
+          "max_case_id": "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c"
+        },
+        "pressure_command_MPa": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.0008721424670747043,
+          "median_future_rms": 2.7431617611842046e-06,
+          "max_future_rms": 0.0027119482066431506,
+          "max_case_id": "paper220_reca_002_r32_t160_p0993_v0944_t2p0_1c"
+        },
+        "htf_inlet_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.0009722588624047827,
+          "median_future_rms": 0.0004863763506433468,
+          "max_future_rms": 0.0033904138907223168,
+          "max_case_id": "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c"
+        },
+        "htf_outlet_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.26310588498783133,
+          "median_future_rms": 0.0574945848867478,
+          "max_future_rms": 0.8087883171296839,
+          "max_case_id": "paper220_reca_007_r35_t175_p1034_v1063_t2p4_1c"
+        },
+        "hot_sink_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.00019682484399807058,
+          "median_future_rms": 0.00015332600923277764,
+          "max_future_rms": 0.000542595200326958,
+          "max_case_id": "paper220_reca_008_r42_t210_p0938_v0890_t2p4_1c"
+        },
+        "cold_sink_K": {
+          "count": 49,
+          "exact_count": 0,
+          "mean_future_rms": 0.025603592496009138,
+          "median_future_rms": 0.004947495120322429,
+          "max_future_rms": 0.08025958010535078,
+          "max_case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c"
+        }
+      }
+    },
+    "Parameter 2": {
+      "stage1_loading": {
+        "u_mm": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        },
+        "w_mm": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        },
+        "sma_K": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        },
+        "phase_fraction": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        },
+        "pressure_MPa": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        }
+      },
+      "stage2_hold_exchange": {
+        "sma_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.04275153606335493,
+          "median_future_rms": 0.030223832782947387,
+          "max_future_rms": 0.08360651845296768,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "htf_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.07299091630273499,
+          "median_future_rms": 0.06489738690910349,
+          "max_future_rms": 0.13474134985764027,
+          "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+        },
+        "mass_flow_g_per_s": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.010246887593497728,
+          "median_future_rms": 0.0037655595056415737,
+          "max_future_rms": 0.024730649234670193,
+          "max_case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c"
+        },
+        "pressure_command_MPa": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 2.2636646511652763e-06,
+          "median_future_rms": 8.850441261235936e-07,
+          "max_future_rms": 5.386444135793699e-06,
+          "max_case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c"
+        },
+        "htf_inlet_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.000422329526887435,
+          "median_future_rms": 0.00028234665803319363,
+          "max_future_rms": 0.001319667983627263,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "htf_outlet_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.09576852529932392,
+          "median_future_rms": 0.0920348830116921,
+          "max_future_rms": 0.1780958005887087,
+          "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+        },
+        "hot_sink_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0009300325189156555,
+          "median_future_rms": 0.0006401521764099001,
+          "max_future_rms": 0.002078860962989568,
+          "max_case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+        },
+        "cold_sink_K": {
+          "count": 5,
+          "exact_count": 2,
+          "mean_future_rms": 3.410605131648481e-14,
+          "median_future_rms": 5.684341886080802e-14,
+          "max_future_rms": 5.684341886080802e-14,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        }
+      },
+      "stage3_unloading": {
+        "u_mm": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0003089196423510145,
+          "median_future_rms": 0.00014557288392540207,
+          "max_future_rms": 0.0009318235464991985,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "w_mm": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0031653622684737802,
+          "median_future_rms": 0.0018581657748175976,
+          "max_future_rms": 0.00780542993823345,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "sma_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.06237424748427621,
+          "median_future_rms": 0.042882989813678725,
+          "max_future_rms": 0.14027168067230128,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "phase_fraction": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0013792043835754984,
+          "median_future_rms": 0.0005580085925406601,
+          "max_future_rms": 0.004446843194731235,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "pressure_MPa": {
+          "count": 5,
+          "exact_count": 5,
+          "mean_future_rms": 0.0,
+          "median_future_rms": 0.0,
+          "max_future_rms": 0.0,
+          "max_case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        }
+      },
+      "stage4_cooldown_exchange": {
+        "sma_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.24549216151149972,
+          "median_future_rms": 0.08221289099674652,
+          "max_future_rms": 0.5707202253461932,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "htf_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.3985543673671405,
+          "median_future_rms": 0.04081579838072813,
+          "max_future_rms": 1.0437074941565656,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "mass_flow_g_per_s": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.03959126458138344,
+          "median_future_rms": 0.02439764483392474,
+          "max_future_rms": 0.10804262539302173,
+          "max_case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c"
+        },
+        "pressure_command_MPa": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0010472610561368617,
+          "median_future_rms": 5.594401131783153e-06,
+          "max_future_rms": 0.002667873507862709,
+          "max_case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c"
+        },
+        "htf_inlet_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.0015387930609451175,
+          "median_future_rms": 0.0005278526555471217,
+          "max_future_rms": 0.0035327134763561995,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "htf_outlet_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.5037045702739802,
+          "median_future_rms": 0.0636800512381598,
+          "max_future_rms": 1.2321006482892114,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "hot_sink_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.00027692579550880534,
+          "median_future_rms": 0.00015192249534434342,
+          "max_future_rms": 0.0006807868820183093,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        },
+        "cold_sink_K": {
+          "count": 5,
+          "exact_count": 0,
+          "mean_future_rms": 0.05491252196021805,
+          "median_future_rms": 0.016935072790938185,
+          "max_future_rms": 0.1573403721078195,
+          "max_case_id": "paper220_recas_128_r32_t160_p1521_v1016_t2p8_1c"
+        }
+      }
+    }
+  },
+  "accepted_pair_performance_and_energy_differences": {
+    "performance": {
+      "COP": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 2.3668766756952144,
+          "mean_current": 2.3737142861934633,
+          "mean_current_minus_historical": 0.0068376104982486195,
+          "median_absolute_difference": 0.013769780027869327,
+          "p95_absolute_difference": 0.12321271279836803,
+          "difference_rmse": 0.04512583866207689
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 2.388859851530281,
+            "mean_current": 2.3954173034538773,
+            "mean_current_minus_historical": 0.006557451923595866,
+            "median_absolute_difference": 0.011191074384385047,
+            "p95_absolute_difference": 0.11598894712533105,
+            "difference_rmse": 0.0437431852776967
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 2.1514415525115576,
+            "mean_current": 2.1610247170414034,
+            "mean_current_minus_historical": 0.0095831645298456,
+            "median_absolute_difference": 0.017140207546873842,
+            "p95_absolute_difference": 0.10292190686493796,
+            "difference_rmse": 0.05692553794898501
+          }
+        }
+      },
+      "Qcool_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 14.63932868591835,
+          "mean_current": 14.64601808231884,
+          "mean_current_minus_historical": 0.006689396400488058,
+          "median_absolute_difference": 0.07996261979998653,
+          "p95_absolute_difference": 0.40971282385068564,
+          "difference_rmse": 0.2070979148214642
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 13.989129732084242,
+            "mean_current": 13.992901437522352,
+            "mean_current_minus_historical": 0.003771705438112293,
+            "median_absolute_difference": 0.0689450837478347,
+            "p95_absolute_difference": 0.4009176397974737,
+            "difference_rmse": 0.1735034955808883
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 21.011278433492624,
+            "mean_current": 21.046561201324398,
+            "mean_current_minus_historical": 0.035282767831770555,
+            "median_absolute_difference": 0.22490456777985557,
+            "p95_absolute_difference": 0.7138643957829888,
+            "difference_rmse": 0.4101135978001552
+          }
+        }
+      },
+      "SCP_W_per_kg": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 527.3967163000873,
+          "mean_current": 528.8425535651229,
+          "mean_current_minus_historical": 1.4458372650354785,
+          "median_absolute_difference": 2.288059654279806,
+          "p95_absolute_difference": 24.49212032901727,
+          "difference_rmse": 10.532173696445081
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 498.4965191758449,
+            "mean_current": 499.78596449042914,
+            "mean_current_minus_historical": 1.2894453145841764,
+            "median_absolute_difference": 1.8228552956322233,
+            "p95_absolute_difference": 23.966355223296222,
+            "difference_rmse": 8.804833702058142
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 810.6186481176626,
+            "mean_current": 813.5971264971208,
+            "mean_current_minus_historical": 2.978478379458238,
+            "median_absolute_difference": 6.317480917125977,
+            "p95_absolute_difference": 37.71086719425611,
+            "difference_rmse": 20.93471346911057
+          }
+        }
+      },
+      "W1_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 4.746138454499646,
+          "mean_current": 4.746138454499646,
+          "mean_current_minus_historical": 0.0,
+          "median_absolute_difference": 0.0,
+          "p95_absolute_difference": 0.0,
+          "difference_rmse": 0.0
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 4.545474904419696,
+            "mean_current": 4.545474904419696,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 6.712641245283163,
+            "mean_current": 6.712641245283163,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          }
+        }
+      },
+      "Wpump_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.0030500387312545705,
+          "mean_current": 0.002457307172689167,
+          "mean_current_minus_historical": -0.0005927315585654036,
+          "median_absolute_difference": 0.00011628226619698426,
+          "p95_absolute_difference": 0.0018499292083063192,
+          "difference_rmse": 0.0009631754962873666
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.003027086740812559,
+            "mean_current": 0.0024418492808699357,
+            "mean_current_minus_historical": -0.0005852374599426231,
+            "median_absolute_difference": 0.00010214224694651136,
+            "p95_absolute_difference": 0.0018705668670178051,
+            "difference_rmse": 0.0009602025065036204
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0032749682375862858,
+            "mean_current": 0.0026087945125176336,
+            "mean_current_minus_historical": -0.0006661737250686522,
+            "median_absolute_difference": 0.00013983458869804618,
+            "p95_absolute_difference": 0.0016934717568666486,
+            "difference_rmse": 0.0009918393174016124
+          }
+        }
+      },
+      "Wtotal_for_COP_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 6.467978092527021,
+          "mean_current": 6.467503911911217,
+          "mean_current_minus_historical": -0.0004741806158019228,
+          "median_absolute_difference": 0.0019000977301213418,
+          "p95_absolute_difference": 0.005979020104650254,
+          "difference_rmse": 0.007453627015305065
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 6.091851573772927,
+            "mean_current": 6.092280117285914,
+            "mean_current_minus_historical": 0.000428543512988783,
+            "median_absolute_difference": 0.0018668549192772943,
+            "p95_absolute_difference": 0.005384632666068961,
+            "difference_rmse": 0.002820106181181994
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 10.154017976317139,
+            "mean_current": 10.144697099239188,
+            "mean_current_minus_historical": -0.00932087707795084,
+            "median_absolute_difference": 0.00246456681510665,
+            "p95_absolute_difference": 0.041610911052534755,
+            "difference_rmse": 0.02284888208255937
+          }
+        }
+      },
+      "Wunload_recovered_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 1.7187895992961193,
+          "mean_current": 1.718908150238883,
+          "mean_current_minus_historical": 0.00011855094276363381,
+          "median_absolute_difference": 8.208914307972215e-05,
+          "p95_absolute_difference": 0.006109858564264778,
+          "difference_rmse": 0.0072037594625946385
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 1.5433495826124184,
+            "mean_current": 1.54436336358535,
+            "mean_current_minus_historical": 0.001013780972931457,
+            "median_absolute_difference": 7.662024121857236e-05,
+            "p95_absolute_difference": 0.00552255083100705,
+            "difference_rmse": 0.002576106142521709
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 3.4381017627963883,
+            "mean_current": 3.4294470594435076,
+            "mean_current_minus_historical": -0.008654703352881033,
+            "median_absolute_difference": 0.0017594497812760679,
+            "p95_absolute_difference": 0.04060280195313392,
+            "difference_rmse": 0.02225805158277072
+          }
+        }
+      },
+      "cycle_duration_s": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 5.074074074074074,
+          "mean_current": 5.074074074074074,
+          "mean_current_minus_historical": 0.0,
+          "median_absolute_difference": 0.0,
+          "p95_absolute_difference": 0.0,
+          "difference_rmse": 0.0
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 5.0653061224489795,
+            "mean_current": 5.0653061224489795,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 5.16,
+            "mean_current": 5.16,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          }
+        }
+      },
+      "deltaT_hot_cold_max_K": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 1.6798524862248252,
+          "mean_current": 1.6985430117195695,
+          "mean_current_minus_historical": 0.018690525494744432,
+          "median_absolute_difference": 0.00794327689195029,
+          "p95_absolute_difference": 0.07031756562868452,
+          "difference_rmse": 0.03480848966397664
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 1.611305199727406,
+            "mean_current": 1.6281601570210116,
+            "mean_current_minus_historical": 0.016854957293605588,
+            "median_absolute_difference": 0.007299724817585229,
+            "p95_absolute_difference": 0.06924092606623161,
+            "difference_rmse": 0.02988768281490282
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 2.351615893899532,
+            "mean_current": 2.3882949877654367,
+            "mean_current_minus_historical": 0.03667909386590509,
+            "median_absolute_difference": 0.0226629406495249,
+            "p95_absolute_difference": 0.11768526186566532,
+            "difference_rmse": 0.06581438418300287
+          }
+        }
+      }
+    },
+    "exchange_energy": {
+      "stage2_hold_exchange/Q_cold_end_official_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.0,
+          "mean_current": 0.0,
+          "mean_current_minus_historical": 0.0,
+          "median_absolute_difference": 0.0,
+          "p95_absolute_difference": 0.0,
+          "difference_rmse": 0.0
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0,
+            "mean_current": 0.0,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0,
+            "mean_current": 0.0,
+            "mean_current_minus_historical": 0.0,
+            "median_absolute_difference": 0.0,
+            "p95_absolute_difference": 0.0,
+            "difference_rmse": 0.0
+          }
+        }
+      },
+      "stage2_hold_exchange/Q_hot_end_official_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 17.639896889032467,
+          "mean_current": 17.593948389753532,
+          "mean_current_minus_historical": -0.045948499278936746,
+          "median_absolute_difference": 0.0008742439831088689,
+          "p95_absolute_difference": 0.23913222203974588,
+          "difference_rmse": 0.11814254393406455
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 17.47853531110516,
+            "mean_current": 17.43320496182737,
+            "mean_current_minus_historical": -0.0453303492777881,
+            "median_absolute_difference": 0.0008223418657493653,
+            "p95_absolute_difference": 0.22838557876935311,
+            "difference_rmse": 0.1131949852982759
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 19.22124035272006,
+            "mean_current": 19.16923398342987,
+            "mean_current_minus_historical": -0.05200636929019353,
+            "median_absolute_difference": 0.13042980094315482,
+            "p95_absolute_difference": 0.26625640004630924,
+            "difference_rmse": 0.15866414022853445
+          }
+        }
+      },
+      "stage2_hold_exchange/Q_internal_pipe_fluid_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -1.087509924154696,
+          "mean_current": -1.0905953836645486,
+          "mean_current_minus_historical": -0.003085459509852564,
+          "median_absolute_difference": 0.0003339670868153233,
+          "p95_absolute_difference": 0.028291740488195063,
+          "difference_rmse": 0.014789445609210021
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -1.0862237283279923,
+            "mean_current": -1.0894937938700238,
+            "mean_current_minus_historical": -0.0032700655420313915,
+            "median_absolute_difference": 0.00033246807542242074,
+            "p95_absolute_difference": 0.0257274226271047,
+            "difference_rmse": 0.01397323463027708
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -1.1001146432563915,
+            "mean_current": -1.1013909636508916,
+            "mean_current_minus_historical": -0.0012763203945000523,
+            "median_absolute_difference": 0.014112673891022887,
+            "p95_absolute_difference": 0.03171811414554684,
+            "difference_rmse": 0.021184819383201013
+          }
+        }
+      },
+      "stage2_hold_exchange/Q_sma_htf_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -17.639896889032467,
+          "mean_current": -17.593948389753532,
+          "mean_current_minus_historical": 0.045948499278936746,
+          "median_absolute_difference": 0.0008742439831088689,
+          "p95_absolute_difference": 0.23913222203974588,
+          "difference_rmse": 0.11814254393406455
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -17.47853531110516,
+            "mean_current": -17.43320496182737,
+            "mean_current_minus_historical": 0.0453303492777881,
+            "median_absolute_difference": 0.0008223418657493653,
+            "p95_absolute_difference": 0.22838557876935311,
+            "difference_rmse": 0.1131949852982759
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -19.22124035272006,
+            "mean_current": -19.16923398342987,
+            "mean_current_minus_historical": 0.05200636929019353,
+            "median_absolute_difference": 0.13042980094315482,
+            "p95_absolute_difference": 0.26625640004630924,
+            "difference_rmse": 0.15866414022853445
+          }
+        }
+      },
+      "stage2_hold_exchange/Q_sma_state_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -20.670681256431884,
+          "mean_current": -20.62976032623722,
+          "mean_current_minus_historical": 0.040920930194661025,
+          "median_absolute_difference": 0.002687975011497201,
+          "p95_absolute_difference": 0.21568241506427624,
+          "difference_rmse": 0.10600709279586808
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -20.459691785377075,
+            "mean_current": -20.41951509727337,
+            "mean_current_minus_historical": 0.04017668810370869,
+            "median_absolute_difference": 0.0025831265510305457,
+            "p95_absolute_difference": 0.2058697758694278,
+            "difference_rmse": 0.10155085179007721
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -22.738378072768988,
+            "mean_current": -22.690163570082994,
+            "mean_current_minus_historical": 0.04821450268599392,
+            "median_absolute_difference": 0.11263043867774059,
+            "p95_absolute_difference": 0.24127662158311974,
+            "difference_rmse": 0.14248438621722387
+          }
+        }
+      },
+      "stage2_hold_exchange/Q_stage4_CHEX_energy_residual_J": {
+        "pooled": {
+          "count": 0,
+          "mean_historical": null,
+          "mean_current": null,
+          "mean_current_minus_historical": null,
+          "median_absolute_difference": null,
+          "p95_absolute_difference": null,
+          "difference_rmse": null
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 0,
+            "mean_historical": null,
+            "mean_current": null,
+            "mean_current_minus_historical": null,
+            "median_absolute_difference": null,
+            "p95_absolute_difference": null,
+            "difference_rmse": null
+          },
+          "Parameter 2": {
+            "count": 0,
+            "mean_historical": null,
+            "mean_current": null,
+            "mean_current_minus_historical": null,
+            "median_absolute_difference": null,
+            "p95_absolute_difference": null,
+            "difference_rmse": null
+          }
+        }
+      },
+      "stage2_hold_exchange/energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -1.9432744432447253,
+          "mean_current": -1.9452165528191487,
+          "mean_current_minus_historical": -0.0019421095744230445,
+          "median_absolute_difference": 0.0024609658646257415,
+          "p95_absolute_difference": 0.007685240016378175,
+          "difference_rmse": 0.0036899314781014864
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -1.8949327459439282,
+            "mean_current": -1.8968163415759765,
+            "mean_current_minus_historical": -0.0018835956320479128,
+            "median_absolute_difference": 0.002459510146731958,
+            "p95_absolute_difference": 0.007079450450511256,
+            "difference_rmse": 0.003444282279147056
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -2.417023076792537,
+            "mean_current": -2.4195386230022367,
+            "mean_current_minus_historical": -0.0025155462096993373,
+            "median_absolute_difference": 0.00474156292727379,
+            "p95_absolute_difference": 0.008957957363133318,
+            "difference_rmse": 0.005548894527789701
+          }
+        }
+      },
+      "stage2_hold_exchange/official_system_energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -1.9432744432447253,
+          "mean_current": -1.9452165528191487,
+          "mean_current_minus_historical": -0.0019421095744230445,
+          "median_absolute_difference": 0.0024609658646257415,
+          "p95_absolute_difference": 0.007685240016378175,
+          "difference_rmse": 0.0036899314781014864
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -1.8949327459439282,
+            "mean_current": -1.8968163415759765,
+            "mean_current_minus_historical": -0.0018835956320479128,
+            "median_absolute_difference": 0.002459510146731958,
+            "p95_absolute_difference": 0.007079450450511256,
+            "difference_rmse": 0.003444282279147056
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -2.417023076792537,
+            "mean_current": -2.4195386230022367,
+            "mean_current_minus_historical": -0.0025155462096993373,
+            "median_absolute_difference": 0.00474156292727379,
+            "p95_absolute_difference": 0.008957957363133318,
+            "difference_rmse": 0.005548894527789701
+          }
+        }
+      },
+      "stage2_hold_exchange/sampled_hydraulic_work_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.0023919157369426364,
+          "mean_current": 0.0023660736543447917,
+          "mean_current_minus_historical": -2.5842082597844435e-05,
+          "median_absolute_difference": 1.0690334980220694e-05,
+          "p95_absolute_difference": 0.00013903062111278696,
+          "difference_rmse": 6.780135204374607e-05
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0023772434394159878,
+            "mean_current": 0.0023525367519318416,
+            "mean_current_minus_historical": -2.470668748414584e-05,
+            "median_absolute_difference": 1.0290755597479589e-05,
+            "p95_absolute_difference": 0.00013999651546814,
+            "difference_rmse": 6.612887032923376e-05
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0025357042527037943,
+            "mean_current": 0.002498735297991704,
+            "mean_current_minus_historical": -3.6968954712090664e-05,
+            "median_absolute_difference": 3.6874098515234056e-05,
+            "p95_absolute_difference": 0.00012679087306857278,
+            "difference_rmse": 8.241469922754006e-05
+          }
+        }
+      },
+      "stage2_hold_exchange/sampled_port_heat_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -17.636031554141848,
+          "mean_current": -17.586588004243826,
+          "mean_current_minus_historical": 0.04944354989802479,
+          "median_absolute_difference": 0.008545083568057166,
+          "p95_absolute_difference": 0.23599524127957952,
+          "difference_rmse": 0.12129698663668885
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -17.47505054482054,
+            "mean_current": -17.425763904849337,
+            "mean_current_minus_historical": 0.04928663997120458,
+            "median_absolute_difference": 0.006435271709044343,
+            "p95_absolute_difference": 0.22834541765282942,
+            "difference_rmse": 0.11675208860780847
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -19.21364544549067,
+            "mean_current": -19.162664178309807,
+            "mean_current_minus_historical": 0.05098126718086284,
+            "median_absolute_difference": 0.12246836906954428,
+            "p95_absolute_difference": 0.2696755296977912,
+            "difference_rmse": 0.15910897190644244
+          }
+        }
+      },
+      "stage2_hold_exchange/sampled_signed_mass_kg": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.0009069203964431538,
+          "mean_current": 0.0008965310283174918,
+          "mean_current_minus_historical": -1.0389368125662156e-05,
+          "median_absolute_difference": 3.922781929857784e-06,
+          "p95_absolute_difference": 5.317812126355923e-05,
+          "difference_rmse": 2.6104036234820472e-05
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0009016370147941442,
+            "mean_current": 0.00089169299615422,
+            "mean_current_minus_historical": -9.944018639924295e-06,
+            "median_absolute_difference": 3.6545168202385854e-06,
+            "p95_absolute_difference": 5.35021435120327e-05,
+            "difference_rmse": 2.5499849998980755e-05
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0009586975366034482,
+            "mean_current": 0.0009439437435175551,
+            "mean_current_minus_historical": -1.4753793085893191e-05,
+            "median_absolute_difference": 1.2614743355719845e-05,
+            "p95_absolute_difference": 4.9981569174881774e-05,
+            "difference_rmse": 3.141605662676611e-05
+          }
+        }
+      },
+      "stage2_hold_exchange/sampled_throughput_mass_kg": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.0009069203964431538,
+          "mean_current": 0.0008965310283174918,
+          "mean_current_minus_historical": -1.0389368125662156e-05,
+          "median_absolute_difference": 3.922781929857784e-06,
+          "p95_absolute_difference": 5.317812126355923e-05,
+          "difference_rmse": 2.6104036234820472e-05
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0009016370147941442,
+            "mean_current": 0.00089169299615422,
+            "mean_current_minus_historical": -9.944018639924295e-06,
+            "median_absolute_difference": 3.6545168202385854e-06,
+            "p95_absolute_difference": 5.35021435120327e-05,
+            "difference_rmse": 2.5499849998980755e-05
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0009586975366034482,
+            "mean_current": 0.0009439437435175551,
+            "mean_current_minus_historical": -1.4753793085893191e-05,
+            "median_absolute_difference": 1.2614743355719845e-05,
+            "p95_absolute_difference": 4.9981569174881774e-05,
+            "difference_rmse": 3.141605662676611e-05
+          }
+        }
+      },
+      "stage2_hold_exchange/simscape_cold_sink_pipe_first_law_residual_J": {
+        "pooled": {
+          "count": 0,
+          "mean_historical": null,
+          "mean_current": null,
+          "mean_current_minus_historical": null,
+          "median_absolute_difference": null,
+          "p95_absolute_difference": null,
+          "difference_rmse": null
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 0,
+            "mean_historical": null,
+            "mean_current": null,
+            "mean_current_minus_historical": null,
+            "median_absolute_difference": null,
+            "p95_absolute_difference": null,
+            "difference_rmse": null
+          },
+          "Parameter 2": {
+            "count": 0,
+            "mean_historical": null,
+            "mean_current": null,
+            "mean_current_minus_historical": null,
+            "median_absolute_difference": null,
+            "p95_absolute_difference": null,
+            "difference_rmse": null
+          }
+        }
+      },
+      "stage2_hold_exchange/system_energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -1.9432744432447253,
+          "mean_current": -1.9452165528191487,
+          "mean_current_minus_historical": -0.0019421095744230445,
+          "median_absolute_difference": 0.0024609658646257415,
+          "p95_absolute_difference": 0.007685240016378175,
+          "difference_rmse": 0.0036899314781014864
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -1.8949327459439282,
+            "mean_current": -1.8968163415759765,
+            "mean_current_minus_historical": -0.0018835956320479128,
+            "median_absolute_difference": 0.002459510146731958,
+            "p95_absolute_difference": 0.007079450450511256,
+            "difference_rmse": 0.003444282279147056
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -2.417023076792537,
+            "mean_current": -2.4195386230022367,
+            "mean_current_minus_historical": -0.0025155462096993373,
+            "median_absolute_difference": 0.00474156292727379,
+            "p95_absolute_difference": 0.008957957363133318,
+            "difference_rmse": 0.005548894527789701
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_cold_end_official_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -13.077990772704299,
+          "mean_current": -13.128497809109593,
+          "mean_current_minus_historical": -0.05050703640529902,
+          "median_absolute_difference": 0.03706688029410188,
+          "p95_absolute_difference": 0.39285555198834404,
+          "difference_rmse": 0.16848118319151706
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -12.509924283247104,
+            "mean_current": -12.555710773291882,
+            "mean_current_minus_historical": -0.04578649004477946,
+            "median_absolute_difference": 0.03413926354819097,
+            "p95_absolute_difference": 0.3831169371392902,
+            "difference_rmse": 0.13871317578084838
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -18.64504236938478,
+            "mean_current": -18.74181076012317,
+            "mean_current_minus_historical": -0.09676839073839076,
+            "median_absolute_difference": 0.05953967698016527,
+            "p95_absolute_difference": 0.6311219082922291,
+            "difference_rmse": 0.34351511734242857
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_hot_end_official_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -8.749646362359035,
+          "mean_current": -8.76722983215902,
+          "mean_current_minus_historical": -0.017583469799985034,
+          "median_absolute_difference": 0.030143813658030982,
+          "p95_absolute_difference": 0.11277660510219158,
+          "difference_rmse": 0.05026135167750557
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -8.571443198741107,
+            "mean_current": -8.591089163788306,
+            "mean_current_minus_historical": -0.01964596504719867,
+            "median_absolute_difference": 0.030132951145607656,
+            "p95_absolute_difference": 0.10873311792671134,
+            "difference_rmse": 0.04781952001797689
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -10.496037365814729,
+            "mean_current": -10.49340838219202,
+            "mean_current_minus_historical": 0.0026289836227086027,
+            "median_absolute_difference": 0.03752510895746752,
+            "p95_absolute_difference": 0.10963269098120562,
+            "difference_rmse": 0.06980883793554975
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_internal_pipe_fluid_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.8767382949332003,
+          "mean_current": 0.8612018547455089,
+          "mean_current_minus_historical": -0.01553644018769121,
+          "median_absolute_difference": 0.007658488133938879,
+          "p95_absolute_difference": 0.09653388798841259,
+          "difference_rmse": 0.04642091088924977
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.8421438122240453,
+            "mean_current": 0.8291087662965207,
+            "mean_current_minus_historical": -0.013035045927524386,
+            "median_absolute_difference": 0.0064742836189923825,
+            "p95_absolute_difference": 0.09535269879470777,
+            "difference_rmse": 0.034461419889789846
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 1.215764225482919,
+            "mean_current": 1.175714121545593,
+            "mean_current_minus_historical": -0.04005010393732609,
+            "median_absolute_difference": 0.013487469186359347,
+            "p95_absolute_difference": 0.19802113700906135,
+            "difference_rmse": 0.10786358855548457
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_sma_htf_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 14.63932868591835,
+          "mean_current": 14.64601808231884,
+          "mean_current_minus_historical": 0.006689396400488058,
+          "median_absolute_difference": 0.07996261979998653,
+          "p95_absolute_difference": 0.40971282385068564,
+          "difference_rmse": 0.2070979148214642
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 13.989129732084242,
+            "mean_current": 13.992901437522352,
+            "mean_current_minus_historical": 0.003771705438112293,
+            "median_absolute_difference": 0.0689450837478347,
+            "p95_absolute_difference": 0.4009176397974737,
+            "difference_rmse": 0.1735034955808883
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 21.011278433492624,
+            "mean_current": 21.046561201324398,
+            "mean_current_minus_historical": 0.035282767831770555,
+            "median_absolute_difference": 0.22490456777985557,
+            "p95_absolute_difference": 0.7138643957829888,
+            "difference_rmse": 0.4101135978001552
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_sma_state_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 16.888077355020144,
+          "mean_current": 16.865161884656896,
+          "mean_current_minus_historical": -0.022915470363249858,
+          "median_absolute_difference": 0.06499313941975515,
+          "p95_absolute_difference": 0.2733422900063118,
+          "difference_rmse": 0.16448587880341284
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 16.06522223158239,
+            "mean_current": 16.042795322750205,
+            "mean_current_minus_historical": -0.022426908832182926,
+            "median_absolute_difference": 0.06422964218711513,
+            "p95_absolute_difference": 0.26131935586819266,
+            "difference_rmse": 0.14095253751092673
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 24.952057564710152,
+            "mean_current": 24.924354191342445,
+            "mean_current_minus_historical": -0.027703373367705807,
+            "median_absolute_difference": 0.249856392501556,
+            "p95_absolute_difference": 0.5036969761819591,
+            "difference_rmse": 0.3122464923363539
+          }
+        }
+      },
+      "stage4_cooldown_exchange/Q_stage4_CHEX_energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -0.028620909954046276,
+          "mean_current": -0.029596990947327123,
+          "mean_current_minus_historical": -0.000976080993280845,
+          "median_absolute_difference": 0.0016016126878404258,
+          "p95_absolute_difference": 0.008755131590317154,
+          "difference_rmse": 0.004565195620782302
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -0.025121651655342307,
+            "mean_current": -0.026157212858854473,
+            "mean_current_minus_historical": -0.0010355612035121663,
+            "median_absolute_difference": 0.0015839769052208297,
+            "p95_absolute_difference": 0.008441695216300713,
+            "difference_rmse": 0.004151343682972554
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -0.06291364128134518,
+            "mean_current": -0.06330681621435907,
+            "mean_current_minus_historical": -0.0003931749330138956,
+            "median_absolute_difference": 0.006638478793769664,
+            "p95_absolute_difference": 0.012070854848778366,
+            "difference_rmse": 0.007496206142988393
+          }
+        }
+      },
+      "stage4_cooldown_exchange/energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 1.717941720882867,
+          "mean_current": 1.6743662603613834,
+          "mean_current_minus_historical": -0.043575460521483325,
+          "median_absolute_difference": 0.021617671094005253,
+          "p95_absolute_difference": 0.1779423632437014,
+          "difference_rmse": 0.07335017343298414
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 1.594231667804431,
+            "mean_current": 1.5520602647114825,
+            "mean_current_minus_historical": -0.04217140309294894,
+            "median_absolute_difference": 0.018301099703659673,
+            "p95_absolute_difference": 0.17582098879112915,
+            "difference_rmse": 0.0719718722072115
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 2.930300241051536,
+            "mean_current": 2.872965017730416,
+            "mean_current_minus_historical": -0.05733522332112031,
+            "median_absolute_difference": 0.03126902258678399,
+            "p95_absolute_difference": 0.15476794544180875,
+            "difference_rmse": 0.08569226317642684
+          }
+        }
+      },
+      "stage4_cooldown_exchange/official_system_energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 1.717941720882867,
+          "mean_current": 1.6743662603613834,
+          "mean_current_minus_historical": -0.043575460521483325,
+          "median_absolute_difference": 0.021617671094005253,
+          "p95_absolute_difference": 0.1779423632437014,
+          "difference_rmse": 0.07335017343298414
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 1.594231667804431,
+            "mean_current": 1.5520602647114825,
+            "mean_current_minus_historical": -0.04217140309294894,
+            "median_absolute_difference": 0.018301099703659673,
+            "p95_absolute_difference": 0.17582098879112915,
+            "difference_rmse": 0.0719718722072115
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 2.930300241051536,
+            "mean_current": 2.872965017730416,
+            "mean_current_minus_historical": -0.05733522332112031,
+            "median_absolute_difference": 0.03126902258678399,
+            "p95_absolute_difference": 0.15476794544180875,
+            "difference_rmse": 0.08569226317642684
+          }
+        }
+      },
+      "stage4_cooldown_exchange/sampled_hydraulic_work_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.000658122994311934,
+          "mean_current": 9.123351834437485e-05,
+          "mean_current_minus_historical": -0.0005668894759675592,
+          "median_absolute_difference": 5.5854739620080565e-06,
+          "p95_absolute_difference": 0.0018569283744839702,
+          "difference_rmse": 0.0009705108503831997
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0006498433013965711,
+            "mean_current": 8.931252893809382e-05,
+            "mean_current_minus_historical": -0.0005605307724584772,
+            "median_absolute_difference": 4.880557428804715e-06,
+            "p95_absolute_difference": 0.001877585730751068,
+            "difference_rmse": 0.0009668392253513098
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0007392639848824909,
+            "mean_current": 0.00011005921452592923,
+            "mean_current_minus_historical": -0.0006292047703565617,
+            "median_absolute_difference": 1.2902238831980905e-05,
+            "p95_absolute_difference": 0.0017178927581270897,
+            "difference_rmse": 0.0010057837224974398
+          }
+        }
+      },
+      "stage4_cooldown_exchange/sampled_port_heat_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 14.630824424313492,
+          "mean_current": 14.636968219782684,
+          "mean_current_minus_historical": 0.006143795469193957,
+          "median_absolute_difference": 0.08172592467886641,
+          "p95_absolute_difference": 0.40800499667805384,
+          "difference_rmse": 0.2067501443789977
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 13.980629082409372,
+            "mean_current": 13.983846798547038,
+            "mean_current_minus_historical": 0.0032177161376675824,
+            "median_absolute_difference": 0.07061214399200821,
+            "p95_absolute_difference": 0.39997784476362036,
+            "difference_rmse": 0.17305952584765946
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 21.002738774973867,
+            "mean_current": 21.037558147892018,
+            "mean_current_minus_historical": 0.03481937291815242,
+            "median_absolute_difference": 0.22017989408416128,
+            "p95_absolute_difference": 0.7148150874620909,
+            "difference_rmse": 0.4100568799558291
+          }
+        }
+      },
+      "stage4_cooldown_exchange/sampled_signed_mass_kg": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.000962357257855648,
+          "mean_current": 0.0009416251465240043,
+          "mean_current_minus_historical": -2.0732111331644107e-05,
+          "median_absolute_difference": 4.433108573667475e-06,
+          "p95_absolute_difference": 9.953288098167615e-05,
+          "difference_rmse": 4.352097879236422e-05
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0009565874182542636,
+            "mean_current": 0.0009363254098498586,
+            "mean_current_minus_historical": -2.0262008404405325e-05,
+            "median_absolute_difference": 4.036086760628643e-06,
+            "p95_absolute_difference": 9.566574952396186e-05,
+            "difference_rmse": 4.2892213085249365e-05
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0010189016859492156,
+            "mean_current": 0.0009935625659306315,
+            "mean_current_minus_historical": -2.533912001858418e-05,
+            "median_absolute_difference": 1.0410481414264115e-05,
+            "p95_absolute_difference": 8.881783607568903e-05,
+            "difference_rmse": 4.9259977483310064e-05
+          }
+        }
+      },
+      "stage4_cooldown_exchange/sampled_throughput_mass_kg": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 0.000962357257855648,
+          "mean_current": 0.0009416251465240043,
+          "mean_current_minus_historical": -2.0732111331644107e-05,
+          "median_absolute_difference": 4.433108573667475e-06,
+          "p95_absolute_difference": 9.953288098167615e-05,
+          "difference_rmse": 4.352097879236422e-05
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 0.0009565874182542636,
+            "mean_current": 0.0009363254098498586,
+            "mean_current_minus_historical": -2.0262008404405325e-05,
+            "median_absolute_difference": 4.036086760628643e-06,
+            "p95_absolute_difference": 9.566574952396186e-05,
+            "difference_rmse": 4.2892213085249365e-05
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 0.0010189016859492156,
+            "mean_current": 0.0009935625659306315,
+            "mean_current_minus_historical": -2.533912001858418e-05,
+            "median_absolute_difference": 1.0410481414264115e-05,
+            "p95_absolute_difference": 8.881783607568903e-05,
+            "difference_rmse": 4.9259977483310064e-05
+          }
+        }
+      },
+      "stage4_cooldown_exchange/simscape_cold_sink_pipe_first_law_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": -0.012176098323015793,
+          "mean_current": -0.01206925885384366,
+          "mean_current_minus_historical": 0.00010683946917213174,
+          "median_absolute_difference": 0.00010295596166143284,
+          "p95_absolute_difference": 0.000424861635814455,
+          "difference_rmse": 0.0002087303423323126
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": -0.01170987608227691,
+            "mean_current": -0.01160846909300653,
+            "mean_current_minus_historical": 0.00010140698927038219,
+            "median_absolute_difference": 9.955283123730396e-05,
+            "p95_absolute_difference": 0.0004069224453157715,
+            "difference_rmse": 0.00019360839512206263
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": -0.016745076282256834,
+            "mean_current": -0.016584998510047556,
+            "mean_current_minus_historical": 0.00016007777220927721,
+            "median_absolute_difference": 0.0002047300493774884,
+            "p95_absolute_difference": 0.0005365995293495017,
+            "difference_rmse": 0.0003212366390446712
+          }
+        }
+      },
+      "stage4_cooldown_exchange/system_energy_residual_J": {
+        "pooled": {
+          "count": 54,
+          "mean_historical": 1.717941720882867,
+          "mean_current": 1.6743662603613834,
+          "mean_current_minus_historical": -0.043575460521483325,
+          "median_absolute_difference": 0.021617671094005253,
+          "p95_absolute_difference": 0.1779423632437014,
+          "difference_rmse": 0.07335017343298414
+        },
+        "by_public_parameter": {
+          "Parameter 1": {
+            "count": 49,
+            "mean_historical": 1.594231667804431,
+            "mean_current": 1.5520602647114825,
+            "mean_current_minus_historical": -0.04217140309294894,
+            "median_absolute_difference": 0.018301099703659673,
+            "p95_absolute_difference": 0.17582098879112915,
+            "difference_rmse": 0.0719718722072115
+          },
+          "Parameter 2": {
+            "count": 5,
+            "mean_historical": 2.930300241051536,
+            "mean_current": 2.872965017730416,
+            "mean_current_minus_historical": -0.05733522332112031,
+            "median_absolute_difference": 0.03126902258678399,
+            "p95_absolute_difference": 0.15476794544180875,
+            "difference_rmse": 0.08569226317642684
+          }
+        }
+      }
+    }
+  },
+  "replay_validation": {
+    "existing_pair_count": 54,
+    "existing_pairs_sha256": "a6e6e4b98ce7fe45de0781a05ead32da43333b9fad141a0851e6af07146ffb2d",
+    "existing_summary_sha256": "a33050f277f21b9cf523641eb7e292b00a2cf55916c68510d459590b4dfc4490",
+    "field_comparisons_replayed": 1404,
+    "field_metrics_match_saved_pair_records": true,
+    "paired_performance_and_energy_summary_matches_saved_aggregate": true,
+    "coordinate_axes_match_for_all_overlaps": true,
+    "fresh_physical_solver_calls": 0
+  },
+  "compatibility_decision": "Do not pool overlapping cases from these two solver archives into one training/evaluation split. Keep the current 63-case archive as the primary cohort and retain the 54 valid historical pairs as a separate solver-version sensitivity cohort. Keep the three historically invalid cases excluded from accepted-pair aggregates."
+}

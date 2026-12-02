@@ -4,7 +4,7 @@ The two solver archives agree exactly during first loading on 54 matched conditi
 
 ## Matched solver archives / 同工况版本对照
 
-The audit matches registered conditions and archived case requests across the historical development and revised single-cycle archives. The 54 pairs include 49 Parameter 1 and 5 Parameter 2 conditions. All 108 request and export sidecar hashes, both dataset artifact manifests, and the time, radial, strip and fluid-index coordinates were checked. / 按注册工况和运行请求匹配历史开发归档与修订后的单循环归档。54 对中有 49 对 Parameter 1、5 对 Parameter 2。已核验两套数据的产物清单、108 份运行请求及其导出侧车哈希，以及时间、径向、条带和管内流体索引坐标。 [Aggregate diagnostics / 汇总诊断](../evidence/local_studies/solver_version_pairs_20261121/summary.json) · [All pairs / 逐对数据](../evidence/local_studies/solver_version_pairs_20261121/pairs.json)
+The paired study is part of a 57-ID overlap between the 229-case historical development archive and the current 63-case archive. Three overlaps failed the historical physics and quality gates but pass in the current archive; they are excluded from the 54 accepted-pair results below. A replayable compatibility audit verifies all 57 overlaps, all 114 request-sidecar/hash bindings, and reproduces the accepted-pair field metrics. / 这项配对研究属于 229 例历史开发归档与当前 63 例归档中 57 个重叠 ID 的审计结果。3 个重叠工况未通过历史物理与质量门、但在当前归档中通过，因此不计入下方 54 对有效结果。可复现的兼容性审计核验了全部 57 个重叠工况、114 份运行请求侧车的哈希绑定，并重新计算了有效配对的场指标。 [Compatibility audit / 兼容性审计](DATA_VERSION_COMPATIBILITY_20261202.md) · [Machine-readable audit / 机器可读审计](../evidence/local_studies/cross_version_compatibility_20261202_r2/audit.json) · [Aggregate diagnostics / 汇总诊断](../evidence/local_studies/solver_version_pairs_20261121/summary.json) · [All pairs / 逐对数据](../evidence/local_studies/solver_version_pairs_20261121/pairs.json)
 
 | Archived output / 归档输出 | Median absolute change / 绝对变化中位数 | Maximum absolute change / 最大绝对变化 | Mean signed change / 平均有符号变化 |
 |---|---:|---:|---:|
@@ -17,6 +17,8 @@ The audit matches registered conditions and archived case requests across the hi
 | Loading work / 加载功 (J) | 0 | 0 | 0 |
 
 Signed differences are revised minus historical. Cycle duration also agrees exactly. The archived COP denominator is the sum of loading work, the recorded recovered-work magnitude and pump work. SCP is cooling heat divided by SMA mass and cycle duration. An exact symmetric decomposition of the mean COP change gives +0.00639 from the cooling-heat term and +0.00045 from the work term. / 有符号变化按修订归档减历史归档计算，循环时长也完全一致。COP 采用归档的加载功、回收功量和泵功之和作分母，SCP 为制冷量除以 SMA 质量和循环时长。对 COP 平均变化进行对称代数分解，制冷量项为 +0.00639，功项为 +0.00045。
+
+The overlap pairs have the same material inputs and constitutive parameter values, while the archived solver and exchange implementation fingerprints and multiple exchange settings changed. The archived field and scalar differences are therefore version-to-version target shifts; a causal ranking of individual implementation changes is not identifiable from this comparison alone. See the linked compatibility audit for the verified request changes, their evidence limits and the recommendation to keep the cohorts separate. / 重叠工况的材料输入与本构参数一致，但归档的求解器和换热实现指纹以及多项换热设置发生了变化。因此，场和标量差异代表版本间监督目标的偏移；仅凭这组对照无法识别各项实现变化的独立因果贡献。已核验的请求差异、证据边界及分开管理数据队列的建议见上方兼容性审计。
 
 | Stage / 阶段 | SMA temperature / SMA 温度 (K) | Heat-transfer fluid / 换热流体温度 (K) |
 |---|---:|---:|
