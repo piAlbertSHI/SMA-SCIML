@@ -41,6 +41,21 @@ temperature difference. A Ridge model is retained as a linear baseline.
 优化器为 AdamW，保存的网络包含 **1,477 个可训练参数**。五个输出为
 `Qcool`、`Wpump`、`COP`、`SCP` 和最大冷热端温差。Ridge 模型作为线性基线保留。
 
+An auxiliary training-method screen used the same inputs and fixed folds but added
+the positive total-work output to form a six-output **7 → 32 → 32 → 6** MLP.
+The training loss included a softplus-denominator COP identity penalty. Across
+two training policies, two penalty strengths, four folds and three seeds, all
+48 candidates replayed exactly and used zero solver calls. The identity residual
+decreased, but COP RMSE did not pass the predeclared improvement gate, so the
+five-output direct model above remains the reference. This is a method diagnostic,
+not an additional default checkpoint; see [the WP2 reliability audit](WP2_SCALAR_RELIABILITY.md).
+
+补充的训练方法筛选沿用相同输入和固定划分，并增加正总功输出，形成六输出
+**7 → 32 → 32 → 6** MLP。训练损失加入带 softplus 正分母的 COP 恒等约束。
+两种训练策略、两个约束强度、四折和三种子共 48 个候选均精确回放，物理求解器
+调用为零。恒等残差下降，但 COP RMSE 未通过预设改善门，因此上面的五输出直接
+模型继续作为参考。该结果是方法诊断，不是新增默认检查点，详见[WP2 可靠性审计](WP2_SCALAR_RELIABILITY.md)。
+
 | Test RMSE / 测试 RMSE | Neural / 神经模型 | Ridge |
 |---|---:|---:|
 | `Qcool_J` | 0.2832 | 0.5142 |

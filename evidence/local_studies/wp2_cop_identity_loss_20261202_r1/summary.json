@@ -1,0 +1,1484 @@
+{
+  "status": "completed_wp2_cop_identity_loss_screen",
+  "schema": "wp2_cop_identity_loss_screen_v1",
+  "model_decision": "reference model unchanged; no candidate promotion",
+  "interpretation": "Internal train-role OOF development comparison only. It does not establish independent design performance, unseen-material transfer, or energy closure.",
+  "case_counts": {
+    "valid_oof_cases": 29,
+    "Parameter 1": 25,
+    "Parameter 2": 4
+  },
+  "fit_count": 48,
+  "baseline_checkpoint_replay_count": 24,
+  "candidate_checkpoint_replay_count": 48,
+  "fresh_physical_solver_calls": 0,
+  "calibration_or_test_rows_used": false,
+  "elapsed_seconds": 140.67501889998675,
+  "metrics": {
+    "lambda_0.1": {
+      "all_train_rows": {
+        "All valid OOF": {
+          "case_count": 29,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.6034623163342713,
+                0.4335447838895269,
+                0.5117367535219262
+              ],
+              "candidate_rmse_by_seed": [
+                0.5509366810730636,
+                0.43603909954535236,
+                0.49614484790846214
+              ],
+              "baseline_mean_rmse": 0.5162479512485748,
+              "candidate_mean_rmse": 0.4943735428422927,
+              "mean_relative_change_fraction": -0.04237190356567544
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.000163505939295174,
+                0.00012886076886522012,
+                0.00013076978040790505
+              ],
+              "candidate_rmse_by_seed": [
+                0.0001611086804916776,
+                0.0001312448617068205,
+                0.00012744568606482736
+              ],
+              "baseline_mean_rmse": 0.00014104549618943306,
+              "candidate_mean_rmse": 0.00013993307608777515,
+              "mean_relative_change_fraction": -0.007886959397582327
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.05215851121741798,
+                0.048141498169229455,
+                0.04976201123994119
+              ],
+              "candidate_rmse_by_seed": [
+                0.05187502529382907,
+                0.05554590834759468,
+                0.04639940214874218
+              ],
+              "baseline_mean_rmse": 0.05002067354219621,
+              "candidate_mean_rmse": 0.05127344526338864,
+              "mean_relative_change_fraction": 0.025045079013892524
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                29.994462908421625,
+                26.97627657127686,
+                26.449187728257215
+              ],
+              "candidate_rmse_by_seed": [
+                28.979456620756967,
+                27.51568826111873,
+                27.446636005301166
+              ],
+              "baseline_mean_rmse": 27.8066424026519,
+              "candidate_mean_rmse": 27.980593629058955,
+              "mean_relative_change_fraction": 0.006255743641687017
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.08092991342928497,
+                0.06018725684895194,
+                0.06537700041665499
+              ],
+              "candidate_rmse_by_seed": [
+                0.07959994890476475,
+                0.05786301376884522,
+                0.06249911757642957
+              ],
+              "baseline_mean_rmse": 0.06883139023163064,
+              "candidate_mean_rmse": 0.06665402675001318,
+              "mean_relative_change_fraction": -0.031633292227430165
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.2593450382945305,
+                0.2820366310201109,
+                0.28889476933184566
+              ],
+              "candidate_rmse_by_seed": [
+                0.22080771459312284,
+                0.2785637471944858,
+                0.2512924422213206
+              ],
+              "baseline_mean_rmse": 0.27675881288216236,
+              "candidate_mean_rmse": 0.2502213013363097,
+              "mean_relative_change_fraction": -0.09588678051293609
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.0803287358342005,
+            0.055252357478963,
+            0.06619084869429465
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.11416369325799748,
+            0.07618745136482102,
+            0.09248287405215386
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.19383650242196976,
+                0.24383656517084296,
+                0.1839025513876861
+              ],
+              "candidate_rmse_by_seed": [
+                0.19532417222057832,
+                0.27646005196937895,
+                0.19983803927779736
+              ],
+              "baseline_mean_rmse": 0.20719187299349962,
+              "candidate_mean_rmse": 0.2238740878225849,
+              "mean_relative_change_fraction": 0.08051577790219921
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                3.985820462062033e-05,
+                3.963105263903167e-05,
+                3.615656358871497e-05
+              ],
+              "candidate_rmse_by_seed": [
+                4.122971736392467e-05,
+                3.994372368618631e-05,
+                3.610560286933946e-05
+              ],
+              "baseline_mean_rmse": 3.854860694945566e-05,
+              "candidate_mean_rmse": 3.909301463981682e-05,
+              "mean_relative_change_fraction": 0.014122629413690024
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.02738887083881097,
+                0.035757178243080674,
+                0.03529541514400296
+              ],
+              "candidate_rmse_by_seed": [
+                0.02523695158561433,
+                0.04126786663789912,
+                0.02992692640452762
+              ],
+              "baseline_mean_rmse": 0.03281382140863153,
+              "candidate_mean_rmse": 0.032143914876013695,
+              "mean_relative_change_fraction": -0.02041537693142992
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                6.776586572582649,
+                13.971671603619763,
+                9.799783926429642
+              ],
+              "candidate_rmse_by_seed": [
+                7.261527411405559,
+                13.156636892454667,
+                11.22103519723396
+              ],
+              "baseline_mean_rmse": 10.18268070087735,
+              "candidate_mean_rmse": 10.546399833698063,
+              "mean_relative_change_fraction": 0.035719388980681055
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.024603315170756767,
+                0.02517321421560425,
+                0.02054294068667517
+              ],
+              "candidate_rmse_by_seed": [
+                0.02411992600702398,
+                0.023671135650115575,
+                0.02052452583662419
+              ],
+              "baseline_mean_rmse": 0.02343982335767873,
+              "candidate_mean_rmse": 0.022771862497921246,
+              "mean_relative_change_fraction": -0.028496838460118523
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.13813996200667694,
+                0.11714999480205586,
+                0.1251055669113702
+              ],
+              "candidate_rmse_by_seed": [
+                0.1105310021956803,
+                0.0941318625599265,
+                0.08545113851361581
+              ],
+              "baseline_mean_rmse": 0.126798507906701,
+              "candidate_mean_rmse": 0.09670466775640753,
+              "mean_relative_change_fraction": -0.2373359170159689
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.0321463515566103,
+            0.035035355303327506,
+            0.032349915690080805
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.060990467482714375,
+            0.05783381575299126,
+            0.07533430004627122
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                1.550928875549314,
+                0.9955481588851958,
+                1.2989281092575087
+              ],
+              "candidate_rmse_by_seed": [
+                1.400769187237937,
+                0.9490809745833778,
+                1.238976446963113
+              ],
+              "baseline_mean_rmse": 1.2818017145640062,
+              "candidate_mean_rmse": 1.196275536261476,
+              "mean_relative_change_fraction": -0.06672340763065765
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0004288282469327422,
+                0.00033252155061423927,
+                0.00034030827983844294
+              ],
+              "candidate_rmse_by_seed": [
+                0.0004213748216005515,
+                0.00033898512926855304,
+                0.0003310737531259236
+              ],
+              "baseline_mean_rmse": 0.0003672193591284748,
+              "candidate_mean_rmse": 0.0003638112346650094,
+              "mean_relative_change_fraction": -0.009280895406914125
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.12261835337183546,
+                0.09386974570604967,
+                0.10083069579992635
+              ],
+              "candidate_rmse_by_seed": [
+                0.12461634733699742,
+                0.10828108060683615,
+                0.10005462004888878
+              ],
+              "baseline_mean_rmse": 0.10577293162593715,
+              "candidate_mean_rmse": 0.11098401599757411,
+              "mean_relative_change_fraction": 0.04926671022096474
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                78.9656780037743,
+                63.68609590575036,
+                66.86989660515306
+              ],
+              "candidate_rmse_by_seed": [
+                75.88842758670596,
+                66.38684462303407,
+                68.37109447671993
+              ],
+              "baseline_mean_rmse": 69.84055683822591,
+              "candidate_mean_rmse": 70.21545556215331,
+              "mean_relative_change_fraction": 0.005367922893223742
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.2090495143546652,
+                0.14934055282677924,
+                0.16837465888569275
+              ],
+              "candidate_rmse_by_seed": [
+                0.20567215011942297,
+                0.14412464738537892,
+                0.16027058932995342
+              ],
+              "baseline_mean_rmse": 0.17558824202237908,
+              "candidate_mean_rmse": 0.17002246227825177,
+              "mean_relative_change_fraction": -0.03169790687589402
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.6069327372476293,
+                0.7006590011954831,
+                0.7122254511154326
+              ],
+              "candidate_rmse_by_seed": [
+                0.52642610989857,
+                0.7121823656120226,
+                0.642016632801925
+              ],
+              "baseline_mean_rmse": 0.673272396519515,
+              "candidate_mean_rmse": 0.6268750361041725,
+              "mean_relative_change_fraction": -0.06891320757422092
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.20080697837778988,
+            0.12025490028658967,
+            0.15881805544897576
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.26691346387775056,
+            0.1455271010025011,
+            0.162909452387599
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "valid_physics_train_only": {
+        "All valid OOF": {
+          "case_count": 29,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.7402341720964861,
+                0.5717374215276594,
+                0.5465030992329227
+              ],
+              "candidate_rmse_by_seed": [
+                0.6891699639438807,
+                0.568187505350462,
+                0.5136077872908483
+              ],
+              "baseline_mean_rmse": 0.6194915642856894,
+              "candidate_mean_rmse": 0.5903217521950638,
+              "mean_relative_change_fraction": -0.04708669782172126
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0002049028298921295,
+                0.00016708660960457477,
+                0.00020067703494110867
+              ],
+              "candidate_rmse_by_seed": [
+                0.000206162997387229,
+                0.00017312361700361954,
+                0.00019226454398911866
+              ],
+              "baseline_mean_rmse": 0.00019088882481260432,
+              "candidate_mean_rmse": 0.0001905170527933224,
+              "mean_relative_change_fraction": -0.0019475839910841897
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.11197331214357999,
+                0.09625380527409974,
+                0.10772757825013354
+              ],
+              "candidate_rmse_by_seed": [
+                0.11648542480506727,
+                0.10745202542046542,
+                0.10428280101048976
+              ],
+              "baseline_mean_rmse": 0.1053182318892711,
+              "candidate_mean_rmse": 0.10940675041200748,
+              "mean_relative_change_fraction": 0.038820614905830775
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                49.11609834707954,
+                45.231922979756945,
+                43.2429341210669
+              ],
+              "candidate_rmse_by_seed": [
+                48.888324526401696,
+                47.35859759751163,
+                42.62535570213587
+              ],
+              "baseline_mean_rmse": 45.86365181596779,
+              "candidate_mean_rmse": 46.29075927534973,
+              "mean_relative_change_fraction": 0.009312548008513222
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.10076827907771424,
+                0.062155969948383245,
+                0.08200447944549182
+              ],
+              "candidate_rmse_by_seed": [
+                0.10121175619482307,
+                0.060381918787310425,
+                0.07743831604568623
+              ],
+              "baseline_mean_rmse": 0.08164290949052977,
+              "candidate_mean_rmse": 0.07967733034260659,
+              "mean_relative_change_fraction": -0.024075319708580234
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.35598565012368255,
+                0.31696464535572855,
+                0.407764480747626
+              ],
+              "candidate_rmse_by_seed": [
+                0.3285981538724566,
+                0.3929765664890343,
+                0.3567294938345173
+              ],
+              "baseline_mean_rmse": 0.36023825874234566,
+              "candidate_mean_rmse": 0.35943473806533605,
+              "mean_relative_change_fraction": -0.0022305256521470973
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.03446411574885853,
+            0.037895477420677136,
+            0.03678898187426092
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.09960802335839614,
+            0.10257520268006401,
+            0.10382602124530198
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.26148605775542844,
+                0.29542308425558433,
+                0.20022819059556704
+              ],
+              "candidate_rmse_by_seed": [
+                0.265192675442283,
+                0.2878608713229372,
+                0.22082472290457505
+              ],
+              "baseline_mean_rmse": 0.25237911086885995,
+              "candidate_mean_rmse": 0.2579594232232651,
+              "mean_relative_change_fraction": 0.02211083292588656
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                4.244931667349965e-05,
+                4.588535926983716e-05,
+                4.678780444475043e-05
+              ],
+              "candidate_rmse_by_seed": [
+                4.2999777073060825e-05,
+                4.6950791339239345e-05,
+                4.653477893659715e-05
+              ],
+              "baseline_mean_rmse": 4.5040826796029084e-05,
+              "candidate_mean_rmse": 4.5495115782965766e-05,
+              "mean_relative_change_fraction": 0.01008616002974283
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.050542068544820684,
+                0.05496406251982932,
+                0.06724922857281851
+              ],
+              "candidate_rmse_by_seed": [
+                0.048620144194540346,
+                0.057228813301628476,
+                0.06416717930906836
+              ],
+              "baseline_mean_rmse": 0.057585119879156176,
+              "candidate_mean_rmse": 0.056672045601745734,
+              "mean_relative_change_fraction": -0.01585608017012996
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                9.231768557525386,
+                14.183878938079884,
+                11.143025778200458
+              ],
+              "candidate_rmse_by_seed": [
+                8.906431808492066,
+                14.141241879518587,
+                11.2373030403471
+              ],
+              "baseline_mean_rmse": 11.519557757935244,
+              "candidate_mean_rmse": 11.428325576119251,
+              "mean_relative_change_fraction": -0.0079197642594524
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.031776506014569994,
+                0.028144891291264264,
+                0.0290917217058094
+              ],
+              "candidate_rmse_by_seed": [
+                0.031539463293065784,
+                0.02491930770633013,
+                0.028970077591876687
+              ],
+              "baseline_mean_rmse": 0.029671039670547888,
+              "candidate_mean_rmse": 0.028476282863757533,
+              "mean_relative_change_fraction": -0.04026676584495614
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.16234049238377304,
+                0.1329714939262757,
+                0.18338573004624262
+              ],
+              "candidate_rmse_by_seed": [
+                0.12044093529794166,
+                0.10126896138319236,
+                0.120248144376041
+              ],
+              "baseline_mean_rmse": 0.15956590545209712,
+              "candidate_mean_rmse": 0.11398601368572499,
+              "mean_relative_change_fraction": -0.2856493161069146
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.036201737153563694,
+            0.03538531472036013,
+            0.03819269368090143
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.10599881362966569,
+            0.09808449099855747,
+            0.1072848792587006
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                1.882888625000816,
+                1.3507180246354848,
+                1.3837467505774976
+              ],
+              "candidate_rmse_by_seed": [
+                1.733170725806029,
+                1.350062698996332,
+                1.2679616377932317
+              ],
+              "baseline_mean_rmse": 1.5391178000712662,
+              "candidate_mean_rmse": 1.450398354198531,
+              "mean_relative_change_fraction": -0.05764305101833478
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0005414151154809748,
+                0.0004350239830406896,
+                0.0005275271159170134
+              ],
+              "candidate_rmse_by_seed": [
+                0.0005446025483209265,
+                0.00045112980282384986,
+                0.0005044469372783472
+              ],
+              "baseline_mean_rmse": 0.0005013220714795592,
+              "candidate_mean_rmse": 0.0005000597628077078,
+              "mean_relative_change_fraction": -0.0025179594988224974
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.2737426432892629,
+                0.21974579156692192,
+                0.23637376851214953
+              ],
+              "candidate_rmse_by_seed": [
+                0.2891361318786728,
+                0.25147254743014885,
+                0.23045417250461936
+              ],
+              "baseline_mean_rmse": 0.24328740112277814,
+              "candidate_mean_rmse": 0.2570209506044803,
+              "mean_relative_change_fraction": 0.056449900070128844
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                130.21972164467527,
+                116.51428913839347,
+                113.05354218602356
+              ],
+              "candidate_rmse_by_seed": [
+                129.73903304902245,
+                122.51826208601693,
+                111.28093168054417
+              ],
+              "baseline_mean_rmse": 119.92918432303077,
+              "candidate_mean_rmse": 121.17940893852786,
+              "mean_relative_change_fraction": 0.010424690391703129
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.2594366385159818,
+                0.15185042044852742,
+                0.2084820723884011
+              ],
+              "candidate_rmse_by_seed": [
+                0.2608650630828143,
+                0.15017407396302973,
+                0.19552650464564392
+              ],
+              "baseline_mean_rmse": 0.2065897104509701,
+              "candidate_mean_rmse": 0.20218854723049598,
+              "mean_relative_change_fraction": -0.0213038839682127
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.8683586273885202,
+                0.7860495453268772,
+                0.9976379768492197
+              ],
+              "candidate_rmse_by_seed": [
+                0.8319668236680384,
+                1.0273876835188651,
+                0.9122680000587088
+              ],
+              "baseline_mean_rmse": 0.8840153831882057,
+              "candidate_mean_rmse": 0.9238741690818708,
+              "mean_relative_change_fraction": 0.0450883396959838
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.020502064730033777,
+            0.05085011458398369,
+            0.026374230642414287
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.04134392014317764,
+            0.12709672456408702,
+            0.07884209694449076
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "lambda_0.5": {
+      "all_train_rows": {
+        "All valid OOF": {
+          "case_count": 29,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.6034623163342713,
+                0.4335447838895269,
+                0.5117367535219262
+              ],
+              "candidate_rmse_by_seed": [
+                0.5305458453222686,
+                0.46131302038864924,
+                0.500024975019334
+              ],
+              "baseline_mean_rmse": 0.5162479512485748,
+              "candidate_mean_rmse": 0.4972946135767506,
+              "mean_relative_change_fraction": -0.036713632714637456
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.000163505939295174,
+                0.00012886076886522012,
+                0.00013076978040790505
+              ],
+              "candidate_rmse_by_seed": [
+                0.0001493969639246466,
+                0.0001286610291905411,
+                0.00013468184535358324
+              ],
+              "baseline_mean_rmse": 0.00014104549618943306,
+              "candidate_mean_rmse": 0.00013757994615625697,
+              "mean_relative_change_fraction": -0.024570440934332582
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.05215851121741798,
+                0.048141498169229455,
+                0.04976201123994119
+              ],
+              "candidate_rmse_by_seed": [
+                0.06053756399503039,
+                0.06557916066735216,
+                0.05480014239076728
+              ],
+              "baseline_mean_rmse": 0.05002067354219621,
+              "candidate_mean_rmse": 0.06030562235104994,
+              "mean_relative_change_fraction": 0.20561396079918026
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                29.994462908421625,
+                26.97627657127686,
+                26.449187728257215
+              ],
+              "candidate_rmse_by_seed": [
+                25.91820621235216,
+                30.346825682225923,
+                26.293568858039215
+              ],
+              "baseline_mean_rmse": 27.8066424026519,
+              "candidate_mean_rmse": 27.51953358420577,
+              "mean_relative_change_fraction": -0.010325188287340525
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.08092991342928497,
+                0.06018725684895194,
+                0.06537700041665499
+              ],
+              "candidate_rmse_by_seed": [
+                0.07659533528597363,
+                0.06423811800558174,
+                0.06457479419317766
+              ],
+              "baseline_mean_rmse": 0.06883139023163064,
+              "candidate_mean_rmse": 0.06846941582824435,
+              "mean_relative_change_fraction": -0.0052588564921930425
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.2593450382945305,
+                0.2820366310201109,
+                0.28889476933184566
+              ],
+              "candidate_rmse_by_seed": [
+                0.23045119765844435,
+                0.29963487535885647,
+                0.25077805881404136
+              ],
+              "baseline_mean_rmse": 0.27675881288216236,
+              "candidate_mean_rmse": 0.26028804394378074,
+              "mean_relative_change_fraction": -0.059513078434089484
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.05958682052210969,
+            0.05427286146156005,
+            0.05923307738015075
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.11416369325799748,
+            0.07618745136482102,
+            0.09248287405215386
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.19383650242196976,
+                0.24383656517084296,
+                0.1839025513876861
+              ],
+              "candidate_rmse_by_seed": [
+                0.22338687130773688,
+                0.29911665472689425,
+                0.22664495223222825
+              ],
+              "baseline_mean_rmse": 0.20719187299349962,
+              "candidate_mean_rmse": 0.24971615942228645,
+              "mean_relative_change_fraction": 0.20524109278224922
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                3.985820462062033e-05,
+                3.963105263903167e-05,
+                3.615656358871497e-05
+              ],
+              "candidate_rmse_by_seed": [
+                4.3190893352603323e-05,
+                4.622871045140735e-05,
+                3.712039911055231e-05
+              ],
+              "baseline_mean_rmse": 3.854860694945566e-05,
+              "candidate_mean_rmse": 4.218000097152099e-05,
+              "mean_relative_change_fraction": 0.09420298966514573
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.02738887083881097,
+                0.035757178243080674,
+                0.03529541514400296
+              ],
+              "candidate_rmse_by_seed": [
+                0.026630096049169955,
+                0.04787708519819413,
+                0.035518227165272205
+              ],
+              "baseline_mean_rmse": 0.03281382140863153,
+              "candidate_mean_rmse": 0.036675136137545424,
+              "mean_relative_change_fraction": 0.1176734242814581
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                6.776586572582649,
+                13.971671603619763,
+                9.799783926429642
+              ],
+              "candidate_rmse_by_seed": [
+                10.021388594296168,
+                14.24432859574469,
+                12.215966951738508
+              ],
+              "baseline_mean_rmse": 10.18268070087735,
+              "candidate_mean_rmse": 12.160561380593123,
+              "mean_relative_change_fraction": 0.1942396838138465
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.024603315170756767,
+                0.02517321421560425,
+                0.02054294068667517
+              ],
+              "candidate_rmse_by_seed": [
+                0.025775175540751503,
+                0.02651556854057657,
+                0.02201186278427002
+              ],
+              "baseline_mean_rmse": 0.02343982335767873,
+              "candidate_mean_rmse": 0.024767535621866028,
+              "mean_relative_change_fraction": 0.056643441545063844
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.13813996200667694,
+                0.11714999480205586,
+                0.1251055669113702
+              ],
+              "candidate_rmse_by_seed": [
+                0.11767517699961413,
+                0.11961296150662729,
+                0.09624920484288339
+              ],
+              "baseline_mean_rmse": 0.126798507906701,
+              "candidate_mean_rmse": 0.11117911444970828,
+              "mean_relative_change_fraction": -0.12318278594008025
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.026091952366177586,
+            0.027219870092933335,
+            0.027169189449753064
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.060990467482714375,
+            0.05783381575299126,
+            0.07533430004627122
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                1.550928875549314,
+                0.9955481588851958,
+                1.2989281092575087
+              ],
+              "candidate_rmse_by_seed": [
+                1.3148522320831733,
+                0.9918054310508247,
+                1.2213236604541766
+              ],
+              "baseline_mean_rmse": 1.2818017145640062,
+              "candidate_mean_rmse": 1.1759937745293916,
+              "mean_relative_change_fraction": -0.08254626190026926
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0004288282469327422,
+                0.00033252155061423927,
+                0.00034030827983844294
+              ],
+              "candidate_rmse_by_seed": [
+                0.00038750090333838704,
+                0.00032658414336458045,
+                0.0003505669279233216
+              ],
+              "baseline_mean_rmse": 0.0003672193591284748,
+              "candidate_mean_rmse": 0.0003548839915420964,
+              "mean_relative_change_fraction": -0.033591278018822446
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.12261835337183546,
+                0.09386974570604967,
+                0.10083069579992635
+              ],
+              "candidate_rmse_by_seed": [
+                0.1487868043455292,
+                0.12981985684431982,
+                0.1178452386090606
+              ],
+              "baseline_mean_rmse": 0.10577293162593715,
+              "candidate_mean_rmse": 0.1321506332663032,
+              "mean_relative_change_fraction": 0.24938045334367787
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                78.9656780037743,
+                63.68609590575036,
+                66.86989660515306
+              ],
+              "candidate_rmse_by_seed": [
+                65.13475119083333,
+                73.54325701933192,
+                63.87185397601172
+              ],
+              "baseline_mean_rmse": 69.84055683822591,
+              "candidate_mean_rmse": 67.51662072872566,
+              "mean_relative_change_fraction": -0.03327487944981977
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.2090495143546652,
+                0.14934055282677924,
+                0.16837465888569275
+              ],
+              "candidate_rmse_by_seed": [
+                0.1959142187193396,
+                0.1597597054691216,
+                0.16493496045927317
+              ],
+              "baseline_mean_rmse": 0.17558824202237908,
+              "candidate_mean_rmse": 0.17353629488257813,
+              "mean_relative_change_fraction": -0.011686130666650363
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.6069327372476293,
+                0.7006590011954831,
+                0.7122254511154326
+              ],
+              "candidate_rmse_by_seed": [
+                0.5463375098135005,
+                0.7493278960839772,
+                0.6309123696820823
+              ],
+              "baseline_mean_rmse": 0.673272396519515,
+              "candidate_mean_rmse": 0.6421925918598533,
+              "mean_relative_change_fraction": -0.0461623034307197
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.14658388107250847,
+            0.129322975577274,
+            0.1443035384509425
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.26691346387775056,
+            0.1455271010025011,
+            0.162909452387599
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "valid_physics_train_only": {
+        "All valid OOF": {
+          "case_count": 29,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.7402341720964861,
+                0.5717374215276594,
+                0.5465030992329227
+              ],
+              "candidate_rmse_by_seed": [
+                0.7014138426267554,
+                0.5720823405554668,
+                0.5687700600800768
+              ],
+              "baseline_mean_rmse": 0.6194915642856894,
+              "candidate_mean_rmse": 0.6140887477540997,
+              "mean_relative_change_fraction": -0.008721372239861691
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0002049028298921295,
+                0.00016708660960457477,
+                0.00020067703494110867
+              ],
+              "candidate_rmse_by_seed": [
+                0.0001988988164780209,
+                0.0001706903409181979,
+                0.0001912026627373555
+              ],
+              "baseline_mean_rmse": 0.00019088882481260432,
+              "candidate_mean_rmse": 0.00018693060671119143,
+              "mean_relative_change_fraction": -0.02073572460461559
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.11197331214357999,
+                0.09625380527409974,
+                0.10772757825013354
+              ],
+              "candidate_rmse_by_seed": [
+                0.11701461403271878,
+                0.11772839374641172,
+                0.10378364933497031
+              ],
+              "baseline_mean_rmse": 0.1053182318892711,
+              "candidate_mean_rmse": 0.1128422190380336,
+              "mean_relative_change_fraction": 0.0714405000330145
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                49.11609834707954,
+                45.231922979756945,
+                43.2429341210669
+              ],
+              "candidate_rmse_by_seed": [
+                46.34871533394327,
+                49.79337009518132,
+                41.50423941642985
+              ],
+              "baseline_mean_rmse": 45.86365181596779,
+              "candidate_mean_rmse": 45.88210828185148,
+              "mean_relative_change_fraction": 0.0004024203296708606
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.10076827907771424,
+                0.062155969948383245,
+                0.08200447944549182
+              ],
+              "candidate_rmse_by_seed": [
+                0.10258966690844645,
+                0.06470582790612794,
+                0.07885026967820105
+              ],
+              "baseline_mean_rmse": 0.08164290949052977,
+              "candidate_mean_rmse": 0.08204858816425849,
+              "mean_relative_change_fraction": 0.0049689394493686034
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.35598565012368255,
+                0.31696464535572855,
+                0.407764480747626
+              ],
+              "candidate_rmse_by_seed": [
+                0.3583609870085265,
+                0.43357003138573935,
+                0.36192460035566854
+              ],
+              "baseline_mean_rmse": 0.36023825874234566,
+              "candidate_mean_rmse": 0.3846185395833115,
+              "mean_relative_change_fraction": 0.06767821087655057
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.02665039248600117,
+            0.03530506369802751,
+            0.0290282062135863
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.09960802335839614,
+            0.10257520268006401,
+            0.10382602124530198
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                0.26148605775542844,
+                0.29542308425558433,
+                0.20022819059556704
+              ],
+              "candidate_rmse_by_seed": [
+                0.279744182832322,
+                0.31231115720081276,
+                0.2573246799025792
+              ],
+              "baseline_mean_rmse": 0.25237911086885995,
+              "candidate_mean_rmse": 0.28312667331190466,
+              "mean_relative_change_fraction": 0.12183085334277766
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                4.244931667349965e-05,
+                4.588535926983716e-05,
+                4.678780444475043e-05
+              ],
+              "candidate_rmse_by_seed": [
+                4.777351878522771e-05,
+                4.800655821663618e-05,
+                4.812184967281874e-05
+              ],
+              "baseline_mean_rmse": 4.5040826796029084e-05,
+              "candidate_mean_rmse": 4.796730889156087e-05,
+              "mean_relative_change_fraction": 0.06497398701814672
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.050542068544820684,
+                0.05496406251982932,
+                0.06724922857281851
+              ],
+              "candidate_rmse_by_seed": [
+                0.047321380084527714,
+                0.06643818385645381,
+                0.06306820996709694
+              ],
+              "baseline_mean_rmse": 0.057585119879156176,
+              "candidate_mean_rmse": 0.058942591302692825,
+              "mean_relative_change_fraction": 0.023573302033326193
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                9.231768557525386,
+                14.183878938079884,
+                11.143025778200458
+              ],
+              "candidate_rmse_by_seed": [
+                10.356399732502448,
+                14.972519503690856,
+                10.635456361328362
+              ],
+              "baseline_mean_rmse": 11.519557757935244,
+              "candidate_mean_rmse": 11.988125199173888,
+              "mean_relative_change_fraction": 0.040675818558735255
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.031776506014569994,
+                0.028144891291264264,
+                0.0290917217058094
+              ],
+              "candidate_rmse_by_seed": [
+                0.03134344332219955,
+                0.02910808299830083,
+                0.030851522481229986
+              ],
+              "baseline_mean_rmse": 0.029671039670547888,
+              "candidate_mean_rmse": 0.030434349600576793,
+              "mean_relative_change_fraction": 0.02572575610778416
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.16234049238377304,
+                0.1329714939262757,
+                0.18338573004624262
+              ],
+              "candidate_rmse_by_seed": [
+                0.12911409731126683,
+                0.11669466907406104,
+                0.10862122331366623
+              ],
+              "baseline_mean_rmse": 0.15956590545209712,
+              "candidate_mean_rmse": 0.1181433298996647,
+              "mean_relative_change_fraction": -0.2595954031349622
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.02382150503222679,
+            0.030207935257675858,
+            0.030032401117231915
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.10599881362966569,
+            0.09808449099855747,
+            0.1072848792587006
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "target_metrics": {
+            "Qcool_J": {
+              "baseline_rmse_by_seed": [
+                1.882888625000816,
+                1.3507180246354848,
+                1.3837467505774976
+              ],
+              "candidate_rmse_by_seed": [
+                1.7543545668216132,
+                1.3278376645965089,
+                1.3897915566630135
+              ],
+              "baseline_mean_rmse": 1.5391178000712662,
+              "candidate_mean_rmse": 1.4906612626937117,
+              "mean_relative_change_fraction": -0.03148331945437233
+            },
+            "Wpump_J": {
+              "baseline_rmse_by_seed": [
+                0.0005414151154809748,
+                0.0004350239830406896,
+                0.0005275271159170134
+              ],
+              "candidate_rmse_by_seed": [
+                0.0005220641026891005,
+                0.0004436510005638345,
+                0.0005005752886678134
+              ],
+              "baseline_mean_rmse": 0.0005013220714795592,
+              "candidate_mean_rmse": 0.0004887634639735828,
+              "mean_relative_change_fraction": -0.025050976648428813
+            },
+            "COP": {
+              "baseline_rmse_by_seed": [
+                0.2737426432892629,
+                0.21974579156692192,
+                0.23637376851214953
+              ],
+              "candidate_rmse_by_seed": [
+                0.2920177013863842,
+                0.2699946570191693,
+                0.23071646695559722
+              ],
+              "baseline_mean_rmse": 0.24328740112277814,
+              "candidate_mean_rmse": 0.26424294178705027,
+              "mean_relative_change_fraction": 0.0861349193076244
+            },
+            "SCP_W_per_kg": {
+              "baseline_rmse_by_seed": [
+                130.21972164467527,
+                116.51428913839347,
+                113.05354218602356
+              ],
+              "candidate_rmse_by_seed": [
+                122.08247580489993,
+                128.7416045325142,
+                108.54449720760898
+              ],
+              "baseline_mean_rmse": 119.92918432303077,
+              "candidate_mean_rmse": 119.78952584834104,
+              "mean_relative_change_fraction": -0.001164507834169437
+            },
+            "deltaT_hot_cold_max_K": {
+              "baseline_rmse_by_seed": [
+                0.2594366385159818,
+                0.15185042044852742,
+                0.2084820723884011
+              ],
+              "candidate_rmse_by_seed": [
+                0.26488406282414173,
+                0.158300717299075,
+                0.19780557047020944
+              ],
+              "baseline_mean_rmse": 0.2065897104509701,
+              "candidate_mean_rmse": 0.20699678353114204,
+              "mean_relative_change_fraction": 0.001970442183607979
+            },
+            "Wtotal_for_COP_J": {
+              "baseline_rmse_by_seed": [
+                0.8683586273885202,
+                0.7860495453268772,
+                0.9976379768492197
+              ],
+              "candidate_rmse_by_seed": [
+                0.9093258574583497,
+                1.1303832366283442,
+                0.9359124985918512
+              ],
+              "baseline_mean_rmse": 0.8840153831882057,
+              "candidate_mean_rmse": 0.9918738642261816,
+              "mean_relative_change_fraction": 0.12200973318923913
+            }
+          },
+          "identity_residual_rmse_by_seed": [
+            0.04003266360133049,
+            0.05773645803483535,
+            0.021724628890491975
+          ],
+          "baseline_identity_residual_rmse_by_seed": [
+            0.04134392014317764,
+            0.12709672456408702,
+            0.07884209694449076
+          ],
+          "nonpositive_predicted_work_by_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "predeclared_gates": {
+    "lambda_0.1": {
+      "by_training_policy": {
+        "all_train_rows": {
+          "cop_rmse_better_all_three_seeds": false,
+          "cop_rmse_better_for_at_least_two_seeds": true,
+          "mean_cop_rmse_improvement_fraction": -0.025045079013892524,
+          "all_other_formal_target_mean_rmse_regressions_at_most_5_percent": true,
+          "other_formal_target_relative_changes": {
+            "Qcool_J": -0.04237190356567544,
+            "Wpump_J": -0.007886959397582327,
+            "SCP_W_per_kg": 0.006255743641687017,
+            "deltaT_hot_cold_max_K": -0.031633292227430165
+          },
+          "positive_predicted_work_all_seeds": true,
+          "all_three_seed_identity_residuals_finite": true
+        },
+        "valid_physics_train_only": {
+          "cop_rmse_better_all_three_seeds": false,
+          "cop_rmse_better_for_at_least_two_seeds": false,
+          "mean_cop_rmse_improvement_fraction": -0.038820614905830775,
+          "all_other_formal_target_mean_rmse_regressions_at_most_5_percent": true,
+          "other_formal_target_relative_changes": {
+            "Qcool_J": -0.04708669782172126,
+            "Wpump_J": -0.0019475839910841897,
+            "SCP_W_per_kg": 0.009312548008513222,
+            "deltaT_hot_cold_max_K": -0.024075319708580234
+          },
+          "positive_predicted_work_all_seeds": true,
+          "all_three_seed_identity_residuals_finite": true
+        }
+      },
+      "screen_gate_passed": false
+    },
+    "lambda_0.5": {
+      "by_training_policy": {
+        "all_train_rows": {
+          "cop_rmse_better_all_three_seeds": false,
+          "cop_rmse_better_for_at_least_two_seeds": false,
+          "mean_cop_rmse_improvement_fraction": -0.20561396079918026,
+          "all_other_formal_target_mean_rmse_regressions_at_most_5_percent": true,
+          "other_formal_target_relative_changes": {
+            "Qcool_J": -0.036713632714637456,
+            "Wpump_J": -0.024570440934332582,
+            "SCP_W_per_kg": -0.010325188287340525,
+            "deltaT_hot_cold_max_K": -0.0052588564921930425
+          },
+          "positive_predicted_work_all_seeds": true,
+          "all_three_seed_identity_residuals_finite": true
+        },
+        "valid_physics_train_only": {
+          "cop_rmse_better_all_three_seeds": false,
+          "cop_rmse_better_for_at_least_two_seeds": false,
+          "mean_cop_rmse_improvement_fraction": -0.0714405000330145,
+          "all_other_formal_target_mean_rmse_regressions_at_most_5_percent": true,
+          "other_formal_target_relative_changes": {
+            "Qcool_J": -0.008721372239861691,
+            "Wpump_J": -0.02073572460461559,
+            "SCP_W_per_kg": 0.0004024203296708606,
+            "deltaT_hot_cold_max_K": 0.0049689394493686034
+          },
+          "positive_predicted_work_all_seeds": true,
+          "all_three_seed_identity_residuals_finite": true
+        }
+      },
+      "screen_gate_passed": false
+    }
+  },
+  "any_screen_gate_passed": false,
+  "seed_spread_interpretation": "Three deterministic optimization seeds; not a confidence interval over designs.",
+  "source_sha256": {
+    "scalar_data": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "failure_label_audit": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "source_protocol": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+    "source_summary": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+    "source_predictions": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+    "source_cv_implementation": "040327ecaf70bbfb7237dc1e52337c2ed32f316f3a6d62058f9c147567d5f8ec",
+    "ensemble_implementation": "910893c2747507d27fb56160c0f18553eb088870374ce4fdf01f01951f3cd956",
+    "screen_implementation": "5e2181cf0ed2658124c8496300314309e92be88e1315f64ecd049943b00ff38d"
+  },
+  "artifacts": {
+    "lambda_0.1/all_train_rows/fold_01_seed_701.pt": "e12af8f4db1208db3077bd3a43a2726813243c4d459f9cd4fbab167648ea0c71",
+    "lambda_0.1/all_train_rows/fold_01_seed_702.pt": "1f2ce02024a284b656e6b55c8363a4ac1a03d52dd7e358eba9b8214a15cfeca7",
+    "lambda_0.1/all_train_rows/fold_01_seed_703.pt": "cc3433fabd421894fdf861c862ab2231b04de7c5251cd754cbc1febdd128321c",
+    "lambda_0.1/all_train_rows/fold_02_seed_701.pt": "c2ed422c538cb3f45f4a2613b20c431e93d22536dafc5760eb6bde98ffabf8e8",
+    "lambda_0.1/all_train_rows/fold_02_seed_702.pt": "8129f7bd6b2215e1c4c0f5b5afcbe5c734827d4dbbaf6e5e3a5487e7073d1f79",
+    "lambda_0.1/all_train_rows/fold_02_seed_703.pt": "aa49ceb33f97d79d33cdde7eb3871cc9eca499b9c845f8436fb0076c09452c03",
+    "lambda_0.1/all_train_rows/fold_03_seed_701.pt": "2219caec92dda7d52a88fd72ffa62bdbb4f12231140ea345fcd3cde2da43d717",
+    "lambda_0.1/all_train_rows/fold_03_seed_702.pt": "2d0584b39e278bcdb25c8dd7869d17dc2019a55a1a95fc0f313af180a8e72e53",
+    "lambda_0.1/all_train_rows/fold_03_seed_703.pt": "e43e055d720fa75e00e77571ed1de79535a31658b79d31a4b169afa4aed2d7b1",
+    "lambda_0.1/all_train_rows/fold_04_seed_701.pt": "0b7cdeba82c9c068983f96e97b8e02bb97684e40806cad81f22dfbe9b9439c43",
+    "lambda_0.1/all_train_rows/fold_04_seed_702.pt": "d2aa768af6a20d4df261dfdefef91b3d6b5a5793b192ce5a649aaa5f9e9e272c",
+    "lambda_0.1/all_train_rows/fold_04_seed_703.pt": "85f0ade74e4f37f4128397b074e06442d9791af5c23644283409b8682eea8a19",
+    "lambda_0.1/valid_physics_train_only/fold_01_seed_701.pt": "a9010791120217d5c246cdb6ce85da5ffcf765c0b54b98fa1c413411c1dc8dd1",
+    "lambda_0.1/valid_physics_train_only/fold_01_seed_702.pt": "d7d92366730b9fb18d3bf3c6a64dba164b76f10711ced7781f8706c892c56928",
+    "lambda_0.1/valid_physics_train_only/fold_01_seed_703.pt": "509b45e7348066c7e83b7de6d96097ffeb8200452476f363be71754263ef237d",
+    "lambda_0.1/valid_physics_train_only/fold_02_seed_701.pt": "a71dfc114c9a59eda765a95f03fe8b41c61de61b4c92695ed36b379756fafe45",
+    "lambda_0.1/valid_physics_train_only/fold_02_seed_702.pt": "9d8e529275794837878689a60e4fb4e702bc26ede54305e7a389ea6b180a53ba",
+    "lambda_0.1/valid_physics_train_only/fold_02_seed_703.pt": "0645a71ac557b66a2ce9df7bd11a9fb7121409c451c60e8f469164213de8a2f7",
+    "lambda_0.1/valid_physics_train_only/fold_03_seed_701.pt": "2017c00effe423b720d91b44ab1a1a5d9357a6b9c67de05f09cc8d2770b3ed95",
+    "lambda_0.1/valid_physics_train_only/fold_03_seed_702.pt": "b6590ed7b06e651738581457eb5deeea8f34cf6127b5b0d200b35dde3ed3f197",
+    "lambda_0.1/valid_physics_train_only/fold_03_seed_703.pt": "d8a644cc00abe27d5fa5c5c97d68703ec85f20a32ef2f13f9b1d1513d4aa0a92",
+    "lambda_0.1/valid_physics_train_only/fold_04_seed_701.pt": "32c9fdbb5198d4980033d0bb96609da542db71e4ec1d1fa7453c9277d942fb0b",
+    "lambda_0.1/valid_physics_train_only/fold_04_seed_702.pt": "27566c9ed2c8989afbfd762d107c205d4c389ce75f8d67e9792328732a376866",
+    "lambda_0.1/valid_physics_train_only/fold_04_seed_703.pt": "35061bbd8b7327a348b957dcdc10cd1332e512d9df3ba6dd305d13e8f847d85e",
+    "lambda_0.5/all_train_rows/fold_01_seed_701.pt": "0e698ca3be9c00c14f97df4c7fbd38d13e961621de5295fa9a8d6fe3242b6386",
+    "lambda_0.5/all_train_rows/fold_01_seed_702.pt": "2fbc34e4a3c25fefda9eadee77c508a31ccac100e6934d9d30be364dd5ca3670",
+    "lambda_0.5/all_train_rows/fold_01_seed_703.pt": "33a9e1eaa9f0613c5ec6f8ffd7512324b0a5d138a514d8d4065f198382c307e5",
+    "lambda_0.5/all_train_rows/fold_02_seed_701.pt": "1316a70d990d0e9ce2e70ee7de76ef81eda85f8304ea5439620a640a1957ff6f",
+    "lambda_0.5/all_train_rows/fold_02_seed_702.pt": "a353a7136ff4a0b287bf5fe81141ce7768b8d7df1e7b5ec79b27a5866f594227",
+    "lambda_0.5/all_train_rows/fold_02_seed_703.pt": "5e284e6d3151d7ebe3f6ed2b8236426690370034cd5053a79971efd205930c29",
+    "lambda_0.5/all_train_rows/fold_03_seed_701.pt": "8d56a39199bfd3cce44c59381ba9f7c0b732aa14cfc689b9c6e624546a3a82a6",
+    "lambda_0.5/all_train_rows/fold_03_seed_702.pt": "5155d4f57cd989adfdad71d409fd842a2100bdaf4d0f437bc3c5c3f5afc0be38",
+    "lambda_0.5/all_train_rows/fold_03_seed_703.pt": "54938076a7010636bf7d5ed2da9cce5894ec834f47ce366a76350d49f99ce980",
+    "lambda_0.5/all_train_rows/fold_04_seed_701.pt": "61fcdaf9b701d0f7101e6b2d37d624ba93fd0d294e70805f29460a5218c5b96c",
+    "lambda_0.5/all_train_rows/fold_04_seed_702.pt": "b87d3845e208d3571b9d5ebc5f74b313fded75f2cd6b000c9e2f5e155d975ca8",
+    "lambda_0.5/all_train_rows/fold_04_seed_703.pt": "ee275d7b7f4ec8c477bea6d1947c3d436ec3403b09694866a6ca641cc46fa2a1",
+    "lambda_0.5/valid_physics_train_only/fold_01_seed_701.pt": "c8357346ac5161cb46675dc7afed92d0c25d54a92b7cfe7b53359c6812b6e0fa",
+    "lambda_0.5/valid_physics_train_only/fold_01_seed_702.pt": "27eb2824ed14e875f1d8128bdb2cc86bccee2e213dc9dbf464b4184d64dbc51c",
+    "lambda_0.5/valid_physics_train_only/fold_01_seed_703.pt": "ab6688c4337cf83a3e588ab9e7cf0e440b6d9a2b4babdf7a072986404c9fd57f",
+    "lambda_0.5/valid_physics_train_only/fold_02_seed_701.pt": "047ea72f680a54cce5883a76367b3ab23bd7e3f8ddaf5ce761b69aed295b2cb5",
+    "lambda_0.5/valid_physics_train_only/fold_02_seed_702.pt": "c10d2f672fc7f59f55e1d7eac0df56c7ff748c91992479c6577c8bed3ef97e3f",
+    "lambda_0.5/valid_physics_train_only/fold_02_seed_703.pt": "e00982ba878e1d558d8f54f8f3f7a7e70e4d4837039c6a13338356afe75d5454",
+    "lambda_0.5/valid_physics_train_only/fold_03_seed_701.pt": "8bc75200f89f4050c269b2b2c4c817ba3ca941af0101298d30f6bf80eed5d816",
+    "lambda_0.5/valid_physics_train_only/fold_03_seed_702.pt": "f2d1a988f6aba0af38ac746152bf735be60331e696ad6380651303a313364066",
+    "lambda_0.5/valid_physics_train_only/fold_03_seed_703.pt": "1622cb00dbd0a35064f21b38b6b5fdd765d3305f7c8daf641f5179d7d3c4888f",
+    "lambda_0.5/valid_physics_train_only/fold_04_seed_701.pt": "bf517734249e33d543b0fe3032cea4e17b9a3f16fbeac039e40c1f62bd9dd6e4",
+    "lambda_0.5/valid_physics_train_only/fold_04_seed_702.pt": "670cc35483a12f2bce9fd7214cf7f51140b14817b6385b4cff1ab964fad21ba2",
+    "lambda_0.5/valid_physics_train_only/fold_04_seed_703.pt": "c878caaddeb2b06947e0fe3c79b1f0a539e0d8a958a76117aace96b00cf3c75d",
+    "per_case_predictions.csv": "8bff4a09868839ab567368acc646cffe31c6751796a09a1f9486e75e8090b63b",
+    "predictions.npz": "a395a83dbe4e02be6b93a597d7053b86640900ef35a3909f1811bfa80ec5447c",
+    "protocol.json": "bc42303c067a73051c338975bb7cd9f1a0584632ec6ac7e7e6123c290250cc0b"
+  }
+}

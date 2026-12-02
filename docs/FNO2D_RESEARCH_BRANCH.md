@@ -39,11 +39,11 @@ The earlier three-seed fixed-split screen is now complemented by a four-fold, ca
 
 此前的三种子固定划分筛选现由一项四折、按工况分组的容量对照补充；该对照只使用归档训练集中的 8 个工况。参考 FNO2D 的汇总折外全场 RMSE 为 **3.518 ± 0.271 K**，同折 POD/Ridge 为 **1.685 K**。该结果只支持在小规模 FNO2D 候选中保留参考结构，不能据此让 FNO2D 替代低秩基线。详见[按工况分组报告](FNO2D_CASE_CV_20261201.md)。
 
-The case-grouped comparison is now extended to a dense field MLP, an end-to-end DeepONet and a Fourier-feature coordinate operator on the same eight cases, folds, seeds and 150-update budget. Their full-field RMSE values are **0.840 ± 0.019 K**, **1.014 ± 0.013 K** and **0.867 ± 0.021 K**, respectively; each is below the matched POD/Ridge score of **1.685 K**. The new models standardize entry fields using training-fold statistics, while the existing FNO2D pipeline passes entry temperatures in raw units, so the result is a matched-data and update-budget screen rather than a pure architecture ablation. See the [full comparison](OPERATOR_CASE_GROUPED_PARITY_20261201.md).
+The case-grouped comparison is now extended to a dense field MLP, an end-to-end DeepONet and a Fourier-feature coordinate operator on the same eight cases, folds, seeds and 150-update budget. Their full-field RMSE values are **0.840 ± 0.019 K**, **1.014 ± 0.013 K** and **0.867 ± 0.021 K**, respectively; each is below the matched POD/Ridge score of **1.685 K**. The additional operator baselines standardize entry fields using training-fold statistics, while the existing FNO2D pipeline passes entry temperatures in raw units, so the result is a matched-data and update-budget screen rather than a pure architecture ablation. See the [full comparison](OPERATOR_CASE_GROUPED_PARITY_20261201.md).
 
 Independent material and mesh truth and a genuinely untouched confirmation cohort remain open. The fixed-split held-out reports above are historical evidence and were not used in the new capacity selections.
 
-按工况分组的对照现已扩展至稠密场 MLP、端到端 DeepONet 和 Fourier 特征坐标算子，使用同一组 8 个工况、折分、种子和每次 150 次更新。三者的全场 RMSE 分别为 **0.840 ± 0.019 K**、**1.014 ± 0.013 K** 和 **0.867 ± 0.021 K**，均低于同折 POD/Ridge 的 **1.685 K**。新模型按训练折统计量标准化入口场，而已有 FNO2D 流程仍使用原始单位入口温度，因此这是匹配数据与更新预算的筛选，不是纯架构消融。详见[完整对照](OPERATOR_CASE_GROUPED_PARITY_20261201.md)。
+按工况分组的对照现已扩展至稠密场 MLP、端到端 DeepONet 和 Fourier 特征坐标算子，使用同一组 8 个工况、折分、种子和每次 150 次更新。三者的全场 RMSE 分别为 **0.840 ± 0.019 K**、**1.014 ± 0.013 K** 和 **0.867 ± 0.021 K**，均低于同折 POD/Ridge 的 **1.685 K**。新增算子基线按训练折统计量标准化入口场，而已有 FNO2D 流程仍使用原始单位入口温度，因此这是匹配数据与更新预算的筛选，不是纯架构消融。详见[完整对照](OPERATOR_CASE_GROUPED_PARITY_20261201.md)。
 
 独立材料和网格真值，以及真正未触碰的确认队列，仍未补齐。上述固定划分留出报告属于历史证据，没有用于新的容量筛选。
 

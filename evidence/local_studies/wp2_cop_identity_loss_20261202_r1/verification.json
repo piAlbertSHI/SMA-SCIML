@@ -1,0 +1,18 @@
+{
+  "status": "verified_wp2_cop_identity_loss_screen",
+  "source_hashes_match": true,
+  "training_role_and_validity_boundary_verified": true,
+  "valid_oof_case_count": 29,
+  "parameter_group_labels_verified": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "baseline_oof_exactly_matches_frozen_source": true,
+  "candidate_checkpoint_replay_count": 48,
+  "candidate_checkpoints_replay_exactly": true,
+  "metrics_and_gates_recomputed": true,
+  "per_case_csv_row_count": 522,
+  "calibration_or_test_rows_used": false,
+  "fresh_physical_solver_calls": 0,
+  "verification_scope": "Data/split containment, deterministic replay, metric reconstruction and report-label integrity; no independent-design inference."
+}

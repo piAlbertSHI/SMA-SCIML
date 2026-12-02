@@ -185,6 +185,35 @@ The conclusion is therefore to retain direct COP prediction for the current scal
 
 因此当前标量基线保留直接 COP 预测，并将比值规则作为负面后处理对照。若后续要实现恒等关系感知模型，需要在训练阶段加入约束，或采用带正分母的联合参数化；本审计没有测试这些方法。确定性的 r2 证据包包含 174 条唯一的“工况–策略–种子”记录，并保留 r1 导出缺陷作为被替代的审计轨迹。详见[协议](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/protocol.json)、[结果摘要](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/summary.json)、[核验记录](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/verification.json)、[逐工况 CSV](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/per_case_predictions.csv)和[审计脚本](../examples/audit_wp2_cop_ratio_postprocessing.py)。
 
+## Training-time COP identity screen / 训练期 COP 恒等约束筛选
+
+A fixed-budget follow-up tested a training-time consistency penalty while keeping the same four parameter-stratified folds and the same 29 valid training-role OOF cases. The candidate MLP uses the seven scalar inputs and predicts six standardized outputs: $Q_{cool}$, $W_{pump}$, COP, SCP, maximum temperature span and $W_{total,COP}$. Its architecture is **7 → 32 → 32 → 6** with SiLU activations and AdamW. The loss is the standardized six-target MSE plus
+
+$$
+\lambda\left(\widehat{\mathrm{COP}}-\frac{\widehat{Q}_{cool}}{\operatorname{softplus}(\widehat{W}_{total,COP})}\right)^2,
+$$
+
+where the positive denominator is used during training. The screen covered two training policies, two penalty strengths ($\lambda=0.1$ and $0.5$), four folds and three seeds: **48 new fits**, **24 baseline checkpoint replays**, and **0 physical-solver calls**. Calibration and historical test rows remained closed.
+
+| Training policy / 训练策略 | $\lambda$ | COP RMSE change | Identity-residual change | Gate |
+|---|---:|---:|---:|---|
+| All training rows / 全部训练记录 | 0.1 | +2.50% | −28.7% | Reject / 拒绝 |
+| Physics-valid rows only / 仅物理有效记录 | 0.1 | +3.88% | −64.3% | Reject / 拒绝 |
+| All training rows / 全部训练记录 | 0.5 | +20.56% | −38.8% | Reject / 拒绝 |
+| Physics-valid rows only / 仅物理有效记录 | 0.5 | +7.14% | −70.3% | Reject / 拒绝 |
+
+The identity residual fell in every branch, and predicted total work remained positive. However, no branch achieved a mean COP-RMSE improvement together with the required seed-wise improvement rule. Parameter 2 contains only four scored OOF cases and is descriptive. The direct five-output COP model therefore remains the scalar reference; the identity penalty is retained as a negative training-method result rather than a promoted model. The evidence bundle is [protocol](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/protocol.json), [summary](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/summary.json), [verification](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/verification.json) and [screen script](../examples/wp2_cop_identity_loss_screen.py).
+
+固定预算的后续筛选在相同的四折参数分层划分和 29 个有效训练角色 OOF 工况上测试训练期恒等约束。候选 MLP 使用 7 个标量输入，预测六个标准化输出：$Q_{cool}$、$W_{pump}$、COP、SCP、最大温差和 $W_{total,COP}$。结构为 **7 → 32 → 32 → 6**，激活函数为 SiLU，优化器为 AdamW。损失为六目标标准化 MSE 加上
+
+$$
+\lambda\left(\widehat{\mathrm{COP}}-\frac{\widehat{Q}_{cool}}{\operatorname{softplus}(\widehat{W}_{total,COP})}\right)^2,
+$$
+
+训练时使用正分母。筛选覆盖两种训练策略、两个约束强度（$\lambda=0.1$ 和 $0.5$）、四折和三种子，共 **48 次新拟合**、**24 个基线检查点回放**和 **0 次物理求解器调用**；校准集和历史测试集均保持关闭。
+
+恒等残差在所有分支均降低，预测总功始终为正，但没有分支同时满足平均 COP RMSE 改善和预先规定的逐种子改善条件。Parameter 2 只有 4 个评分 OOF 工况，结果仅作描述。因此当前标量参考仍为直接输出的五目标模型；恒等约束作为负面的训练方法结果保留，不晋升为默认模型。证据见[实验协议](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/protocol.json)、[结果摘要](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/verification.json)和[筛选脚本](../examples/wp2_cop_identity_loss_screen.py)。
+
 ## Leakage-safe failure-risk diagnostic / 无泄漏失败风险诊断
 
 A separate diagnostic fit a class-balanced Logistic model to the five physical design features and two material indicators. Standardization and fitting were repeated inside each of five training folds. The 37-case training OOF result reached ROC-AUC **0.832**, average precision **0.491** and Brier score **0.149**. The frozen model was then evaluated on the untouched roles. The calibration role contains **13 valid and 0 invalid cases**, so calibration metrics are unavailable. The 13-case test role contains one invalid case and gives ROC-AUC **0.417**, average precision **0.125** and balanced accuracy **0.417**. The invalid test case `paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c` was missed at the fixed 0.5 threshold.

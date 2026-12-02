@@ -1,0 +1,439 @@
+{
+  "status": "prepared_before_wp2_cop_identity_loss_training",
+  "schema": "wp2_cop_identity_loss_screen_v1",
+  "purpose": "Test a training-time consistency penalty for the exact archived identity COP = Qcool / total work.",
+  "evidence_scope": {
+    "source_role": "original training role only",
+    "scored_cases": "29 reconciled valid-physics OOF training cases",
+    "case_counts_by_parameter_group": {
+      "Parameter 1": 25,
+      "Parameter 2": 4
+    },
+    "validation": "same frozen four-fold split and exact baseline checkpoints as the direct-output reference",
+    "calibration_cases_used": false,
+    "test_cases_used": false,
+    "fresh_physical_solver_calls": 0,
+    "new_design_or_unseen_material_claim": false
+  },
+  "sources": {
+    "data": "data/scalar63.npz",
+    "fixed_oof_reference": "evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1",
+    "source_sha256": {
+      "scalar_data": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+      "failure_label_audit": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+      "source_protocol": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+      "source_summary": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+      "source_predictions": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+      "source_cv_implementation": "040327ecaf70bbfb7237dc1e52337c2ed32f316f3a6d62058f9c147567d5f8ec",
+      "ensemble_implementation": "910893c2747507d27fb56160c0f18553eb088870374ce4fdf01f01951f3cd956",
+      "screen_implementation": "5e2181cf0ed2658124c8496300314309e92be88e1315f64ecd049943b00ff38d"
+    }
+  },
+  "folding": {
+    "method": "reuse exact four parameter-stratified folds from the direct-output baseline",
+    "folds": [
+      {
+        "fold": 1,
+        "validation_case_ids": [
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c"
+        ],
+        "validation_group_counts": {
+          "Parameter 1": 7,
+          "Parameter 2": 1
+        },
+        "policies": {
+          "all_train_rows": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+              "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+              "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+              "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+              "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+              "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 29,
+            "training_group_counts": {
+              "Parameter 1": 24,
+              "Parameter 2": 5,
+              "invalid_physics_rows": 8
+            }
+          },
+          "valid_physics_train_only": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 21,
+            "training_group_counts": {
+              "Parameter 1": 18,
+              "Parameter 2": 3,
+              "invalid_physics_rows": 0
+            }
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "validation_case_ids": [
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+        ],
+        "validation_group_counts": {
+          "Parameter 1": 6,
+          "Parameter 2": 1
+        },
+        "policies": {
+          "all_train_rows": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+              "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+              "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+              "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+              "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+            ],
+            "training_count": 30,
+            "training_group_counts": {
+              "Parameter 1": 25,
+              "Parameter 2": 5,
+              "invalid_physics_rows": 8
+            }
+          },
+          "valid_physics_train_only": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c"
+            ],
+            "training_count": 22,
+            "training_group_counts": {
+              "Parameter 1": 19,
+              "Parameter 2": 3,
+              "invalid_physics_rows": 0
+            }
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "validation_case_ids": [
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c"
+        ],
+        "validation_group_counts": {
+          "Parameter 1": 6,
+          "Parameter 2": 1
+        },
+        "policies": {
+          "all_train_rows": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+              "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+              "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+              "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+              "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 30,
+            "training_group_counts": {
+              "Parameter 1": 25,
+              "Parameter 2": 5,
+              "invalid_physics_rows": 8
+            }
+          },
+          "valid_physics_train_only": {
+            "training_case_ids": [
+              "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+              "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 22,
+            "training_group_counts": {
+              "Parameter 1": 19,
+              "Parameter 2": 3,
+              "invalid_physics_rows": 0
+            }
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "validation_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c"
+        ],
+        "validation_group_counts": {
+          "Parameter 1": 6,
+          "Parameter 2": 1
+        },
+        "policies": {
+          "all_train_rows": {
+            "training_case_ids": [
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+              "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+              "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+              "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 30,
+            "training_group_counts": {
+              "Parameter 1": 25,
+              "Parameter 2": 5,
+              "invalid_physics_rows": 8
+            }
+          },
+          "valid_physics_train_only": {
+            "training_case_ids": [
+              "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+              "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+              "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+              "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+              "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+              "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+              "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+              "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+              "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+              "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+              "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+              "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+              "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+              "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+              "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+              "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+              "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+              "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+              "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+              "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+              "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+              "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+            ],
+            "training_count": 22,
+            "training_group_counts": {
+              "Parameter 1": 19,
+              "Parameter 2": 3,
+              "invalid_physics_rows": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "model": {
+    "architecture": "7 -> 32 -> 32 -> 6 MLP ensemble",
+    "members": 3,
+    "epochs_per_member": 300,
+    "optimizer": "AdamW(lr=0.002, weight_decay=0.0001), full-batch, gradient norm clip 10",
+    "seed_values": [
+      701,
+      702,
+      703
+    ],
+    "output_scalers": "StandardScaler fitted on each fold/policy training subset only"
+  },
+  "training_policies": [
+    "all_train_rows",
+    "valid_physics_train_only"
+  ],
+  "identity_loss": {
+    "equation": "standardized six-target MSE + lambda * standardized (COP_pred - Qcool_pred / softplus(Wtotal_pred))^2",
+    "lambda_values": [
+      0.1,
+      0.5
+    ],
+    "positive_training_denominator": "softplus of the raw predicted total-work output, plus 1e-12",
+    "evaluation_denominator": "unmodified raw predicted total work; nonpositive values fail the gate"
+  },
+  "predeclared_screen_gate": {
+    "per_training_policy": [
+      "mean COP RMSE improves and at least two of three seeds improve",
+      "mean RMSE regression is at most 5% for each other formal WP2 target",
+      "predicted total work remains positive for every scored OOF case and seed",
+      "identity residual is finite for all three seeds"
+    ],
+    "promotion": "never automatic; this screen uses development OOF cases and cannot promote a default model"
+  },
+  "parameter_naming": "Use Parameter 1 and Parameter 2 in summaries and figures; preserve raw case IDs only as audit keys.",
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.0",
+    "torch": "2.13.0+cpu"
+  },
+  "expected_fits": 48,
+  "fresh_physical_solver_calls": 0
+}
