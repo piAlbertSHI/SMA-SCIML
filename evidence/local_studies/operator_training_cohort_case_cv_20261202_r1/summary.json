@@ -1,0 +1,3279 @@
+{
+  "POD_Ridge_fit_count": 6,
+  "calibration_and_test_fields_read": false,
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "decision": "Internal training-role cross-validation only; no checkpoint promotion and no calibration/test evaluation.",
+  "fold_count": 6,
+  "fresh_solver_calls": 0,
+  "models": {
+    "POD_Ridge": {
+      "case_oof_scores_by_hash": {
+        "deterministic": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 1.4255696152290298,
+            "htf_rmse_K": 1.6658973267649484,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.1354662268891524
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 1.0763759690883794,
+            "htf_rmse_K": 1.4159050449978254,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.55891265615622
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 1.211700757616709,
+            "htf_rmse_K": 1.5249592766882092,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7816243704365851
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.9155120273056289,
+            "htf_rmse_K": 1.0983873400197948,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.685470492119657
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 1.491351038827963,
+            "htf_rmse_K": 1.9473708781481573,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.809939815644942
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.7650692315885936,
+            "htf_rmse_K": 0.9949585025400999,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4251110872116654
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.9292239894422949,
+            "htf_rmse_K": 1.186173877639846,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.565602313569313
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 1.2646346899057557,
+            "htf_rmse_K": 1.4113363230536038,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 1.0985133504220994
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 1.336433897875057,
+            "htf_rmse_K": 1.6062992918088554,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.995948649235193
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 1.101380217750855,
+            "htf_rmse_K": 1.417462052640892,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6456609771613191
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 2.2789441418134673,
+            "htf_rmse_K": 2.534110701842247,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.9913452121167827
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 1.0680112737153458,
+            "htf_rmse_K": 1.3105402892170512,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7508530561335142
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.7663959560863022,
+            "htf_rmse_K": 0.8533686800598858,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6681971407479402
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 1.0121353980171797,
+            "htf_rmse_K": 1.3601220479396772,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4459867066933358
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 1.5582641151462724,
+            "htf_rmse_K": 1.776127382499311,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 1.3045097263881702
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 1.1703909347906165,
+            "htf_rmse_K": 1.4012091126103803,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8810464818712672
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.9162197060706467,
+            "htf_rmse_K": 1.1806759626529144,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5337802645264981
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.7817019233491169,
+            "htf_rmse_K": 1.0174289351518353,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4323819559732114
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.9619360329963721,
+            "htf_rmse_K": 1.2038782351389659,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6334974807465958
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.6883344386517753,
+            "htf_rmse_K": 0.8203492079662376,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5240570349277606
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.7972507111259589,
+            "htf_rmse_K": 0.9207082771558619,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6507792722255211
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 1.7455476556454461,
+            "htf_rmse_K": 1.8624027165907537,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.6202868133432449
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 1.3353323829237804,
+            "htf_rmse_K": 1.8051673612246149,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5546133281297565
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.7775878150758956,
+            "htf_rmse_K": 0.923002862955478,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5977887045478542
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 1.0802508457551432,
+            "htf_rmse_K": 1.309863113172223,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7862203280634356
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 1.5363925404028014,
+            "htf_rmse_K": 2.018313491574626,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8046208586275837
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 1.2840817207916546,
+            "htf_rmse_K": 1.4214046620141798,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 1.1301949027255738
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.8801206577392467,
+            "htf_rmse_K": 1.002149570813764,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7381876333809155
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.9638618686414592,
+            "htf_rmse_K": 1.1740670762552272,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6925502899396643
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.7604839252533209,
+            "htf_rmse_K": 0.968144344941615,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46836751434633916
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.9200784217190444,
+            "htf_rmse_K": 0.9986666181514482,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8341184508305547
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.9393228065851463,
+            "htf_rmse_K": 1.2188799238216435,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5281916330713096
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.9068196967011803,
+            "htf_rmse_K": 1.0788993343581539,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6932677339758239
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.9501152088662521,
+            "htf_rmse_K": 1.240117726835097,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5172483386413879
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 1.3963115876827101,
+            "htf_rmse_K": 1.6679198477526669,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 1.0570787488483258
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 1.1411443088155158,
+            "htf_rmse_K": 1.5354373947407423,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.49684270540669595
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.7435945463287147,
+            "htf_rmse_K": 0.9632231078422214,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4219797900117804
+          }
+        }
+      },
+      "family": "Training-fold POD basis (rank 16) with Ridge coefficient regression",
+      "parameter_group_oof_score": {
+        "1": {
+          "case_count": 31,
+          "field_rmse_K": 1.0677794211473903,
+          "htf_rmse_K": 1.3234780332163318,
+          "sma_rmse_K": 0.727125628791574
+        },
+        "2": {
+          "case_count": 6,
+          "field_rmse_K": 1.5168374610366893,
+          "htf_rmse_K": 1.7310255845741518,
+          "sma_rmse_K": 1.2669420633786599
+        }
+      },
+      "pooled_oof_score": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 1.1525472958370377,
+        "htf_rmse_K": 1.3976632495017955,
+        "sma_rmse_K": 0.8386107435959891
+      },
+      "seed_pooled_oof_scores": {
+        "deterministic": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 1.1525472958370377,
+          "htf_rmse_K": 1.3976632495017955,
+          "sma_rmse_K": 0.8386107435959891
+        }
+      },
+      "stage_oof_score": {
+        "2": {
+          "case_count": 37,
+          "field_rmse_K": 1.2958786325682123,
+          "htf_rmse_K": 1.6269800390624083,
+          "sma_rmse_K": 0.843527600725788
+        },
+        "4": {
+          "case_count": 37,
+          "field_rmse_K": 0.9886501443562714,
+          "htf_rmse_K": 1.122435330212089,
+          "sma_rmse_K": 0.833664887927416
+        }
+      },
+      "trainable_parameters": null
+    },
+    "deeponet": {
+      "case_oof_scores_by_hash": {
+        "20261121": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.9394062994228936,
+            "htf_rmse_K": 0.9756841810409486,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9016699893294017
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.8165623639298822,
+            "htf_rmse_K": 0.8847605909259902,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7421232277174776
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.6626189911496111,
+            "htf_rmse_K": 0.7640228101700173,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5425836344787468
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.5510124082286791,
+            "htf_rmse_K": 0.6440888919045575,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4386101314027028
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.9084446034138546,
+            "htf_rmse_K": 0.9974070419702828,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8097668723599413
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.49492221147223137,
+            "htf_rmse_K": 0.5701699846380647,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4059583469211556
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.6835535762811807,
+            "htf_rmse_K": 0.754461525131367,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.60438298320687
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.6694706188430607,
+            "htf_rmse_K": 0.767675172922206,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5541269239687622
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.88296609976444,
+            "htf_rmse_K": 0.9915255311693564,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7590358276825803
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.6937540529582721,
+            "htf_rmse_K": 0.7771164152406439,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5988985299327333
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 1.3461457226934626,
+            "htf_rmse_K": 1.3684964246787388,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.3234176019281738
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.6242560988376913,
+            "htf_rmse_K": 0.7394363312265243,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.48231241528117924
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.7341501542511759,
+            "htf_rmse_K": 0.6260749580564381,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.8282409340697187
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.5773057319881875,
+            "htf_rmse_K": 0.6952311282259339,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.42803912755556445
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.9330949253508816,
+            "htf_rmse_K": 0.9919733191081822,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8702420431171036
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.7858924304642191,
+            "htf_rmse_K": 0.8571813505991468,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7074559751015872
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.5635561279993848,
+            "htf_rmse_K": 0.6671186329038734,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43605475395159377
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.505420250116658,
+            "htf_rmse_K": 0.5674876758950674,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43457680122526704
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.6262210713700234,
+            "htf_rmse_K": 0.7195759325855778,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5162520098742819
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.48811080523653144,
+            "htf_rmse_K": 0.47912411102379854,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4969350084397004
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.4830088388055187,
+            "htf_rmse_K": 0.5442549994348839,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4127730276055422
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 1.0133612216584875,
+            "htf_rmse_K": 0.9935959114531591,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.032748321647598
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.832133804501646,
+            "htf_rmse_K": 0.964634785626056,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6740720047212614
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.4895341170602872,
+            "htf_rmse_K": 0.5475371822845553,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4236629999750741
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.6140809660554089,
+            "htf_rmse_K": 0.6729530784752819,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5489307970170098
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.8902953809225505,
+            "htf_rmse_K": 1.00986407602326,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.751948321722807
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.6728255525307376,
+            "htf_rmse_K": 0.7791749960798475,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5461453778624827
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.56404796664751,
+            "htf_rmse_K": 0.6341785022501819,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.48385725647353617
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.6181213142649965,
+            "htf_rmse_K": 0.7084318940207635,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5121251505555326
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.500094205394384,
+            "htf_rmse_K": 0.5558696629641129,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43726118777481765
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.5945043639252192,
+            "htf_rmse_K": 0.7015762987290788,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4633158474667853
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.5445832011801047,
+            "htf_rmse_K": 0.6439939177486267,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4223902933519141
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.5180554541255893,
+            "htf_rmse_K": 0.5616989975764255,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4703797861517645
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.5872851202760766,
+            "htf_rmse_K": 0.6918324377807256,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.45953835860540543
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.73141018638278,
+            "htf_rmse_K": 0.8267724555843708,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6215858976649773
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.7569091036035394,
+            "htf_rmse_K": 0.8316749931198022,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6738987224019676
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.4849496117530534,
+            "htf_rmse_K": 0.5439275957486122,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.41772601362856115
+          }
+        },
+        "20261122": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.9675081658135322,
+            "htf_rmse_K": 0.9819789349505158,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9528176494719129
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.9236497915214611,
+            "htf_rmse_K": 0.9285612598397626,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9187120666890525
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.7524842497796699,
+            "htf_rmse_K": 0.8528841146505233,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6364383546815342
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.6053193806414777,
+            "htf_rmse_K": 0.7065559539472399,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.48332368977949985
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.9596728926059972,
+            "htf_rmse_K": 1.1019304687417872,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7922710165492791
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.5005538937778543,
+            "htf_rmse_K": 0.5654845162977006,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.42583525333149497
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.7197400644619218,
+            "htf_rmse_K": 0.7859179611106519,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6468264675992926
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.7615270401033905,
+            "htf_rmse_K": 0.847439421201809,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6646001000680065
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.9791481798949071,
+            "htf_rmse_K": 1.097611442583271,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.8442223862782186
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.7124650500257539,
+            "htf_rmse_K": 0.76451908415614,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6562952574698806
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 1.4679147720725834,
+            "htf_rmse_K": 1.5462216402912452,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.3851881443446086
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.6563305027459102,
+            "htf_rmse_K": 0.779638935462863,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5036889794106402
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.6495158397523585,
+            "htf_rmse_K": 0.6538942162058512,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6451077477375067
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.6320990868933176,
+            "htf_rmse_K": 0.7612740792686898,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46857260647240156
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.9350355867137236,
+            "htf_rmse_K": 1.0028431216381832,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8619099548242489
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.7744881864747645,
+            "htf_rmse_K": 0.8444030774385204,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.697601135886615
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.5956674299972027,
+            "htf_rmse_K": 0.7035541623654152,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46330434374959595
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.534163359752482,
+            "htf_rmse_K": 0.6104799363330199,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4449440831598405
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.6761041378852958,
+            "htf_rmse_K": 0.7868832084729771,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5431836031716268
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.5125949113810401,
+            "htf_rmse_K": 0.5056066706002728,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5194891538732833
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.5311367404044713,
+            "htf_rmse_K": 0.5885864429068126,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4666674118055371
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 1.0770318057678374,
+            "htf_rmse_K": 1.1390832244096138,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.0111797214836016
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.8719818940394176,
+            "htf_rmse_K": 1.0257286319285701,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.684533140693045
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.5521710375184748,
+            "htf_rmse_K": 0.5956636646193361,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5049460446431092
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.6990494540014237,
+            "htf_rmse_K": 0.7479020798212798,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6465158600362262
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.9529124645158062,
+            "htf_rmse_K": 1.0770580099030507,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8099570194540296
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.7667263265760424,
+            "htf_rmse_K": 0.8807900284930741,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6324139826385513
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.5623069224557102,
+            "htf_rmse_K": 0.6460289805920075,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4637075655178335
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.6568185647875773,
+            "htf_rmse_K": 0.7432887090900439,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5570845079864292
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.5285199736645473,
+            "htf_rmse_K": 0.5938082277505412,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4539366847705843
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.5468637731561883,
+            "htf_rmse_K": 0.6164407579453854,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4670340081032265
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.5938609968361012,
+            "htf_rmse_K": 0.7025156618637506,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46023201970579125
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.6022076310794917,
+            "htf_rmse_K": 0.6505890403613342,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.549583444458132
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.6303929542695568,
+            "htf_rmse_K": 0.7305269968319792,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5109998634882875
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.8090281476788018,
+            "htf_rmse_K": 0.919627218341858,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6806899931378477
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.7670409796540107,
+            "htf_rmse_K": 0.8912507754455951,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6183654131699107
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.5432771736580997,
+            "htf_rmse_K": 0.5923612081595547,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.48929375011706266
+          }
+        },
+        "20261123": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.9084900084933674,
+            "htf_rmse_K": 0.8349531910924164,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9765046644789506
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.7353686932016364,
+            "htf_rmse_K": 0.8226146604707181,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6362698721932466
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.6192976814807546,
+            "htf_rmse_K": 0.7015002093464697,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5243631307231045
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.5356751969108471,
+            "htf_rmse_K": 0.6191135832748903,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4365709612141821
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.8024528042469683,
+            "htf_rmse_K": 0.8744208938949471,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7233595968863672
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.45542780338286903,
+            "htf_rmse_K": 0.5029103095690552,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4023806515197363
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.6249293627531544,
+            "htf_rmse_K": 0.6915175128167361,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5503425717949526
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.6327586927472428,
+            "htf_rmse_K": 0.7156865572203026,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5371776971436452
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.8569823477913463,
+            "htf_rmse_K": 0.9506375971376658,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7517483939193091
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.6549931317055404,
+            "htf_rmse_K": 0.6914971231496009,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.616330863934858
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 1.2238784378995158,
+            "htf_rmse_K": 1.2263146927645605,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.2214373237380947
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.5707247795707543,
+            "htf_rmse_K": 0.6653114541054198,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4569619426914063
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.6288863533966371,
+            "htf_rmse_K": 0.5559196470380106,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6942257824470175
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.554188295364312,
+            "htf_rmse_K": 0.6634917675338234,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4171666427849267
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.7646705022545904,
+            "htf_rmse_K": 0.8443232103744757,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.675692437769962
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.6988271853211395,
+            "htf_rmse_K": 0.7259776477751589,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6705783509915749
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.519114036654176,
+            "htf_rmse_K": 0.6127645720934725,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.40432455439892573
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.49824171930756406,
+            "htf_rmse_K": 0.5524488420249866,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4373670068287802
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.5788303588708195,
+            "htf_rmse_K": 0.6788608758317574,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.45742439808779617
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.49010172345326664,
+            "htf_rmse_K": 0.485491606676387,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4946688776449402
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.4826812664480233,
+            "htf_rmse_K": 0.5233089304193651,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4383037454814589
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 1.0008455171298454,
+            "htf_rmse_K": 0.9578346699554284,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.042082647081886
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.7663000745709811,
+            "htf_rmse_K": 0.8752288142419364,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6390666094356958
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.47540578894201857,
+            "htf_rmse_K": 0.515995618238365,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43101026702153356
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.5772655430347199,
+            "htf_rmse_K": 0.6340601878594981,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5142360280279065
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.8411950854556585,
+            "htf_rmse_K": 0.9431356252986379,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7250610566580256
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.6246760542658576,
+            "htf_rmse_K": 0.6999033046939123,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5390507486543932
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.4981185329786094,
+            "htf_rmse_K": 0.5645717730523825,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4213108814949042
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.5400164026003117,
+            "htf_rmse_K": 0.6417650535732942,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4139722770510494
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.49256792991929516,
+            "htf_rmse_K": 0.5427170600314001,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43669729094744
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.4843280690270654,
+            "htf_rmse_K": 0.5632950831399054,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.38967423087160713
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.5222874515416254,
+            "htf_rmse_K": 0.6124482081668398,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.41288685664346175
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.4977121915135262,
+            "htf_rmse_K": 0.5242370855750594,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46969173855855906
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.5471998131690516,
+            "htf_rmse_K": 0.6341288720960027,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.44354914568595605
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.6884284914948622,
+            "htf_rmse_K": 0.7754359390665305,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5886991423535377
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.6676294871636559,
+            "htf_rmse_K": 0.7643262569967775,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5543136631241454
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.459765621440612,
+            "htf_rmse_K": 0.5146434777527046,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3973801003119629
+          }
+        }
+      },
+      "family": "end-to-end branch-trunk neural operator",
+      "parameter_group_oof_score": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 0.6434381672395436,
+            "sd": 0.04654889550403201,
+            "values": [
+              0.646798858257176,
+              0.6882156411969733,
+              0.5953000022644815
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.724846702572122,
+            "sd": 0.05524384042795846,
+            "values": [
+              0.7303516400262171,
+              0.7771319813730176,
+              0.6670564863171313
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.5500950992682959,
+            "sd": 0.03617598538806722,
+            "values": [
+              0.5507122733302644,
+              0.5859585489636363,
+              0.513614475510987
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.9757780140321324,
+            "sd": 0.06356518815189041,
+            "values": [
+              0.9752668988700403,
+              1.0395972185802425,
+              0.9124699246461145
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 1.0008315000020163,
+            "sd": 0.08896011159622083,
+            "values": [
+              0.9974859193718162,
+              1.0914172071115686,
+              0.9135913735226642
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.9496439221342593,
+            "sd": 0.03693856352915711,
+            "values": [
+              0.9525297311465576,
+              0.9850549394730913,
+              0.911347095783129
+            ]
+          }
+        }
+      },
+      "pooled_oof_score": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 0.7080131015818344,
+          "sd": 0.04962190460477373,
+          "values": [
+            0.7104563588270055,
+            0.7563682446081844,
+            0.6572147013103132
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 0.7763077627762547,
+          "sd": 0.061733904281421725,
+          "values": [
+            0.7799114297743489,
+            0.8361608976573216,
+            0.7128509608970933
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 0.6323134768468603,
+          "sd": 0.035357242634456894,
+          "values": [
+            0.6334308465040083,
+            0.667098790384329,
+            0.5964107936522438
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.7104563588270055,
+          "htf_rmse_K": 0.7799114297743489,
+          "sma_rmse_K": 0.6334308465040083
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.7563682446081844,
+          "htf_rmse_K": 0.8361608976573216,
+          "sma_rmse_K": 0.667098790384329
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6572147013103132,
+          "htf_rmse_K": 0.7128509608970933,
+          "sma_rmse_K": 0.5964107936522438
+        }
+      },
+      "stage_oof_score": {
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.7607653626970213,
+            "sd": 0.05267939962640896,
+            "values": [
+              0.7656088063266782,
+              0.8108557817198471,
+              0.7058315000445383
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.8852289090586271,
+            "sd": 0.05903748010978088,
+            "values": [
+              0.9034020130021105,
+              0.9330433920292067,
+              0.8192413221445639
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.6112471560394619,
+            "sd": 0.049766099623032356,
+            "values": [
+              0.5968069131248869,
+              0.6666365022166433,
+              0.5702980527768556
+            ]
+          }
+        },
+        "4": {
+          "field_rmse_K": {
+            "mean": 0.6509950954952196,
+            "sd": 0.04646909258053445,
+            "values": [
+              0.650645549643193,
+              0.697637974994788,
+              0.6047017618476777
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.6489113053239622,
+            "sd": 0.07087875593152076,
+            "values": [
+              0.632762577503658,
+              0.7264710057069227,
+              0.587500332761306
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.6523459908530723,
+            "sd": 0.026777550777071737,
+            "values": [
+              0.6680499854441377,
+              0.667560758415913,
+              0.621427228699166
+            ]
+          }
+        }
+      },
+      "trainable_parameters": 86592
+    },
+    "dense_mlp": {
+      "case_oof_scores_by_hash": {
+        "20261121": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.5628365170777114,
+            "htf_rmse_K": 0.30344829072569557,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7358593783923609
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.5695830510071047,
+            "htf_rmse_K": 0.36494445594992314,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7180983554225274
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.4378482586718721,
+            "htf_rmse_K": 0.40622453525831986,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46733694717852486
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.3107723334959634,
+            "htf_rmse_K": 0.2816994977536055,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3373488987656829
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.7214779658943288,
+            "htf_rmse_K": 0.7209110859334491,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7220444007956102
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.3826334917521373,
+            "htf_rmse_K": 0.3266882583771828,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.431383309667109
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.4457622231408918,
+            "htf_rmse_K": 0.3981063011569763,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4887937112301378
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.3748723984304686,
+            "htf_rmse_K": 0.30883197426559217,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4309076953144845
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.6078935827004294,
+            "htf_rmse_K": 0.4951782219136611,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7027572442310023
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.6636945312988619,
+            "htf_rmse_K": 0.5431952823130481,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7654539483371157
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 0.9097637623031762,
+            "htf_rmse_K": 0.4685433225269844,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.1982517937876973
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.15973017372457332,
+            "htf_rmse_K": 0.14596059515287402,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.1724034844740197
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.5432945482110945,
+            "htf_rmse_K": 0.4296587960343562,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.636970369186905
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.4361878390479055,
+            "htf_rmse_K": 0.3354290450356322,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5176939420285376
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.6169554304093205,
+            "htf_rmse_K": 0.36838467132012204,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.790923978748568
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.452484795144055,
+            "htf_rmse_K": 0.2766589543464825,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5770136936442892
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.16816377539166547,
+            "htf_rmse_K": 0.15535266306750883,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.18006571241019234
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.2642386393395137,
+            "htf_rmse_K": 0.2715431535217733,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2567263773270012
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.3764496265632751,
+            "htf_rmse_K": 0.3623887023502971,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.39000393727259514
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.38305351238413565,
+            "htf_rmse_K": 0.2554683389883977,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.47769856025966345
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.28996853059564914,
+            "htf_rmse_K": 0.22871637727461094,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3403708510404168
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.7367681247371208,
+            "htf_rmse_K": 0.40830805958832517,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9586130959529625
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.5197588889871733,
+            "htf_rmse_K": 0.4271339888143349,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5982099639440295
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.2633549459683803,
+            "htf_rmse_K": 0.1804256913950778,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3258193134493797
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.4562390363126714,
+            "htf_rmse_K": 0.357971477125328,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.536809592011675
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.8284631679180572,
+            "htf_rmse_K": 0.8529278419096721,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8032537193744922
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.43662452338327745,
+            "htf_rmse_K": 0.35382975901741215,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5060498497905405
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.24675980416210896,
+            "htf_rmse_K": 0.23454756940933819,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.25839550999275596
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.3915813800475758,
+            "htf_rmse_K": 0.35957152167130596,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4211653774978536
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.2748619188947318,
+            "htf_rmse_K": 0.25906654918634314,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.28979763975862244
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.4229732131510492,
+            "htf_rmse_K": 0.31954443777905783,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5056718603710431
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.17363300987413846,
+            "htf_rmse_K": 0.14470462156257446,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.19838703771753194
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.26652578857564996,
+            "htf_rmse_K": 0.23484867198648182,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.29481874638145045
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.3346628419941565,
+            "htf_rmse_K": 0.2136660183969633,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4223094460293306
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.38930866965744504,
+            "htf_rmse_K": 0.29725299853180553,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4634254367260711
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.47224595687144133,
+            "htf_rmse_K": 0.34513751557045197,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5717626980738622
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.2921525580176368,
+            "htf_rmse_K": 0.28526634315579513,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2988801562081655
+          }
+        },
+        "20261122": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.5579779023188397,
+            "htf_rmse_K": 0.29622143600085876,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.731390141993898
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.5641352344605195,
+            "htf_rmse_K": 0.3803947728089781,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7012823556451826
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.4952787161646398,
+            "htf_rmse_K": 0.4218376821749945,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5591555984416288
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.3466521256862008,
+            "htf_rmse_K": 0.30045238469854574,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3873806358279673
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.7534364462484217,
+            "htf_rmse_K": 0.7482944651498283,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7585435719172853
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.3776539913532859,
+            "htf_rmse_K": 0.3357448461231615,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.41535583861536135
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.466739561647614,
+            "htf_rmse_K": 0.4330415861133505,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4981632478519943
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.3787951876673245,
+            "htf_rmse_K": 0.30610805825643983,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43962420892202825
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.6270798461002955,
+            "htf_rmse_K": 0.5287310067707691,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.711970357001968
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.7299159503107856,
+            "htf_rmse_K": 0.5411680670541383,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8790288460779214
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 0.9180958542370654,
+            "htf_rmse_K": 0.4501176228918337,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.217864574038008
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.16321821575911272,
+            "htf_rmse_K": 0.14690117985019832,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.17804610433760193
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.5552523443444495,
+            "htf_rmse_K": 0.42585440624733206,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6597411283827517
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.43208190040202976,
+            "htf_rmse_K": 0.33472354113554437,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5112237165074999
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.6233815184900103,
+            "htf_rmse_K": 0.3533091923384613,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.807701460812698
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.4765720289956274,
+            "htf_rmse_K": 0.2993647283841066,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.60383984386717
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.16576422381451494,
+            "htf_rmse_K": 0.15696998125977152,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.17411484938673144
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.26809920325153963,
+            "htf_rmse_K": 0.2665876533001071,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.26960227869245207
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.399732552892498,
+            "htf_rmse_K": 0.3851940999464603,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.41376047787378595
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.41960761596571355,
+            "htf_rmse_K": 0.24495749205144624,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5404969286135909
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.3139461536923283,
+            "htf_rmse_K": 0.23162981063523216,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.37877698671051885
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.7273132177508039,
+            "htf_rmse_K": 0.39696952702636307,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9488857824008757
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.5071885563248858,
+            "htf_rmse_K": 0.4363732958023531,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.56926163584457
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.2803154521801928,
+            "htf_rmse_K": 0.18589212205654365,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3501394356813968
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.511744310256712,
+            "htf_rmse_K": 0.32312146792523777,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6475777907912496
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.8686337112508634,
+            "htf_rmse_K": 0.8863935184728977,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8505031328879002
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.4430826495649491,
+            "htf_rmse_K": 0.3566716075073433,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5151988286954062
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.2629104757501996,
+            "htf_rmse_K": 0.23679865037661854,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.28665351157487073
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.4103203501209969,
+            "htf_rmse_K": 0.3936470621369963,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.42634208086669884
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.29381753691815277,
+            "htf_rmse_K": 0.2518915054515288,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.33046657846545174
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.46797699965050155,
+            "htf_rmse_K": 0.35137912769144597,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5608365653437457
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.164081958952109,
+            "htf_rmse_K": 0.1459680967682131,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.18038595630754836
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.2939550147574061,
+            "htf_rmse_K": 0.22045149240808834,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.35244891955728874
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.3428507495930557,
+            "htf_rmse_K": 0.21636249243442046,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43391306140816477
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.3906401889432478,
+            "htf_rmse_K": 0.2924926798818889,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46866570884879505
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.4660413936078859,
+            "htf_rmse_K": 0.34099172786693493,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.564015782259932
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.29523237259960716,
+            "htf_rmse_K": 0.28214109154910005,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.30776730190367674
+          }
+        },
+        "20261123": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.5719118851889738,
+            "htf_rmse_K": 0.299375785753624,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.751359133667258
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.5577456761859473,
+            "htf_rmse_K": 0.3640520104914427,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6997332436474472
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.4463232247776355,
+            "htf_rmse_K": 0.4101395251800943,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4797857978690723
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.3123436384699635,
+            "htf_rmse_K": 0.27692924657879164,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.34413266246407553
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.7406824342137032,
+            "htf_rmse_K": 0.7439629442559749,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.737387329888068
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.3879835828920922,
+            "htf_rmse_K": 0.3379375146598647,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43227393788324064
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.4457616606379016,
+            "htf_rmse_K": 0.39586453103615676,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4906100174852153
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.3730252875695545,
+            "htf_rmse_K": 0.30743216945617774,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.42869708596649647
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.6162906430355091,
+            "htf_rmse_K": 0.4994419586387823,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7142730873673593
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.7103655710371483,
+            "htf_rmse_K": 0.5553697590803539,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.8371397253319766
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 0.8880387063714944,
+            "htf_rmse_K": 0.4703823654116771,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.1644594962202979
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.15876771041499652,
+            "htf_rmse_K": 0.14233881673275522,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.17364916640156813
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.5496799319418838,
+            "htf_rmse_K": 0.41846505921499727,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6551206372687834
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.4284887851660511,
+            "htf_rmse_K": 0.329765364501814,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5083896954120356
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.6140112782145548,
+            "htf_rmse_K": 0.3559367140297865,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7920408797246649
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.46183236964564034,
+            "htf_rmse_K": 0.30438276331803205,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.577866255027834
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.16989952386052246,
+            "htf_rmse_K": 0.15695642544955116,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.1819240966067002
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.2664995605759983,
+            "htf_rmse_K": 0.26624042232990514,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.26675844708648705
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.3734636820679327,
+            "htf_rmse_K": 0.3562966536612545,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.389875541983936
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.38542497352818333,
+            "htf_rmse_K": 0.2550122879017879,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4817401306280153
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.28480660855738177,
+            "htf_rmse_K": 0.23028404818332596,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3304525165711634
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.7487850643874344,
+            "htf_rmse_K": 0.40146047016655045,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.9798916451287055
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.5075025944315228,
+            "htf_rmse_K": 0.4256401254046772,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5778825575797767
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.26404269238556627,
+            "htf_rmse_K": 0.18546294020025048,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3240996522934202
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.4782829895929451,
+            "htf_rmse_K": 0.3319720512465059,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5893248624138623
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.8267698046952451,
+            "htf_rmse_K": 0.8679117974653564,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.7834703132423599
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.4327460867693523,
+            "htf_rmse_K": 0.3442203454453855,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5060145304334994
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.2416536416067209,
+            "htf_rmse_K": 0.22946264611703227,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2532584826625727
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.37810844870380583,
+            "htf_rmse_K": 0.35724184165858863,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.39788222444685434
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.2795397310145381,
+            "htf_rmse_K": 0.2555522520797574,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.30162554415752785
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.4418181321551376,
+            "htf_rmse_K": 0.33869907272977245,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5250613887290719
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.1703083715794642,
+            "htf_rmse_K": 0.1495112005790369,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.18882871540502705
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.275333441939655,
+            "htf_rmse_K": 0.22575172423892778,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3172588336103911
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.34481853591727707,
+            "htf_rmse_K": 0.21601549739985068,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4371921205915817
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.38912232203092945,
+            "htf_rmse_K": 0.2911566543513498,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.46696912706560517
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.46330190820501055,
+            "htf_rmse_K": 0.34512153378000177,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5569456375752908
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.2939362029563102,
+            "htf_rmse_K": 0.27732862778064304,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.30965434766857686
+          }
+        }
+      },
+      "family": "fully connected fixed-grid field regressor",
+      "parameter_group_oof_score": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 0.43207943700623935,
+            "sd": 0.01055639406342396,
+            "values": [
+              0.4240046307033291,
+              0.4440247844544225,
+              0.42820889586096644
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.36588811548259,
+            "sd": 0.004267557323148438,
+            "values": [
+              0.3624525025590447,
+              0.37066524676955437,
+              0.364546597119171
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.48937586407121875,
+            "sd": 0.01543724186326418,
+            "values": [
+              0.47769031506240395,
+              0.5068760136925577,
+              0.48356126345869443
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.6686959308527065,
+            "sd": 0.0022068330747797263,
+            "values": [
+              0.6678835656738975,
+              0.6711938015957649,
+              0.6670104252884573
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.4165961174591912,
+            "sd": 0.0024405554932750884,
+            "values": [
+              0.4165976856531987,
+              0.4190358884775927,
+              0.41415477824678215
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.8489728736577019,
+            "sd": 0.002372719367082177,
+            "values": [
+              0.8476929178086585,
+              0.8517107271655938,
+              0.847514975998853
+            ]
+          }
+        }
+      },
+      "pooled_oof_score": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 0.4784816735721759,
+          "sd": 0.00846016887119228,
+          "values": [
+            0.4721883635932873,
+            0.4880990429318661,
+            0.47515761419137437
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 0.37457910377666587,
+          "sd": 0.0038201711294834507,
+          "values": [
+            0.3717688945415662,
+            0.3789288222058656,
+            0.37303959458256586
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 0.5635356598509593,
+          "sd": 0.011822591755241153,
+          "values": [
+            0.5547175772202957,
+            0.5769699291329514,
+            0.5589194731996308
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4721883635932873,
+          "htf_rmse_K": 0.3717688945415662,
+          "sma_rmse_K": 0.5547175772202957
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4880990429318661,
+          "htf_rmse_K": 0.3789288222058656,
+          "sma_rmse_K": 0.5769699291329514
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.47515761419137437,
+          "htf_rmse_K": 0.37303959458256586,
+          "sma_rmse_K": 0.5589194731996308
+        }
+      },
+      "stage_oof_score": {
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.48063415485185446,
+            "sd": 0.020286024906048028,
+            "values": [
+              0.4670491100037691,
+              0.5039526484680974,
+              0.4709007060836969
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.44506964729614834,
+            "sd": 0.008356521936070838,
+            "values": [
+              0.4403751953069424,
+              0.4547177670208924,
+              0.4401159795606102
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.513620228336192,
+            "sd": 0.030686996169696775,
+            "values": [
+              0.4922798286229061,
+              0.548788024788764,
+              0.49979283159690585
+            ]
+          }
+        },
+        "4": {
+          "field_rmse_K": {
+            "mean": 0.4761206412647881,
+            "sd": 0.003959566723270599,
+            "values": [
+              0.4772722810623932,
+              0.47171292066679454,
+              0.4793767220651767
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.28722112515260345,
+            "sd": 0.0036636589731711823,
+            "values": [
+              0.28721752950627616,
+              0.28355926532593223,
+              0.2908865806256019
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.6090024392905519,
+            "sd": 0.00453986362404181,
+            "values": [
+              0.6108058212601708,
+              0.6038379766922687,
+              0.6123635199192163
+            ]
+          }
+        }
+      },
+      "trainable_parameters": 1347700
+    },
+    "fourier_feature_operator": {
+      "case_oof_scores_by_hash": {
+        "20261121": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.632848347847483,
+            "htf_rmse_K": 0.5364989201151291,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7163539428675451
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.6124223853436875,
+            "htf_rmse_K": 0.5836195757069508,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6399301110213076
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.4023476108867242,
+            "htf_rmse_K": 0.46058369448258635,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.33411055108942794
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.34167238952231693,
+            "htf_rmse_K": 0.42385710419626077,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.23200258349022718
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.5528682094297426,
+            "htf_rmse_K": 0.6291133281957972,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.464266016721563
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.34267572084975717,
+            "htf_rmse_K": 0.3497386070380378,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.33546416510097526
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.46512070773118325,
+            "htf_rmse_K": 0.49346524559672394,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.43493286482959465
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.40547425147203425,
+            "htf_rmse_K": 0.4307629669531489,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.37849967439263843
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.6458741421454474,
+            "htf_rmse_K": 0.6722515845094146,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.618372559310984
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.4916274263544078,
+            "htf_rmse_K": 0.5000757736092515,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4830313378413725
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 1.003795061720531,
+            "htf_rmse_K": 0.7815421596098536,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.1850742190349999
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.33609238646796774,
+            "htf_rmse_K": 0.40754300279865585,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.24459126180900714
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.5493292838810319,
+            "htf_rmse_K": 0.4179869358819881,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6548375719905519
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.33353356831130143,
+            "htf_rmse_K": 0.41406431721659953,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.22592039214929316
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.6002427046748707,
+            "htf_rmse_K": 0.5257657433639431,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6664480415874656
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.540400764498799,
+            "htf_rmse_K": 0.4722081256050948,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6009038680640156
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.3150085872646889,
+            "htf_rmse_K": 0.39252018843608427,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2106863113044868
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.3268842869261676,
+            "htf_rmse_K": 0.3879875408847908,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2513410873626335
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.41649146259989217,
+            "htf_rmse_K": 0.49741309285720897,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3154528362393028
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.3323970562263092,
+            "htf_rmse_K": 0.3500028881152078,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.31380500997728783
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.30274497038307463,
+            "htf_rmse_K": 0.36488575151176383,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.22398085303925608
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.7004146314048916,
+            "htf_rmse_K": 0.6092983172200845,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7809717487879273
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.4746907791401732,
+            "htf_rmse_K": 0.5528174026465213,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3808616427688187
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.300200576677082,
+            "htf_rmse_K": 0.35219836347521183,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2370592441561556
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.4025045996938074,
+            "htf_rmse_K": 0.42434524708622245,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.37940877273025336
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.6071853721957428,
+            "htf_rmse_K": 0.7008778308702344,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4961032338249777
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.41541442461596684,
+            "htf_rmse_K": 0.44190628049455766,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.38711384322637565
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.3193245670596121,
+            "htf_rmse_K": 0.3896883875923552,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.22820893679102
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.4182411855156819,
+            "htf_rmse_K": 0.48298594270480627,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3414322153410186
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.33252858907390825,
+            "htf_rmse_K": 0.38746051076281557,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.26650492997763914
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.3554790082165774,
+            "htf_rmse_K": 0.4239675512204566,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.27015211655179117
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.3062219005149934,
+            "htf_rmse_K": 0.3825948283226297,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.20289135528850527
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.34457973538728404,
+            "htf_rmse_K": 0.34755863847024093,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.34157485402742066
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.36538632399311993,
+            "htf_rmse_K": 0.39688599355806803,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3309015558135614
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.4557858818413748,
+            "htf_rmse_K": 0.4732829624398041,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4375897366667121
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.42345894078435037,
+            "htf_rmse_K": 0.49603632958330524,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3355337669951127
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.32174691456464466,
+            "htf_rmse_K": 0.36004247839692277,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.27822934391170684
+          }
+        },
+        "20261122": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.6199010721284384,
+            "htf_rmse_K": 0.5355896796873915,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6940449361996183
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.531786261317215,
+            "htf_rmse_K": 0.5817235032770597,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.476645592853377
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.3952522177719734,
+            "htf_rmse_K": 0.45248997558353193,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.328178995829626
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.3321603091350204,
+            "htf_rmse_K": 0.4224315729286945,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.20545682787956626
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.530279767015908,
+            "htf_rmse_K": 0.6197555848618773,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4222514388908621
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.32065522029211707,
+            "htf_rmse_K": 0.3513993251648445,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2866322641903107
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.4468827349309524,
+            "htf_rmse_K": 0.49052920923044663,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.398483942525277
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.3816716246339684,
+            "htf_rmse_K": 0.4305972926496645,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3254726250612253
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.6046796222058587,
+            "htf_rmse_K": 0.6753923868486286,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.5245188412335178
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.4734766342340847,
+            "htf_rmse_K": 0.4852854518966863,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4613656646399939
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 0.9679899204517013,
+            "htf_rmse_K": 0.7923832145966457,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.1163054301658075
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.3305856683115848,
+            "htf_rmse_K": 0.40551740682261556,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.23265726068596193
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.4299584082988174,
+            "htf_rmse_K": 0.4158765285238182,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.44359348367247564
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.3308427116634407,
+            "htf_rmse_K": 0.4144256397900405,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2171754792932497
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.5342475962142733,
+            "htf_rmse_K": 0.5247668787309595,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5435629780516927
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.5296967970227177,
+            "htf_rmse_K": 0.47239477646509104,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.5813781632644529
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.3115508697957075,
+            "htf_rmse_K": 0.390805423163868,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2034674670964226
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.3238818865306349,
+            "htf_rmse_K": 0.38563181292627174,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.24715796103804358
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.4050849548707366,
+            "htf_rmse_K": 0.4962508149895843,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.28622153997808547
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.310564425938207,
+            "htf_rmse_K": 0.34937688605281425,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.26615092862639983
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.2924926022749289,
+            "htf_rmse_K": 0.3580741907572526,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.207091087892884
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.6727033058075472,
+            "htf_rmse_K": 0.6066180889103113,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7328533069418507
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.46779749439811164,
+            "htf_rmse_K": 0.5586085771718917,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.35443680542558975
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.2873289584872243,
+            "htf_rmse_K": 0.3475065877343996,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.21060634428217065
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.37724849804597343,
+            "htf_rmse_K": 0.41779575339571734,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3317824091183717
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.5896231447422821,
+            "htf_rmse_K": 0.6927083432028268,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4641832147856609
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.39055550131748484,
+            "htf_rmse_K": 0.44194523020156806,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.33128780949619446
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.30979959556637826,
+            "htf_rmse_K": 0.389856010279702,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.19990965478179382
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.4141909309203133,
+            "htf_rmse_K": 0.48042096041118026,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.33511782302776827
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.32371286181717807,
+            "htf_rmse_K": 0.3858436517516539,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.24638325879548562
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.34831656548853945,
+            "htf_rmse_K": 0.4252880174128941,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2485537403308866
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.306818951148877,
+            "htf_rmse_K": 0.381982033209244,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.20582872460744128
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.3274914611367926,
+            "htf_rmse_K": 0.34724934900484583,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.30646240201814884
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.34143281535138525,
+            "htf_rmse_K": 0.3962812485766695,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.27588748943013375
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.41457468067819064,
+            "htf_rmse_K": 0.4693739954467801,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.35132945239073465
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.4295646701497666,
+            "htf_rmse_K": 0.4973863774635805,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3487956467552487
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.3097003722293171,
+            "htf_rmse_K": 0.3590416156985068,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.25083412709310693
+          }
+        },
+        "20261123": {
+          "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7": {
+            "field_rmse_K": 0.626556967310222,
+            "htf_rmse_K": 0.4963082920563481,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.7340472367675502
+          },
+          "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf": {
+            "field_rmse_K": 0.5968046998829994,
+            "htf_rmse_K": 0.5696268732300392,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6227976596769154
+          },
+          "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+            "field_rmse_K": 0.38437188306534836,
+            "htf_rmse_K": 0.4356438973434993,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.32511210941730595
+          },
+          "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c": {
+            "field_rmse_K": 0.32574678103000565,
+            "htf_rmse_K": 0.40731529300309804,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.21521194852661252
+          },
+          "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3": {
+            "field_rmse_K": 0.535141191229579,
+            "htf_rmse_K": 0.6038924445058068,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4561426362115549
+          },
+          "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6": {
+            "field_rmse_K": 0.3308405739915581,
+            "htf_rmse_K": 0.3387716128746367,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.32271468065218933
+          },
+          "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff": {
+            "field_rmse_K": 0.44379477798404776,
+            "htf_rmse_K": 0.46963722429268084,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4163513990495129
+          },
+          "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449": {
+            "field_rmse_K": 0.3830707001161856,
+            "htf_rmse_K": 0.3975699571664162,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3680006137681066
+          },
+          "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35": {
+            "field_rmse_K": 0.635060129112254,
+            "htf_rmse_K": 0.6598540233388004,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6092580759085129
+          },
+          "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd": {
+            "field_rmse_K": 0.487172522399881,
+            "htf_rmse_K": 0.48846032993813226,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4858813015950049
+          },
+          "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+            "field_rmse_K": 0.9902609533800895,
+            "htf_rmse_K": 0.7570888612054999,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 1.178155324147477
+          },
+          "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8": {
+            "field_rmse_K": 0.31664381284248083,
+            "htf_rmse_K": 0.3816726139277929,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2342063709645279
+          },
+          "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74": {
+            "field_rmse_K": 0.5440118412717477,
+            "htf_rmse_K": 0.41859608035836016,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.6455037477787187
+          },
+          "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85": {
+            "field_rmse_K": 0.31508276355292775,
+            "htf_rmse_K": 0.38866016117165286,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.21793938353203898
+          },
+          "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788": {
+            "field_rmse_K": 0.5568944858040006,
+            "htf_rmse_K": 0.4815519772336528,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6231938942738159
+          },
+          "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9": {
+            "field_rmse_K": 0.5652382598282343,
+            "htf_rmse_K": 0.4416542483694032,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.6662808008974581
+          },
+          "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1": {
+            "field_rmse_K": 0.30093029664460036,
+            "htf_rmse_K": 0.373896981050704,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.20327108608551253
+          },
+          "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516": {
+            "field_rmse_K": 0.31271324782997667,
+            "htf_rmse_K": 0.37366585073966396,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.23654382834423726
+          },
+          "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365": {
+            "field_rmse_K": 0.39878420554771477,
+            "htf_rmse_K": 0.48059440260003894,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2951045668541167
+          },
+          "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3": {
+            "field_rmse_K": 0.32234023963295855,
+            "htf_rmse_K": 0.3495306307339109,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.29263423988320414
+          },
+          "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5": {
+            "field_rmse_K": 0.2913496471877854,
+            "htf_rmse_K": 0.35142273983920913,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.21510762830917354
+          },
+          "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351": {
+            "field_rmse_K": 0.7178734629397637,
+            "htf_rmse_K": 0.5831525818908944,
+            "parameter_group": 2,
+            "record_count": 2,
+            "sma_rmse_K": 0.8310341050884978
+          },
+          "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+            "field_rmse_K": 0.44951452002674946,
+            "htf_rmse_K": 0.5201333501064475,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3654967927859308
+          },
+          "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724": {
+            "field_rmse_K": 0.2894964400439436,
+            "htf_rmse_K": 0.33742879227554623,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2318581198485391
+          },
+          "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c": {
+            "field_rmse_K": 0.3859479573925627,
+            "htf_rmse_K": 0.39757502498073954,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.37395955816444515
+          },
+          "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064": {
+            "field_rmse_K": 0.5894761216762541,
+            "htf_rmse_K": 0.6848884055605737,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.4752810410500832
+          },
+          "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+            "field_rmse_K": 0.38617216743245175,
+            "htf_rmse_K": 0.4102155628323322,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.36052888623397156
+          },
+          "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038": {
+            "field_rmse_K": 0.312244509604821,
+            "htf_rmse_K": 0.3840080186463121,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.21801630483072568
+          },
+          "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+            "field_rmse_K": 0.39340479918268906,
+            "htf_rmse_K": 0.46239001733214435,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3094028828429416
+          },
+          "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8": {
+            "field_rmse_K": 0.3158644902011567,
+            "htf_rmse_K": 0.3757925625399592,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.24149679558893553
+          },
+          "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038": {
+            "field_rmse_K": 0.3499639276292148,
+            "htf_rmse_K": 0.4163152925643559,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2676398297346404
+          },
+          "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a": {
+            "field_rmse_K": 0.2908321756994239,
+            "htf_rmse_K": 0.3605223316107752,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.19796554562360436
+          },
+          "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+            "field_rmse_K": 0.32461720288779927,
+            "htf_rmse_K": 0.32807673611121974,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3211204011644329
+          },
+          "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f": {
+            "field_rmse_K": 0.3561468004301602,
+            "htf_rmse_K": 0.37123966099815925,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.34038537132969227
+          },
+          "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7": {
+            "field_rmse_K": 0.4194746345122101,
+            "htf_rmse_K": 0.4340347271030746,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.40439064488049686
+          },
+          "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da": {
+            "field_rmse_K": 0.4067418006225851,
+            "htf_rmse_K": 0.4643196870514919,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.3395364677966272
+          },
+          "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf": {
+            "field_rmse_K": 0.31334209090361476,
+            "htf_rmse_K": 0.3482001432304938,
+            "parameter_group": 1,
+            "record_count": 2,
+            "sma_rmse_K": 0.2740861034747328
+          }
+        }
+      },
+      "family": "end-to-end branch-trunk operator with Fourier coordinate features",
+      "parameter_group_oof_score": {
+        "1": {
+          "field_rmse_K": {
+            "mean": 0.3971060534979112,
+            "sd": 0.009130586166343416,
+            "values": [
+              0.4076489955654649,
+              0.39188340009596423,
+              0.39178576483230465
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.4417636096623497,
+            "sd": 0.01167039700749162,
+            "values": [
+              0.4497047307398094,
+              0.4472218408456441,
+              0.42836425740159556
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.3464874759255734,
+            "sd": 0.017239591713609198,
+            "values": [
+              0.3607229717127818,
+              0.32731914641856885,
+              0.35142030964536947
+            ]
+          }
+        },
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.6886307724014785,
+            "sd": 0.02566774254534717,
+            "values": [
+              0.7062411605211164,
+              0.6591800296669207,
+              0.7004711270163985
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.6046264031661862,
+            "sd": 0.011957340160213102,
+            "values": [
+              0.6106186423744575,
+              0.6124028313414844,
+              0.5908577357826166
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.7627812013031381,
+            "sd": 0.05195514820598141,
+            "values": [
+              0.790378407608154,
+              0.7028509053763097,
+              0.7951142909249505
+            ]
+          }
+        }
+      },
+      "pooled_oof_score": {
+        "entry_max_abs_error_K": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "field_rmse_K": {
+          "mean": 0.45722031266423957,
+          "sd": 0.011490407142197942,
+          "values": [
+            0.4691616523129253,
+            0.44624137349415277,
+            0.4562579121856407
+          ]
+        },
+        "htf_rmse_K": {
+          "mean": 0.47200871124513916,
+          "sd": 0.01160257562367072,
+          "values": [
+            0.47948157388810847,
+            0.47790228532565115,
+            0.45864227452165796
+          ]
+        },
+        "sma_rmse_K": {
+          "mean": 0.4415420197236615,
+          "sd": 0.025560009397840935,
+          "values": [
+            0.45860956412156384,
+            0.4121554712925886,
+            0.4538610237568321
+          ]
+        }
+      },
+      "seed_pooled_oof_scores": {
+        "20261121": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4691616523129253,
+          "htf_rmse_K": 0.47948157388810847,
+          "sma_rmse_K": 0.45860956412156384
+        },
+        "20261122": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.44624137349415277,
+          "htf_rmse_K": 0.47790228532565115,
+          "sma_rmse_K": 0.4121554712925886
+        },
+        "20261123": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4562579121856407,
+          "htf_rmse_K": 0.45864227452165796,
+          "sma_rmse_K": 0.4538610237568321
+        }
+      },
+      "stage_oof_score": {
+        "2": {
+          "field_rmse_K": {
+            "mean": 0.45018514019778366,
+            "sd": 0.015523848525520365,
+            "values": [
+              0.45978033361159903,
+              0.4585000974204851,
+              0.4322749895612669
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.5235861921671295,
+            "sd": 0.024291989258970643,
+            "values": [
+              0.5390462012041622,
+              0.5361254212944394,
+              0.4955869540027869
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.3620910168583468,
+            "sd": 0.0036404247340471184,
+            "values": [
+              0.3636276987790512,
+              0.3647111340650961,
+              0.357934217730893
+            ]
+          }
+        },
+        "4": {
+          "field_rmse_K": {
+            "mean": 0.4636789697867882,
+            "sd": 0.026020006951299947,
+            "values": [
+              0.4783590250282679,
+              0.4336362386854928,
+              0.4790416456466037
+            ]
+          },
+          "htf_rmse_K": {
+            "mean": 0.41378394979498534,
+            "sd": 0.004040129938478787,
+            "values": [
+              0.41138103063193976,
+              0.41152244322858034,
+              0.4184483755244359
+            ]
+          },
+          "sma_rmse_K": {
+            "mean": 0.5081704356719032,
+            "sd": 0.046376683180417426,
+            "values": [
+              0.5370478202992665,
+              0.4546757676870224,
+              0.5327877190294209
+            ]
+          }
+        }
+      },
+      "trainable_parameters": 89152
+    }
+  },
+  "neural_fit_count": 54,
+  "original_role_counts": {
+    "calibration": 13,
+    "test": 13,
+    "train": 37
+  },
+  "preflight": {
+    "POD_Ridge_fit_count": 6,
+    "calibration_and_test_fields_read": false,
+    "field_records": 74,
+    "fold_count": 6,
+    "fresh_solver_calls": 0,
+    "neural_fit_count": 54,
+    "output": "$PROJECT_ROOT\\evidence\\local_studies\\operator_training_cohort_case_cv_20261202_r1",
+    "parameter_group_case_counts": {
+      "Parameter 1": 31,
+      "Parameter 2": 6
+    },
+    "runtime_estimate": {
+      "estimate_method": "Measured neural fit seconds from the matched 8-case screen, scaled by fold count and training rows, plus 25 percent for POD, replay and overhead.",
+      "mean_training_rows_per_fold": 61.666666666666664,
+      "projected_cpu_minutes_with_25pct_overhead": 88.51260532638341,
+      "reference_fit_counts": {
+        "deeponet": 12,
+        "dense_mlp": 12,
+        "fourier_feature_operator": 12
+      },
+      "reference_training_rows_per_fold": 24
+    },
+    "status": "passed_training_role_operator_case_cv_preflight",
+    "training_cases": 37,
+    "updates_per_neural_fit": 150,
+    "validation_case_counts": [
+      7,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "protocol_sha256": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+  "status": "completed_training_role_operator_case_cv",
+  "total_wall_seconds": 1264.2647221999941,
+  "training_case_count": 37,
+  "training_field_count": 74,
+  "updates_per_neural_fit": 150,
+  "verification": {
+    "calibration_and_test_fields_read": false,
+    "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "maximum_replay_difference": 5.684341886080802e-14,
+    "protocol_sha256": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+    "replay_tolerance": 1e-12,
+    "status": "verified_training_role_operator_case_cv",
+    "verified_POD_Ridge_folds": 6,
+    "verified_neural_checkpoints": 54
+  }
+}
