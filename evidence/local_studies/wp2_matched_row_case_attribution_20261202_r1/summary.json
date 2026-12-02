@@ -1,0 +1,569 @@
+{
+  "status": "completed_wp2_matched_row_case_attribution",
+  "interpretation": "Descriptive OOF attribution only. It does not estimate independent design performance, identify status-specific causality, or establish new-design/failure-label reliability.",
+  "per_target": {
+    "Qcool_J": {
+      "all_valid_oof": {
+        "case_count": 29,
+        "valid_only_pooled_rmse_from_mean_case_mse": 0.6254321029458104,
+        "matched_replacement_pooled_rmse_from_mean_case_mse": 0.9410047584496951,
+        "valid_only_mean_case_mse": 0.3911653153952188,
+        "matched_replacement_mean_case_mse": 0.8854899554249691,
+        "delta_mean_case_mse": 0.4943246400297504,
+        "cases_with_higher_mse": 20,
+        "cases_with_lower_mse": 9,
+        "sum_of_case_contributions_reconciles": true
+      },
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_count": 25,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.2554349789546791,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.3441352206153466,
+          "valid_only_mean_case_mse": 0.06524702847357734,
+          "matched_replacement_mean_case_mse": 0.11842905006797329,
+          "delta_mean_case_mse": 0.05318202159439597,
+          "cases_with_higher_mse": 18,
+          "cases_with_lower_mse": 7,
+          "contribution_to_all_case_pooled_delta_mse": 0.04584657033999653
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "valid_only_pooled_rmse_from_mean_case_mse": 1.5582537048425322,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 2.383195462799095,
+          "valid_only_mean_case_mse": 2.4281546086554777,
+          "matched_replacement_mean_case_mse": 5.679620613906193,
+          "delta_mean_case_mse": 3.251466005250716,
+          "cases_with_higher_mse": 2,
+          "cases_with_lower_mse": 2,
+          "contribution_to_all_case_pooled_delta_mse": 0.44847806968975396
+        }
+      },
+      "largest_case_level_increase": [
+        {
+          "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 3,
+          "delta_mean_squared_error": 11.800489028269453,
+          "contribution_to_pooled_delta_mse": 0.4069134147679122
+        },
+        {
+          "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 2,
+          "delta_mean_squared_error": 5.8653538749950345,
+          "contribution_to_pooled_delta_mse": 0.20225358189638049
+        },
+        {
+          "case_id": "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 0.6223062173417,
+          "contribution_to_pooled_delta_mse": 0.021458835080748275
+        },
+        {
+          "case_id": "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 0.46227351836045705,
+          "contribution_to_pooled_delta_mse": 0.01594046615036059
+        },
+        {
+          "case_id": "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 2,
+          "delta_mean_squared_error": 0.19068295569278046,
+          "contribution_to_pooled_delta_mse": 0.006575274334233809
+        }
+      ],
+      "largest_case_level_decrease": [
+        {
+          "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 1,
+          "delta_mean_squared_error": -3.6494408334104502,
+          "contribution_to_pooled_delta_mse": -0.12584278735898105
+        },
+        {
+          "case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 4,
+          "delta_mean_squared_error": -1.0105380488511744,
+          "contribution_to_pooled_delta_mse": -0.034846139615557735
+        },
+        {
+          "case_id": "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": -0.36395439832766774,
+          "contribution_to_pooled_delta_mse": -0.0125501516664713
+        },
+        {
+          "case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": -0.20285414293818166,
+          "contribution_to_pooled_delta_mse": -0.006994970446144195
+        },
+        {
+          "case_id": "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -0.06499211188564236,
+          "contribution_to_pooled_delta_mse": -0.0022411073064014606
+        }
+      ]
+    },
+    "Wpump_J": {
+      "all_valid_oof": {
+        "case_count": 29,
+        "valid_only_pooled_rmse_from_mean_case_mse": 0.0001916371372844257,
+        "matched_replacement_pooled_rmse_from_mean_case_mse": 0.00016866637590591546,
+        "valid_only_mean_case_mse": 3.672479238656982e-08,
+        "matched_replacement_mean_case_mse": 2.844834636123558e-08,
+        "delta_mean_case_mse": -8.27644602533424e-09,
+        "cases_with_higher_mse": 17,
+        "cases_with_lower_mse": 12,
+        "sum_of_case_contributions_reconciles": true
+      },
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_count": 25,
+          "valid_only_pooled_rmse_from_mean_case_mse": 4.5079593780073396e-05,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 6.0120511825083706e-05,
+          "valid_only_mean_case_mse": 2.032169775376432e-09,
+          "matched_replacement_mean_case_mse": 3.6144759421100296e-09,
+          "delta_mean_case_mse": 1.5823061667335973e-09,
+          "cases_with_higher_mse": 16,
+          "cases_with_lower_mse": 9,
+          "contribution_to_all_case_pooled_delta_mse": 1.364057040287584e-09
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.0005035411440056596,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.0004285557565600657,
+          "valid_only_mean_case_mse": 2.535536837065285e-07,
+          "matched_replacement_mean_case_mse": 1.8366003648077028e-07,
+          "delta_mean_case_mse": -6.989364722575823e-08,
+          "cases_with_higher_mse": 1,
+          "cases_with_lower_mse": 3,
+          "contribution_to_all_case_pooled_delta_mse": -9.640503065621825e-09
+        }
+      },
+      "largest_case_level_increase": [
+        {
+          "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 3,
+          "delta_mean_squared_error": 5.804214645294382e-08,
+          "contribution_to_pooled_delta_mse": 2.00145332596358e-09
+        },
+        {
+          "case_id": "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": 1.2393764050008652e-08,
+          "contribution_to_pooled_delta_mse": 4.273711741382294e-10
+        },
+        {
+          "case_id": "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 1.1632341799733368e-08,
+          "contribution_to_pooled_delta_mse": 4.011152344735644e-10
+        },
+        {
+          "case_id": "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 1.1631427858820586e-08,
+          "contribution_to_pooled_delta_mse": 4.0108371926967536e-10
+        },
+        {
+          "case_id": "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": 5.9661985739177685e-09,
+          "contribution_to_pooled_delta_mse": 2.0573098530750927e-10
+        }
+      ],
+      "largest_case_level_decrease": [
+        {
+          "case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 4,
+          "delta_mean_squared_error": -2.3942705134093824e-07,
+          "contribution_to_pooled_delta_mse": -8.256105218653044e-09
+        },
+        {
+          "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 2,
+          "delta_mean_squared_error": -6.13339868249072e-08,
+          "contribution_to_pooled_delta_mse": -2.1149650629278344e-09
+        },
+        {
+          "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 1,
+          "delta_mean_squared_error": -3.68556971901313e-08,
+          "contribution_to_pooled_delta_mse": -1.2708861100045276e-09
+        },
+        {
+          "case_id": "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -3.878240292564885e-09,
+          "contribution_to_pooled_delta_mse": -1.3373242388154775e-10
+        },
+        {
+          "case_id": "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -3.4928960830737532e-09,
+          "contribution_to_pooled_delta_mse": -1.204446925197846e-10
+        }
+      ]
+    },
+    "COP": {
+      "all_valid_oof": {
+        "case_count": 29,
+        "valid_only_pooled_rmse_from_mean_case_mse": 0.10552732470437307,
+        "matched_replacement_pooled_rmse_from_mean_case_mse": 0.13418680501861865,
+        "valid_only_mean_case_mse": 0.011136016259262187,
+        "matched_replacement_mean_case_mse": 0.018006098641104782,
+        "delta_mean_case_mse": 0.0068700823818426,
+        "cases_with_higher_mse": 19,
+        "cases_with_lower_mse": 10,
+        "sum_of_case_contributions_reconciles": true
+      },
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_count": 25,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.05801726066471439,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.06363510258757436,
+          "valid_only_mean_case_mse": 0.0033660025350374157,
+          "matched_replacement_mean_case_mse": 0.004049426281331113,
+          "delta_mean_case_mse": 0.0006834237462936978,
+          "cases_with_higher_mse": 17,
+          "cases_with_lower_mse": 8,
+          "contribution_to_all_case_pooled_delta_mse": 0.0005891584019773257
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.24433297369709844,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.3243999088928513,
+          "valid_only_mean_case_mse": 0.059698602035666994,
+          "matched_replacement_mean_case_mse": 0.10523530088969021,
+          "delta_mean_case_mse": 0.045536698854023235,
+          "cases_with_higher_mse": 2,
+          "cases_with_lower_mse": 2,
+          "contribution_to_all_case_pooled_delta_mse": 0.006280923979865274
+        }
+      },
+      "largest_case_level_increase": [
+        {
+          "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 2,
+          "delta_mean_squared_error": 0.13440074932265217,
+          "contribution_to_pooled_delta_mse": 0.004634508597332833
+        },
+        {
+          "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 1,
+          "delta_mean_squared_error": 0.09881942409128695,
+          "contribution_to_pooled_delta_mse": 0.0034075663479754123
+        },
+        {
+          "case_id": "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": 0.03206650736247484,
+          "contribution_to_pooled_delta_mse": 0.0011057416331887878
+        },
+        {
+          "case_id": "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": 0.013135880895983974,
+          "contribution_to_pooled_delta_mse": 0.0004529614102063439
+        },
+        {
+          "case_id": "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": 0.004088158742680353,
+          "contribution_to_pooled_delta_mse": 0.0001409709911269087
+        }
+      ],
+      "largest_case_level_decrease": [
+        {
+          "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 3,
+          "delta_mean_squared_error": -0.047543371968237894,
+          "contribution_to_pooled_delta_mse": -0.00163942661959441
+        },
+        {
+          "case_id": "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -0.026142998136679557,
+          "contribution_to_pooled_delta_mse": -0.0009014826943682606
+        },
+        {
+          "case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": -0.008835576834253865,
+          "contribution_to_pooled_delta_mse": -0.0003046750632501333
+        },
+        {
+          "case_id": "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -0.007888096198792197,
+          "contribution_to_pooled_delta_mse": -0.00027200331719973094
+        },
+        {
+          "case_id": "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -0.004605403077605149,
+          "contribution_to_pooled_delta_mse": -0.00015880700267603963
+        }
+      ]
+    },
+    "SCP_W_per_kg": {
+      "all_valid_oof": {
+        "case_count": 29,
+        "valid_only_pooled_rmse_from_mean_case_mse": 45.928456410253204,
+        "matched_replacement_pooled_rmse_from_mean_case_mse": 55.00388706136446,
+        "valid_only_mean_case_mse": 2109.4231082285287,
+        "matched_replacement_mean_case_mse": 3025.4275918593366,
+        "delta_mean_case_mse": 916.0044836308073,
+        "cases_with_higher_mse": 19,
+        "cases_with_lower_mse": 10,
+        "sum_of_case_contributions_reconciles": true
+      },
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_count": 25,
+          "valid_only_pooled_rmse_from_mean_case_mse": 11.698646587297471,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 13.594818317247881,
+          "valid_only_mean_case_mse": 136.85833197448676,
+          "matched_replacement_mean_case_mse": 184.8190850789785,
+          "delta_mean_case_mse": 47.96075310449171,
+          "cases_with_higher_mse": 16,
+          "cases_with_lower_mse": 9,
+          "contribution_to_all_case_pooled_delta_mse": 41.34547681421699
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "valid_only_pooled_rmse_from_mean_case_mse": 120.15803327208835,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 144.15002864806019,
+          "valid_only_mean_case_mse": 14437.952959816292,
+          "matched_replacement_mean_case_mse": 20779.230759236572,
+          "delta_mean_case_mse": 6341.27779942028,
+          "cases_with_higher_mse": 3,
+          "cases_with_lower_mse": 1,
+          "contribution_to_all_case_pooled_delta_mse": 874.6590068165904
+        }
+      },
+      "largest_case_level_increase": [
+        {
+          "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 2,
+          "delta_mean_squared_error": 23771.64637581328,
+          "contribution_to_pooled_delta_mse": 819.7119439935615
+        },
+        {
+          "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 1,
+          "delta_mean_squared_error": 21873.312684172284,
+          "contribution_to_pooled_delta_mse": 754.2521615231822
+        },
+        {
+          "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 3,
+          "delta_mean_squared_error": 9609.37822546318,
+          "contribution_to_pooled_delta_mse": 331.357869843558
+        },
+        {
+          "case_id": "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": 1612.4150056761405,
+          "contribution_to_pooled_delta_mse": 55.600517437108294
+        },
+        {
+          "case_id": "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 545.8693965942668,
+          "contribution_to_pooled_delta_mse": 18.823082641181614
+        }
+      ],
+      "largest_case_level_decrease": [
+        {
+          "case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 4,
+          "delta_mean_squared_error": -29889.226087767627,
+          "contribution_to_pooled_delta_mse": -1030.6629685437113
+        },
+        {
+          "case_id": "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 2,
+          "delta_mean_squared_error": -1093.1622235596806,
+          "contribution_to_pooled_delta_mse": -37.695249088264845
+        },
+        {
+          "case_id": "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -444.1297812424715,
+          "contribution_to_pooled_delta_mse": -15.314820042843845
+        },
+        {
+          "case_id": "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -96.40182124233874,
+          "contribution_to_pooled_delta_mse": -3.324200732494439
+        },
+        {
+          "case_id": "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -70.56210085710532,
+          "contribution_to_pooled_delta_mse": -2.4331758916243214
+        }
+      ]
+    },
+    "deltaT_hot_cold_max_K": {
+      "all_valid_oof": {
+        "case_count": 29,
+        "valid_only_pooled_rmse_from_mean_case_mse": 0.08315115817520627,
+        "matched_replacement_pooled_rmse_from_mean_case_mse": 0.074461211769069,
+        "valid_only_mean_case_mse": 0.006914115105878172,
+        "matched_replacement_mean_case_mse": 0.0055444720581181405,
+        "delta_mean_case_mse": -0.0013696430477600314,
+        "cases_with_higher_mse": 19,
+        "cases_with_lower_mse": 10,
+        "sum_of_case_contributions_reconciles": true
+      },
+      "parameter_groups": {
+        "Parameter 1": {
+          "case_count": 25,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.02971088191274564,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.032668219233241765,
+          "valid_only_mean_case_mse": 0.000882736504033116,
+          "matched_replacement_mean_case_mse": 0.001067212547871147,
+          "delta_mean_case_mse": 0.0001844760438380309,
+          "cases_with_higher_mse": 17,
+          "cases_with_lower_mse": 8,
+          "contribution_to_all_case_pooled_delta_mse": 0.00015903107227416456
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "valid_only_pooled_rmse_from_mean_case_mse": 0.21121134289476445,
+          "matched_replacement_pooled_rmse_from_mean_case_mse": 0.18310473504844668,
+          "valid_only_mean_case_mse": 0.04461023136740977,
+          "matched_replacement_mean_case_mse": 0.033527343997161854,
+          "delta_mean_case_mse": -0.011082887370247919,
+          "cases_with_higher_mse": 2,
+          "cases_with_lower_mse": 2,
+          "contribution_to_all_case_pooled_delta_mse": -0.0015286741200341957
+        }
+      },
+      "largest_case_level_increase": [
+        {
+          "case_id": "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 3,
+          "delta_mean_squared_error": 0.0338307666928598,
+          "contribution_to_pooled_delta_mse": 0.0011665781618227517
+        },
+        {
+          "case_id": "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 2,
+          "delta_mean_squared_error": 0.013289580723398916,
+          "contribution_to_pooled_delta_mse": 0.000458261404255135
+        },
+        {
+          "case_id": "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 0.0030458955925822817,
+          "contribution_to_pooled_delta_mse": 0.0001050308825028373
+        },
+        {
+          "case_id": "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 2,
+          "delta_mean_squared_error": 0.0024141254996685544,
+          "contribution_to_pooled_delta_mse": 8.324570688512256e-05
+        },
+        {
+          "case_id": "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": 0.002180972138533074,
+          "contribution_to_pooled_delta_mse": 7.520593581148532e-05
+        }
+      ],
+      "largest_case_level_decrease": [
+        {
+          "case_id": "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 1,
+          "delta_mean_squared_error": -0.08900325282062768,
+          "contribution_to_pooled_delta_mse": -0.00306907768346992
+        },
+        {
+          "case_id": "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 4,
+          "delta_mean_squared_error": -0.004299953171492917,
+          "contribution_to_pooled_delta_mse": -0.0001482742472928592
+        },
+        {
+          "case_id": "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 1,
+          "delta_mean_squared_error": -0.003659374204422251,
+          "contribution_to_pooled_delta_mse": -0.00012618531739387072
+        },
+        {
+          "case_id": "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "parameter_group": "Parameter 1",
+          "fold": 3,
+          "delta_mean_squared_error": -0.0034069734475533128,
+          "contribution_to_pooled_delta_mse": -0.00011748184301907975
+        },
+        {
+          "case_id": "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "parameter_group": "Parameter 2",
+          "fold": 4,
+          "delta_mean_squared_error": -0.0024486440766227175,
+          "contribution_to_pooled_delta_mse": -8.443600264216267e-05
+        }
+      ]
+    }
+  },
+  "limits": [
+    "All 29 scored cases are from the original training role and have physics-valid labels; the historical calibration and test roles were not used.",
+    "The valid-only reference averages three model seeds; the matched replacement averages nine subset-by-seed runs. Differences are descriptive and do not have matched run-level uncertainty.",
+    "Parameter 2 contains only four OOF cases, so its case ranking and subgroup averages are exploratory.",
+    "The eight replaced training records combine three physics-gate failures, two execution-domain failures and three completed non-exportable negatives; this attribution cannot separate their effects.",
+    "The MSE decomposition attributes prediction-error differences by scored case; it does not establish the physical or algorithmic cause of those differences."
+  ],
+  "per_case_csv_sha256": "3283bc9fc0a640ebd72f7bf400384e03eddf9c2fbc9e65d1ecfcf5733eeaa3f2"
+}

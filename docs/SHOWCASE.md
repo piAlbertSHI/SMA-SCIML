@@ -73,9 +73,9 @@ The original FNO2D fit used raw-unit entry temperatures, so its **3.518 ± 0.271
 | MLP | 0.2239 | 0.0385 | 15.1956 |
 | Five-member ensemble / 五成员集成 | **0.2222** | **0.0192** | **7.4972** |
 
-**Finding.** Target scaling and ensembling improve the nonlinear performance surrogate: COP RMSE decreases by **69.3%** relative to Ridge on the same split. Values are three-seed means; figure error bars show between-seed standard deviation, not prediction intervals. The study also includes random-forest, gradient-boosting and unscaled-target baselines.
+**Finding.** This table is the archived 37/13/13 full-cycle benchmark and remains a descriptive historical result. The reconciled snapshot contains 54 physics-valid and 9 invalid cases; one invalid test case is present, so the archived **0.0627 → 0.0192** COP comparison is not the current valid-only reliability claim. A later train-role OOF audit on 29 valid cases reports direct COP RMSE **0.0500** for the all-row policy and **0.1053** for the valid-only policy across three seeds; an algebraic $Q_{cool}/W_{total,COP}$ postprocessing rule was worse in both policies. See [WP2 scalar reliability](WP2_SCALAR_RELIABILITY.md) for the reconciled boundary and the negative constraint diagnostic.
 
-**发现。** 在相同切分下，目标缩放与集成改善了非线性性能预测，COP RMSE 相比 Ridge **降低 69.3%**。表格为三个种子的均值，图中误差条是种子间标准差，而非预测区间。实验还包含随机森林、梯度提升和未缩放目标的对照。
+**发现。** 本表是归档的 37/13/13 完整循环基准，只作历史描述性结果。对账后的快照包含 54 个 physics-valid 工况和 9 个无效工况，其中测试角色含 1 个无效工况，因此归档的 COP **0.0627 → 0.0192** 不能作为当前有效性主结论。后续训练角色内 29 个有效 OOF 工况审计显示，三个种子下全记录策略直接 COP RMSE 为 **0.0500**，仅有效记录策略为 **0.1053**；用 $Q_{cool}/W_{total,COP}$ 做代数后处理在两种策略下都更差。详见[WP2 标量可靠性](WP2_SCALAR_RELIABILITY.md)及其中的负面约束诊断。
 
 ## 3. State propagation and field prediction / 状态推进与温度场预测
 

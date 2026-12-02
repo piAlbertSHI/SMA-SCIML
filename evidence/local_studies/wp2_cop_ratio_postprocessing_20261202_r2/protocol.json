@@ -1,0 +1,69 @@
+{
+  "status": "prepared_wp2_cop_ratio_postprocessing_audit",
+  "purpose": "Evaluate replacing the saved direct COP output with predicted cooling capacity divided by predicted total work, using existing train-role OOF outputs only.",
+  "source_hashes": {
+    "scalar_data": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "failure_label_reconciliation": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "source_protocol": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+    "source_summary": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+    "source_predictions": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+    "source_cv_script": "040327ecaf70bbfb7237dc1e52337c2ed32f316f3a6d62058f9c147567d5f8ec",
+    "ensemble_architecture": "910893c2747507d27fb56160c0f18553eb088870374ce4fdf01f01951f3cd956",
+    "audit_script": "97385c9047b4859e3d3611ec8f1964c5070703a002be91a3933ac02a35d74dde"
+  },
+  "supersedes_first_export": {
+    "directory": "evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r1",
+    "reason": "The first CSV export collected rows during both subgroup aggregation and overall serialization, producing 522 repeated records instead of 174 unique case-policy-seed records. Its summary metrics are unaffected; the first bundle is preserved as an audit trail.",
+    "first_summary_sha256": "79c2fc9392e084d832c0a451b8c190831161c69c6c15d045d4a9b0c425e7b416",
+    "first_csv_sha256": "6fdaa5566289bc9015e3536ba60215ca9b7f7198e7588a3400f254d858d5a878"
+  },
+  "scope": {
+    "source_run": "wp2_parameter_stratified_scalar_cv_20261201_r1",
+    "scored_role": "original training role, valid-physics OOF cases only",
+    "case_count": 29,
+    "case_counts_by_parameter_group": {
+      "Parameter 1": 25,
+      "Parameter 2": 4
+    },
+    "fold_count": 4,
+    "policies": [
+      "all_train_rows",
+      "valid_physics_train_only"
+    ],
+    "seeds": [
+      701,
+      702,
+      703
+    ],
+    "prediction_methods": [
+      "direct: stored MLP COP output",
+      "ratio postprocessing: stored MLP Qcool output divided by stored MLP Wtotal_for_COP output"
+    ],
+    "historical_calibration_or_test_rows_used": false,
+    "fresh_training_calls": 0,
+    "fresh_physical_solver_calls": 0
+  },
+  "per_case_csv": {
+    "row_count": 174,
+    "unique_case_policy_seed_key_count": 174
+  },
+  "identity": {
+    "truth_relation": "COP = Qcool / Wtotal_for_COP",
+    "max_abs_truth_residual": 0.0,
+    "minimum_predicted_total_work_by_policy_and_seed": [
+      [
+        2.580509106769124,
+        2.6033835707129533,
+        2.487008333264719
+      ],
+      [
+        2.544292943753235,
+        2.647856865276408,
+        2.6407151014629235
+      ]
+    ],
+    "nonpositive_predicted_total_work_count": 0
+  },
+  "metric": "Per-seed RMSE over the indicated OOF cases; mean and sample standard deviation summarize the three model seeds and are not confidence intervals.",
+  "csv_sha256": "26d5e80880c16cf92ade5fe1c5844e1d8774c17f2db9e12d1216d7539c54100d"
+}

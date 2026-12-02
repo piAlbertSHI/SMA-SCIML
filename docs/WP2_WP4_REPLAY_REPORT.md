@@ -49,12 +49,18 @@ temperature difference. A Ridge model is retained as a linear baseline.
 | `SCP_W_per_kg` | 23.43 | 23.59 |
 | `deltaT_hot_cold_max_K` | 0.0276 | 0.0622 |
 
-The corpus contains no invalid failure class. Consequently, the reliability
-classifier is recorded as non-identifiable for this replay. The calibrated
-intervals are descriptive for these 13 numerical test conditions.
+Subsequent case-status reconciliation identified one of the 13 historical
+test conditions as invalid. The table reproduces the archived all-row numerical
+benchmark and includes that condition; these values are not valid-only
+performance estimates. See the [failure-label reconciliation](WP2_SCALAR_RELIABILITY.md)
+for the status audit. This replay has no failure-class prediction target, so a
+reliability classifier is non-identifiable. Its calibrated intervals describe
+the historical numerical split and are not acceptance intervals for valid designs.
 
-数据集中没有无效失败类别。因此，该回放将可靠性分类器记录为不可辨识。
-保序区间只对这 13 个数值测试工况提供描述性结果。
+后续工况状态对账确认，历史 13 个测试工况中有 1 个无效工况。表格保留归档的
+全记录数值基准，也包含该工况；这些数值不是仅对有效工况计算的性能估计。状态
+审计见[失败标签对账](WP2_SCALAR_RELIABILITY.md)。本回放没有失败类别预测目标，
+因此无法辨识可靠性分类器。保序区间只描述历史数值切分，不是面向有效设计的接受区间。
 
 ## WP3 physical–neural state space / WP3 物理—神经状态空间
 

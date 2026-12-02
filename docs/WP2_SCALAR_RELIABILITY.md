@@ -73,7 +73,7 @@ A separate read-only join matches all 63 scalar rows to the archived case index 
 
 独立只读关联将 63 行标量数据全部匹配到归档 case index 和 HDF5 性能记录，检查 7 个输入特征、6 个标量目标、126 个换热阶段以及 10 个必需阶段能量字段。归档工况的算术和导出绑定已经闭合，但失败标签、独立能量语义和新设计可靠性仍开放。详见 [WP2 标量导出关联](WP2_SCALAR_EXPORT_JOIN.md) 及其[审计记录](../evidence/local_studies/wp2_scalar_export_join_20261124/audit.json)。
 
-## Failure-label reconciliation / 失败标签重conciliation
+## Failure-label reconciliation / 失败标签对账
 
 The 63-case scalar snapshot now has a complete case-level status reconciliation. Fifty-seven rows match the current paper220 case index with exact radius, thickness, pressure, flush-ratio and exchange-duration features. The remaining six IDs match the predeclared attrition ledger. The resulting label set contains **54 physics-valid cases** and **9 invalid cases**. The invalid group contains three case-index physics-gate failures, three terminal execution-domain failures and three completed non-exportable negatives. Eight invalid rows are in the training split and one is in the test split.
 
@@ -144,6 +144,46 @@ At equal training size, replacing valid rows with this heterogeneous set of non-
 RMSE 汇总于 29 个有效 OOF 工况。表中离散度仅作描述：替换方案跨 9 个“种子 × 子样本”运行计算，基准跨 3 个模型种子计算，两者不是置信区间，抽样基础也不同，不应视作同口径统计量比较。Parameter 1 的五个正式目标 RMSE 均升高。Parameter 2 的制冷量、COP 和 SCP RMSE 升高，泵功和最大温差 RMSE 降低；但该组仅有 4 个 OOF 工况，结果只作探索性观察。辅助总功目标保留在证据文件中，不纳入正式目标比较。
 
 在训练量相同的条件下，以这组异质非有效记录替换有效记录后，汇总的五个目标中三项误差增大、两项减小。因此，前一项“全记录”与“仅有效记录”对比仍受样本量混杂影响：本筛选衡量固定样本量下的记录替换，但无法把先前差异归因于新增样本数量、目标值内容或二者的相互作用。目前不提升任何训练策略为默认方案。本结果不代表新设计有效性，也不能建立独立失败模型可靠性。详见[实验协议](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/protocol.json)、[OOF 结果](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/verification.json)和[筛选脚本](../examples/wp2_invalid_row_matched_n.py)。
+
+## Case-level attribution for the equal-size replacement screen / 等样本量替换筛选的逐工况归因
+
+A read-only attribution rebuilt each scored case's MSE from the saved four-fold OOF predictions. It confirmed the same 29 valid training-role cases, truth values, parameter-group assignments and folds in both policies. No calibration or test cases were scored, and the audit made no new training or physical-solver calls. The table counts cases whose MSE increased or decreased under matched-size replacement; the pooled direction is based on the mean case-level MSE difference across all 29 cases.
+
+| Formal target | Parameter 1 higher / lower (n=25) | Parameter 2 higher / lower (n=4) | Pooled MSE direction |
+|---|---:|---:|---|
+| Cooling capacity, $Q_{cool}$ | 18 / 7 | 2 / 2 | Increased |
+| Pump work, $W_{pump}$ | 16 / 9 | 1 / 3 | Decreased |
+| COP | 17 / 8 | 2 / 2 | Increased |
+| SCP | 16 / 9 | 3 / 1 | Increased |
+| Maximum temperature span | 17 / 8 | 2 / 2 | Decreased |
+
+The mean case-level MSE increased for Parameter 1 on all five targets. For Parameter 2 it increased for cooling capacity, COP and SCP, and decreased for pump work and temperature span; this four-case subgroup is exploratory. Several of the largest positive pooled contributions for cooling capacity and SCP came from Parameter 2 cases, while other cases in that group contributed in the opposite direction. The detailed CSV preserves the case IDs and signed contributions. This localizes the aggregate change but does not explain its physical or algorithmic cause.
+
+The valid-only reference averages three model seeds, whereas the replacement policy averages nine subset-by-seed runs. The row counts above are descriptive and do not provide matched run-level uncertainty or confidence intervals. The analysis does not establish new-design performance or independent failure-label reliability. See the [case-level attribution protocol](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/protocol.json), [summary](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/summary.json), [verification](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/verification.json), [per-case CSV](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/per_case_attribution.csv) and [audit script](../examples/audit_wp2_matched_row_attribution.py).
+
+只读归因审计依据已保存的四折 OOF 预测，逐工况重算 MSE。两种策略的 29 个有效训练角色工况、真实值、参数组和折号均核对一致；未评分校准集或测试集，也没有新增训练或物理求解器调用。下表统计等样本量替换后各工况误差升高或降低的数量；汇总方向按全部 29 个工况的平均逐例 MSE 差确定。
+
+| 正式目标 | Parameter 1 升高 / 降低（n=25） | Parameter 2 升高 / 降低（n=4） | 汇总 MSE 方向 |
+|---|---:|---:|---|
+| 制冷量 $Q_{cool}$ | 18 / 7 | 2 / 2 | 升高 |
+| 泵功 $W_{pump}$ | 16 / 9 | 1 / 3 | 降低 |
+| COP | 17 / 8 | 2 / 2 | 升高 |
+| SCP | 16 / 9 | 3 / 1 | 升高 |
+| 最大温差 | 17 / 8 | 2 / 2 | 降低 |
+
+Parameter 1 的五项目标平均逐例 MSE 均升高。Parameter 2 的制冷量、COP 和 SCP 平均 MSE 升高，泵功和最大温差平均 MSE 降低；但该组只有四例，只作探索性描述。制冷量和 SCP 的若干最大正向汇总贡献来自 Parameter 2 工况，同时该组也有误差向相反方向变化的工况。逐例 CSV 保留了工况 ID 和有符号贡献。该结果定位了汇总差异由哪些工况贡献，但不能解释其物理或算法成因。
+
+仅有效记录基准汇总三个模型种子，替换方案汇总九个“子样本 × 种子”运行。上述数量为描述性统计，不提供运行级匹配不确定度或置信区间；该分析也不能证明新设计性能或独立失败标签可靠性。详见[逐工况归因协议](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/protocol.json)、[结果摘要](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/verification.json)、[逐工况 CSV](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/per_case_attribution.csv)和[审计脚本](../examples/audit_wp2_matched_row_attribution.py)。
+
+## Algebraic COP postprocessing diagnostic / COP 代数后处理诊断
+
+The saved OOF predictions also permit a low-cost check of an algebraic postprocessing rule: replace the direct COP output by predicted $Q_{cool}$ divided by predicted $W_{total,COP}$. This enforces the archived identity on the prediction, but it is not a constrained training method. On the 29 valid training-role OOF cases, the ratio was worse than the direct COP output for all three seeds under the all-row policy (mean RMSE **0.0978** versus **0.0500**, a **95.5%** increase) and for all three seeds under the valid-only policy (mean RMSE **0.1208** versus **0.1053**, a **14.7%** increase). Parameter 1 showed the same direction for every seed. Parameter 2 is exploratory: the ratio was worse for three of three all-row seeds and two of three valid-only seeds.
+
+The conclusion is therefore to retain direct COP prediction for the current scalar baseline and treat the ratio rule as a negative postprocessing control. A future identity-aware model would need a training-time constraint or a jointly parameterized positive denominator; this audit does not test either option. The deterministic r2 bundle contains 174 unique case–policy–seed rows and preserves the r1 export defect as a superseded audit trail. See the [protocol](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/protocol.json), [summary](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/summary.json), [verification](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/verification.json), [per-case CSV](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/per_case_predictions.csv) and [audit script](../examples/audit_wp2_cop_ratio_postprocessing.py).
+
+已保存的 OOF 预测还支持一个低成本代数后处理诊断：用预测的 $Q_{cool}$ 除以预测的 $W_{total,COP}$，替换网络直接输出的 COP。该规则可以让预测值满足归档恒等关系，但它不是带约束训练。在 29 个有效训练角色 OOF 工况上，全记录策略的三个种子中该比值后处理均劣于直接 COP 输出（平均 RMSE **0.0978** 对 **0.0500**，误差增加 **95.5%**）；仅有效记录策略的三个种子也均劣于直接输出（平均 RMSE **0.1208** 对 **0.1053**，误差增加 **14.7%**）。Parameter 1 的每个种子均为同一方向。Parameter 2 仅作探索性观察：全记录策略三个种子均退步，仅有效记录策略三个种子中两个退步。
+
+因此当前标量基线保留直接 COP 预测，并将比值规则作为负面后处理对照。若后续要实现恒等关系感知模型，需要在训练阶段加入约束，或采用带正分母的联合参数化；本审计没有测试这些方法。确定性的 r2 证据包包含 174 条唯一的“工况–策略–种子”记录，并保留 r1 导出缺陷作为被替代的审计轨迹。详见[协议](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/protocol.json)、[结果摘要](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/summary.json)、[核验记录](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/verification.json)、[逐工况 CSV](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/per_case_predictions.csv)和[审计脚本](../examples/audit_wp2_cop_ratio_postprocessing.py)。
 
 ## Leakage-safe failure-risk diagnostic / 无泄漏失败风险诊断
 

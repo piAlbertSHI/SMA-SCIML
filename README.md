@@ -197,9 +197,9 @@ The inverse-learning branch includes a controlled study of observation geometry 
 
 ## Research scope / 研究范围
 
-The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On a **separate 63-case single-cycle dataset**, the performance ensemble reduces COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
+The project also provides performance surrogates, DeepONet/Fourier/POD comparisons, inverse PINNs, conformal uncertainty calibration and offline acquisition/design studies. On a **separate archived 63-case single-cycle dataset**, the performance ensemble reduces the historical COP prediction RMSE from **0.0627 to 0.0192** relative to Ridge. The reconciled snapshot contains 54 physics-valid and 9 invalid cases, including one invalid test case, so this number is a descriptive archive benchmark rather than the current valid-only reliability claim. A later 29-case train-role OOF audit reports direct COP RMSE of **0.0500** for the all-row policy and **0.1053** for the valid-only policy across three seeds; replacing direct COP by predicted $Q_{cool}/W_{total,COP}$ worsened both policies. A directional-memory interface reduces stage-4 SMA-field RMSE from **1.6966 to 0.5927 K** in a fixed-checkpoint cascade comparison.
 
-项目还包含性能代理、DeepONet/Fourier/POD 对照、逆问题 PINN、保形不确定性校准及离线选样/设计研究。在**独立配置的 63 工况单循环数据集**中，性能集成相对 Ridge 将 COP 预测 RMSE 从 **0.0627 降至 0.0192**；固定检查点级联对照中，方向记忆接口将第四阶段 SMA 场误差从 **1.6966 降至 0.5927 K**。
+项目还包含性能代理、DeepONet/Fourier/POD 对照、逆问题 PINN、保形不确定性校准及离线选样/设计研究。在**独立归档的 63 工况单循环数据集**中，性能集成相对 Ridge 将历史 COP 预测 RMSE 从 **0.0627 降至 0.0192**。对账快照包含 54 个 physics-valid 工况和 9 个无效工况，其中测试角色含 1 个无效工况，因此该数字是描述性归档基准，不是当前有效性主结论。后续训练角色内 29 个有效 OOF 工况审计显示，三个种子下全记录策略直接 COP RMSE 为 **0.0500**，仅有效记录策略为 **0.1053**；用预测的 $Q_{cool}/W_{total,COP}$ 替代直接 COP 输出会使两种策略都退步。固定检查点级联对照中，方向记忆接口将第四阶段 SMA 场误差从 **1.6966 降至 0.5927 K**。
 
 Matched-budget ablations, stage-consistent state/field coupling, uncertainty under extrapolation and energy accounting define the research directions. 
 

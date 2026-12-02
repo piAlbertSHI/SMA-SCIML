@@ -1,0 +1,168 @@
+{
+  "status": "completed_wp2_cop_ratio_postprocessing_audit",
+  "interpretation": "The ratio substitution enforces the algebraic identity on predictions but is less accurate than the direct COP output on the pooled 29-case OOF cohort for each of the three seeds under both training policies. This is a postprocessing diagnostic, not a trained constrained model.",
+  "results": {
+    "all_train_rows": {
+      "All valid OOF": {
+        "case_count": 29,
+        "direct_cop_rmse": {
+          "mean": 0.05002067354219621,
+          "sample_sd_across_seeds": 0.002020959697095692,
+          "values_by_seed": [
+            0.05215851121741798,
+            0.048141498169229455,
+            0.04976201123994119
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.0977980548867351,
+          "sample_sd_across_seeds": 0.010670381376427158,
+          "values_by_seed": [
+            0.10560272529784599,
+            0.08563906306067937,
+            0.10215237630167992
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 3,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 0,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.45950111129909255
+      },
+      "Parameter 1": {
+        "case_count": 25,
+        "direct_cop_rmse": {
+          "mean": 0.03281382140863153,
+          "sample_sd_across_seeds": 0.004703814707624525,
+          "values_by_seed": [
+            0.02738887083881097,
+            0.035757178243080674,
+            0.03529541514400295
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.0513953192890845,
+          "sample_sd_across_seeds": 0.007118768670776149,
+          "values_by_seed": [
+            0.0471063735743288,
+            0.04746685415238295,
+            0.05961273014054174
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 3,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 0,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.24149696912851493
+      },
+      "Parameter 2": {
+        "case_count": 4,
+        "direct_cop_rmse": {
+          "mean": 0.10577293162593715,
+          "sample_sd_across_seeds": 0.014997995929464979,
+          "values_by_seed": [
+            0.12261835337183546,
+            0.09386974570604967,
+            0.10083069579992635
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.22923390417166592,
+          "sample_sd_across_seeds": 0.030595623871195486,
+          "values_by_seed": [
+            0.2588101965420469,
+            0.1977118284633785,
+            0.23117968750957238
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 3,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 0,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.45950111129909255
+      }
+    },
+    "valid_physics_train_only": {
+      "All valid OOF": {
+        "case_count": 29,
+        "direct_cop_rmse": {
+          "mean": 0.1053182318892711,
+          "sample_sd_across_seeds": 0.00813200076671541,
+          "values_by_seed": [
+            0.11197331214357999,
+            0.09625380527409974,
+            0.10772757825013354
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.12082161107672858,
+          "sample_sd_across_seeds": 0.016182123281943656,
+          "values_by_seed": [
+            0.12682880919118622,
+            0.10249494796487069,
+            0.1331410760741288
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 3,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 0,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.38819436193168766
+      },
+      "Parameter 1": {
+        "case_count": 25,
+        "direct_cop_rmse": {
+          "mean": 0.057585119879156176,
+          "sample_sd_across_seeds": 0.008656486314373931,
+          "values_by_seed": [
+            0.050542068544820684,
+            0.05496406251982932,
+            0.06724922857281851
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.07817345414396823,
+          "sample_sd_across_seeds": 0.008945247895175668,
+          "values_by_seed": [
+            0.07061395557961585,
+            0.07585747164088595,
+            0.08804893521140289
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 3,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 0,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.38819436193168766
+      },
+      "Parameter 2": {
+        "case_count": 4,
+        "direct_cop_rmse": {
+          "mean": 0.24328740112277814,
+          "sample_sd_across_seeds": 0.02765436196854268,
+          "values_by_seed": [
+            0.2737426432892629,
+            0.21974579156692192,
+            0.23637376851214953
+          ]
+        },
+        "qcool_divided_by_predicted_total_work_rmse": {
+          "mean": 0.25859257121869744,
+          "sample_sd_across_seeds": 0.05053211250534987,
+          "values_by_seed": [
+            0.2923279794681721,
+            0.20049458614737553,
+            0.2829551480405446
+          ]
+        },
+        "ratio_postprocessing_worse_seeds": 2,
+        "ratio_postprocessing_equal_seeds": 0,
+        "ratio_postprocessing_better_seeds": 1,
+        "max_abs_difference_between_direct_and_ratio_predictions": 0.22574399794817301
+      }
+    }
+  },
+  "limits": [
+    "Only 29 valid cases from the original training role are scored; historical calibration and test cases are excluded.",
+    "Parameter 2 contains four cases and its subgroup seed results are exploratory.",
+    "The reference and ratio values use the same saved predictions, so no new fitting or solver run is performed.",
+    "Seed spread is not a confidence interval across designs.",
+    "This comparison does not test an identity penalty during training, a constrained multi-output model, or new-design performance."
+  ],
+  "csv_sha256": "26d5e80880c16cf92ade5fe1c5844e1d8774c17f2db9e12d1216d7539c54100d"
+}

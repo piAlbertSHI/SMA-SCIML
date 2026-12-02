@@ -1,0 +1,48 @@
+{
+  "status": "prepared_wp2_matched_row_case_attribution",
+  "purpose": "Describe which valid train-role OOF cases contribute to the matched-size invalid-row replacement MSE difference.",
+  "source_hashes": {
+    "scalar_data": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "failure_label_reconciliation": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "reference_protocol": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+    "reference_summary": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+    "reference_predictions": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+    "matched_protocol": "3df52f5e18773846017c7dd1dd38695173ae8d0a8db329313528ddc427f62a0e",
+    "matched_summary": "fa665088403590afffd87ea00307a93aa11ba3955c14dd5c2bcd5cba63fc6fcf",
+    "matched_predictions": "21ffb916654a811178ad69fea8d02214a95278c2b90a3b859e81ece0723bec68",
+    "reference_script": "040327ecaf70bbfb7237dc1e52337c2ed32f316f3a6d62058f9c147567d5f8ec",
+    "matched_screen_script": "b53982ba19df3871ebc65657ae326d4f86e0a32019efe03d69cdbc0d446b481d",
+    "attribution_script": "3301ad940c39e64f5485394c111147e6d8db6e6b834828375570a9434a02b58e"
+  },
+  "comparison": {
+    "reference": "valid_physics_train_only MLP predictions from the frozen four-fold train-role CV",
+    "candidate": "matched-size replacement MLP predictions from three subset draws and three model seeds",
+    "scored_case_count": 29,
+    "scored_cases_by_parameter_group": {
+      "Parameter 1": 25,
+      "Parameter 2": 4
+    },
+    "formal_targets_only": [
+      "Qcool_J",
+      "Wpump_J",
+      "COP",
+      "SCP_W_per_kg",
+      "deltaT_hot_cold_max_K"
+    ],
+    "mean_squared_error_runs": {
+      "reference_model_seeds": 3,
+      "matched_subset_draws_times_model_seeds": 9
+    },
+    "same_case_order_truth_group_and_fold_map": true,
+    "calibration_or_test_rows_used": false,
+    "fresh_training_calls": 0,
+    "fresh_physical_solver_calls": 0
+  },
+  "aggregation": {
+    "case_mean_squared_error": "Mean squared prediction error for each case and target, averaged over all saved runs within a policy.",
+    "pooled_delta_mse": "Mean over the 29 per-case MSE differences. Each row contribution is its per-case delta divided by 29; the contributions sum to the pooled delta MSE.",
+    "grouping": "Report-facing labels Parameter 1 and Parameter 2; source case IDs are preserved verbatim for traceability.",
+    "spread": "No confidence intervals or significance tests are computed. The policies have unequal numbers of saved model/subset runs, and Parameter 2 has four cases."
+  },
+  "per_case_csv_sha256": "3283bc9fc0a640ebd72f7bf400384e03eddf9c2fbc9e65d1ecfcf5733eeaa3f2"
+}

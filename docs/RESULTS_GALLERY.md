@@ -20,9 +20,9 @@ The complete statistical gallery is preserved here. The [project homepage](../RE
 
 ![Performance surrogate benchmarks](../assets/scalar_benchmarks.png)
 
-The five-member ensemble reduces COP RMSE from **0.0627 to 0.0192** and specific-cooling-power RMSE from **23.59 to 7.50 W/kg** versus Ridge. Bars show three-seed means, with seed standard deviations.
+The five-member ensemble reduces the archived COP RMSE from **0.0627 to 0.0192** and specific-cooling-power RMSE from **23.59 to 7.50 W/kg** versus Ridge. These values come from the historical 37/13/13 split; the reconciled snapshot contains one invalid test case, so this is a descriptive archive result rather than the current valid-only reliability claim. Bars show three-seed means, with seed standard deviations. The later 29-case train-role audit and algebraic COP postprocessing control are reported in [WP2 scalar reliability](WP2_SCALAR_RELIABILITY.md).
 
-五成员集成相比 Ridge，将 COP RMSE 从 **0.0627 降至 0.0192**，比制冷功率 RMSE 从 **23.59 降至 7.50 W/kg**。图中为三个种子均值与种子间标准差。
+五成员集成相比 Ridge，将归档 COP RMSE 从 **0.0627 降至 0.0192**，比制冷功率 RMSE 从 **23.59 降至 7.50 W/kg**。这些数值来自历史 37/13/13 切分；对账快照含 1 个无效测试工况，因此它是描述性归档结果，不是当前有效性主结论。图中为三个种子均值与种子间标准差。后续 29 例训练角色审计及 COP 代数后处理对照见[WP2 标量可靠性](WP2_SCALAR_RELIABILITY.md)。
 
 ### 02 · Autonomous stage dynamics / 四阶段自主推进
 
