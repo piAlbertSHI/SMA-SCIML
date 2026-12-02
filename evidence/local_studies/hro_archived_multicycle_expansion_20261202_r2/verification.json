@@ -1,0 +1,76 @@
+{
+  "status": "passed_corrected_archived_multicycle_hro_expansion_audit",
+  "date": "2026-12-02",
+  "scientific_protocol": {
+    "reference_fit_cases": 8,
+    "expanded_fit_cases": 10,
+    "reserved_three_cycle_cases": 2,
+    "cases_per_parameter_group_in_holdout": 1,
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "fit_count": 6,
+    "updates_per_fit": 200,
+    "total_updates": 1200,
+    "fresh_solver_calls": 0,
+    "holdout_opened_after_all_fits": true,
+    "checkpoint_or_hyperparameter_selection_on_holdout": false
+  },
+  "paired_initialization": {
+    "verified": true,
+    "seeds_checked": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "checks": [
+      "initial_torch_rng_state_sha256",
+      "initial_trainable_parameter_sha256"
+    ]
+  },
+  "strict_replay": {
+    "checkpoint_count": 6,
+    "predictions": "exact array equality",
+    "score_recomputation": "exact",
+    "error_map_replay": "exact PNG and SVG hashes",
+    "training_fits_during_verification": 0,
+    "solver_calls_during_verification": 0
+  },
+  "posthoc_localization": {
+    "status": "passed exact JSON recomputation",
+    "parameter_groups": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "seeds": 3,
+    "additional_fits": 0,
+    "solver_calls": 0
+  },
+  "invalid_first_attempt": {
+    "path": "../hro_archived_multicycle_expansion_20261202_r1/seed_binding_diagnosis.json",
+    "status": "preserved_invalid_seed_binding_run",
+    "included_in_conclusions": false
+  },
+  "key_file_sha256": {
+    "protocol.json": "acbd2302d1c35486e431303a910b658021ef33e9ef10c13bf9b73394f3ab04ae",
+    "summary.json": "b56bb8b02ed78198abcfd078d3d607c0d127539aab5ae93bc4d047f94b0e5062",
+    "c3s4_localization.json": "2e5da8c3126f011a337b4eb4f383257fe11e9238f85288f3516acdb25273c615",
+    "c3s4_error_maps.png": "a731f7f339d2729acde3f410c9a853a01b870e73a5e0b9258d608502d85ed85b",
+    "c3s4_error_maps.svg": "6e53a7c27461de7a5dcd243c2f41e249dea70cd68a9a764ab2770520ec1f8a58"
+  },
+  "retention": {
+    "full_run_directory_preserved": true,
+    "checkpoint_and_optimizer_files": 12,
+    "checkpoint_and_optimizer_bytes": 492222804,
+    "large_binary_files_staged_in_local_commit": false,
+    "github_push": false
+  },
+  "scope_limitations": [
+    "Only two three-cycle holdout cases are available, one per Parameter group.",
+    "The archive pipeline fingerprint differs from the current HRO corpus although its physics fingerprint and state/field contract match.",
+    "Raw source MAT files were unavailable for independent hash re-verification.",
+    "This result does not establish transfer to unseen materials, additional parameter groups, longer-cycle stability, energy closure, solver accuracy, or experimental/FE agreement."
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "experiment": "hro_archived_multicycle_expansion_20261202_r2",
+  "protocol_written_before_training": true,
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "cohorts": {
+    "eight_case_reference": {
+      "fit_count": 8,
+      "fit_case_keys": [
+        "case_73593b1957933098",
+        "case_9daa27634fd94a55",
+        "case_923994fed09a4dfc",
+        "case_e0fda06dd87d1d2f",
+        "case_b926426542c3339b",
+        "case_9b9ae87d7beea564",
+        "case_2e5a583ddec3b6e2",
+        "case_4b417dd1008a835c"
+      ],
+      "cases_per_parameter": 4
+    },
+    "ten_case_expanded": {
+      "fit_count": 10,
+      "fit_case_keys": [
+        "case_24594dcd99eece29",
+        "case_2e5a583ddec3b6e2",
+        "case_4b417dd1008a835c",
+        "case_73593b1957933098",
+        "case_923994fed09a4dfc",
+        "case_9b9ae87d7beea564",
+        "case_9daa27634fd94a55",
+        "case_b034c6f65d59fcb4",
+        "case_b926426542c3339b",
+        "case_e0fda06dd87d1d2f"
+      ],
+      "added_case_keys": [
+        "case_b034c6f65d59fcb4",
+        "case_24594dcd99eece29"
+      ],
+      "cases_per_parameter": 5
+    }
+  },
+  "reserved_three_cycle_case_keys": [
+    "case_acad98a6ef5bd1e7",
+    "case_48ecc8c5a868a44b"
+  ],
+  "model": {
+    "name": "Hierarchical recurrent state-space operator",
+    "architecture": {
+      "width": 128,
+      "attention_heads": 8,
+      "latent_tokens": 16,
+      "attention_layers": 3,
+      "memory_size": 256,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "fourier_bands": 4,
+      "query_chunk": 1024,
+      "correction_scale": 0.1,
+      "decoder_channel_heads": false,
+      "decoder_fluid_head": false,
+      "decoder_fluid_residual_head": false,
+      "decoder_fluid_residual_scale": 0.25,
+      "decoder_solid_residual_scale": 0.25,
+      "decoder_fluid_stage_heads": false,
+      "decoder_fluid_stage_residual_head": false,
+      "decoder_material_fluid_stage_residual_head": false,
+      "decoder_material_fluid_stage_expert_residual_head": false,
+      "decoder_material_solid_stage_expert_residual_head": false,
+      "decoder_fluid_time_residual_head": false,
+      "material_context": false,
+      "material_context_dim": 2,
+      "material_context_scale": 1.0,
+      "material_context_zero_init": false,
+      "material_stage4_residual_head": false,
+      "material_stage4_residual_scale": 0.25,
+      "material_stage4_gate_index": 1,
+      "decoder_phase_context": false,
+      "decoder_phase_context_dim": 6,
+      "decoder_phase_context_scale": 1.0,
+      "decoder_phase_context_zero_init": false
+    },
+    "continuous_and_group_inputs": "515-state, 9-channel condition vector, stage code; archived categorical context remains a two-entry one-hot input",
+    "decoder": "Fourier-coordinate attention decoder with hard initial-field construction",
+    "parameter_count": "recorded separately for every fitted checkpoint"
+  },
+  "training": {
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "updates_per_fit": 200,
+    "torch_initialization": "torch.manual_seed(seed) before each HRO construction; matched eight-case and ten-case fits reuse the same initialization per seed",
+    "numpy_batch_sampling": "independent default_rng(seed) per fit",
+    "fit_count": 6,
+    "total_updates": 1200,
+    "batch_cases": 2,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "warmup_updates": 20,
+    "schedule": "linear warmup then cosine decay to 10% of initial learning rate",
+    "loss": "eight-block normalized state MSE + field MSE + 0.01 supervised spatial-gradient MSE",
+    "queries": {
+      "time": "zero, endpoint and six seeded interior points",
+      "space_indices": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100
+      ]
+    },
+    "selection": "fixed final update; all six fits complete before any three-cycle holdout score is computed",
+    "training_only_scales_and_affine_prior": true,
+    "precision": "CPU float64; one PyTorch and BLAS thread"
+  },
+  "evaluation": {
+    "input": "first state, archived controls and requested three-cycle horizon only",
+    "cases": 2,
+    "case_groups": {
+      "Parameter 1": 1,
+      "Parameter 2": 1
+    },
+    "state_transitions_per_case": 14,
+    "field_samples_per_case": 6,
+    "state_dimension": 515,
+    "field_shape": [
+      50,
+      101
+    ],
+    "field_time_zero_excluded_from_error": true,
+    "primary_endpoints": [
+      "c3s4 SMA field RMSE",
+      "c3s4 HTF field RMSE",
+      "c3s4 state-block RMSE"
+    ],
+    "all_seeds_reported": true,
+    "no_checkpoint_or_hyperparameter_selection": true,
+    "scope": "two previously reserved archived three-cycle cases; one case per Parameter group"
+  },
+  "data_provenance": {
+    "derived_archive_path": "evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/derived_multicycle_cases.npz",
+    "derived_archive_sha256": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+    "archive_audit_sha256": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae",
+    "physics_fingerprint": "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279",
+    "pipeline_fingerprint": "90a5bed4c056daf3d8f2382c23b2e62982c85cd1fedf1c25fcd5bf7a2a587d3e",
+    "current_hro_condition_overlap": 0,
+    "raw_mat_artifacts_reverified": false,
+    "source_request_sidecars_and_field_archive_manifest_verified": true
+  },
+  "fresh_solver_calls": 0,
+  "implementation_sha256": {
+    "examples/fit_hro_archived_multicycle_expansion.py": "7217074ad277fbf9845d0a5799e6a304b386bcc8f84491532d0c53acafb5406b",
+    "SciML/models/v12/learning_historical_rollout.py": "44d0fccb57adcd24cac167cd33d5aafd834e724984018fc80731fe5e3fd714da",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.4.6"
+  }
+}

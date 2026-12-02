@@ -1,0 +1,4802 @@
+[
+  {
+    "update": 1,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      11,
+      21,
+      24,
+      40,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 1.4999999999999999e-05,
+    "gradient_norm_before_clip": 3.5224603710507454,
+    "state": 0.0035475874745737332,
+    "field": 0.8313912823268282,
+    "spatial_gradient": 6.6522103334081,
+    "total": 0.901460973135483
+  },
+  {
+    "update": 2,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      19,
+      37,
+      42,
+      43,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 2.9999999999999997e-05,
+    "gradient_norm_before_clip": 4.0463231627278775,
+    "state": 0.002605859142730295,
+    "field": 0.8512057771764902,
+    "spatial_gradient": 8.547364628964745,
+    "total": 0.9392852826088679
+  },
+  {
+    "update": 3,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      4,
+      21,
+      28,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.4999999999999996e-05,
+    "gradient_norm_before_clip": 2.998187354936917,
+    "state": 0.003094934671491685,
+    "field": 0.8546886796483827,
+    "spatial_gradient": 7.535056215451797,
+    "total": 0.9331341764743923
+  },
+  {
+    "update": 4,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      12,
+      13,
+      29,
+      33,
+      44,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.9999999999999995e-05,
+    "gradient_norm_before_clip": 3.4972089769501227,
+    "state": 0.003187751164582706,
+    "field": 0.6194229291046639,
+    "spatial_gradient": 5.830063063062409,
+    "total": 0.6809113108998707
+  },
+  {
+    "update": 5,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      5,
+      9,
+      12,
+      25,
+      33,
+      35,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.5e-05,
+    "gradient_norm_before_clip": 2.2282719254942456,
+    "state": 0.00263176737386826,
+    "field": 0.5063540058527047,
+    "spatial_gradient": 4.782204035753018,
+    "total": 0.5568078135841031
+  },
+  {
+    "update": 6,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      11,
+      23,
+      26,
+      28,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.999999999999999e-05,
+    "gradient_norm_before_clip": 3.4422595197132133,
+    "state": 0.007657187913182293,
+    "field": 1.1896506933285262,
+    "spatial_gradient": 12.805913619142638,
+    "total": 1.325367017433135
+  },
+  {
+    "update": 7,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      1,
+      7,
+      8,
+      20,
+      24,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00010499999999999999,
+    "gradient_norm_before_clip": 2.1547147461030196,
+    "state": 0.00647512018876134,
+    "field": 0.8547335045134926,
+    "spatial_gradient": 9.287659296669984,
+    "total": 0.9540852176689537
+  },
+  {
+    "update": 8,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      2,
+      12,
+      13,
+      15,
+      40,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011999999999999999,
+    "gradient_norm_before_clip": 1.0292910489685305,
+    "state": 0.0013385022966988598,
+    "field": 0.2650776909885824,
+    "spatial_gradient": 3.8791944106075125,
+    "total": 0.3052081373913564
+  },
+  {
+    "update": 9,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      6,
+      23,
+      36,
+      37,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000135,
+    "gradient_norm_before_clip": 1.364320763064817,
+    "state": 0.0025354956017634867,
+    "field": 0.5043406182416453,
+    "spatial_gradient": 6.913879905645211,
+    "total": 0.576014912899861
+  },
+  {
+    "update": 10,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      8,
+      17,
+      27,
+      28,
+      35,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00015,
+    "gradient_norm_before_clip": 1.1162750983928744,
+    "state": 0.002669757856178437,
+    "field": 0.3206313699054013,
+    "spatial_gradient": 6.264608606226251,
+    "total": 0.3859472138238423
+  },
+  {
+    "update": 11,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      3,
+      6,
+      10,
+      26,
+      41,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000165,
+    "gradient_norm_before_clip": 1.012787623205151,
+    "state": 0.006219817038468536,
+    "field": 0.6947079507078664,
+    "spatial_gradient": 9.723386784930273,
+    "total": 0.7981616355956377
+  },
+  {
+    "update": 12,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      7,
+      8,
+      33,
+      36,
+      37,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00017999999999999998,
+    "gradient_norm_before_clip": 1.2066729780105971,
+    "state": 0.0034111832313613016,
+    "field": 0.6938183343814397,
+    "spatial_gradient": 11.217182535491636,
+    "total": 0.8094013429677173
+  },
+  {
+    "update": 13,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      6,
+      20,
+      21,
+      26,
+      27,
+      34,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000195,
+    "gradient_norm_before_clip": 1.2495701121542269,
+    "state": 0.0029723352472675593,
+    "field": 0.4652363036717631,
+    "spatial_gradient": 6.810204967062104,
+    "total": 0.5363106885896517
+  },
+  {
+    "update": 14,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      8,
+      24,
+      25,
+      35,
+      37,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00020999999999999998,
+    "gradient_norm_before_clip": 1.044174612416522,
+    "state": 0.008096734428126664,
+    "field": 0.681087606651994,
+    "spatial_gradient": 13.251278293823775,
+    "total": 0.8216971240183584
+  },
+  {
+    "update": 15,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      11,
+      29,
+      34,
+      35,
+      40,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000225,
+    "gradient_norm_before_clip": 1.0525585641223654,
+    "state": 0.008292611950856834,
+    "field": 0.5708706810299757,
+    "spatial_gradient": 13.467765148426832,
+    "total": 0.7138409444651009
+  },
+  {
+    "update": 16,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      5,
+      15,
+      19,
+      27,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00023999999999999998,
+    "gradient_norm_before_clip": 0.9534463636279398,
+    "state": 0.008184087273720605,
+    "field": 0.6528618038932801,
+    "spatial_gradient": 9.63177631119666,
+    "total": 0.7573636542789672
+  },
+  {
+    "update": 17,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9daa27634fd94a55"
+    ],
+    "time_indices": [
+      0,
+      8,
+      12,
+      14,
+      32,
+      34,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00025499999999999996,
+    "gradient_norm_before_clip": 2.009309882288911,
+    "state": 0.0027871826301484044,
+    "field": 0.2711080581446304,
+    "spatial_gradient": 3.3580849613124326,
+    "total": 0.30747609038790313
+  },
+  {
+    "update": 18,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      11,
+      12,
+      15,
+      35,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00027,
+    "gradient_norm_before_clip": 1.1865918932951427,
+    "state": 0.0037733516218786864,
+    "field": 0.5070467576402099,
+    "spatial_gradient": 6.430641834354371,
+    "total": 0.5751265276056322
+  },
+  {
+    "update": 19,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      7,
+      13,
+      17,
+      19,
+      20,
+      22,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000285,
+    "gradient_norm_before_clip": 0.9352101160088123,
+    "state": 0.001844452192833403,
+    "field": 0.2139557334525917,
+    "spatial_gradient": 2.949692149777171,
+    "total": 0.2452971071431968
+  },
+  {
+    "update": 20,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      5,
+      8,
+      14,
+      18,
+      45,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0003,
+    "gradient_norm_before_clip": 1.143294068371157,
+    "state": 0.0019680374302097643,
+    "field": 0.2645513603599551,
+    "spatial_gradient": 3.491329809334701,
+    "total": 0.3014326958835119
+  },
+  {
+    "update": 21,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      9,
+      14,
+      15,
+      43,
+      45,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0003,
+    "gradient_norm_before_clip": 1.4835148329236882,
+    "state": 0.00433373412520861,
+    "field": 0.2925318214688673,
+    "spatial_gradient": 5.335056189580026,
+    "total": 0.3502161174898762
+  },
+  {
+    "update": 22,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      15,
+      16,
+      19,
+      20,
+      40,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002999794388461128,
+    "gradient_norm_before_clip": 1.7951441634893686,
+    "state": 0.009825479701815097,
+    "field": 0.534249963899891,
+    "spatial_gradient": 8.784159379487361,
+    "total": 0.6319170373965798
+  },
+  {
+    "update": 23,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      5,
+      12,
+      40,
+      44,
+      46,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029991776164757793,
+    "gradient_norm_before_clip": 1.6785719580479768,
+    "state": 0.011158397960020848,
+    "field": 0.5315435684485804,
+    "spatial_gradient": 9.298112781650417,
+    "total": 0.6356830942251054
+  },
+  {
+    "update": 24,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      14,
+      16,
+      26,
+      29,
+      36,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029981498719186745,
+    "gradient_norm_before_clip": 1.0748469512921177,
+    "state": 0.005974394625140812,
+    "field": 0.25099183234700967,
+    "spatial_gradient": 4.6755110624907505,
+    "total": 0.303721337597058
+  },
+  {
+    "update": 25,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      10,
+      11,
+      15,
+      21,
+      29,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002996711467850762,
+    "gradient_norm_before_clip": 1.1932477842272589,
+    "state": 0.006793796189803684,
+    "field": 0.4866765984138807,
+    "spatial_gradient": 6.976717749844056,
+    "total": 0.563237572102125
+  },
+  {
+    "update": 26,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      21,
+      23,
+      30,
+      33,
+      44,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002994862842423856,
+    "gradient_norm_before_clip": 1.063508171666866,
+    "state": 0.015116791397458184,
+    "field": 0.3881728666434066,
+    "spatial_gradient": 9.149217546880413,
+    "total": 0.4947818335096689
+  },
+  {
+    "update": 27,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      4,
+      10,
+      25,
+      35,
+      41,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029926045587471686,
+    "gradient_norm_before_clip": 0.685207893442078,
+    "state": 0.017329300189692712,
+    "field": 0.5126168909373503,
+    "spatial_gradient": 8.60337445702039,
+    "total": 0.6159799356972468
+  },
+  {
+    "update": 28,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      7,
+      17,
+      20,
+      30,
+      33,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029899373047157846,
+    "gradient_norm_before_clip": 0.8700220751801044,
+    "state": 0.01024738638751776,
+    "field": 0.19837295897310175,
+    "spatial_gradient": 4.030127019130743,
+    "total": 0.24892161555192693
+  },
+  {
+    "update": 29,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      9,
+      10,
+      11,
+      24,
+      26,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000298686189280112,
+    "gradient_norm_before_clip": 1.6093047606045805,
+    "state": 0.008902561046981736,
+    "field": 0.39720968883929836,
+    "spatial_gradient": 4.770349341846344,
+    "total": 0.4538157433047435
+  },
+  {
+    "update": 30,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      10,
+      14,
+      25,
+      28,
+      36,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002983379259803436,
+    "gradient_norm_before_clip": 0.9722367048106736,
+    "state": 0.012595625919606182,
+    "field": 0.22533476363220054,
+    "spatial_gradient": 3.925800891715454,
+    "total": 0.27718839846896126
+  },
+  {
+    "update": 31,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      6,
+      11,
+      24,
+      30,
+      45,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002979490466566481,
+    "gradient_norm_before_clip": 1.146221383399338,
+    "state": 0.012694427966778537,
+    "field": 0.2348953356054585,
+    "spatial_gradient": 4.024055053726022,
+    "total": 0.2878303141094972
+  },
+  {
+    "update": 32,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      9,
+      27,
+      33,
+      37,
+      39,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002975196697654346,
+    "gradient_norm_before_clip": 1.2607628357750242,
+    "state": 0.013130267193846168,
+    "field": 0.13187389015326897,
+    "spatial_gradient": 2.8847004497246256,
+    "total": 0.1738511618443614
+  },
+  {
+    "update": 33,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      7,
+      24,
+      36,
+      38,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002970499260990637,
+    "gradient_norm_before_clip": 1.0965251015903736,
+    "state": 0.027809797290767393,
+    "field": 0.3762563120723301,
+    "spatial_gradient": 6.273776450183603,
+    "total": 0.46680387386493355
+  },
+  {
+    "update": 34,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      8,
+      10,
+      11,
+      30,
+      33,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029653995874600675,
+    "gradient_norm_before_clip": 0.5129287931251012,
+    "state": 0.01953875539685051,
+    "field": 0.15324954419611095,
+    "spatial_gradient": 2.6098253239614637,
+    "total": 0.1988865528325761
+  },
+  {
+    "update": 35,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      6,
+      9,
+      21,
+      25,
+      29,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002959899230472595,
+    "gradient_norm_before_clip": 1.0734020372562694,
+    "state": 0.01899715470731411,
+    "field": 0.27913090261057644,
+    "spatial_gradient": 3.8086230724951053,
+    "total": 0.3362142880428416
+  },
+  {
+    "update": 36,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      13,
+      22,
+      31,
+      38,
+      39,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002953999865490242,
+    "gradient_norm_before_clip": 1.2822975825593805,
+    "state": 0.03655278923285705,
+    "field": 0.3423673913996183,
+    "spatial_gradient": 7.0322161849147795,
+    "total": 0.44924234248162315
+  },
+  {
+    "update": 37,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      5,
+      16,
+      19,
+      21,
+      27,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000294770328951673,
+    "gradient_norm_before_clip": 0.96511199085314,
+    "state": 0.020833400655744096,
+    "field": 0.20353521197227398,
+    "spatial_gradient": 2.633392750089085,
+    "total": 0.2507025401289089
+  },
+  {
+    "update": 38,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      16,
+      18,
+      29,
+      44,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002941011420550098,
+    "gradient_norm_before_clip": 1.075557744044537,
+    "state": 0.027147321526203007,
+    "field": 0.22885195038043296,
+    "spatial_gradient": 3.244031195324924,
+    "total": 0.2884395838598852
+  },
+  {
+    "update": 39,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      6,
+      24,
+      35,
+      36,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002933926296998457,
+    "gradient_norm_before_clip": 1.0300284617854198,
+    "state": 0.02348174829188636,
+    "field": 0.23893990979999594,
+    "spatial_gradient": 3.08721693602973,
+    "total": 0.2932938274521796
+  },
+  {
+    "update": 40,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      3,
+      8,
+      12,
+      30,
+      33,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029264500770590776,
+    "gradient_norm_before_clip": 1.0865796150141882,
+    "state": 0.022246933975163107,
+    "field": 0.10709251254715131,
+    "spatial_gradient": 1.4320742159464857,
+    "total": 0.14366018868177927
+  },
+  {
+    "update": 41,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      4,
+      9,
+      19,
+      23,
+      32,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029185850380609757,
+    "gradient_norm_before_clip": 0.9882567845716644,
+    "state": 0.022428214508629918,
+    "field": 0.18376140008950556,
+    "spatial_gradient": 2.217946884978516,
+    "total": 0.22836908344792065
+  },
+  {
+    "update": 42,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      7,
+      14,
+      19,
+      25,
+      40,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002910333575771222,
+    "gradient_norm_before_clip": 1.7804572708189694,
+    "state": 0.019073164032440776,
+    "field": 0.09692943038913301,
+    "spatial_gradient": 1.2584149298517064,
+    "total": 0.12858674372009085
+  },
+  {
+    "update": 43,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      9,
+      11,
+      24,
+      34,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00029016982036651626,
+    "gradient_norm_before_clip": 0.8098405986811448,
+    "state": 0.022291418283330852,
+    "field": 0.2024606521348199,
+    "spatial_gradient": 2.8985426731815793,
+    "total": 0.2537374971499666
+  },
+  {
+    "update": 44,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      33,
+      37,
+      39,
+      42,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028926815521607943,
+    "gradient_norm_before_clip": 1.5241185197901328,
+    "state": 0.02090979891759403,
+    "field": 0.16906693232259729,
+    "spatial_gradient": 2.8576960915525627,
+    "total": 0.21855369215571696
+  },
+  {
+    "update": 45,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      19,
+      20,
+      26,
+      35,
+      46,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002883286367817511,
+    "gradient_norm_before_clip": 1.7741412453892744,
+    "state": 0.021461198135582157,
+    "field": 0.08014062732885917,
+    "spatial_gradient": 1.7385988928555438,
+    "total": 0.11898781439299677
+  },
+  {
+    "update": 46,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      6,
+      11,
+      12,
+      32,
+      39,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028735155124994774,
+    "gradient_norm_before_clip": 0.5702122666878334,
+    "state": 0.01704741002749667,
+    "field": 0.11381477009684378,
+    "spatial_gradient": 1.4806696356964666,
+    "total": 0.1456688764813051
+  },
+  {
+    "update": 47,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      8,
+      13,
+      18,
+      21,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028633719625038753,
+    "gradient_norm_before_clip": 1.0184547207277777,
+    "state": 0.024152432488740477,
+    "field": 0.22282840911005694,
+    "spatial_gradient": 2.586847898468865,
+    "total": 0.27284932058348604
+  },
+  {
+    "update": 48,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      4,
+      18,
+      25,
+      34,
+      41,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028528588076542964,
+    "gradient_norm_before_clip": 0.7402186185582884,
+    "state": 0.01676711188084114,
+    "field": 0.10213043403343122,
+    "spatial_gradient": 1.637620636570757,
+    "total": 0.13527375227997993
+  },
+  {
+    "update": 49,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      7,
+      11,
+      15,
+      25,
+      28,
+      30,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028419792503595515,
+    "gradient_norm_before_clip": 1.5306010894766091,
+    "state": 0.018262820693308427,
+    "field": 0.23501005005368325,
+    "spatial_gradient": 2.237803131682466,
+    "total": 0.2756509020638163
+  },
+  {
+    "update": 50,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      7,
+      9,
+      15,
+      23,
+      25,
+      30,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002830736604638184,
+    "gradient_norm_before_clip": 0.8229105795863946,
+    "state": 0.016762410040677456,
+    "field": 0.11822742831897708,
+    "spatial_gradient": 1.4312308417588246,
+    "total": 0.14930214677724277
+  },
+  {
+    "update": 51,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      1,
+      19,
+      22,
+      25,
+      26,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002819134295108992,
+    "gradient_norm_before_clip": 0.8313792197696872,
+    "state": 0.013452208662449519,
+    "field": 0.041633312167225336,
+    "spatial_gradient": 1.1808888763548822,
+    "total": 0.06689440959322368
+  },
+  {
+    "update": 52,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      12,
+      18,
+      19,
+      21,
+      27,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00028071758559478516,
+    "gradient_norm_before_clip": 0.9010245611113582,
+    "state": 0.02091456677772756,
+    "field": 0.1474926760182151,
+    "spatial_gradient": 2.3589114193020984,
+    "total": 0.19199635698896364
+  },
+  {
+    "update": 53,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      4,
+      10,
+      14,
+      19,
+      24,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002794864929811175,
+    "gradient_norm_before_clip": 0.9368673539436952,
+    "state": 0.02747914986300305,
+    "field": 0.2660462209550654,
+    "spatial_gradient": 3.1683522720819592,
+    "total": 0.32520889353888804
+  },
+  {
+    "update": 54,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      10,
+      12,
+      13,
+      23,
+      31,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00027822052667263224,
+    "gradient_norm_before_clip": 0.6288122221868094,
+    "state": 0.01854556198111388,
+    "field": 0.09412139678454524,
+    "spatial_gradient": 1.4545590036118807,
+    "total": 0.12721254880177793
+  },
+  {
+    "update": 55,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      12,
+      23,
+      31,
+      33,
+      38,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002769200722949306,
+    "gradient_norm_before_clip": 0.918936922254325,
+    "state": 0.015254095034643141,
+    "field": 0.055063096988098664,
+    "spatial_gradient": 1.3343368986868644,
+    "total": 0.08366056100961046
+  },
+  {
+    "update": 56,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      14,
+      15,
+      19,
+      25,
+      33,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002755855259790139,
+    "gradient_norm_before_clip": 0.7055478780989745,
+    "state": 0.0073345294807251465,
+    "field": 0.02823943056554152,
+    "spatial_gradient": 0.7963583464814444,
+    "total": 0.043537543511081106
+  },
+  {
+    "update": 57,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      2,
+      7,
+      18,
+      19,
+      20,
+      31,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00027421729424061787,
+    "gradient_norm_before_clip": 0.41450173115337857,
+    "state": 0.015620711174842532,
+    "field": 0.09862327655020266,
+    "spatial_gradient": 1.4212284607421972,
+    "total": 0.12845627233246715
+  },
+  {
+    "update": 58,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      3,
+      13,
+      22,
+      24,
+      29,
+      32,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00027281579385638453,
+    "gradient_norm_before_clip": 1.2093120637515167,
+    "state": 0.025771694916948692,
+    "field": 0.17943048995824104,
+    "spatial_gradient": 2.4040209177959073,
+    "total": 0.2292423940531488
+  },
+  {
+    "update": 59,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      4,
+      5,
+      8,
+      32,
+      33,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00027138145173690744,
+    "gradient_norm_before_clip": 1.1098966087671698,
+    "state": 0.015795911363855483,
+    "field": 0.33162055120615913,
+    "spatial_gradient": 2.813993036789717,
+    "total": 0.3755563929379118
+  },
+  {
+    "update": 60,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      4,
+      20,
+      31,
+      35,
+      47,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00026991470479669107,
+    "gradient_norm_before_clip": 1.029815541972147,
+    "state": 0.02276678654698235,
+    "field": 0.15691010953373788,
+    "spatial_gradient": 2.670820320029276,
+    "total": 0.206385099281013
+  },
+  {
+    "update": 61,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      15,
+      22,
+      26,
+      30,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000268415999821062,
+    "gradient_norm_before_clip": 0.993832549250633,
+    "state": 0.03011420391978312,
+    "field": 0.20661552185578994,
+    "spatial_gradient": 3.036325679608977,
+    "total": 0.2670929825716628
+  },
+  {
+    "update": 62,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      7,
+      11,
+      16,
+      24,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00026688579333007423,
+    "gradient_norm_before_clip": 0.9366654402524998,
+    "state": 0.014138230855993729,
+    "field": 0.13507769486170157,
+    "spatial_gradient": 1.6123705759161981,
+    "total": 0.16533963147685726
+  },
+  {
+    "update": 63,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      5,
+      6,
+      27,
+      39,
+      43,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002653245514394482,
+    "gradient_norm_before_clip": 0.9546930296276553,
+    "state": 0.023553855455852455,
+    "field": 0.19886777842430325,
+    "spatial_gradient": 2.99385570751729,
+    "total": 0.2523601909553286
+  },
+  {
+    "update": 64,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      6,
+      23,
+      34,
+      37,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000263732749718588,
+    "gradient_norm_before_clip": 0.6393485754216953,
+    "state": 0.01965035359298969,
+    "field": 0.1440600092178649,
+    "spatial_gradient": 2.4518802061756695,
+    "total": 0.1882291648726113
+  },
+  {
+    "update": 65,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      2,
+      20,
+      34,
+      40,
+      44,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002621108730457179,
+    "gradient_norm_before_clip": 0.6401920367872419,
+    "state": 0.015896856191290484,
+    "field": 0.08638759517429372,
+    "spatial_gradient": 1.6879198345133268,
+    "total": 0.11916364971071747
+  },
+  {
+    "update": 66,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      7,
+      11,
+      15,
+      16,
+      22,
+      27,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002604594154601839,
+    "gradient_norm_before_clip": 1.1705103026350432,
+    "state": 0.005655006997431427,
+    "field": 0.045273802639475266,
+    "spatial_gradient": 0.8521245694758139,
+    "total": 0.059450055331664836
+  },
+  {
+    "update": 67,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      15,
+      26,
+      32,
+      40,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002587788800119646,
+    "gradient_norm_before_clip": 0.8665423343800814,
+    "state": 0.018957804035885595,
+    "field": 0.0881092158494858,
+    "spatial_gradient": 1.5755935911560675,
+    "total": 0.12282295579693207
+  },
+  {
+    "update": 68,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      28,
+      31,
+      40,
+      45,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002570697786084373,
+    "gradient_norm_before_clip": 0.542751312502433,
+    "state": 0.01823344751942276,
+    "field": 0.09407909147905708,
+    "spatial_gradient": 1.4395579786945027,
+    "total": 0.12670811878542487
+  },
+  {
+    "update": 69,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      4,
+      8,
+      9,
+      21,
+      24,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00025533263185844587,
+    "gradient_norm_before_clip": 1.8866991187978195,
+    "state": 0.030109625037014913,
+    "field": 0.3780090478276293,
+    "spatial_gradient": 3.8210690313763838,
+    "total": 0.44632936317840805
+  },
+  {
+    "update": 70,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      23,
+      27,
+      34,
+      37,
+      39,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00025356796891371847,
+    "gradient_norm_before_clip": 1.318885749656466,
+    "state": 0.029281778569925414,
+    "field": 0.056308125360545844,
+    "spatial_gradient": 1.4938141583324007,
+    "total": 0.10052804551379525
+  },
+  {
+    "update": 71,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      5,
+      12,
+      22,
+      23,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002517763273076828,
+    "gradient_norm_before_clip": 1.0314407376897334,
+    "state": 0.023796549788109956,
+    "field": 0.18729027212636148,
+    "spatial_gradient": 2.6155573666006147,
+    "total": 0.2372423955804776
+  },
+  {
+    "update": 72,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      26,
+      30,
+      31,
+      32,
+      47,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00024995825279172803,
+    "gradient_norm_before_clip": 1.04460862637768,
+    "state": 0.0036381598864905526,
+    "field": 0.022553154567684964,
+    "spatial_gradient": 0.8049894478177008,
+    "total": 0.034241208932352524
+  },
+  {
+    "update": 73,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      7,
+      8,
+      11,
+      14,
+      20,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002481142991689638,
+    "gradient_norm_before_clip": 0.8835306256772141,
+    "state": 0.014000912542727886,
+    "field": 0.19998558815912656,
+    "spatial_gradient": 1.9249087953809776,
+    "total": 0.23323558865566424
+  },
+  {
+    "update": 74,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      10,
+      15,
+      17,
+      41,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002462450281255265,
+    "gradient_norm_before_clip": 1.1093517687438383,
+    "state": 0.01427642390111308,
+    "field": 0.10404028941462455,
+    "spatial_gradient": 1.4788139886485594,
+    "total": 0.13310485320222323
+  },
+  {
+    "update": 75,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      7,
+      23,
+      31,
+      37,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00024435100905948387,
+    "gradient_norm_before_clip": 0.9865363918924246,
+    "state": 0.015796541143537107,
+    "field": 0.12817657144427047,
+    "spatial_gradient": 1.5310443846870168,
+    "total": 0.15928355643467773
+  },
+  {
+    "update": 76,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      5,
+      8,
+      27,
+      35,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002424328189073912,
+    "gradient_norm_before_clip": 0.5349168874029867,
+    "state": 0.013877529059536315,
+    "field": 0.10195208748563035,
+    "spatial_gradient": 1.2761548634545818,
+    "total": 0.1285911651797125
+  },
+  {
+    "update": 77,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      10,
+      21,
+      23,
+      33,
+      39,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00024049104196855077,
+    "gradient_norm_before_clip": 0.7884210986873644,
+    "state": 0.022509993042271272,
+    "field": 0.06287883831002493,
+    "spatial_gradient": 1.4582058413801655,
+    "total": 0.09997088976609786
+  },
+  {
+    "update": 78,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      1,
+      10,
+      27,
+      29,
+      32,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00023852626972702863,
+    "gradient_norm_before_clip": 0.4481330289334775,
+    "state": 0.008985638996617328,
+    "field": 0.04105728625601604,
+    "spatial_gradient": 1.023159443971191,
+    "total": 0.06027451969234528
+  },
+  {
+    "update": 79,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      19,
+      20,
+      23,
+      32,
+      39,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00023653910067148264,
+    "gradient_norm_before_clip": 1.82939780278755,
+    "state": 0.022087068432273777,
+    "field": 0.060835056614131376,
+    "spatial_gradient": 1.2242336867747838,
+    "total": 0.095164461914153
+  },
+  {
+    "update": 80,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      19,
+      29,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00023453014011285732,
+    "gradient_norm_before_clip": 0.6365194636268443,
+    "state": 0.007622541578504913,
+    "field": 0.10019602361639465,
+    "spatial_gradient": 1.3392882370207362,
+    "total": 0.12121144756510692
+  },
+  {
+    "update": 81,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      9,
+      13,
+      31,
+      34,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00023249999999999999,
+    "gradient_norm_before_clip": 0.8056794944126912,
+    "state": 0.011691875306653882,
+    "field": 0.04307748675905712,
+    "spatial_gradient": 1.010474109004801,
+    "total": 0.064874103155759
+  },
+  {
+    "update": 82,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      4,
+      19,
+      20,
+      31,
+      36,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002304492987332555,
+    "gradient_norm_before_clip": 0.6625557202780203,
+    "state": 0.021513687418807246,
+    "field": 0.1301499955400499,
+    "spatial_gradient": 2.1769946918774843,
+    "total": 0.173433629877632
+  },
+  {
+    "update": 83,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      13,
+      20,
+      22,
+      23,
+      26,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00022837866097609523,
+    "gradient_norm_before_clip": 0.8196577229511119,
+    "state": 0.014640356634796105,
+    "field": 0.03249405506252344,
+    "spatial_gradient": 0.9396698031728202,
+    "total": 0.05653110972904775
+  },
+  {
+    "update": 84,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      5,
+      6,
+      11,
+      12,
+      35,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002262887174648388,
+    "gradient_norm_before_clip": 0.6575283432739895,
+    "state": 0.008373902686056351,
+    "field": 0.0697501464078132,
+    "spatial_gradient": 0.9495803528227793,
+    "total": 0.08761985262209734
+  },
+  {
+    "update": 85,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      4,
+      6,
+      19,
+      33,
+      46,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00022418010481652543,
+    "gradient_norm_before_clip": 0.7561546505585643,
+    "state": 0.027851299255319477,
+    "field": 0.16141601560223764,
+    "spatial_gradient": 2.222196717982764,
+    "total": 0.21148928203738476
+  },
+  {
+    "update": 86,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      7,
+      8,
+      9,
+      33,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00022205346533499438,
+    "gradient_norm_before_clip": 0.8814828721492639,
+    "state": 0.013518875605910927,
+    "field": 0.17644935352540278,
+    "spatial_gradient": 1.6257165578373194,
+    "total": 0.2062253947096869
+  },
+  {
+    "update": 87,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      10,
+      14,
+      23,
+      35,
+      38,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00021990944681523302,
+    "gradient_norm_before_clip": 0.7894776391479915,
+    "state": 0.027809278516397005,
+    "field": 0.08075816693797092,
+    "spatial_gradient": 1.585583810498441,
+    "total": 0.12442328355935232
+  },
+  {
+    "update": 88,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      12,
+      13,
+      18,
+      25,
+      37,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00021774870234605193,
+    "gradient_norm_before_clip": 0.7637811296018026,
+    "state": 0.019847227224111554,
+    "field": 0.05780433647029963,
+    "spatial_gradient": 1.175982358465701,
+    "total": 0.0894113872790682
+  },
+  {
+    "update": 89,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      13,
+      18,
+      21,
+      27,
+      37,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0002155718901111481,
+    "gradient_norm_before_clip": 0.8269782132825665,
+    "state": 0.011262780050834649,
+    "field": 0.027854722912620984,
+    "spatial_gradient": 0.7224582323593383,
+    "total": 0.046342085287049015
+  },
+  {
+    "update": 90,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      7,
+      23,
+      26,
+      34,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00021337967318861548,
+    "gradient_norm_before_clip": 0.3900460875933017,
+    "state": 0.011054893198900835,
+    "field": 0.06990213476500819,
+    "spatial_gradient": 0.9445297228823001,
+    "total": 0.09040232519273203
+  },
+  {
+    "update": 91,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      12,
+      26,
+      29,
+      35,
+      41,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00021117271934896527,
+    "gradient_norm_before_clip": 0.7315224950689355,
+    "state": 0.01846052322330445,
+    "field": 0.031631713675717085,
+    "spatial_gradient": 1.0343761781549483,
+    "total": 0.06043599868057102
+  },
+  {
+    "update": 92,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      18,
+      21,
+      26,
+      36,
+      37,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00020895170085171613,
+    "gradient_norm_before_clip": 1.0157893297988172,
+    "state": 0.018371774277604606,
+    "field": 0.02799037871044101,
+    "spatial_gradient": 0.9805740161262886,
+    "total": 0.056167893149308507
+  },
+  {
+    "update": 93,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      11,
+      30,
+      32,
+      38,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00020671729424061788,
+    "gradient_norm_before_clip": 1.0191935252949342,
+    "state": 0.023930292792291585,
+    "field": 0.1464142793344312,
+    "spatial_gradient": 2.1748746856424765,
+    "total": 0.19209331898314758
+  },
+  {
+    "update": 94,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      8,
+      22,
+      23,
+      32,
+      37,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00020447018013756944,
+    "gradient_norm_before_clip": 0.4790146948430876,
+    "state": 0.010156712473207874,
+    "field": 0.023508599956634117,
+    "spatial_gradient": 0.6973964088545672,
+    "total": 0.04063927651838766
+  },
+  {
+    "update": 95,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      7,
+      13,
+      24,
+      34,
+      36,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00020221104303529486,
+    "gradient_norm_before_clip": 0.4447598931073109,
+    "state": 0.007638085836855029,
+    "field": 0.025937322348291457,
+    "spatial_gradient": 0.6297249985184629,
+    "total": 0.03987265817033111
+  },
+  {
+    "update": 96,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      8,
+      17,
+      21,
+      32,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001999405710888403,
+    "gradient_norm_before_clip": 0.6594524070507404,
+    "state": 0.009675151650950974,
+    "field": 0.0814677821253827,
+    "spatial_gradient": 0.9699528031987317,
+    "total": 0.10084246180832099
+  },
+  {
+    "update": 97,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      3,
+      14,
+      15,
+      19,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00019765945590595512,
+    "gradient_norm_before_clip": 0.6432127541002217,
+    "state": 0.014393043722859057,
+    "field": 0.152548008084097,
+    "spatial_gradient": 2.299673445381957,
+    "total": 0.18993778626077562
+  },
+  {
+    "update": 98,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      24,
+      25,
+      32,
+      34,
+      38,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00019536839233642175,
+    "gradient_norm_before_clip": 0.6903396157459274,
+    "state": 0.008575934836242851,
+    "field": 0.017328818952820707,
+    "spatial_gradient": 0.5674201940808661,
+    "total": 0.031578955729872224
+  },
+  {
+    "update": 99,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      7,
+      9,
+      15,
+      19,
+      29,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00019306807826039747,
+    "gradient_norm_before_clip": 0.4314804525810529,
+    "state": 0.008111834409814084,
+    "field": 0.04493024062310446,
+    "spatial_gradient": 0.7530924907460605,
+    "total": 0.06057299994037915
+  },
+  {
+    "update": 100,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      5,
+      15,
+      28,
+      29,
+      31,
+      33,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00019075921437583353,
+    "gradient_norm_before_clip": 0.5342882505042581,
+    "state": 0.006166282310961329,
+    "field": 0.043384493206542786,
+    "spatial_gradient": 0.7622111289096049,
+    "total": 0.05717288680660016
+  },
+  {
+    "update": 101,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      15,
+      21,
+      22,
+      25,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001884425039850356,
+    "gradient_norm_before_clip": 0.8594040706362612,
+    "state": 0.013364738777679321,
+    "field": 0.09762152352234081,
+    "spatial_gradient": 1.1958237182520293,
+    "total": 0.12294449948254042
+  },
+  {
+    "update": 102,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      28,
+      31,
+      37,
+      40,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00018611865278043117,
+    "gradient_norm_before_clip": 0.443738270234238,
+    "state": 0.016271460245410502,
+    "field": 0.06425245777046783,
+    "spatial_gradient": 1.397120787753251,
+    "total": 0.09449512589341083
+  },
+  {
+    "update": 103,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      4,
+      12,
+      22,
+      25,
+      31,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00018378836862960882,
+    "gradient_norm_before_clip": 0.3471801457599864,
+    "state": 0.011848841431139963,
+    "field": 0.13613376353644988,
+    "spatial_gradient": 1.6108415594695265,
+    "total": 0.16409102056228508
+  },
+  {
+    "update": 104,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9daa27634fd94a55"
+    ],
+    "time_indices": [
+      0,
+      1,
+      14,
+      24,
+      32,
+      39,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001814523613596949,
+    "gradient_norm_before_clip": 0.5482737003728625,
+    "state": 0.0039089255349873545,
+    "field": 0.025074925919080428,
+    "spatial_gradient": 0.5818674312727223,
+    "total": 0.034802525766795
+  },
+  {
+    "update": 105,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      7,
+      9,
+      17,
+      24,
+      32,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001791113425411332,
+    "gradient_norm_before_clip": 0.6355135407623783,
+    "state": 0.009628494400253417,
+    "field": 0.13199607310443448,
+    "spatial_gradient": 1.43324115980624,
+    "total": 0.1559569791027503
+  },
+  {
+    "update": 106,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      2,
+      15,
+      28,
+      31,
+      35,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00017676602527093386,
+    "gradient_norm_before_clip": 0.7118059173107286,
+    "state": 0.009800174005593286,
+    "field": 0.06731480410513692,
+    "spatial_gradient": 1.2173889539069487,
+    "total": 0.0892888676497997
+  },
+  {
+    "update": 107,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      11,
+      26,
+      28,
+      29,
+      35,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001744171239554569,
+    "gradient_norm_before_clip": 0.8042628079120264,
+    "state": 0.008314275786586948,
+    "field": 0.024074707377706294,
+    "spatial_gradient": 0.7251228115403194,
+    "total": 0.039640211279696434
+  },
+  {
+    "update": 108,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      5,
+      14,
+      20,
+      22,
+      41,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00017206535409279743,
+    "gradient_norm_before_clip": 0.4279086440666272,
+    "state": 0.008145139617723717,
+    "field": 0.044021322179913655,
+    "spatial_gradient": 0.7592570283830536,
+    "total": 0.059759032081467905
+  },
+  {
+    "update": 109,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      7,
+      11,
+      13,
+      31,
+      42,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00016971143205483767,
+    "gradient_norm_before_clip": 0.5137899599223399,
+    "state": 0.0069481690719940216,
+    "field": 0.02564856231237095,
+    "spatial_gradient": 0.6252041439060229,
+    "total": 0.03884877282342519
+  },
+  {
+    "update": 110,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      2,
+      4,
+      17,
+      31,
+      43,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001673560748690333,
+    "gradient_norm_before_clip": 0.6161641642326536,
+    "state": 0.00546575972488748,
+    "field": 0.05800472251327706,
+    "spatial_gradient": 0.8435122016140567,
+    "total": 0.0719056042543051
+  },
+  {
+    "update": 111,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      19,
+      35,
+      38,
+      42,
+      44,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.000165,
+    "gradient_norm_before_clip": 0.7957046785473674,
+    "state": 0.007471293569531773,
+    "field": 0.02051802344888913,
+    "spatial_gradient": 0.5849747035049766,
+    "total": 0.03383906405347067
+  },
+  {
+    "update": 112,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      10,
+      17,
+      21,
+      26,
+      35,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001626439251309667,
+    "gradient_norm_before_clip": 0.2884396766447502,
+    "state": 0.006454927594663672,
+    "field": 0.015365174069887508,
+    "spatial_gradient": 0.5265095849780633,
+    "total": 0.02708519751433181
+  },
+  {
+    "update": 113,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      7,
+      8,
+      18,
+      29,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001602885679451624,
+    "gradient_norm_before_clip": 0.6781001500497041,
+    "state": 0.010734008195663142,
+    "field": 0.12550381558825738,
+    "spatial_gradient": 1.4500648727671313,
+    "total": 0.15073847251159184
+  },
+  {
+    "update": 114,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      5,
+      11,
+      20,
+      30,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00015793464590720257,
+    "gradient_norm_before_clip": 0.5966018710179563,
+    "state": 0.01974713502859251,
+    "field": 0.09803930448432248,
+    "spatial_gradient": 1.5237380099351199,
+    "total": 0.13302381961226617
+  },
+  {
+    "update": 115,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      18,
+      22,
+      24,
+      25,
+      36,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00015558287604454306,
+    "gradient_norm_before_clip": 0.7168262091906903,
+    "state": 0.009271454071411445,
+    "field": 0.015778448402739995,
+    "spatial_gradient": 0.5582131701879002,
+    "total": 0.030632034176030443
+  },
+  {
+    "update": 116,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      3,
+      18,
+      30,
+      32,
+      38,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001532339747290661,
+    "gradient_norm_before_clip": 0.5284112106081765,
+    "state": 0.008393967146678822,
+    "field": 0.07604892697614217,
+    "spatial_gradient": 1.0368567126300505,
+    "total": 0.0948114612491215
+  },
+  {
+    "update": 117,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      14,
+      25,
+      29,
+      36,
+      38,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001508886574588668,
+    "gradient_norm_before_clip": 0.5199848977783041,
+    "state": 0.002829945155725814,
+    "field": 0.007888444855249402,
+    "spatial_gradient": 0.29562647090218425,
+    "total": 0.01367465471999706
+  },
+  {
+    "update": 118,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      14,
+      27,
+      34,
+      37,
+      40,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001485476386403051,
+    "gradient_norm_before_clip": 0.5165360314785059,
+    "state": 0.011319800524562475,
+    "field": 0.01734428906457544,
+    "spatial_gradient": 0.7462782114489114,
+    "total": 0.03612687170362703
+  },
+  {
+    "update": 119,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      9,
+      14,
+      22,
+      24,
+      35,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00014621163137039118,
+    "gradient_norm_before_clip": 0.25351728388072126,
+    "state": 0.006903398814103885,
+    "field": 0.013599309537298198,
+    "spatial_gradient": 0.5144791397890064,
+    "total": 0.025647499749292146
+  },
+  {
+    "update": 120,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      5,
+      9,
+      12,
+      34,
+      40,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001438813472195688,
+    "gradient_norm_before_clip": 0.3690468296816636,
+    "state": 0.006805045154763015,
+    "field": 0.030731743399818462,
+    "spatial_gradient": 0.5986594061464773,
+    "total": 0.043523382616046255
+  },
+  {
+    "update": 121,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      4,
+      14,
+      15,
+      21,
+      35,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001415574960149644,
+    "gradient_norm_before_clip": 0.7204665466780431,
+    "state": 0.0083202613785724,
+    "field": 0.061279293921035836,
+    "spatial_gradient": 0.8781856329390707,
+    "total": 0.07838141162899895
+  },
+  {
+    "update": 122,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      11,
+      17,
+      29,
+      34,
+      43,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00013924078562416642,
+    "gradient_norm_before_clip": 0.4095460600039302,
+    "state": 0.009655502966512932,
+    "field": 0.022177635515029343,
+    "spatial_gradient": 0.633271404286369,
+    "total": 0.03816585252440596
+  },
+  {
+    "update": 123,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      7,
+      12,
+      38,
+      42,
+      47,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00013693192173960253,
+    "gradient_norm_before_clip": 0.2341794918759359,
+    "state": 0.005840868099923957,
+    "field": 0.01660763725724345,
+    "spatial_gradient": 0.5335731215424284,
+    "total": 0.027784236572591693
+  },
+  {
+    "update": 124,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      12,
+      27,
+      28,
+      29,
+      44,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00013463160766357825,
+    "gradient_norm_before_clip": 0.6727833398130818,
+    "state": 0.005818238363370529,
+    "field": 0.014712832526319249,
+    "spatial_gradient": 0.4928105990468456,
+    "total": 0.025459176880158235
+  },
+  {
+    "update": 125,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      12,
+      16,
+      31,
+      33,
+      47,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00013234054409404485,
+    "gradient_norm_before_clip": 0.41660322577263176,
+    "state": 0.00608217617234218,
+    "field": 0.011182480695885903,
+    "spatial_gradient": 0.5000489808894775,
+    "total": 0.022265146677122857
+  },
+  {
+    "update": 126,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      6,
+      9,
+      20,
+      24,
+      25,
+      36,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00013005942891115968,
+    "gradient_norm_before_clip": 0.423391250277775,
+    "state": 0.018402421941229246,
+    "field": 0.0760622567164877,
+    "spatial_gradient": 1.2373312555826108,
+    "total": 0.10683799121354305
+  },
+  {
+    "update": 127,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      12,
+      20,
+      22,
+      41,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00012778895696470511,
+    "gradient_norm_before_clip": 0.21941992188337717,
+    "state": 0.008745619540420585,
+    "field": 0.07640520422935651,
+    "spatial_gradient": 1.0510851487155457,
+    "total": 0.09566167525693255
+  },
+  {
+    "update": 128,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      7,
+      18,
+      29,
+      33,
+      40,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00012552981986243056,
+    "gradient_norm_before_clip": 0.42488501171465326,
+    "state": 0.019469107611219817,
+    "field": 0.06836446529725247,
+    "spatial_gradient": 1.1659096645631386,
+    "total": 0.09949266955410369
+  },
+  {
+    "update": 129,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      4,
+      13,
+      14,
+      19,
+      31,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00012328270575938212,
+    "gradient_norm_before_clip": 0.3580296159261778,
+    "state": 0.007609693051427415,
+    "field": 0.06832392169477441,
+    "spatial_gradient": 0.8898415404028971,
+    "total": 0.0848320301502308
+  },
+  {
+    "update": 130,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      4,
+      10,
+      17,
+      21,
+      33,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00012104829914828387,
+    "gradient_norm_before_clip": 0.7063409360468685,
+    "state": 0.01829290257231379,
+    "field": 0.12357757975685002,
+    "spatial_gradient": 1.6137409800973588,
+    "total": 0.15800789213013738
+  },
+  {
+    "update": 131,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      7,
+      9,
+      10,
+      13,
+      21,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011882728065103471,
+    "gradient_norm_before_clip": 1.3112897301871569,
+    "state": 0.017670423685144186,
+    "field": 0.19314097188217436,
+    "spatial_gradient": 2.1111747656834807,
+    "total": 0.23192314322415336
+  },
+  {
+    "update": 132,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      9,
+      10,
+      35,
+      36,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011662032681138445,
+    "gradient_norm_before_clip": 0.5450338117981606,
+    "state": 0.017244863670570185,
+    "field": 0.08640863522706076,
+    "spatial_gradient": 1.8328878207308825,
+    "total": 0.12198237710493977
+  },
+  {
+    "update": 133,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      8,
+      16,
+      26,
+      35,
+      37,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011442810988885185,
+    "gradient_norm_before_clip": 0.4333774941727862,
+    "state": 0.007121874782175765,
+    "field": 0.0267784306747358,
+    "spatial_gradient": 0.6007070508751974,
+    "total": 0.039907375965663544
+  },
+  {
+    "update": 134,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      8,
+      15,
+      16,
+      18,
+      33,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011225129765394805,
+    "gradient_norm_before_clip": 0.5938500287316703,
+    "state": 0.002349489198584814,
+    "field": 0.013517327626755228,
+    "spatial_gradient": 0.32698808839723387,
+    "total": 0.01913669770931238
+  },
+  {
+    "update": 135,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      6,
+      8,
+      23,
+      28,
+      31,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00011009055318476698,
+    "gradient_norm_before_clip": 0.48553013615822976,
+    "state": 0.006365517630451616,
+    "field": 0.057320575642695534,
+    "spatial_gradient": 0.8060019545997742,
+    "total": 0.07174611281914489
+  },
+  {
+    "update": 136,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      7,
+      12,
+      18,
+      30,
+      35,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.0001079465346650056,
+    "gradient_norm_before_clip": 0.4853724033099573,
+    "state": 0.006370037737361052,
+    "field": 0.03710794329751705,
+    "spatial_gradient": 0.6824377026223317,
+    "total": 0.050302358061101414
+  },
+  {
+    "update": 137,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      1,
+      11,
+      14,
+      22,
+      27,
+      30,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00010581989518347453,
+    "gradient_norm_before_clip": 0.5897960392935575,
+    "state": 0.01246911741530838,
+    "field": 0.038068472115784964,
+    "spatial_gradient": 0.9276723409553066,
+    "total": 0.05981431294064641
+  },
+  {
+    "update": 138,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      3,
+      5,
+      7,
+      25,
+      36,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00010371128253516118,
+    "gradient_norm_before_clip": 0.7251997172662757,
+    "state": 0.016464765860264755,
+    "field": 0.13883360160379304,
+    "spatial_gradient": 1.9391588392382466,
+    "total": 0.17468995585644026
+  },
+  {
+    "update": 139,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      15,
+      26,
+      29,
+      30,
+      41,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 0.00010162133902390478,
+    "gradient_norm_before_clip": 0.5234961256343836,
+    "state": 0.007565352655864658,
+    "field": 0.010627106574174934,
+    "spatial_gradient": 0.38280727031554096,
+    "total": 0.022020531933195003
+  },
+  {
+    "update": 140,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      2,
+      21,
+      33,
+      40,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 9.95507012667445e-05,
+    "gradient_norm_before_clip": 0.7096293310753804,
+    "state": 0.008624400566378481,
+    "field": 0.05712399698991663,
+    "spatial_gradient": 0.8541533809786694,
+    "total": 0.07428993136608181
+  },
+  {
+    "update": 141,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      8,
+      9,
+      17,
+      27,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 9.750000000000003e-05,
+    "gradient_norm_before_clip": 0.46167735561203244,
+    "state": 0.01502446574371583,
+    "field": 0.08892963467502049,
+    "spatial_gradient": 1.9372854459345117,
+    "total": 0.12332695487808143
+  },
+  {
+    "update": 142,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      1,
+      27,
+      29,
+      35,
+      36,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 9.546985988714267e-05,
+    "gradient_norm_before_clip": 0.27438668380176257,
+    "state": 0.011969149458023208,
+    "field": 0.027571548436102086,
+    "spatial_gradient": 0.945673608831804,
+    "total": 0.048997433982443335
+  },
+  {
+    "update": 143,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      11,
+      17,
+      31,
+      33,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 9.346089932851735e-05,
+    "gradient_norm_before_clip": 0.3669265338351885,
+    "state": 0.011678226078742944,
+    "field": 0.06979834309480351,
+    "spatial_gradient": 1.0271732041329544,
+    "total": 0.091748301214876
+  },
+  {
+    "update": 144,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      1,
+      16,
+      31,
+      34,
+      40,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 9.147373027297134e-05,
+    "gradient_norm_before_clip": 0.40888770172869426,
+    "state": 0.011720288087102751,
+    "field": 0.04271866165106337,
+    "spatial_gradient": 1.2331526785366917,
+    "total": 0.06677047652353303
+  },
+  {
+    "update": 145,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      9,
+      23,
+      29,
+      35,
+      43,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.950895803144919e-05,
+    "gradient_norm_before_clip": 0.39436175840122034,
+    "state": 0.01104991698381028,
+    "field": 0.016661652270301548,
+    "spatial_gradient": 0.5668024345483652,
+    "total": 0.033379593599595477
+  },
+  {
+    "update": 146,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      15,
+      23,
+      29,
+      33,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.756718109260881e-05,
+    "gradient_norm_before_clip": 0.28678857832440585,
+    "state": 0.010712713537461255,
+    "field": 0.048244319317084096,
+    "spatial_gradient": 0.7648748693468216,
+    "total": 0.06660578154801357
+  },
+  {
+    "update": 147,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      1,
+      5,
+      23,
+      25,
+      28,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.564899094051614e-05,
+    "gradient_norm_before_clip": 0.3563142288300831,
+    "state": 0.006257691814384867,
+    "field": 0.04591325225439204,
+    "spatial_gradient": 0.7991289758368018,
+    "total": 0.060162233827144924
+  },
+  {
+    "update": 148,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      6,
+      10,
+      20,
+      22,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.375497187447345e-05,
+    "gradient_norm_before_clip": 0.652727011977692,
+    "state": 0.006625945404981914,
+    "field": 0.0931351512696133,
+    "spatial_gradient": 1.0142568873168019,
+    "total": 0.10990366554776324
+  },
+  {
+    "update": 149,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      11,
+      18,
+      28,
+      31,
+      33,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.188570083103614e-05,
+    "gradient_norm_before_clip": 0.4373781814510503,
+    "state": 0.00928703829972111,
+    "field": 0.012853942798124416,
+    "spatial_gradient": 0.5282398200961987,
+    "total": 0.027423379298807515
+  },
+  {
+    "update": 150,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      10,
+      21,
+      30,
+      31,
+      33,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 8.004174720827197e-05,
+    "gradient_norm_before_clip": 0.34860856258143014,
+    "state": 0.006469413158629874,
+    "field": 0.012650071343467642,
+    "spatial_gradient": 0.4558736661810214,
+    "total": 0.02367822116390773
+  },
+  {
+    "update": 151,
+    "fit_case_keys": [
+      "case_2e5a583ddec3b6e2",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      7,
+      10,
+      16,
+      19,
+      23,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.822367269231717e-05,
+    "gradient_norm_before_clip": 0.37856222375436477,
+    "state": 0.010048568121658929,
+    "field": 0.04621746641205333,
+    "spatial_gradient": 0.8835004994290295,
+    "total": 0.06510103952800254
+  },
+  {
+    "update": 152,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      10,
+      13,
+      14,
+      33,
+      34,
+      35,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.643203108628153e-05,
+    "gradient_norm_before_clip": 0.3006117610185783,
+    "state": 0.006087852509012305,
+    "field": 0.011496563965622182,
+    "spatial_gradient": 0.45947996028774324,
+    "total": 0.02217921607751192
+  },
+  {
+    "update": 153,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      3,
+      6,
+      20,
+      33,
+      36,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.466736814155418e-05,
+    "gradient_norm_before_clip": 0.6317002483350314,
+    "state": 0.017133242941641612,
+    "field": 0.11539910164712423,
+    "spatial_gradient": 1.7005843827869251,
+    "total": 0.14953818841663508
+  },
+  {
+    "update": 154,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      2,
+      8,
+      18,
+      21,
+      27,
+      31,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.293022139156272e-05,
+    "gradient_norm_before_clip": 0.23791239695691405,
+    "state": 0.006962585325000746,
+    "field": 0.06627999175110007,
+    "spatial_gradient": 1.0856561904507573,
+    "total": 0.08409913898060839
+  },
+  {
+    "update": 155,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      1,
+      9,
+      11,
+      13,
+      15,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 7.122111998803535e-05,
+    "gradient_norm_before_clip": 0.34968477215623456,
+    "state": 0.008041980312825448,
+    "field": 0.035446035199922704,
+    "spatial_gradient": 1.0774980699371481,
+    "total": 0.054262996212119635
+  },
+  {
+    "update": 156,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      23,
+      26,
+      30,
+      32,
+      45,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.954058453981609e-05,
+    "gradient_norm_before_clip": 0.3151016772404538,
+    "state": 0.007188545826634331,
+    "field": 0.008654429920478164,
+    "spatial_gradient": 0.4404153933508826,
+    "total": 0.020247129680621322
+  },
+  {
+    "update": 157,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      15,
+      21,
+      35,
+      41,
+      42,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.788912695428212e-05,
+    "gradient_norm_before_clip": 0.27717182631322745,
+    "state": 0.005490938500873722,
+    "field": 0.007568741730321324,
+    "spatial_gradient": 0.4070460625602183,
+    "total": 0.01713014085679723
+  },
+  {
+    "update": 158,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      5,
+      11,
+      27,
+      29,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.626725028141198e-05,
+    "gradient_norm_before_clip": 0.3413880878516255,
+    "state": 0.0057608733064232875,
+    "field": 0.06918027758401485,
+    "spatial_gradient": 0.8117589350756024,
+    "total": 0.08305874024119417
+  },
+  {
+    "update": 159,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      5,
+      6,
+      10,
+      11,
+      24,
+      27,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.467544856055175e-05,
+    "gradient_norm_before_clip": 0.37061396164839533,
+    "state": 0.008666166845176024,
+    "field": 0.06096645652338454,
+    "spatial_gradient": 0.9185372263850007,
+    "total": 0.07881799563241057
+  },
+  {
+    "update": 160,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      6,
+      8,
+      20,
+      22,
+      30,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.311420666992577e-05,
+    "gradient_norm_before_clip": 0.3479843651319168,
+    "state": 0.007976397464837916,
+    "field": 0.04624152176820551,
+    "spatial_gradient": 0.6950137841923734,
+    "total": 0.061168057074967155
+  },
+  {
+    "update": 161,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_923994fed09a4dfc"
+    ],
+    "time_indices": [
+      0,
+      4,
+      12,
+      22,
+      25,
+      40,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.158400017893799e-05,
+    "gradient_norm_before_clip": 0.22451860996299663,
+    "state": 0.0032577917334053693,
+    "field": 0.019860660723633294,
+    "spatial_gradient": 0.3532926863444225,
+    "total": 0.02665137932048289
+  },
+  {
+    "update": 162,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      1,
+      7,
+      10,
+      13,
+      21,
+      27,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 6.008529520330892e-05,
+    "gradient_norm_before_clip": 0.25308532492814895,
+    "state": 0.004923561875380252,
+    "field": 0.023211118551506954,
+    "spatial_gradient": 0.6631920750929762,
+    "total": 0.034766601177816964
+  },
+  {
+    "update": 163,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      4,
+      5,
+      9,
+      31,
+      33,
+      39,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.8618548263092546e-05,
+    "gradient_norm_before_clip": 0.25759954371583804,
+    "state": 0.005588289691863026,
+    "field": 0.03132721722577973,
+    "spatial_gradient": 0.6374833204292276,
+    "total": 0.043290340121935035
+  },
+  {
+    "update": 164,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      11,
+      13,
+      14,
+      24,
+      27,
+      29,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.71842061436155e-05,
+    "gradient_norm_before_clip": 0.5547749038884671,
+    "state": 0.004963236434242531,
+    "field": 0.010030082555054678,
+    "spatial_gradient": 0.39864696476201417,
+    "total": 0.01897978863691735
+  },
+  {
+    "update": 165,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      5,
+      20,
+      23,
+      44,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.578270575938211e-05,
+    "gradient_norm_before_clip": 0.304463869663512,
+    "state": 0.0057623848357709635,
+    "field": 0.07556385401765842,
+    "spatial_gradient": 1.0322270368558883,
+    "total": 0.09164850922198826
+  },
+  {
+    "update": 166,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      12,
+      14,
+      21,
+      29,
+      34,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.441447402098609e-05,
+    "gradient_norm_before_clip": 0.34907032055866144,
+    "state": 0.009219716897934445,
+    "field": 0.013113669573717505,
+    "spatial_gradient": 0.5709487062792609,
+    "total": 0.02804287353444456
+  },
+  {
+    "update": 167,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      9,
+      19,
+      26,
+      30,
+      34,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.307992770506938e-05,
+    "gradient_norm_before_clip": 0.5285256351122095,
+    "state": 0.015114220051154302,
+    "field": 0.023485159530644645,
+    "spatial_gradient": 0.6665298513815949,
+    "total": 0.045264678095614894
+  },
+  {
+    "update": 168,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      6,
+      12,
+      19,
+      23,
+      35,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.1779473327367765e-05,
+    "gradient_norm_before_clip": 0.16253774672117727,
+    "state": 0.0044282361216224685,
+    "field": 0.013972582034968418,
+    "spatial_gradient": 0.4116244370048154,
+    "total": 0.02251706252663904
+  },
+  {
+    "update": 169,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      17,
+      36,
+      37,
+      42,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 5.0513507018882495e-05,
+    "gradient_norm_before_clip": 0.6069530206861012,
+    "state": 0.01774144444514509,
+    "field": 0.02121487611045152,
+    "spatial_gradient": 0.8381000280776766,
+    "total": 0.047337320836373376
+  },
+  {
+    "update": 170,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      6,
+      7,
+      12,
+      13,
+      19,
+      20,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.9282414405214856e-05,
+    "gradient_norm_before_clip": 0.48107512386392415,
+    "state": 0.006938745074923065,
+    "field": 0.060118739941737595,
+    "spatial_gradient": 0.8096151778759498,
+    "total": 0.07515363679542016
+  },
+  {
+    "update": 171,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      13,
+      16,
+      18,
+      33,
+      38,
+      40,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.808657048910077e-05,
+    "gradient_norm_before_clip": 0.3402148362326503,
+    "state": 0.015241573262657808,
+    "field": 0.01606642813505332,
+    "spatial_gradient": 0.5941627929484462,
+    "total": 0.03724962932719559
+  },
+  {
+    "update": 172,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      9,
+      11,
+      25,
+      34,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.692633953618158e-05,
+    "gradient_norm_before_clip": 0.44237897242700414,
+    "state": 0.006074472710761598,
+    "field": 0.05260892950298093,
+    "spatial_gradient": 0.8802229878495338,
+    "total": 0.06748563209223787
+  },
+  {
+    "update": 173,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      2,
+      16,
+      17,
+      21,
+      39,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.580207496404486e-05,
+    "gradient_norm_before_clip": 0.2555484023293702,
+    "state": 0.006120041511095145,
+    "field": 0.04924698796954529,
+    "spatial_gradient": 0.7304042246763867,
+    "total": 0.0626710717274043
+  },
+  {
+    "update": 174,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      9,
+      12,
+      17,
+      31,
+      34,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.471411923457034e-05,
+    "gradient_norm_before_clip": 0.24873698383996515,
+    "state": 0.014418722179687284,
+    "field": 0.02462098136668463,
+    "spatial_gradient": 0.663172126647961,
+    "total": 0.045671424812851524
+  },
+  {
+    "update": 175,
+    "fit_case_keys": [
+      "case_b926426542c3339b",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      16,
+      24,
+      29,
+      44,
+      45,
+      47,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.366280374961248e-05,
+    "gradient_norm_before_clip": 0.36324652586394174,
+    "state": 0.008277793268085528,
+    "field": 0.013239508816588875,
+    "spatial_gradient": 0.581690491940565,
+    "total": 0.02733420700408005
+  },
+  {
+    "update": 176,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_e0fda06dd87d1d2f"
+    ],
+    "time_indices": [
+      0,
+      3,
+      9,
+      13,
+      14,
+      19,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.264844875005226e-05,
+    "gradient_norm_before_clip": 0.22311312541568168,
+    "state": 0.004751666146700548,
+    "field": 0.034355278795064295,
+    "spatial_gradient": 0.6518292008575309,
+    "total": 0.04562523695034015
+  },
+  {
+    "update": 177,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      13,
+      23,
+      28,
+      33,
+      45,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.167136321824887e-05,
+    "gradient_norm_before_clip": 0.30302562352140017,
+    "state": 0.007404112645754423,
+    "field": 0.008587060034571369,
+    "spatial_gradient": 0.4381272502276821,
+    "total": 0.020372445182602616
+  },
+  {
+    "update": 178,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      5,
+      14,
+      15,
+      25,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 4.0731844783920545e-05,
+    "gradient_norm_before_clip": 0.36217662810416246,
+    "state": 0.005454195684261313,
+    "field": 0.07659565214430801,
+    "spatial_gradient": 1.026225407715785,
+    "total": 0.09231210190572717
+  },
+  {
+    "update": 179,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      16,
+      28,
+      30,
+      32,
+      33,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.983017963348371e-05,
+    "gradient_norm_before_clip": 0.6112900457712442,
+    "state": 0.014838422130423193,
+    "field": 0.012876456292542502,
+    "spatial_gradient": 0.5610312130524269,
+    "total": 0.03332519055348997
+  },
+  {
+    "update": 180,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      5,
+      9,
+      27,
+      37,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.896664242287778e-05,
+    "gradient_norm_before_clip": 0.3569731239228002,
+    "state": 0.00508375335590173,
+    "field": 0.05777494323874562,
+    "spatial_gradient": 0.6847502007989562,
+    "total": 0.06970619860263691
+  },
+  {
+    "update": 181,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      13,
+      33,
+      35,
+      37,
+      40,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.814149619390237e-05,
+    "gradient_norm_before_clip": 0.3434551586187574,
+    "state": 0.013193983697312376,
+    "field": 0.013668723744426205,
+    "spatial_gradient": 0.5620111399025215,
+    "total": 0.032482818840763795
+  },
+  {
+    "update": 182,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      10,
+      13,
+      17,
+      22,
+      28,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.735499229409223e-05,
+    "gradient_norm_before_clip": 0.2663238174823597,
+    "state": 0.01453422585120695,
+    "field": 0.05337806136368061,
+    "spatial_gradient": 1.1739784946397278,
+    "total": 0.07965207216128485
+  },
+  {
+    "update": 183,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      3,
+      20,
+      33,
+      36,
+      45,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.660737030015427e-05,
+    "gradient_norm_before_clip": 0.20739344280540759,
+    "state": 0.0056746266055199245,
+    "field": 0.046532052868602757,
+    "spatial_gradient": 0.6295476296366558,
+    "total": 0.058502155770489235
+  },
+  {
+    "update": 184,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      4,
+      31,
+      33,
+      37,
+      45,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.589885794499021e-05,
+    "gradient_norm_before_clip": 0.35019774940326914,
+    "state": 0.008184969877173258,
+    "field": 0.055815900560180993,
+    "spatial_gradient": 0.8382150365475788,
+    "total": 0.07238302080283004
+  },
+  {
+    "update": 185,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      4,
+      8,
+      23,
+      25,
+      36,
+      48,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.522967104832694e-05,
+    "gradient_norm_before_clip": 0.36570192031852444,
+    "state": 0.005590805095251262,
+    "field": 0.050680462649346,
+    "spatial_gradient": 0.6836948375589895,
+    "total": 0.06310821612018716
+  },
+  {
+    "update": 186,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      2,
+      26,
+      28,
+      31,
+      32,
+      36,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.4600013450975794e-05,
+    "gradient_norm_before_clip": 0.23539327547652883,
+    "state": 0.00778618253610891,
+    "field": 0.04118394293147001,
+    "spatial_gradient": 0.7445344618946041,
+    "total": 0.05641547008652496
+  },
+  {
+    "update": 187,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      7,
+      20,
+      36,
+      38,
+      40,
+      45,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.401007695274047e-05,
+    "gradient_norm_before_clip": 0.1750647086850838,
+    "state": 0.006179203024452735,
+    "field": 0.010998099745006401,
+    "spatial_gradient": 0.42008031887555464,
+    "total": 0.021378105958214683
+  },
+  {
+    "update": 188,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      16,
+      22,
+      24,
+      39,
+      44,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.346004125399326e-05,
+    "gradient_norm_before_clip": 0.22969465718853949,
+    "state": 0.015077000736382136,
+    "field": 0.06521943655578116,
+    "spatial_gradient": 1.3628749751741107,
+    "total": 0.0939251870439044
+  },
+  {
+    "update": 189,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      3,
+      10,
+      19,
+      21,
+      34,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.2950073900936234e-05,
+    "gradient_norm_before_clip": 0.25636889513640565,
+    "state": 0.007655277725827479,
+    "field": 0.08781444675665942,
+    "spatial_gradient": 1.3175809549405613,
+    "total": 0.10864553403189252
+  },
+  {
+    "update": 190,
+    "fit_case_keys": [
+      "case_9daa27634fd94a55",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      2,
+      7,
+      33,
+      37,
+      38,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.248033023456536e-05,
+    "gradient_norm_before_clip": 0.27319119327428637,
+    "state": 0.005709775321934527,
+    "field": 0.05533103898004069,
+    "spatial_gradient": 0.8741252158189311,
+    "total": 0.06978206646016452
+  },
+  {
+    "update": 191,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      9,
+      19,
+      23,
+      30,
+      32,
+      34,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.205095334335192e-05,
+    "gradient_norm_before_clip": 0.3575516441883085,
+    "state": 0.005171360312251466,
+    "field": 0.010551444335791879,
+    "spatial_gradient": 0.4210360848670903,
+    "total": 0.01993316549671425
+  },
+  {
+    "update": 192,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      6,
+      13,
+      16,
+      34,
+      41,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.1662074019656414e-05,
+    "gradient_norm_before_clip": 0.3239714374394279,
+    "state": 0.006802548610292657,
+    "field": 0.0664729099407508,
+    "spatial_gradient": 0.800336081334822,
+    "total": 0.08127881936439167
+  },
+  {
+    "update": 193,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      9,
+      20,
+      24,
+      25,
+      38,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.1313810719888e-05,
+    "gradient_norm_before_clip": 0.3446273721622025,
+    "state": 0.008425189475430616,
+    "field": 0.052216044614330236,
+    "spatial_gradient": 0.8492905698480877,
+    "total": 0.06913413978824173
+  },
+  {
+    "update": 194,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      9,
+      11,
+      13,
+      37,
+      43,
+      46,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.100626952842153e-05,
+    "gradient_norm_before_clip": 0.2883321104061154,
+    "state": 0.005192725770896345,
+    "field": 0.011402711873729007,
+    "spatial_gradient": 0.4701340011890928,
+    "total": 0.021296777656516278
+  },
+  {
+    "update": 195,
+    "fit_case_keys": [
+      "case_9b9ae87d7beea564",
+      "case_4b417dd1008a835c"
+    ],
+    "time_indices": [
+      0,
+      5,
+      12,
+      27,
+      29,
+      31,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.0739544125283105e-05,
+    "gradient_norm_before_clip": 0.5401603985446028,
+    "state": 0.016019795555475017,
+    "field": 0.07458365555107693,
+    "spatial_gradient": 1.2233996238135267,
+    "total": 0.10283744734468722
+  },
+  {
+    "update": 196,
+    "fit_case_keys": [
+      "case_923994fed09a4dfc",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      4,
+      6,
+      10,
+      17,
+      22,
+      43,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.051371575761435e-05,
+    "gradient_norm_before_clip": 0.21916837281510423,
+    "state": 0.0051833551909044005,
+    "field": 0.054885067700147935,
+    "spatial_gradient": 0.715738139560578,
+    "total": 0.06722580428665811
+  },
+  {
+    "update": 197,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      10,
+      15,
+      17,
+      18,
+      24,
+      32,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.0328853214923733e-05,
+    "gradient_norm_before_clip": 0.7598349218634636,
+    "state": 0.006255570089821492,
+    "field": 0.017474429754809152,
+    "spatial_gradient": 0.4352341712792321,
+    "total": 0.028082341557422966
+  },
+  {
+    "update": 198,
+    "fit_case_keys": [
+      "case_73593b1957933098",
+      "case_9b9ae87d7beea564"
+    ],
+    "time_indices": [
+      0,
+      2,
+      8,
+      9,
+      21,
+      31,
+      35,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.018501280813253e-05,
+    "gradient_norm_before_clip": 0.33016637258889764,
+    "state": 0.01276556822165429,
+    "field": 0.06537345033609193,
+    "spatial_gradient": 1.2062170149577398,
+    "total": 0.09020118870732362
+  },
+  {
+    "update": 199,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_b926426542c3339b"
+    ],
+    "time_indices": [
+      0,
+      8,
+      13,
+      20,
+      27,
+      36,
+      42,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.008223835242207e-05,
+    "gradient_norm_before_clip": 0.25276979900563606,
+    "state": 0.007868548141599856,
+    "field": 0.013366690722460238,
+    "spatial_gradient": 0.4948389111432923,
+    "total": 0.026183627975493017
+  },
+  {
+    "update": 200,
+    "fit_case_keys": [
+      "case_e0fda06dd87d1d2f",
+      "case_2e5a583ddec3b6e2"
+    ],
+    "time_indices": [
+      0,
+      1,
+      5,
+      12,
+      31,
+      32,
+      37,
+      49
+    ],
+    "spatial_points": 26,
+    "learning_rate": 3.002056115388718e-05,
+    "gradient_norm_before_clip": 0.3127543460722124,
+    "state": 0.007647187674096709,
+    "field": 0.04893162987821328,
+    "spatial_gradient": 1.107507785156711,
+    "total": 0.06765389540387709
+  }
+]

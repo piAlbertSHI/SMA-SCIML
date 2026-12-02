@@ -1,0 +1,10 @@
+{
+  "status": "invalid_seeded_comparison_preserved_for_diagnosis",
+  "invalidity": "The first run recorded NumPy batch-sampling seeds but did not call torch.manual_seed(seed) before constructing each HRO model.",
+  "consequence": "The saved models and exact replay scores remain historical evidence, but the run is not a valid three-seed comparison and is excluded from scientific conclusions.",
+  "preserved": true,
+  "training_or_solver_repeated": false,
+  "original_protocol_sha256": "35f8c981e90e63e43c3833ac66bac2e0a406471f000e7f62b9e819dbd00dcff6",
+  "original_run_implementation_sha256": "459add323663b8bfa3384cd598298e67db9cf4f1f369bb932696f6f3bcc9a4a7",
+  "diagnostic_implementation_sha256": "7217074ad277fbf9845d0a5799e6a304b386bcc8f84491532d0c53acafb5406b"
+}

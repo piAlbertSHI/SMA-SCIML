@@ -1,0 +1,48 @@
+{
+  "seed": 20261123,
+  "torch_initial_rng_state_sha256": "588941298e057425e7dd6f12de5a7882ccb210f3f58166826d9aae12cd2ec5a9",
+  "initial_trainable_parameter_sha256": "1369c5eab8595528975522d6e96b9573459498c96c4a300b36ea8e12ae17cf2b",
+  "fit_case_keys": [
+    "case_73593b1957933098",
+    "case_9daa27634fd94a55",
+    "case_923994fed09a4dfc",
+    "case_e0fda06dd87d1d2f",
+    "case_b926426542c3339b",
+    "case_9b9ae87d7beea564",
+    "case_2e5a583ddec3b6e2",
+    "case_4b417dd1008a835c"
+  ],
+  "fit_count": 8,
+  "training_transitions": 72,
+  "training_field_samples": 32,
+  "training_seconds": 98.25781780001125,
+  "updates": 200,
+  "gradient_coverage": {
+    "mechanical": true,
+    "transport": true,
+    "condition": true,
+    "encoder": true,
+    "recurrence": true,
+    "memory_projection": true,
+    "memory_film": true,
+    "transitions": true,
+    "decoder": true
+  },
+  "parameter_report": {
+    "trainable": 3106989,
+    "by_module": {
+      "mechanical": 200960,
+      "transport": 200832,
+      "condition": 19456,
+      "encoder": 663424,
+      "recurrence": 394752,
+      "memory_projection": 32896,
+      "memory_film": 65792,
+      "transitions": 1426859,
+      "decoder": 102018
+    },
+    "frozen_buffer_values": 907578
+  },
+  "final_sampled_loss": 0.06765389540387709,
+  "checkpoint_sha256": "831f182d1004f9b51937e1834e9a1bb24ac6dbb13b52500ac15b2bb1603badd8"
+}
