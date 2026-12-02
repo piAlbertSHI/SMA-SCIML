@@ -1,0 +1,714 @@
+{
+  "access_contract": {
+    "calibration_or_test_metadata_used": false,
+    "field_arrays_read": false,
+    "fresh_solver_calls": 0,
+    "metadata_source": "case_index.csv restricted to the frozen 37-condition training role",
+    "new_training_calls": 0,
+    "raw_hdf5_opened": false
+  },
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "fold_feature_standardization": "population mean and standard deviation from training rows only",
+  "interpretation_boundary": "The worst FNO2D case has a pressure_Pa input above its fold-training range and standardized to about 4.21 using the model's population-scaling convention. This makes pressure extrapolation a plausible contributor, not a proven cause; eight causal side-state inputs were not analyzed here. The six-case comparison is descriptive and was not used to tune or promote a model.",
+  "parameter_2_case_count": 6,
+  "parameter_2_static_input_and_oof_metrics": [
+    {
+      "case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.400000000000001,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.20320020320030474,
+          "model_standardized_value": -4.370952418903847e-15,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.4
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.25,
+          "fold_training_mean": 1.0353870967741936,
+          "fold_training_min": 0.781,
+          "fold_training_population_sd": 0.15210558247678993,
+          "model_standardized_value": 0.9901865583979381,
+          "other_parameter_2_max": 1.25,
+          "other_parameter_2_min": 0.979,
+          "outside_fold_training_range": false,
+          "value": 1.186
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1289000.0,
+          "fold_training_mean": 931354.8387096775,
+          "fold_training_min": 724000.0,
+          "fold_training_population_sd": 168769.0822447885,
+          "model_standardized_value": 4.21075443344284,
+          "other_parameter_2_max": 1289000.0,
+          "other_parameter_2_min": 1167000.0,
+          "outside_fold_training_range": true,
+          "value": 1642000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.03729032258064517,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.003878755606793505,
+          "model_standardized_value": -1.3639226383274459,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.032
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018645161290322586,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 1.939377803396752e-05,
+          "model_standardized_value": -1.363922638327446,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00016
+        }
+      },
+      "fold_training_case_count": 31,
+      "held_out_fold": 6,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 1.3459796442218537,
+          "sample_sd": 0.12201825185479968,
+          "seed_values": [
+            1.3461457226934626,
+            1.4679147720725834,
+            1.2238784378995158
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.9052994409705787,
+          "sample_sd": 0.015517914105114584,
+          "seed_values": [
+            0.9097637623031762,
+            0.9180958542370654,
+            0.8880387063714944
+          ]
+        },
+        "FNO2D": {
+          "mean": 2.8749819630610816,
+          "sample_sd": 0.31547479075326,
+          "seed_values": [
+            2.682989033422816,
+            2.7028769921744344,
+            3.2390798635859936
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.9873486451841073,
+          "sample_sd": 0.018079358107839456,
+          "seed_values": [
+            1.003795061720531,
+            0.9679899204517013,
+            0.9902609533800895
+          ]
+        }
+      },
+      "out_of_range_static_controls": [
+        "pressure_Pa"
+      ]
+    },
+    {
+      "case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.387096774193549,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.2151397677488137,
+          "model_standardized_value": 0.059976014390403794,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.4
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.25,
+          "fold_training_mean": 1.0406774193548385,
+          "fold_training_min": 0.781,
+          "fold_training_population_sd": 0.1477035800332226,
+          "model_standardized_value": 1.2479222277733715,
+          "other_parameter_2_max": 1.25,
+          "other_parameter_2_min": 0.979,
+          "outside_fold_training_range": false,
+          "value": 1.225
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1642000.0,
+          "fold_training_mean": 947870.9677419355,
+          "fold_training_min": 724000.0,
+          "fold_training_population_sd": 204824.9830300421,
+          "model_standardized_value": 1.494588344299601,
+          "other_parameter_2_max": 1642000.0,
+          "other_parameter_2_min": 1167000.0,
+          "outside_fold_training_range": false,
+          "value": 1254000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.037225806451612914,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.004077552059906618,
+          "model_standardized_value": -1.2816038581080906,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.032
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018612903225806454,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 2.0387760299533085e-05,
+          "model_standardized_value": -1.2816038581080889,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00016
+        }
+      },
+      "fold_training_case_count": 31,
+      "held_out_fold": 3,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 1.0304128481853903,
+          "sample_sd": 0.04085530711569287,
+          "seed_values": [
+            1.0133612216584875,
+            1.0770318057678374,
+            1.0008455171298454
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.7376221356251197,
+          "sample_sd": 0.010761368428056,
+          "seed_values": [
+            0.7367681247371208,
+            0.7273132177508039,
+            0.7487850643874344
+          ]
+        },
+        "FNO2D": {
+          "mean": 1.0879887368211456,
+          "sample_sd": 0.18034895372952325,
+          "seed_values": [
+            1.1108062666784466,
+            0.8973168542142005,
+            1.2558430895707897
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.6969971333840675,
+          "sample_sd": 0.022778174715701753,
+          "seed_values": [
+            0.7004146314048916,
+            0.6727033058075472,
+            0.7178734629397637
+          ]
+        }
+      },
+      "out_of_range_static_controls": []
+    },
+    {
+      "case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.412903225806452,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.21513976774881372,
+          "model_standardized_value": -1.9192324604930162,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.0
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.225,
+          "fold_training_mean": 1.0383548387096775,
+          "fold_training_min": 0.781,
+          "fold_training_population_sd": 0.14768505032497406,
+          "model_standardized_value": 1.4330845324195456,
+          "other_parameter_2_max": 1.225,
+          "other_parameter_2_min": 0.979,
+          "outside_fold_training_range": true,
+          "value": 1.25
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1642000.0,
+          "fold_training_mean": 950193.5483870967,
+          "fold_training_min": 724000.0,
+          "fold_training_population_sd": 205999.7524826009,
+          "model_standardized_value": 1.0524597675485805,
+          "other_parameter_2_max": 1642000.0,
+          "other_parameter_2_min": 1240000.0,
+          "outside_fold_training_range": false,
+          "value": 1167000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.03677419354838711,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.003981486814352347,
+          "model_standardized_value": 1.312526374010598,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.042
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018387096774193554,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 1.9907434071761734e-05,
+          "model_standardized_value": 1.3125263740105984,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00021
+        }
+      },
+      "fold_training_case_count": 31,
+      "held_out_fold": 2,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 0.6708507824667237,
+          "sample_sd": 0.05578083701464993,
+          "seed_values": [
+            0.7341501542511759,
+            0.6495158397523585,
+            0.6288863533966371
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.5494089414991427,
+          "sample_sd": 0.005983502231700331,
+          "seed_values": [
+            0.5432945482110945,
+            0.5552523443444495,
+            0.5496799319418838
+          ]
+        },
+        "FNO2D": {
+          "mean": 0.7969802324188552,
+          "sample_sd": 0.31864046761957815,
+          "seed_values": [
+            1.162598972272964,
+            0.6498633043449942,
+            0.5784784206386074
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.5077665111505323,
+          "sample_sd": 0.06743622506496821,
+          "seed_values": [
+            0.5493292838810319,
+            0.4299584082988174,
+            0.5440118412717477
+          ]
+        }
+      },
+      "out_of_range_static_controls": [
+        "flush_volume_target_ratio"
+      ]
+    },
+    {
+      "case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.425806451612903,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.20155483034597815,
+          "model_standardized_value": -2.1126085188927837,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.0
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.25,
+          "fold_training_mean": 1.0331290322580644,
+          "fold_training_min": 0.804,
+          "fold_training_population_sd": 0.14131815899010927,
+          "model_standardized_value": 0.7208625449830935,
+          "other_parameter_2_max": 1.25,
+          "other_parameter_2_min": 0.979,
+          "outside_fold_training_range": false,
+          "value": 1.135
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1642000.0,
+          "fold_training_mean": 944258.0645161291,
+          "fold_training_min": 724000.0,
+          "fold_training_population_sd": 204254.8957429505,
+          "model_standardized_value": 1.5017605055102214,
+          "other_parameter_2_max": 1642000.0,
+          "other_parameter_2_min": 1167000.0,
+          "outside_fold_training_range": false,
+          "value": 1251000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.03712903225806453,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.00390815471252405,
+          "model_standardized_value": -1.3123923271584055,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.032
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018564516129032264,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 1.9540773562620246e-05,
+          "model_standardized_value": -1.3123923271584053,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00016
+        }
+      },
+      "fold_training_case_count": 31,
+      "held_out_fold": 4,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 0.9384681579099311,
+          "sample_sd": 0.029520260931954655,
+          "seed_values": [
+            0.9394062994228936,
+            0.9675081658135322,
+            0.9084900084933674
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.5642421015285083,
+          "sample_sd": 0.007072532813111541,
+          "seed_values": [
+            0.5628365170777114,
+            0.5579779023188397,
+            0.5719118851889738
+          ]
+        },
+        "FNO2D": {
+          "mean": 0.7137359059634036,
+          "sample_sd": 0.1074844696072097,
+          "seed_values": [
+            0.7200845070346328,
+            0.6032178461538006,
+            0.8179053647017774
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.6264354624287144,
+          "sample_sd": 0.006474493008214105,
+          "seed_values": [
+            0.632848347847483,
+            0.6199010721284384,
+            0.626556967310222
+          ]
+        }
+      },
+      "out_of_range_static_controls": []
+    },
+    {
+      "case_sha256": "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.387096774193549,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.18963791557031054,
+          "model_standardized_value": 2.177324215807266,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.8
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.25,
+          "fold_training_mean": 1.037774193548387,
+          "fold_training_min": 0.781,
+          "fold_training_population_sd": 0.1599793756218271,
+          "model_standardized_value": -0.36738606660975187,
+          "other_parameter_2_max": 1.25,
+          "other_parameter_2_min": 1.135,
+          "outside_fold_training_range": false,
+          "value": 0.979
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1642000.0,
+          "fold_training_mean": 952258.0645161291,
+          "fold_training_min": 724000.0,
+          "fold_training_population_sd": 202865.75375816095,
+          "model_standardized_value": 1.4183859530420893,
+          "other_parameter_2_max": 1642000.0,
+          "other_parameter_2_min": 1167000.0,
+          "outside_fold_training_range": false,
+          "value": 1240000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.03667741935483872,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.004275866988291483,
+          "model_standardized_value": 1.2447956542464949,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.042
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018338709677419358,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 2.137933494145741e-05,
+          "model_standardized_value": 1.244795654246495,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00021
+        }
+      },
+      "fold_training_case_count": 31,
+      "held_out_fold": 5,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 0.82519361621766,
+          "sample_sd": 0.09443684070939327,
+          "seed_values": [
+            0.8165623639298822,
+            0.9236497915214611,
+            0.7353686932016364
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.5638213205511905,
+          "sample_sd": 0.0059249276047050265,
+          "seed_values": [
+            0.5695830510071047,
+            0.5641352344605195,
+            0.5577456761859473
+          ]
+        },
+        "FNO2D": {
+          "mean": 0.6797418543643406,
+          "sample_sd": 0.07494201173723006,
+          "seed_values": [
+            0.738023846225559,
+            0.7059968166955018,
+            0.5952049001719614
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.5803377821813006,
+          "sample_sd": 0.04276582348615607,
+          "seed_values": [
+            0.6124223853436875,
+            0.531786261317215,
+            0.5968046998829994
+          ]
+        }
+      },
+      "out_of_range_static_controls": []
+    },
+    {
+      "case_sha256": "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35",
+      "controls": {
+        "cycle_count": {
+          "fold_training_max": 1.0,
+          "fold_training_mean": 1.0,
+          "fold_training_min": 1.0,
+          "fold_training_population_sd": 0.0,
+          "model_standardized_value": 0.0,
+          "other_parameter_2_max": 1.0,
+          "other_parameter_2_min": 1.0,
+          "outside_fold_training_range": false,
+          "value": 1.0
+        },
+        "exchange_duration_s": {
+          "fold_training_max": 2.8,
+          "fold_training_mean": 2.3866666666666676,
+          "fold_training_min": 2.0,
+          "fold_training_population_sd": 0.2186829262247563,
+          "model_standardized_value": 1.8901033586340417,
+          "other_parameter_2_max": 2.8,
+          "other_parameter_2_min": 2.0,
+          "outside_fold_training_range": false,
+          "value": 2.8
+        },
+        "flush_volume_target_ratio": {
+          "fold_training_max": 1.25,
+          "fold_training_mean": 1.0346666666666666,
+          "fold_training_min": 0.781,
+          "fold_training_population_sd": 0.15918989359322477,
+          "model_standardized_value": 1.0134646722334375,
+          "other_parameter_2_max": 1.25,
+          "other_parameter_2_min": 0.979,
+          "outside_fold_training_range": false,
+          "value": 1.196
+        },
+        "pressure_Pa": {
+          "fold_training_max": 1642000.0,
+          "fold_training_mean": 959700.0,
+          "fold_training_min": 730000.0,
+          "fold_training_population_sd": 200106.16348995015,
+          "model_standardized_value": 1.6456264727524912,
+          "other_parameter_2_max": 1642000.0,
+          "other_parameter_2_min": 1167000.0,
+          "outside_fold_training_range": false,
+          "value": 1289000.0
+        },
+        "radius_m": {
+          "fold_training_max": 0.042,
+          "fold_training_mean": 0.03640000000000001,
+          "fold_training_min": 0.032,
+          "fold_training_population_sd": 0.004004996878900158,
+          "model_standardized_value": 0.3995009355511354,
+          "other_parameter_2_max": 0.042,
+          "other_parameter_2_min": 0.032,
+          "outside_fold_training_range": false,
+          "value": 0.038
+        },
+        "thickness_m": {
+          "fold_training_max": 0.00021,
+          "fold_training_mean": 0.00018200000000000003,
+          "fold_training_min": 0.00016,
+          "fold_training_population_sd": 2.0024984394500786e-05,
+          "model_standardized_value": 0.39950093555113675,
+          "other_parameter_2_max": 0.00021,
+          "other_parameter_2_min": 0.00016,
+          "outside_fold_training_range": false,
+          "value": 0.00019
+        }
+      },
+      "fold_training_case_count": 30,
+      "held_out_fold": 1,
+      "oof_full_field_rmse_K": {
+        "DeepONet": {
+          "mean": 0.9063655424835645,
+          "sample_sd": 0.06435660861996259,
+          "seed_values": [
+            0.88296609976444,
+            0.9791481798949071,
+            0.8569823477913463
+          ]
+        },
+        "Dense field MLP": {
+          "mean": 0.6170880239454113,
+          "sample_sd": 0.009617953942958373,
+          "seed_values": [
+            0.6078935827004294,
+            0.6270798461002955,
+            0.6162906430355091
+          ]
+        },
+        "FNO2D": {
+          "mean": 0.6687435055491019,
+          "sample_sd": 0.01820921073122921,
+          "seed_values": [
+            0.6749128103586656,
+            0.6482510929759545,
+            0.6830666133126856
+          ]
+        },
+        "Fourier-feature operator": {
+          "mean": 0.6285379644878534,
+          "sample_sd": 0.02135769397205909,
+          "seed_values": [
+            0.6458741421454474,
+            0.6046796222058587,
+            0.635060129112254
+          ]
+        }
+      },
+      "out_of_range_static_controls": []
+    }
+  ],
+  "schema": "fno2d_parameter2_static_input_range_audit_v1",
+  "status": "completed_training_role_static_input_range_audit",
+  "training_role_case_count": 37,
+  "training_role_parameter_group_counts": {
+    "Parameter 1": 31,
+    "Parameter 2": 6
+  },
+  "worst_case_non_pressure_static_controls_outside_fold_training_range": [],
+  "worst_case_pressure_fold_training_max_Pa": 1289000.0,
+  "worst_case_pressure_model_standardized_value": 4.21075443344284,
+  "worst_case_recorded_pressure_Pa": {
+    "fold_training_max": 1289000.0,
+    "fold_training_mean": 931354.8387096775,
+    "fold_training_min": 724000.0,
+    "fold_training_population_sd": 168769.0822447885,
+    "model_standardized_value": 4.21075443344284,
+    "other_parameter_2_max": 1289000.0,
+    "other_parameter_2_min": 1167000.0,
+    "outside_fold_training_range": true,
+    "value": 1642000.0
+  },
+  "worst_parameter_2_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4"
+}

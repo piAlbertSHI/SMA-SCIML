@@ -32,6 +32,16 @@ Time bins exclude the exact entry frame. The first bin covers normalized time 0.
 
 The spatial bins use normalized spatial coordinates and exclude the exact entry frame; they are not interpreted as radial positions. The largest FNO2D spatial-bin RMSE is **4.27 K** at 0.41–0.60 for Stage 2 SMA strip, **4.47 K** at 0.21–0.40 for Stage 4 SMA strip, and **3.35 K** at 0.81–1.00 for Stage 4 HTF. Stage 2 HTF is highest in the first two bins (3.11 and 3.10 K). The worst 10% of post-entry space-time cells account for **65.7%** and **63.3%** of squared HTF error in Stages 2 and 4, respectively; the corresponding SMA shares are **28.5%** and **27.8%**.
 
+### Static-input range check
+
+A follow-up audit used only the six static controls in `case_index.csv`, restricted to the frozen 37-condition training role. For the worst condition, held out in fold 6, pressure is **1.642 MPa**, above the fold's 31 training conditions (**0.724–1.289 MPa**; mean **0.931 MPa**, population standard deviation **0.169 MPa**). Under the model's fold-local standardization, this is **4.21** training-fold standard deviations above the mean. The other five static controls for this condition remain within their fold-training ranges.
+
+This pressure extrapolation is a plausible contributor to the large error, not a demonstrated cause. The audit did not examine the eight causal side-state inputs, read field arrays, or train a model. Because the condition was identified from the saved OOF errors, this association is post hoc and cannot support a tuning claim on the same folds. The compact input-range evidence is available in the [protocol](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/protocol.json), [summary](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/summary.json), [training-role metadata bundle](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/training_role_case_metadata.json), and [verification record](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/verification.json). Replay it from the repository root with:
+
+```powershell
+python -m examples.audit_fno2d_parameter2_input_range --verify-only
+```
+
 ### Interpretation and boundary
 
 The signed errors reveal stage-dependent temporal drift: the two SMA stages move in opposite directions, while HTF has a strong early error that largely decays. This is a descriptive pattern in one held-out Parameter 2 condition. It does not establish whether the cause is the FNO2D architecture, its training objective, an input feature, or this condition's underlying response. The six-condition OOF cohort is too small to infer transfer to an unseen parameter set. These results were not used to tune or select a model; FNO2D remains a research candidate and is not promoted.
@@ -77,6 +87,16 @@ FNO2D 的最大误差集中在 37 个训练角色工况中的一个 Parameter 2 
 | Stage 4 · HTF | 4.17 / +3.47 | 0.40 / +0.13 | 早段明显高估，随后逐步衰减。 |
 
 空间分箱采用归一化空间坐标并排除精确入口帧，不能据此称为径向位置。FNO2D 最大空间分箱 RMSE 分别为：Stage 2 SMA strip 在 0.41–0.60 区间 **4.27 K**，Stage 4 SMA strip 在 0.21–0.40 区间 **4.47 K**，Stage 4 HTF 在 0.81–1.00 区间 **3.35 K**。Stage 2 HTF 在前两个空间箱最高，分别为 3.11 和 3.10 K。入口后时空网格中误差最大的 10% 区域分别贡献 Stage 2 和 Stage 4 HTF 平方误差的 **65.7%** 和 **63.3%**；SMA 对应占比为 **28.5%** 和 **27.8%**。
+
+### 静态输入范围核查
+
+后续核查仅使用 `case_index.csv` 中属于冻结 37 工况训练角色的六个静态控制量。最差工况由第 6 折留出，其压力为 **1.642 MPa**，高于该折 31 个训练工况的范围（**0.724–1.289 MPa**；均值 **0.931 MPa**，总体标准差 **0.169 MPa**）。按模型的折内标准化方法，该压力高于训练折均值 **4.21 个标准差**。该工况的另外五个静态控制量均位于相应训练折范围内。
+
+压力外推可能是误差偏大的影响因素，但现有证据不能证明因果关系。本核查未检查八个因果侧状态输入，未读取场数组，也未训练模型。由于最差工况是依据已保存的 OOF 误差确定的，这一关联属于事后分析，不能据同一折分宣称调参效果。输入范围核查的紧凑证据见[协议](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/protocol.json)、[摘要](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/summary.json)、[训练角色元数据包](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/training_role_case_metadata.json)和[核验记录](../evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/verification.json)。在仓库根目录运行以下命令可回放核验：
+
+```powershell
+python -m examples.audit_fno2d_parameter2_input_range --verify-only
+```
 
 ### 解释边界
 

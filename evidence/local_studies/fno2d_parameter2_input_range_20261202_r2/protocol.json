@@ -1,0 +1,46 @@
+{
+  "access_contract": {
+    "calibration_or_test_metadata_used": false,
+    "case_index_rows_used": 37,
+    "field_arrays_read": false,
+    "fresh_solver_calls": 0,
+    "new_training_calls": 0,
+    "raw_hdf5_opened": false
+  },
+  "frozen_fold_protocol_sha256": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+  "localization_summary_sha256": "becb99abe50bf050b8961e20c338926b094cf39d4e27d07a404ac44437dc8cf5",
+  "metadata_bundle": {
+    "case_count": 37,
+    "contains_condition_identifiers": false,
+    "contains_only_role": "training",
+    "path": "evidence/local_studies/fno2d_parameter2_input_range_20261202_r2/training_role_case_metadata.json",
+    "sha256": "11bd059058890940a9a401029f880e9d8b8a4bc0d5d1280483442c30c28b8d3c"
+  },
+  "purpose": "Check whether the worst Parameter 2 FNO2D OOF case lies outside its frozen fold's static-control ranges; do not tune or promote a model.",
+  "schema": "fno2d_parameter2_static_input_range_protocol_v1",
+  "source": {
+    "case_index_sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+    "control_feature_order_in_model": [
+      "radius_m",
+      "thickness_m",
+      "pressure_Pa",
+      "flush_volume_target_ratio",
+      "exchange_duration_s",
+      "cycle_count"
+    ],
+    "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+    "fno_protocol_sha256": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+    "fno_verification_sha256": "08284191e8c4c9b480033abeab8ca5741e6c14d5461c9890cadf631556acfa5d",
+    "localization_protocol_sha256": "efdee04fdec86d106b0cdf663bb882b35fb4b7e54c5bfdc3be716736a0e66e63",
+    "localization_summary_sha256": "becb99abe50bf050b8961e20c338926b094cf39d4e27d07a404ac44437dc8cf5",
+    "localization_verification_sha256": "9933078955e755d0690dbea12032b840d6a6cf6f0eb1506341b2da65e435834b",
+    "model_input_contract": "The six static controls are used as raw numeric values and standardized from fold-training rows; the pressure_Pa control is control index 2 and condition-feature index 6 (zero-based).",
+    "parameter_group_case_counts": {
+      "Parameter 1": 31,
+      "Parameter 2": 6
+    },
+    "split_protocol_sha256": "b046e4964316cff2375649026e2db6e01272ea86c6baa235578ac361ed5ff6f3",
+    "training_case_count": 37
+  },
+  "status": "prepared_training_role_static_input_range_audit"
+}
