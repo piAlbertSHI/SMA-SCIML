@@ -1,0 +1,41 @@
+{
+  "status": "completed_parameter_label_figure_refresh",
+  "interpretation_scope": "Display-only refresh of archived diagnostics; no model comparison or promotion.",
+  "display_label": "Parameter 2",
+  "source_studies": {
+    "weighted": {
+      "csv": "evidence/local_studies/loading_phase_weighted_20261121/arrival_diagnostics.csv",
+      "sha256": "166e272c09fce058590a07ff319b656f0e1511dcaaa84353d7eff9ed3ea9b652",
+      "test_rows": 110,
+      "test_conditions": 6,
+      "unreachable_reference_nodes": 1
+    },
+    "central": {
+      "csv": "evidence/local_studies/loading_phase_central_20261121/arrival_diagnostics.csv",
+      "sha256": "31978b40de96dec255f5cd5d724b37958eb4097a0948ac546fb09586dc301457",
+      "test_rows": 110,
+      "test_conditions": 6,
+      "unreachable_reference_nodes": 1
+    }
+  },
+  "figures": {
+    "parameter2_weighted_arrival.png": "68a19f770b13bc30049bb26371b57acbc744d18dc7d5f94ce47cdca791f9bc02",
+    "parameter2_central_arrival.png": "6a12b54318507e6e0ddcfa3393c345aebfd8120f0c2a7762ccb7d48aab28c54e"
+  },
+  "reused_test_rows": {
+    "weighted": 110,
+    "central": 110
+  },
+  "reused_test_conditions": {
+    "weighted": 6,
+    "central": 6
+  },
+  "unreachable_reference_nodes": {
+    "weighted": 1,
+    "central": 1
+  },
+  "new_model_inference_calls": 0,
+  "new_model_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "new_test_evaluation_or_selection": false
+}

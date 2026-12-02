@@ -1,0 +1,36 @@
+{
+  "status": "prepared_parameter_label_figure_refresh",
+  "purpose": "Replace internal group names in two report-facing loading figures with Parameter 2.",
+  "display_label": "Parameter 2",
+  "data_policy": {
+    "reuse_existing_arrival_diagnostic_csv": true,
+    "new_model_inference": false,
+    "new_model_training_calls": 0,
+    "fresh_physical_solver_calls": 0,
+    "new_test_evaluation_or_selection": false
+  },
+  "source_studies": {
+    "weighted": {
+      "csv": "evidence/local_studies/loading_phase_weighted_20261121/arrival_diagnostics.csv",
+      "sha256": "166e272c09fce058590a07ff319b656f0e1511dcaaa84353d7eff9ed3ea9b652",
+      "test_rows": 110,
+      "test_conditions": 6,
+      "unreachable_reference_nodes": 1
+    },
+    "central": {
+      "csv": "evidence/local_studies/loading_phase_central_20261121/arrival_diagnostics.csv",
+      "sha256": "31978b40de96dec255f5cd5d724b37958eb4097a0948ac546fb09586dc301457",
+      "test_rows": 110,
+      "test_conditions": 6,
+      "unreachable_reference_nodes": 1
+    }
+  },
+  "output_files": {
+    "weighted": "parameter2_weighted_arrival.png",
+    "central": "parameter2_central_arrival.png"
+  },
+  "limitations": [
+    "The figures visualize previously exported test-split arrival diagnostics.",
+    "This refresh changes display labels and layout only; it does not add validation evidence."
+  ]
+}

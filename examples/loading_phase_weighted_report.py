@@ -1,4 +1,4 @@
-"""Render recAs saturation-arrival errors before and after weighted readout."""
+"""Render Parameter 2 saturation-arrival errors before and after weighted readout."""
 
 import matplotlib
 
@@ -11,9 +11,9 @@ from examples.loading_phase_study import arrival_times
 
 
 def draw_arrival(path, case_ids, controls, truth, baseline, weighted):
-    recas = controls[:, 3] == 1.0
-    case_ids, controls = case_ids[recas], controls[recas]
-    truth, baseline, weighted = truth[recas], baseline[recas], weighted[recas]
+    is_parameter2 = controls[:, 3] == 1.0
+    case_ids, controls = case_ids[is_parameter2], controls[is_parameter2]
+    truth, baseline, weighted = truth[is_parameter2], baseline[is_parameter2], weighted[is_parameter2]
     expected = arrival_times(truth, .9)
     base_arrival = arrival_times(baseline, .9)
     weighted_arrival = arrival_times(weighted, .9)
@@ -28,7 +28,7 @@ def draw_arrival(path, case_ids, controls, truth, baseline, weighted):
     vmax = max(float(np.nanmax(base_error)), float(np.nanmax(weighted_error)), 1e-9)
     gain = max(float(np.nanmax(np.abs(improvement))), 1e-9)
     fig, axes = plt.subplots(1, 3, figsize=(15.2, 5.3), layout="constrained")
-    fig.suptitle("recAs loading | arrival of the 0.9 phase threshold", fontsize=16)
+    fig.suptitle("Parameter 2 loading | arrival of the 0.9 phase threshold", fontsize=16)
     labels = [f"{i + 1}: R{controls[i, 0] * 1000:.0f} P{controls[i, 2] / 1e6:.3f}"
               for i in range(len(case_ids))]
     for ax, values, title in (

@@ -1,0 +1,26 @@
+{
+  "status": "verified_parameter_label_figure_refresh",
+  "protocol_sha256": "479261b39f222a5fa4e590dae09fdb5abdaee56ef7bdc68e412a651940fdd827",
+  "summary_sha256": "6b6beb68116a6e6848d99eaada0aa239dc8ba4deb3cb2ec198663bac36835723",
+  "script_sha256": "2163f8521da7b3d22c996c192db45fa5fbb3215f7fdb88f4d88e667ab61e81c9",
+  "source_csv_sha256": {
+    "weighted": "166e272c09fce058590a07ff319b656f0e1511dcaaa84353d7eff9ed3ea9b652",
+    "central": "31978b40de96dec255f5cd5d724b37958eb4097a0948ac546fb09586dc301457"
+  },
+  "figure_sha256": {
+    "parameter2_weighted_arrival.png": "68a19f770b13bc30049bb26371b57acbc744d18dc7d5f94ce47cdca791f9bc02",
+    "parameter2_central_arrival.png": "6a12b54318507e6e0ddcfa3393c345aebfd8120f0c2a7762ccb7d48aab28c54e"
+  },
+  "reused_test_rows": {
+    "weighted": 110,
+    "central": 110
+  },
+  "reused_test_conditions": {
+    "weighted": 6,
+    "central": 6
+  },
+  "new_model_inference_calls": 0,
+  "new_model_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "new_test_evaluation_or_selection": false
+}

@@ -1,4 +1,4 @@
-"""Render the recAs central-radial saturation-arrival correction."""
+"""Render the Parameter 2 central-radial saturation-arrival correction."""
 
 import matplotlib
 
@@ -29,7 +29,7 @@ def draw_arrival(path, case_ids, controls, truth, baseline, central):
     labels = [f"{i + 1}: R{controls[i, 0] * 1000:.0f} P{controls[i, 2] / 1e6:.3f}"
               for i in range(len(controls))]
     fig, axes = plt.subplots(1, 3, figsize=(15.2, 5.3), layout="constrained")
-    fig.suptitle("recAs loading | central-radial correction at the 0.9 phase threshold", fontsize=15)
+    fig.suptitle("Parameter 2 loading | central-radial correction at the 0.9 phase threshold", fontsize=15)
     for ax, values, title in ((axes[0], base_error, "Selected saturation readout"),
                               (axes[1], central_error, "Central-radial correction")):
         image = ax.imshow(values, origin="lower", aspect="auto", interpolation="nearest",

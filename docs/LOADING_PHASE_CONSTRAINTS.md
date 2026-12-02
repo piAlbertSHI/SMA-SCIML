@@ -58,7 +58,9 @@ The candidate keeps the frozen eight-mode POD basis and uses one decoded-field R
 
 On the test grid, phase RMSE falls from 0.003374 to 0.003314. The Parameter 2 transition-band RMSE falls from 0.004264 to 0.004098, while the Parameter 1 value remains 0.004657. Temperature, radial displacement and deflection remain elementwise identical to the baseline, with RMSE 0.106856 K, 0.002085 mm and 0.025462 mm. The weighted prediction has zero phase-bound violations and zero temporal decreases beyond $10^{-12}$. This improves the primary transition band and materially reduces Parameter 2 near-saturation misses. The center-side residual misses and the performance of the method outside the recorded material and aspect-ratio support remain open. / 测试网格上的相分数 RMSE 由 0.003374 降至 0.003314。Parameter 2 相变带 RMSE 由 0.004264 降至 0.004098，Parameter 1 保持为 0.004657。温度、径向位移和挠度与基线逐点一致，RMSE 分别为 0.106856 K、0.002085 mm 和 0.025462 mm。加权预测没有相分数越界，时间非下降点数在 $10^{-12}$ 容差下为零。该方法保住主相变带精度，同时明显减少 Parameter 2 近饱和漏判。中心侧残余漏判，以及超出当前材料和厚径比范围时的表现仍待验证。 [Weighted verification / 加权核验](../evidence/local_studies/loading_phase_weighted_20261121/verification.json)
 
-![Parameter 2 0.9-arrival errors and missed radial locations before and after near-saturation weighting](../evidence/local_studies/loading_phase_weighted_20261121/phase_saturation_arrival.png)
+The next two figures use the reader-facing label **Parameter 2** for this archived parameter group. They are display-only re-renders of the existing test diagnostics; the underlying predictions, metrics and model selection are unchanged. / 以下两图使用面向读者的名称 **Parameter 2** 表示该归档参数组。图片仅根据已有测试诊断重新绘制，底层预测、指标和模型选择均未改变。
+
+![Parameter 2 0.9-arrival errors and missed radial locations before and after near-saturation weighting](../evidence/local_studies/parameter_group_figure_label_refresh_20261201_r1/parameter2_weighted_arrival.png)
 
 ## Central-side residual correction / 中心侧残余修正
 
@@ -76,7 +78,7 @@ The central correction keeps the selected saturation-weighted head as its base. 
 
 The remaining three misses are $r/R=0.32$ in the 1.590 and 1.588 MPa cases and $r/R=0.12$ in the 1.496 MPa case. Temperature, displacement and deflection remain elementwise identical, with test RMSE 0.106856 K, 0.002085 mm and 0.025462 mm. The central prediction has zero phase-bound violations and zero temporal decreases beyond $10^{-12}$. / 剩余 3 条漏判为 1.590 和 1.588 MPa 工况的 $r/R=0.32$，以及 1.496 MPa 工况的 $r/R=0.12$。温度、位移和挠度仍逐点一致，测试 RMSE 分别为 0.106856 K、0.002085 mm 和 0.025462 mm。中心侧预测没有相分数越界，时间非下降点数在 $10^{-12}$ 容差下为零。 [Central study evidence / 中心侧研究证据](../evidence/local_studies/loading_phase_central_20261121/summary.json)
 
-![Parameter 2 central-side arrival errors before and after the radial correction](../evidence/local_studies/loading_phase_central_20261121/phase_central_arrival.png)
+![Parameter 2 central-side arrival errors before and after the radial correction](../evidence/local_studies/parameter_group_figure_label_refresh_20261201_r1/parameter2_central_arrival.png)
 
 ## Verification / 验证
 
