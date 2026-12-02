@@ -1,0 +1,16 @@
+{
+  "status": "verified_wp2_failure_aware_multitask_screen",
+  "protocol_sha256": "e7bcebff597f06e25cf7d977b41c96a8787f2836f263737310b43b826f545ed8",
+  "summary_sha256": "5d3f7022297d7ca77a771c5055c3048fec569b0c7cdfe69df9adf8da95ed3e33",
+  "prediction_bundle_sha256": "b395746604e90f363b311fdfd91989ef259e4b4bf43ca9d528722883c4a68158",
+  "checkpoint_replays_exact": true,
+  "exact_checkpoint_replay_count": 60,
+  "valid_train_role_regression_cases_scored_once": 29,
+  "all_train_role_source_status_cases_scored_once": 37,
+  "nonvalid_rows_used_for_masked_regression": false,
+  "calibration_or_test_rows_used": false,
+  "fresh_physical_solver_calls": 0,
+  "regression_metrics_recomputed": true,
+  "source_status_metrics_recomputed": true,
+  "logistic_status_oof_replayed": true
+}
