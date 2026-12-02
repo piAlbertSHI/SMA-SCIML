@@ -1,0 +1,493 @@
+{
+  "status": "prepared_wp2_invalid_row_matched_n_screen",
+  "purpose": "Separate inclusion of invalid training rows from the eight-row sample-count difference in the train-role CV.",
+  "source_hashes": {
+    "data": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "labels": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "reference_protocol": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+    "reference_summary": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+    "reference_predictions": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b"
+  },
+  "scope": {
+    "original_role_used": "train only",
+    "scored_cases": 29,
+    "calibration_or_test_rows_used": false,
+    "invalid_cases_scored": 0,
+    "fresh_physical_solver_calls": 0
+  },
+  "matched_design": {
+    "fold_count": 4,
+    "subset_draws_per_fold": 3,
+    "model_seeds": [
+      701,
+      702,
+      703
+    ],
+    "members": 3,
+    "epochs": 300,
+    "parameter_group_counts_match_valid_only": true,
+    "training_size_matches_valid_only": true,
+    "all_eight_invalid_train_rows_included_per_fit": true,
+    "invalid_train_rows_by_group": {
+      "Parameter 1": 6,
+      "Parameter 2": 2
+    },
+    "invalid_train_label_counts": {
+      "completed_nonexportable_negative": 3,
+      "execution_domain_failure": 2,
+      "physics_invalid_case_index": 3
+    },
+    "target_note": "The eight finite archived target rows span heterogeneous non-valid statuses; this screen tests their combined inclusion and does not isolate status-specific effects."
+  },
+  "training_draws": [
+    [
+      {
+        "draw": 1,
+        "selection_seed": 3201,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 21,
+        "training_group_counts": {
+          "Parameter 1": 18,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 2,
+        "selection_seed": 3202,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 21,
+        "training_group_counts": {
+          "Parameter 1": 18,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 3,
+        "selection_seed": 3203,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 21,
+        "training_group_counts": {
+          "Parameter 1": 18,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      }
+    ],
+    [
+      {
+        "draw": 1,
+        "selection_seed": 3301,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 2,
+        "selection_seed": 3302,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 3,
+        "selection_seed": 3303,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_021_r38_t190_p0752_v0874_t2p8_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      }
+    ],
+    [
+      {
+        "draw": 1,
+        "selection_seed": 3401,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_042_r42_t210_p0820_v0920_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 2,
+        "selection_seed": 3402,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_139_r32_t160_p1251_v1135_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 3,
+        "selection_seed": 3403,
+        "training_case_ids": [
+          "paper220_reca_001_r42_t210_p0823_v1000_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_011_r42_t210_p0830_v0785_t2p0_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_017_r38_t190_p0785_v1115_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_024_r40_t200_p1052_v0865_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      }
+    ],
+    [
+      {
+        "draw": 1,
+        "selection_seed": 3501,
+        "training_case_ids": [
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_041_r42_t210_p0766_v0879_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_127_r38_t190_p1289_v1196_t2p8_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 2,
+        "selection_seed": 3502,
+        "training_case_ids": [
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_010_r42_t210_p1008_v1140_t2p4_1c",
+          "paper220_reca_013_r38_t190_p1056_v1155_t2p0_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_023_r38_t190_p0761_v1187_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_030_r40_t200_p1001_v1098_t2p4_1c",
+          "paper220_reca_031_r40_t200_p0832_v0804_t2p8_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_130_r42_t210_p1167_v1250_t2p0_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      },
+      {
+        "draw": 3,
+        "selection_seed": 3503,
+        "training_case_ids": [
+          "paper220_reca_009_r38_t190_p0874_v1164_t2p4_1c",
+          "paper220_reca_012_r38_t190_p0848_v0964_t2p4_1c",
+          "paper220_reca_016_r42_t210_p0918_v1225_t2p4_1c",
+          "paper220_reca_019_r32_t160_p1006_v0813_t2p4_1c",
+          "paper220_reca_020_r32_t160_p0887_v1216_t2p4_1c",
+          "paper220_reca_022_r42_t210_p0724_v1067_t2p4_1c",
+          "paper220_reca_025_r32_t160_p0996_v0844_t2p4_1c",
+          "paper220_reca_026_r38_t190_p0840_v0980_t2p4_1c",
+          "paper220_reca_027_r35_t175_p0972_v1221_t2p4_1c",
+          "paper220_reca_028_r32_t160_p0879_v1201_t2p4_1c",
+          "paper220_reca_029_r32_t160_p0841_v0892_t2p4_1c",
+          "paper220_reca_033_r32_t160_p0730_v0999_t2p0_1c",
+          "paper220_reca_034_r35_t175_p0866_v1083_t2p4_1c",
+          "paper220_reca_039_r38_t190_p0743_v1129_t2p4_1c",
+          "paper220_reca_040_r32_t160_p0737_v0872_t2p4_1c",
+          "paper220_reca_045_r32_t160_p0974_v1103_t2p4_1c",
+          "paper220_reca_046_r32_t160_p0746_v0781_t2p4_1c",
+          "paper220_reca_052_r40_t200_p1079_v0827_t2p8_1c",
+          "paper220_reca_057_r32_t160_p1070_v1183_t2p4_1c",
+          "paper220_recas_119_r32_t160_p1254_v1225_t2p4_1c",
+          "paper220_recas_146_r32_t160_p1642_v1186_t2p4_1c",
+          "paper220_recas_184_r42_t210_p1240_v0979_t2p8_1c"
+        ],
+        "training_count": 22,
+        "training_group_counts": {
+          "Parameter 1": 19,
+          "Parameter 2": 3
+        },
+        "invalid_count_by_group": {
+          "Parameter 1": 6,
+          "Parameter 2": 2
+        }
+      }
+    ]
+  ]
+}

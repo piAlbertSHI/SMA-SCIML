@@ -115,6 +115,36 @@ The run completed 24 neural fits in 14.72 seconds, with zero solver calls. Check
 
 本轮在 14.72 秒内完成 24 次神经拟合，物理求解器调用为零。24 个检查点回放均精确；独立复核重新计算了 Ridge、训练均值预测及全部指标。历史校准集和测试集均未使用。详见[协议](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/protocol.json)、[结果摘要](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json)和[训练入口](../examples/wp2_parameter_stratified_scalar_cv.py)。
 
+## Equal-size row-status replacement screen / 等样本量记录状态替换筛选
+
+To control the eight-record training-size difference in the preceding comparison, this screen kept the same four folds and the same 29 valid training-role OOF cases. In each fold, it replaced six Parameter 1 and two Parameter 2 valid training rows with all eight records reconciled as non-valid, preserving both the valid-only reference's training count and parameter-group counts. The eight rows comprise three physics-gate failures, two execution-domain failures and three completed but non-exportable negatives. Their six archived target values were finite and were used as stored, without relabeling. Three subset draws and three model seeds per fold produced 36 fits using the same three-member MLP, 300 epochs and fold-local scalers. Calibration and test roles were not used for fitting or scoring; no physical solver was run.
+
+| Formal target | Valid-only reference RMSE | Matched replacement RMSE | Change |
+|---|---:|---:|---:|
+| Cooling capacity, $Q_{cool}$ (J) | 0.6195 ± 0.1053 | 0.9315 ± 0.1418 | +50.4% |
+| Pump work, $W_{pump}$ (J) | $(1.909 ± 0.207)\times10^{-4}$ | $(1.673 ± 0.226)\times10^{-4}$ | −12.3% |
+| COP | 0.1053 ± 0.0081 | 0.1331 ± 0.0181 | +26.4% |
+| SCP (W/kg) | 45.86 ± 2.99 | 53.81 ± 12.10 | +17.3% |
+| Maximum temperature span (K) | 0.08164 ± 0.01931 | 0.07361 ± 0.01190 | −9.8% |
+
+RMSE is pooled over the 29 valid OOF cases. The reported spreads are descriptive: the matched result varies over nine seed-by-subset runs, while the reference varies over three model seeds, so they are not confidence intervals and should not be compared as if they had the same sampling basis. Parameter 1 RMSE increased for all five formal targets. For Parameter 2, cooling-capacity, COP and SCP RMSE increased, while pump-work and temperature-span RMSE decreased; this subgroup contains only four OOF cases and is exploratory. The auxiliary total-work target is retained in the saved evidence but excluded from the formal-target comparison.
+
+At equal training size, replacing valid rows with this heterogeneous set of non-valid rows worsened three pooled targets and improved two. The earlier all-row versus valid-only result therefore remains confounded: this screen measures replacement at fixed size, but cannot attribute the earlier difference among added sample count, target content and their interaction. Neither training policy is promoted. This is not an estimate of new-design validity or independent failure-model reliability. See the [protocol](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/protocol.json), [OOF results](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/summary.json), [verification](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/verification.json) and [screen script](../examples/wp2_invalid_row_matched_n.py).
+
+为控制前一项对比中 8 条训练记录造成的样本量差异，本筛选沿用相同的四折和 29 个有效训练角色 OOF 工况。每折以全部 8 条对账为非有效的记录替换 6 条 Parameter 1 和 2 条 Parameter 2 有效训练记录，因此训练总量及参数组数量均与有效记录基准一致。8 条记录包括 3 条物理门失败、2 条执行域失败和 3 条已完成但不可导出的负例；其六个归档目标值均为有限值，并按原值用于训练，没有重标记。每折使用 3 个子样本抽取和 3 个模型种子，共完成 36 次拟合；模型仍为相同的三成员 MLP、300 轮训练及折内标准化。校准和测试角色未用于拟合或评分，也没有运行物理求解器。
+
+| 正式目标 | 仅有效记录 RMSE | 等样本量替换 RMSE | 变化 |
+|---|---:|---:|---:|
+| 制冷量 $Q_{cool}$ (J) | 0.6195 ± 0.1053 | 0.9315 ± 0.1418 | +50.4% |
+| 泵功 $W_{pump}$ (J) | $(1.909 ± 0.207)\times10^{-4}$ | $(1.673 ± 0.226)\times10^{-4}$ | −12.3% |
+| COP | 0.1053 ± 0.0081 | 0.1331 ± 0.0181 | +26.4% |
+| SCP (W/kg) | 45.86 ± 2.99 | 53.81 ± 12.10 | +17.3% |
+| 最大温差 (K) | 0.08164 ± 0.01931 | 0.07361 ± 0.01190 | −9.8% |
+
+RMSE 汇总于 29 个有效 OOF 工况。表中离散度仅作描述：替换方案跨 9 个“种子 × 子样本”运行计算，基准跨 3 个模型种子计算，两者不是置信区间，抽样基础也不同，不应视作同口径统计量比较。Parameter 1 的五个正式目标 RMSE 均升高。Parameter 2 的制冷量、COP 和 SCP RMSE 升高，泵功和最大温差 RMSE 降低；但该组仅有 4 个 OOF 工况，结果只作探索性观察。辅助总功目标保留在证据文件中，不纳入正式目标比较。
+
+在训练量相同的条件下，以这组异质非有效记录替换有效记录后，汇总的五个目标中三项误差增大、两项减小。因此，前一项“全记录”与“仅有效记录”对比仍受样本量混杂影响：本筛选衡量固定样本量下的记录替换，但无法把先前差异归因于新增样本数量、目标值内容或二者的相互作用。目前不提升任何训练策略为默认方案。本结果不代表新设计有效性，也不能建立独立失败模型可靠性。详见[实验协议](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/protocol.json)、[OOF 结果](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/summary.json)、[核验记录](../evidence/local_studies/wp2_invalid_row_matched_n_20261201_r1/verification.json)和[筛选脚本](../examples/wp2_invalid_row_matched_n.py)。
+
 ## Leakage-safe failure-risk diagnostic / 无泄漏失败风险诊断
 
 A separate diagnostic fit a class-balanced Logistic model to the five physical design features and two material indicators. Standardization and fitting were repeated inside each of five training folds. The 37-case training OOF result reached ROC-AUC **0.832**, average precision **0.491** and Brier score **0.149**. The frozen model was then evaluated on the untouched roles. The calibration role contains **13 valid and 0 invalid cases**, so calibration metrics are unavailable. The 13-case test role contains one invalid case and gives ROC-AUC **0.417**, average precision **0.125** and balanced accuracy **0.417**. The invalid test case `paper220_reca_101_r40_t200_p0870_v0909_t2p4_1c` was missed at the fixed 0.5 threshold.

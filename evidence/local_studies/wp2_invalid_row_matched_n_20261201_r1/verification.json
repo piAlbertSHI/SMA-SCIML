@@ -1,0 +1,26 @@
+{
+  "status": "verified_wp2_invalid_row_matched_n_screen",
+  "protocol_sha256": "3df52f5e18773846017c7dd1dd38695173ae8d0a8db329313528ddc427f62a0e",
+  "summary_sha256": "fa665088403590afffd87ea00307a93aa11ba3955c14dd5c2bcd5cba63fc6fcf",
+  "prediction_sha256": "21ffb916654a811178ad69fea8d02214a95278c2b90a3b859e81ece0723bec68",
+  "data_sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+  "label_audit_sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+  "reference_prediction_sha256": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+  "same_29_valid_oof_cases": true,
+  "group_counts_preserved": true,
+  "training_ids_confined_to_original_train_role": true,
+  "invalid_training_label_composition_verified": {
+    "completed_nonexportable_negative": 3,
+    "execution_domain_failure": 2,
+    "physics_invalid_case_index": 3
+  },
+  "invalid_rows_scored": 0,
+  "exact_checkpoint_replays": 36,
+  "expected_checkpoint_replays": 36,
+  "checkpoint_hashes_verified": true,
+  "study_artifact_hashes_verified": true,
+  "metrics_recomputed": true,
+  "calibration_or_test_rows_used": false,
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0
+}
