@@ -59,12 +59,12 @@ energy and temperature), which are recorded in the matrix as recommended additio
 
 The source locations are concrete: the exporter builds the exchange record in `exchange_artifact` around lines
 239–286 and the aggregate energy whitelist in `energy_artifact` around lines 290–298. The hook assembles the
-semantic closure and port ownership around lines 7039–7064. The next exporter-only change should add the fields
-through the existing `select_fields` type-preserving path, then export one fresh case before any manifest is filled.
+semantic closure and port ownership around lines 7039–7064. Once a raw case bundle is recovered or a new physical
+export is authorized, the exporter increment should add the fields through `select_fields`, then verify one real
+case before any manifest is filled.
 
 源代码位置已经确定：导出器在约第 239–286 行的 `exchange_artifact` 构建换热记录，在约第 290–298 行的
-`energy_artifact` 定义聚合能量白名单；hook 在约第 7039–7064 行组装语义闭合项和端口归属。下一步只需通过
-现有保持类型的 `select_fields` 路径加入字段，先导出一个新工况并核验 HDF5，再填写 manifest。
+`energy_artifact` 定义聚合能量白名单；hook 在约第 7039–7064 行组装语义闭合项和端口归属。恢复一个原始工况包或获准进行新的物理导出后，才实施导出器增量；该增量通过 `select_fields` 加入字段，并在填写 manifest 前核验一个真实工况。
 
 The audit status is intentionally **open**: it reports 9 source-to-export omissions, makes no solver call, and does
 not change the HRO input contract. Exporting the fields is necessary but cannot by itself establish an independently
@@ -72,3 +72,21 @@ sourced signed residual or authorize an autonomous field-to-COP claim.
 
 当前审计状态明确保持 **open**：已确认 9 项源代码到导出器的遗漏，没有调用求解器，也没有改变 HRO 输入契约。
 导出这些字段是必要条件，但不能单独建立独立来源的有符号残差，也不能授权自主场到 COP 的结论。
+
+## Historical raw-output availability / 历史原始输出可用性
+
+The follow-up [raw replay audit](../evidence/local_studies/wp4_raw_replay_availability_20261202_r1/audit.json)
+checked every source path recorded by the 63-case archive. All **63/63** case-request files remain present and
+match their recorded SHA-256 values. The corresponding compact `sciml_case_v11.mat` artifacts, `run_result.mat`
+files, and stage-2/stage-4 exchange checkpoints are present in **0/63** cases. The eight declared provenance input
+roots remain available, but they contain no matching replay bundle for this corpus.
+
+后续[原始输出审计](../evidence/local_studies/wp4_raw_replay_availability_20261202_r1/audit.json)逐项核对了 63 工况归档记录的源路径。**63/63** 个工况请求文件仍存在且 SHA-256 与记录一致；对应的紧凑 `sciml_case_v11.mat`、`run_result.mat` 及阶段 2/4 换热检查点在 **0/63** 个工况中存在。八个 provenance 输入根均仍可访问，但其中没有该数据集可用于回放的完整文件包。
+
+Accordingly, the archived HDF5 cannot reconstruct the omitted semantics from its existing values. A real-case export
+check requires either recovery of the original output bundle or a separately authorized physical case run. The
+current learning-work constraints do not permit launching a new MATLAB case for this purpose. An exporter-only code
+change or a synthetic structure check would not substitute for real-case validation and would not close the energy
+gate.
+
+因此，现有 HDF5 不能从当前归档值反向重建缺失语义。真实工况导出核验需要恢复原始输出包，或另行批准新的物理工况。当前学习任务约束不允许为此启动新的 MATLAB 工况。只修改导出器或用合成结构检查，均不能替代真实工况验证，也不能关闭能量门。
