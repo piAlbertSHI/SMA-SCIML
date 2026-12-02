@@ -21,7 +21,7 @@ Neural values are means ± sample standard deviations across three seeds after p
 | Parameter 1 full-field RMSE (K) | 0.429 ± 0.071 | **0.397 ± 0.009** | 0.432 ± 0.011 | 0.643 ± 0.047 | 1.068 |
 | Parameter 2 full-field RMSE (K) | 1.391 ± 0.122 | 0.689 ± 0.026 | **0.669 ± 0.002** | 0.976 ± 0.064 | 1.517 |
 
-FNO2D's pooled full-field RMSE is slightly lower than DeepONet's, but materially higher than the Fourier-feature operator's and the dense MLP's. Its Parameter 2 error is the main weakness: one held-out Parameter 2 condition scored **2.875 ± 0.315 K**, compared with **0.987 ± 0.018 K** for the Fourier-feature operator and **0.905 ± 0.016 K** for the dense field MLP on the same condition. Saved-OOF localization found exact entry-field preservation, late signed drift in both SMA stages with opposite signs, and a large early HTF error that decays. This is a post-hoc description and does not establish a cause or justify tuning on the same folds. See the [bilingual localization report](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md).
+FNO2D's pooled full-field RMSE is slightly lower than DeepONet's, but materially higher than the Fourier-feature operator's and the dense MLP's. Its Parameter 2 error is the main weakness: one held-out Parameter 2 condition scored **2.875 ± 0.315 K**, compared with **0.987 ± 0.018 K** for the Fourier-feature operator and **0.905 ± 0.016 K** for the dense field MLP on the same condition. Saved-OOF localization found exact entry-field preservation, late signed drift in both SMA stages with opposite signs, and a large early HTF error that decays. A subsequent input-range audit found pressure extrapolation in this condition but no out-of-range value among its eight side-state inputs. A paired one-seed log-pressure screen did not improve full-field or SMA error. These are post-hoc diagnostics and do not establish a cause or justify tuning on the same folds. See the [bilingual localization report](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md) and [input diagnostics](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md).
 
 ### Architecture and training contract
 
@@ -70,7 +70,7 @@ FNO2D 使用与既有 MLP、DeepONet、Fourier 特征算子和 POD/Ridge 完全�
 | Parameter 1 全场 RMSE (K) | 0.429 ± 0.071 | **0.397 ± 0.009** | 0.432 ± 0.011 | 0.643 ± 0.047 | 1.068 |
 | Parameter 2 全场 RMSE (K) | 1.391 ± 0.122 | 0.689 ± 0.026 | **0.669 ± 0.002** | 0.976 ± 0.064 | 1.517 |
 
-FNO2D 的合并全场 RMSE 略低于 DeepONet，但明显高于 Fourier 特征算子和稠密场 MLP。其主要弱点集中在 Parameter 2：一个留出工况上的误差为 **2.875 ± 0.315 K**；同一工况下，Fourier 特征算子为 **0.987 ± 0.018 K**，稠密场 MLP 为 **0.905 ± 0.016 K**。已保存 OOF 定位显示入口场被精确保留，两个 SMA 阶段在后段出现方向相反的偏差，HTF 则在入口后早段误差较大并逐步衰减。这是事后描述，尚不能确定原因，也不足以支持在同一折分上调参。详见[双语误差定位报告](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md)。
+FNO2D 的合并全场 RMSE 略低于 DeepONet，但明显高于 Fourier 特征算子和稠密场 MLP。其主要弱点集中在 Parameter 2：一个留出工况上的误差为 **2.875 ± 0.315 K**；同一工况下，Fourier 特征算子为 **0.987 ± 0.018 K**，稠密场 MLP 为 **0.905 ± 0.016 K**。已保存 OOF 定位显示入口场被精确保留，两个 SMA 阶段在后段出现方向相反的偏差，HTF 则在入口后早段误差较大并逐步衰减。后续输入范围核查发现该工况压力超出训练折范围，但八项侧状态输入均在范围内。单种子配对对数压力筛查没有改善全场或 SMA 误差。这些事后诊断不能确定误差原因，也不足以支持在同一折分上调参。详见[双语误差定位报告](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md)及[输入诊断](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md)。
 
 ### 架构与训练设置
 
