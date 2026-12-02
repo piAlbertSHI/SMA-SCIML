@@ -1,0 +1,46 @@
+{
+  "case_visit_count_by_parameter": {
+    "Parameter 1": {
+      "continuation_visits_per_case": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "mean_visits_per_case": 49.8,
+      "total_visits": 249
+    },
+    "Parameter 2": {
+      "continuation_visits_per_case": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "mean_visits_per_case": 50.2,
+      "total_visits": 251
+    }
+  },
+  "completed_updates": 250,
+  "constant_learning_rate": 2.9999999999999997e-05,
+  "continuation_seconds": 6.763931599998614,
+  "continuation_updates": 50,
+  "final_decoder_parameter_sha256": "dd45b1d66adcc34cc313d1bd516b59e7d5667a5d12b2ff0e0a8362791bd895dd",
+  "final_model_sha256": "68b5b9d709498cad885ae208a9f33d33c05d5a8349f3411bce43eb6586635eed",
+  "final_non_decoder_parameter_sha256": "afe724426865b44ad58f2501c9e00e5295e8666a8345935e5a74289c6f07d82a",
+  "frozen_buffers_unchanged": true,
+  "non_decoder_parameters_unchanged": true,
+  "numpy_rng_restored_and_saved": true,
+  "one_case_from_each_parameter_per_batch": true,
+  "optimizer_state_restored_and_saved": true,
+  "seed": 20261122,
+  "source_decoder_parameter_sha256": "f3dfbeea6c5fa7c6fd1be49ff1cffbc01aa8dc5fb3aa1e6f8a826fbcfbe75df3",
+  "source_model_sha256": "0cbd749e4f2f8262eab6094bbed88b8400071c8a176ef1dee8c1c4be9320305d",
+  "source_non_decoder_parameter_sha256": "afe724426865b44ad58f2501c9e00e5295e8666a8345935e5a74289c6f07d82a",
+  "source_training_state_sha256": "9810455c5fa642378e958be5d42d0d30389f510631f1f485783bb111fd9ef989",
+  "torch_rng_restored_and_saved": true,
+  "trainable_parameter_count": 102018,
+  "trainable_parameter_prefix": "decoder."
+}

@@ -1,0 +1,121 @@
+{
+  "cases_per_parameter_group": {
+    "Parameter 1": 5,
+    "Parameter 2": 5
+  },
+  "cohorts": {
+    "continued_ten_case": {
+      "batch_cases": 2,
+      "case_count": 10,
+      "continuation_updates": 50,
+      "expected_mean_case_visits": 50,
+      "updates_total": 250
+    },
+    "eight_case_reference": {
+      "batch_cases": 2,
+      "case_count": 8,
+      "expected_mean_case_visits": 50,
+      "updates": 200
+    },
+    "ten_case_reference": {
+      "batch_cases": 2,
+      "case_count": 10,
+      "expected_mean_case_visits": 40,
+      "updates": 200
+    }
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "python": "3.12.4",
+    "torch": "2.13.0+cpu"
+  },
+  "fit_case_keys": [
+    "case_73593b1957933098",
+    "case_9daa27634fd94a55",
+    "case_923994fed09a4dfc",
+    "case_e0fda06dd87d1d2f",
+    "case_b034c6f65d59fcb4",
+    "case_b926426542c3339b",
+    "case_24594dcd99eece29",
+    "case_9b9ae87d7beea564",
+    "case_2e5a583ddec3b6e2",
+    "case_4b417dd1008a835c"
+  ],
+  "fresh_solver_calls": 0,
+  "implementation_sha256": {
+    "SciML/models/v12/learning_historical_rollout.py": "44d0fccb57adcd24cac167cd33d5aafd834e724984018fc80731fe5e3fd714da",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88",
+    "examples/fit_hro_archived_multicycle_expansion.py": "7217074ad277fbf9845d0a5799e6a304b386bcc8f84491532d0c53acafb5406b",
+    "examples/fit_hro_archived_multicycle_exposure_match.py": "48217fd1d7dc2782ff6bf989aec3476f786387db4857dd6a5eb7b2dd43165178"
+  },
+  "interpretation_scope": "Post-hoc diagnostic on the same two archived three-cycle cases used by earlier HRO analyses; not independent confirmation, parameter-transfer evidence or a promotion test.",
+  "no_candidate_promotion": true,
+  "pre_registered_gates": [
+    "Parameter 2 c3s4 late and late-middle-radial SMA improve for all three seeds",
+    "Parameter 1 and Parameter 2 c3s4 SMA future regression no greater than 5% per seed",
+    "Parameter 1 and Parameter 2 c3s4 HTF future regression no greater than 5% per seed",
+    "Every c3s4 state-block regression no greater than 5% per group and seed",
+    "SMA and HTF c3s4 entry errors do not increase beyond 1e-12 K",
+    "all three final checkpoints replay exactly"
+  ],
+  "protocol_written_before_fitting": true,
+  "question": "Does a 50-update continuation of the ten-case fit at its recorded learning-rate floor improve the localized third-cycle SMA error when average case visits approach the eight-case reference?",
+  "reserved_three_cycle_case_keys": [
+    "case_acad98a6ef5bd1e7",
+    "case_48ecc8c5a868a44b"
+  ],
+  "schema": "hro_archived_multicycle_case_exposure_followup_v1",
+  "source_archive_sha256": "24d33088198f81a92b82bfa2f44c54be46d6d400e633222cdf3beda9b2743da8",
+  "source_run": {
+    "path": "evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2",
+    "protocol_sha256": "acbd2302d1c35486e431303a910b658021ef33e9ef10c13bf9b73394f3ab04ae",
+    "summary_sha256": "b56bb8b02ed78198abcfd078d3d607c0d127539aab5ae93bc4d047f94b0e5062",
+    "ten_case_checkpoints": {
+      "20261121": {
+        "fit_record_sha256": "87d9fd24c65fd45732a307ba4d7e98ef29a32ec207497e426a136ba6f5cb4fb4",
+        "history_sha256": "edf2ab61442827b1eb8a3a29bf9717229e0469b7f1d4628ce14c6152806415f9",
+        "learning_rate_at_pause": 2.9999999999999997e-05,
+        "model_sha256": "97d6a2fe666deb6b245be8a33bb49b22a763e7dede5f68c95562dedebb858999",
+        "training_state_sha256": "d7615064211a8555b7c37cb7746cb353722d4cb9a9e5919dd96a7ea5c2f257cc",
+        "updates": 200
+      },
+      "20261122": {
+        "fit_record_sha256": "4b530e192988f229e154d003d60e5b3aed4941500d950d74f014b98684e1f8f1",
+        "history_sha256": "f377b036bc2792cdec093cc51c843d81ccbc091ecf928a84c5fb334b3dfa49eb",
+        "learning_rate_at_pause": 2.9999999999999997e-05,
+        "model_sha256": "0cbd749e4f2f8262eab6094bbed88b8400071c8a176ef1dee8c1c4be9320305d",
+        "training_state_sha256": "9810455c5fa642378e958be5d42d0d30389f510631f1f485783bb111fd9ef989",
+        "updates": 200
+      },
+      "20261123": {
+        "fit_record_sha256": "73ab28831daa9d2cd3e7ec7b3f6e6c4d0ad0d96e41e83fa23117ba3fb96b4ac1",
+        "history_sha256": "4a3945f8f7a31d1b1efba50f020777b49f47840282c2b355ce12f229572ccf85",
+        "learning_rate_at_pause": 2.9999999999999997e-05,
+        "model_sha256": "5b80865701689996012b97bf750b7b28e23a616e0405a586ec8dc7b854ed58b7",
+        "training_state_sha256": "0815a3ec07c53f72371112c377d01d6dbe778a193cfaa7e6e5787335016d38e4",
+        "updates": 200
+      }
+    },
+    "verification_sha256": "8473b05339275500452b5f6e7e30d2422d54c2a6d8d05ebac2a4975d979b2d82"
+  },
+  "status": "registered_before_continuation_fitting",
+  "training": {
+    "additional_updates_per_seed": 50,
+    "all_continuations_complete_before_reserved_case_evaluation": true,
+    "case_labels_used_for_training": "two-cycle cohort only",
+    "fit_count": 3,
+    "learning_rate": 2.9999999999999997e-05,
+    "learning_rate_policy": "hold the existing 10%-of-initial floor constant for the 50 resumed updates; no scheduler restart",
+    "numpy_and_torch_rng_restored": true,
+    "optimizer_state_restored": true,
+    "precision": "CPU float64; one PyTorch and BLAS thread",
+    "resume_from": "verified ten_case_expanded checkpoints after 200 updates",
+    "same_batch_and_query_sampler": true,
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "total_additional_updates": 150
+  }
+}

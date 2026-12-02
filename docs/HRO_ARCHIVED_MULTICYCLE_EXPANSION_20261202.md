@@ -56,6 +56,26 @@ The state-block comparison also contains trade-offs. At c3s4, mean RMSE decrease
 
 状态块对照也存在取舍。c3s4 的 SMA 温度、相分数、HTF4、挠度和循环记忆块均值 RMSE 下降；HTF2、侧状态和径向位移块 RMSE 上升。完整数值见 `summary.json`；场预测改善不能解释为所有耦合状态都改善。
 
+## Low-rate continuation diagnostics / 低学习率续训诊断
+
+Three follow-ups started independently from the verified ten-case, 200-update checkpoints. Each used the same three seeds, 50 additional updates at a fixed `3e-5` learning rate, and the same two-cycle fit cohort. The evaluations reuse the two previously inspected c3s4 cases and are post-hoc diagnostics only. Negative percentages mean lower RMSE than the ten-case, 200-update reference.
+
+三个后续分支均从已核验的 10 工况、200 次更新检查点独立续接。每个分支使用相同三个种子、固定学习率 `3e-5` 再更新 50 次，并使用相同两循环拟合队列。评价复用此前已检查的两个 c3s4 工况，只能作为事后诊断。负百分比表示相对 10 工况、200 次更新基准的 RMSE 下降。
+
+| Continuation / 续训分支 | Parameter 1 future SMA change, seeds 21/22/23 / Parameter 1 后续 SMA 变化，种子 21/22/23 | Parameter 2 late SMA change, seeds 21/22/23 / Parameter 2 后段 SMA 变化，种子 21/22/23 | Parameter 2 late middle-radial SMA change / Parameter 2 后段中间径向带 SMA 变化 | State and entry gates / 状态与入口门禁 | Result / 结果 |
+|---|---:|---:|---:|---|---|
+| Random case batches / 随机工况批次 | −15.88%, +11.03%, −13.97% | −8.07%, −0.68%, −5.98% | −4.69%, −1.33%, −4.81% | Failed / 未通过 | 4/7 gates; Parameter 2 late SMA improved in all seeds, but Parameter 1, state and entry protections failed / 7 项中通过 4 项；Parameter 2 后段 SMA 三种子均改善，但 Parameter 1、状态及入口保护失败 |
+| Parameter-stratified, exact case exposure / 按参数组分层、逐例等量暴露 | −7.37%, +14.59%, −26.05% | −9.76%, +0.04%, −13.36% | −7.59%, −3.14%, −13.30% | Failed / 未通过 | 3/7 gates; entry, state and Parameter 1 protections failed, and Parameter 2 late SMA missed the all-seed gate / 7 项中通过 3 项；入口、状态、Parameter 1 保护及 Parameter 2 后段 SMA 全种子门禁未通过 |
+| Coordinate decoder only / 仅训练坐标场解码器 | −13.34%, +11.58%, −20.29% | −8.87%, +2.70%, −8.59% | −8.99%, +3.68%, −7.64% | Passed exactly / 精确通过 | 4/7 gates; state and hard-entry outputs stayed identical, but the all-seed SMA targets failed / 7 项中通过 4 项；状态和硬入口输出完全不变，但全种子 SMA 目标门禁失败 |
+
+All three branches kept the HTF future-field guard. Parameter 2 late middle-radial SMA improved for all seeds in the first two branches, but the Parameter 2 late-SMA all-seed gate failed under the stratified and decoder-only branches. The decoder-only branch updated **102,018 of 3,106,989 parameters**; its saved state outputs and hard initial fields were bitwise identical to the reference. This isolates the remaining trade-off to future field predictions, but does not identify a unique physical cause. The same seed-20261122 SMA regression recurred with random, stratified and decoder-only updates, so sampling balance alone is not a sufficient explanation.
+
+三个分支均通过 HTF 后续场保护门禁。前两个分支的 Parameter 2 后段中间径向带 SMA 三种子均改善，但分层采样与仅解码器分支未通过 Parameter 2 后段 SMA 的全种子门禁。仅解码器分支更新了 **3,106,989 个参数中的 102,018 个**；其保存状态输出与硬初始场相对基准逐元素完全相同。这将剩余权衡隔离到未来场预测，但不能确定唯一的物理原因。种子 20261122 的 SMA 退步在随机、分层及仅解码器续训中反复出现，因此单纯的抽样平衡不足以解释该现象。
+
+The decoder-only run's first internal replay attempt failed because its verifier changed `requires_grad` flags before inference. An independent audit reran inference with the original saved-model settings and confirmed exact state and field replay for all three checkpoints, with matching artifact hashes. The diagnosis and corrected verification are retained beside the run; no training was repeated. Across the three branches, **none passed all seven preregistered scientific gates**, and no candidate was promoted. Because these same two c3s4 cases have now been reused across several screens, further tuning against them is deferred until an independent multicycle evaluation cohort is available.
+
+仅解码器运行的首次内部回放校验失败，原因是校验器在推理前更改了 `requires_grad` 标志。独立审计按原始保存模型的推理设置重新计算，确认三个检查点的状态与温度场均精确回放，产物哈希一致。诊断与修正后的核验记录保存在运行目录；没有重跑训练。三个续训分支均未通过预登记的七项科学门禁，因此没有晋级模型。由于这两个 c3s4 工况已在多轮筛选中重复使用，在获得独立多循环评价队列前，不再依据它们继续调参。
+
 ## Audit and evidence boundary / 审核与证据边界
 
 - The first invalid run is retained in `evidence/local_studies/hro_archived_multicycle_expansion_20261202_r1/`; corrected results and all fit records are in `..._r2/`.
@@ -64,6 +84,8 @@ The state-block comparison also contains trade-offs. At c3s4, mean RMSE decrease
 - The archive contains 10 two-cycle fit candidates and only 2 three-cycle holdouts, one per Parameter group. Its physics fingerprint matches the current corpus, while its export-pipeline fingerprint differs. The original MAT files were unavailable for independent re-hashing.
 - The result is a small archived-cohort sensitivity study. It does not establish transfer to unseen materials or additional Parameter groups, continuous interpolation, longer-cycle stability, energy closure, solver accuracy, or experimental/FE agreement. No model was promoted.
 - Full checkpoints, optimizer states and histories remain together in the local r2 run folder. The local Git commit records the scripts, report and compact metrics/prediction evidence; large checkpoint and optimizer binaries are not staged.
+- The continuation audit bundles are `evidence/local_studies/hro_archived_multicycle_case_exposure_20261202_r2/`, `evidence/local_studies/hro_archived_multicycle_balanced_exposure_20261202_r1/`, and `evidence/local_studies/hro_archived_multicycle_decoder_only_20261202_r1/`. The decoder-only bundle uses `examples/audit_hro_archived_multicycle_decoder_only.py` for its corrected, inference-scope-matched verification.
+- The original random-batch `summary.json` is preserved unchanged. It contains one non-standard `Infinity` for a relative phase-fraction change whose reference RMSE is zero; the ratio is undefined. The hash-linked [`summary_rfc8259.json`](../evidence/local_studies/hro_archived_multicycle_case_exposure_20261202_r2/summary_rfc8259.json) maps that non-finite value to JSON `null` without changing the raw evidence.
 
 - 首次无效运行保留在 `evidence/local_studies/hro_archived_multicycle_expansion_20261202_r1/`；修正结果和拟合记录在 `..._r2/`。
 - 六个检查点均重新加载。保存的状态与场预测逐元素一致，分数重算完全一致，误差图 PNG/SVG 哈希也精确复现；三组配对初始状态均通过 RNG 状态与可训练权重哈希核对。
@@ -71,6 +93,8 @@ The state-block comparison also contains trade-offs. At c3s4, mean RMSE decrease
 - 归档包含 10 个两循环拟合候选和仅 2 个三循环留出工况，每个 Parameter 组 1 个。其物理指纹与当前语料一致，但导出流水线指纹不同；原始 MAT 文件缺失，无法独立重算其哈希。
 - 该结果属于小型归档队列的敏感性研究，不能证明未见材料或新增 Parameter 组迁移、连续插值、更长循环稳定性、能量闭合、求解器准确性或实验/有限元一致性。本轮未晋级模型。
 - 完整检查点、优化器状态和训练历史仍保存在本地 r2 运行目录。Git 本地提交包含脚本、报告及紧凑指标/预测证据；大型检查点和优化器二进制不纳入提交。
+- 三个续训核验包分别位于 `evidence/local_studies/hro_archived_multicycle_case_exposure_20261202_r2/`、`evidence/local_studies/hro_archived_multicycle_balanced_exposure_20261202_r1/` 和 `evidence/local_studies/hro_archived_multicycle_decoder_only_20261202_r1/`。仅解码器分支使用 `examples/audit_hro_archived_multicycle_decoder_only.py`，按与原始推理一致的设置完成修正核验。
+- 随机批次原始 `summary.json` 保持不变。其相分数相对变化中有一个参考 RMSE 为零，因此数值 `Infinity` 表示该比值未定义。带源文件哈希的 [`summary_rfc8259.json`](../evidence/local_studies/hro_archived_multicycle_case_exposure_20261202_r2/summary_rfc8259.json) 将该非有限值映射为 JSON `null`，不覆盖原始证据。
 
 ## Reproduction / 核验命令
 
@@ -79,4 +103,7 @@ Run from the repository root after the six-fit r2 bundle exists / 从仓库根�
 ```bash
 python -m examples.fit_hro_archived_multicycle_expansion --verify-only --output evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2
 python -m examples.analyze_hro_archived_multicycle_expansion --run evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2 --verify-only
+python -m examples.fit_hro_archived_multicycle_exposure_match --verify-only
+python -m examples.fit_hro_archived_multicycle_stratified_exposure --verify-only
+python -m examples.audit_hro_archived_multicycle_decoder_only
 ```

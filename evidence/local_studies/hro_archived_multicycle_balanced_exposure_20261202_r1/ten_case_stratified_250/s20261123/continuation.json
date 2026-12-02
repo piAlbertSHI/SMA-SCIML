@@ -1,0 +1,42 @@
+{
+  "case_visit_count_by_parameter": {
+    "Parameter 1": {
+      "continuation_visits_per_case": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "mean_visits_per_case": 48.0,
+      "total_visits": 240
+    },
+    "Parameter 2": {
+      "continuation_visits_per_case": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "mean_visits_per_case": 52.0,
+      "total_visits": 260
+    }
+  },
+  "case_visits_total": 500,
+  "completed_updates": 250,
+  "constant_learning_rate": 2.9999999999999997e-05,
+  "continuation_history_sha256": "b44cbdc1084c63e264fadbf0daaab8078b4ba27e5da4f8b77df1a41e0089a885",
+  "continuation_seconds": 15.963513900001999,
+  "continuation_updates": 50,
+  "final_model_sha256": "6166d3c70add15c0723d2f22afc88f5574a07f5d98c8574ed26124bab7ebad66",
+  "frozen_buffers_unchanged": true,
+  "numpy_rng_restored_and_saved": true,
+  "one_case_from_each_parameter_per_batch": true,
+  "optimizer_state_restored_and_saved": true,
+  "seed": 20261123,
+  "source_model_sha256": "5b80865701689996012b97bf750b7b28e23a616e0405a586ec8dc7b854ed58b7",
+  "source_trainable_parameter_sha256": "824b6a8bd645c5312215d59e4229baba6b69399293da4e7ad01c3a13b6bb61f3",
+  "source_training_state_sha256": "0815a3ec07c53f72371112c377d01d6dbe778a193cfaa7e6e5787335016d38e4",
+  "torch_rng_restored_and_saved": true
+}

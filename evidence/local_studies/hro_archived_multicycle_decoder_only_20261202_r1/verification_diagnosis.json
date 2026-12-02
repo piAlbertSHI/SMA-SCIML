@@ -1,0 +1,24 @@
+{
+  "model_or_prediction_artifacts_modified": false,
+  "original_runner_exit_code": 1,
+  "original_runner_failure": "Exact replay comparison failed for state predictions immediately after model loading.",
+  "root_cause": "The run-time replay used a fresh-loaded model with default requires_grad flags. The original verifier froze non-decoder parameters before replay, changing PyTorch's evaluation kernel path and causing roundoff-scale differences.",
+  "saved_scope_replay": "bitwise exact for all three seeds and both state and field arrays",
+  "scoped_replay_max_abs_delta": {
+    "20261121": {
+      "fields": 1.7053025658242404e-13,
+      "states": 1.1368683772161603e-13
+    },
+    "20261122": {
+      "fields": 1.1368683772161603e-13,
+      "states": 1.1368683772161603e-13
+    },
+    "20261123": {
+      "fields": 1.1368683772161603e-13,
+      "states": 5.684341886080802e-14
+    }
+  },
+  "solver_calls": 0,
+  "status": "diagnosed_verifier_inference_scope_mismatch",
+  "training_repeated": false
+}

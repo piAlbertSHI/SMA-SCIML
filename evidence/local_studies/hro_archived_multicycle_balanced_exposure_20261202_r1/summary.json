@@ -1,0 +1,859 @@
+{
+  "additional_updates": 150,
+  "all_continuations_completed_before_reserved_case_evaluation": true,
+  "all_saved_checkpoints_replayed_before_scoring": false,
+  "artifacts": {
+    "protocol.json": "77aed5ade56f02d21acf1f1a90c20bed28ed8cc01c52ee2bfe21eca7d2ffb9ec",
+    "ten_case_stratified_250/s20261121/continuation.json": "c83c48fe5760fec200a86908e808814c43353e54b3f0e2fa7b8a0e92bd1fef77",
+    "ten_case_stratified_250/s20261121/continuation_history.json": "d4c79e21c05e7b13bd07b8d1ab1d04227113d65d2d32d7d6c85ff69071d8d2db",
+    "ten_case_stratified_250/s20261121/holdout_predictions.npz": "19ad722c15bb33b095bfe454d535116ab4b04a6e210e77ba557ce6d1f9a0613f",
+    "ten_case_stratified_250/s20261121/model.pt": "5613cee3c7eb18e7f25ecdb1c520b2582592815f818ed2f898abb7b2bb966937",
+    "ten_case_stratified_250/s20261121/training_state.pt": "debcd5b5fe4a74e202271c50892e61b6731a10e0450f842f9a282786e92aa70f",
+    "ten_case_stratified_250/s20261122/continuation.json": "a175d49e727d69739ec9b102042a3fd29691ef32de0516eb1c8db1c4332f2059",
+    "ten_case_stratified_250/s20261122/continuation_history.json": "53330cfae08ee6a8cbd877380ccf224e4f25fc86ae670ebbe9f64f504f159a27",
+    "ten_case_stratified_250/s20261122/holdout_predictions.npz": "9bf99897362b1417c2b24c1ef24a337865a7adb362196d01be2856fde3396205",
+    "ten_case_stratified_250/s20261122/model.pt": "b44322ad474d2ca4ed79c61ce9a0010534933822fe521f16ad2ec049936edf87",
+    "ten_case_stratified_250/s20261122/training_state.pt": "756243bc7a3c5eb8e9e1b8e55cfbba599a55df30c971a17cb3f59f1b38584127",
+    "ten_case_stratified_250/s20261123/continuation.json": "f1da9a01bfeeec32a95d2e1124d75b09d66e6d6dc4af9637a47ba9f606939cc3",
+    "ten_case_stratified_250/s20261123/continuation_history.json": "b44cbdc1084c63e264fadbf0daaab8078b4ba27e5da4f8b77df1a41e0089a885",
+    "ten_case_stratified_250/s20261123/holdout_predictions.npz": "f9de41205d80c88304a2d1f3aeead456b253b0ea716240725805632a94edd434",
+    "ten_case_stratified_250/s20261123/model.pt": "6166d3c70add15c0723d2f22afc88f5574a07f5d98c8574ed26124bab7ebad66",
+    "ten_case_stratified_250/s20261123/training_state.pt": "6d473fad209d14bfb953d96b99cd243b5dbc282473ad16a261d84da555a7fec0"
+  },
+  "comparison_gates_passed": false,
+  "comparison_to_ten_case_200": {
+    "all_gates_passed": false,
+    "by_parameter": {
+      "Parameter 1": {
+        "htf_all_future_K": {
+          "continued_10case_250_seed_values": [
+            0.3967530501266413,
+            0.3768001684874463,
+            0.4008547392793304
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 0.39146931929780604,
+          "reference_10case_200_seed_values": [
+            0.40971543878688366,
+            0.39220669534895397,
+            0.38835203391165096
+          ],
+          "reference_mean": 0.3967580560158295,
+          "relative_change_by_seed": [
+            -0.031637540187946955,
+            -0.03928165185400567,
+            0.0321942574672438
+          ],
+          "relative_change_of_means": -0.013329878594355304,
+          "seed_count": 3
+        },
+        "htf_entry_K": {
+          "continued_10case_250_seed_values": [
+            0.3349618999264298,
+            0.3339850535725369,
+            0.36324470267203635
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 0.34406388539033433,
+          "reference_10case_200_seed_values": [
+            0.34205588802809983,
+            0.3405170359887679,
+            0.3619886263752941
+          ],
+          "reference_mean": 0.348187183464054,
+          "relative_change_by_seed": [
+            -0.020739266154913505,
+            -0.019182542210447573,
+            0.003469933045465279
+          ],
+          "relative_change_of_means": -0.011842187965385942,
+          "seed_count": 3
+        },
+        "htf_late_K": {
+          "continued_10case_250_seed_values": [
+            0.2055710777131443,
+            0.10798845769928049,
+            0.22491746096798426
+          ],
+          "continued_better_seeds": 1,
+          "continued_mean": 0.17949233212680302,
+          "reference_10case_200_seed_values": [
+            0.19963162973149243,
+            0.11476149745246923,
+            0.20610456189670526
+          ],
+          "reference_mean": 0.17349922969355566,
+          "relative_change_by_seed": [
+            0.02975203874075727,
+            -0.059018398187022036,
+            0.09127842148737875
+          ],
+          "relative_change_of_means": 0.034542530499027,
+          "seed_count": 3
+        },
+        "sma_all_future_K": {
+          "continued_10case_250_seed_values": [
+            0.5142202563568133,
+            0.6420295082606314,
+            0.5152002804514374
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 0.5571500150229607,
+          "reference_10case_200_seed_values": [
+            0.5551509579640843,
+            0.560290813098823,
+            0.6966967183820485
+          ],
+          "reference_mean": 0.6040461631483186,
+          "relative_change_by_seed": [
+            -0.07372895789890543,
+            0.14588619561640304,
+            -0.2605099653004016
+          ],
+          "relative_change_of_means": -0.07763669564745324,
+          "seed_count": 3
+        },
+        "sma_entry_K": {
+          "continued_10case_250_seed_values": [
+            0.927418865331806,
+            0.8862590938174479,
+            0.8239133236341908
+          ],
+          "continued_better_seeds": 1,
+          "continued_mean": 0.8791970942611482,
+          "reference_10case_200_seed_values": [
+            0.9482161169875726,
+            0.883913380149452,
+            0.810813443717908
+          ],
+          "reference_mean": 0.8809809802849774,
+          "relative_change_by_seed": [
+            -0.02193302906708472,
+            0.0026537822830550173,
+            0.016156466099297218
+          ],
+          "relative_change_of_means": -0.0020248859666097685,
+          "seed_count": 3
+        },
+        "sma_late_K": {
+          "continued_10case_250_seed_values": [
+            0.4912602918899889,
+            0.5716367731156071,
+            0.41506886515827524
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 0.49265531005462376,
+          "reference_10case_200_seed_values": [
+            0.5058127664687998,
+            0.5215574898042272,
+            0.6379193743062483
+          ],
+          "reference_mean": 0.5550965435264251,
+          "relative_change_by_seed": [
+            -0.028770477029287367,
+            0.09601872140725609,
+            -0.34933961582579
+          ],
+          "relative_change_of_means": -0.11248715957610511,
+          "seed_count": 3
+        },
+        "sma_late_middle_radial_K": {
+          "continued_10case_250_seed_values": [
+            0.640192499591608,
+            0.8081368010377213,
+            0.6089257122786079
+          ],
+          "continued_better_seeds": 1,
+          "continued_mean": 0.6857516709693123,
+          "reference_10case_200_seed_values": [
+            0.6322014322842237,
+            0.777119285372668,
+            0.9271802100197197
+          ],
+          "reference_mean": 0.7788336425588703,
+          "relative_change_by_seed": [
+            0.01264006517434102,
+            0.039913455049798374,
+            -0.34324988206375007
+          ],
+          "relative_change_of_means": -0.11951457474761329,
+          "seed_count": 3
+        },
+        "state_c3s4": {
+          "htf2_K": {
+            "continued_10case_250_seed_values": [
+              0.1343891713877207,
+              0.12136584816540062,
+              0.12821497666499687
+            ],
+            "continued_mean": 0.12798999873937272,
+            "reference_10case_200_seed_values": [
+              0.13144781012773302,
+              0.11643634913634607,
+              0.13156495741666782
+            ],
+            "reference_mean": 0.12648303889358228,
+            "relative_change_by_seed": [
+              0.022376647105261327,
+              0.04233642728940379,
+              -0.025462560984696903
+            ],
+            "relative_change_of_means": 0.011914323524898407
+          },
+          "htf4_K": {
+            "continued_10case_250_seed_values": [
+              0.37736160912345096,
+              0.45842036524913204,
+              0.42876106046707174
+            ],
+            "continued_mean": 0.42151434494655154,
+            "reference_10case_200_seed_values": [
+              0.378736985472392,
+              0.39993693358061316,
+              0.415093786334064
+            ],
+            "reference_mean": 0.3979225684623564,
+            "relative_change_by_seed": [
+              -0.0036314814810746165,
+              0.1462316349353383,
+              0.03292574975335438
+            ],
+            "relative_change_of_means": 0.05928735476190239
+          },
+          "memory_K": {
+            "continued_10case_250_seed_values": [
+              0.23098299365751837,
+              0.23493242790298863,
+              0.2548196655590441
+            ],
+            "continued_mean": 0.24024502903985037,
+            "reference_10case_200_seed_values": [
+              0.2311515043088225,
+              0.21502701100110716,
+              0.2544595138699551
+            ],
+            "reference_mean": 0.23354600972662828,
+            "relative_change_by_seed": [
+              -0.0007290052115732637,
+              0.09257170440684304,
+              0.0014153594951575865
+            ],
+            "relative_change_of_means": 0.028683938214416393
+          },
+          "side_K": {
+            "continued_10case_250_seed_values": [
+              0.34297040975631915,
+              0.34186317156463764,
+              0.3336562316665377
+            ],
+            "continued_mean": 0.3394966043291648,
+            "reference_10case_200_seed_values": [
+              0.34522028105829716,
+              0.331042282391819,
+              0.32591105040219526
+            ],
+            "reference_mean": 0.3340578712841038,
+            "relative_change_by_seed": [
+              -0.006517204884605499,
+              0.03268733255050216,
+              0.023764708974379323
+            ],
+            "relative_change_of_means": 0.016280810938999135
+          },
+          "sma_K": {
+            "continued_10case_250_seed_values": [
+              0.3252777521777039,
+              0.27750850806963173,
+              0.2506704744636254
+            ],
+            "continued_mean": 0.284485578236987,
+            "reference_10case_200_seed_values": [
+              0.3527537339760449,
+              0.28752605861738384,
+              0.2710233195644821
+            ],
+            "reference_mean": 0.3037677040526369,
+            "relative_change_by_seed": [
+              -0.07788998145716841,
+              -0.034840496182930836,
+              -0.0750962874101111
+            ],
+            "relative_change_of_means": -0.06347654987150542
+          },
+          "u_m": {
+            "continued_10case_250_seed_values": [
+              6.487855827289951e-06,
+              6.924559410441696e-06,
+              7.453470520232092e-06
+            ],
+            "continued_mean": 6.95529525265458e-06,
+            "reference_10case_200_seed_values": [
+              6.995400808350074e-06,
+              7.085046187439519e-06,
+              7.722344286986983e-06
+            ],
+            "reference_mean": 7.267597094258859e-06,
+            "relative_change_by_seed": [
+              -0.07255409589316031,
+              -0.02265147929202449,
+              -0.034817635262387014
+            ],
+            "relative_change_of_means": -0.042971815519463274
+          },
+          "w_m": {
+            "continued_10case_250_seed_values": [
+              0.0002093068839356401,
+              0.00021469154002256986,
+              0.000216843207394592
+            ],
+            "continued_mean": 0.00021361387711760064,
+            "reference_10case_200_seed_values": [
+              0.00021487884460738574,
+              0.00022257576423962458,
+              0.00022069017293381275
+            ],
+            "reference_mean": 0.000219381593926941,
+            "relative_change_by_seed": [
+              -0.025930708450738416,
+              -0.03542265369272901,
+              -0.017431521703390573
+            ],
+            "relative_change_of_means": -0.026290796352136825
+          },
+          "xi": {
+            "continued_10case_250_seed_values": [
+              0.028333494611389946,
+              0.030368232087329493,
+              0.03205699536515236
+            ],
+            "continued_mean": 0.030252907354623933,
+            "reference_10case_200_seed_values": [
+              0.027718853927298382,
+              0.028488383616200395,
+              0.031641618526569174
+            ],
+            "reference_mean": 0.029282952023355985,
+            "relative_change_by_seed": [
+              0.02217410163146205,
+              0.06598649107140253,
+              0.013127547133355177
+            ],
+            "relative_change_of_means": 0.03312355019720403
+          }
+        }
+      },
+      "Parameter 2": {
+        "htf_all_future_K": {
+          "continued_10case_250_seed_values": [
+            1.103516333369962,
+            1.2509233056151832,
+            1.2608717701398515
+          ],
+          "continued_better_seeds": 3,
+          "continued_mean": 1.2051038030416654,
+          "reference_10case_200_seed_values": [
+            1.1206211184159236,
+            1.2871008076669568,
+            1.3305265309140868
+          ],
+          "reference_mean": 1.246082818998989,
+          "relative_change_by_seed": [
+            -0.015263664734553983,
+            -0.02810774559092244,
+            -0.05235127534539408
+          ],
+          "relative_change_of_means": -0.032886269943311675,
+          "seed_count": 3
+        },
+        "htf_entry_K": {
+          "continued_10case_250_seed_values": [
+            0.8624773945024579,
+            0.9159300162132678,
+            1.0269284951070705
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 0.9351119686075986,
+          "reference_10case_200_seed_values": [
+            0.8806402580661706,
+            0.9586744754176074,
+            1.0195446771685617
+          ],
+          "reference_mean": 0.9529531368841132,
+          "relative_change_by_seed": [
+            -0.02062461191996523,
+            -0.04458704210907438,
+            0.00724227010729428
+          ],
+          "relative_change_of_means": -0.018721978642989856,
+          "seed_count": 3
+        },
+        "htf_late_K": {
+          "continued_10case_250_seed_values": [
+            0.6772241819254539,
+            0.8305004682642496,
+            0.852917189783421
+          ],
+          "continued_better_seeds": 3,
+          "continued_mean": 0.7868806133243749,
+          "reference_10case_200_seed_values": [
+            0.7111119402169845,
+            0.8930869016501993,
+            0.9341424296849421
+          ],
+          "reference_mean": 0.8461137571840419,
+          "relative_change_by_seed": [
+            -0.0476546045355255,
+            -0.07007877203249291,
+            -0.0869516653139456
+          ],
+          "relative_change_of_means": -0.07000612312084531,
+          "seed_count": 3
+        },
+        "sma_all_future_K": {
+          "continued_10case_250_seed_values": [
+            1.5321869936823982,
+            1.9546557557717468,
+            2.0837720204354953
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 1.8568715899632136,
+          "reference_10case_200_seed_values": [
+            1.726030181641921,
+            1.9275544833759914,
+            2.3677749332783686
+          ],
+          "reference_mean": 2.00711986609876,
+          "relative_change_by_seed": [
+            -0.11230579280782071,
+            0.01405992548044055,
+            -0.11994506270477712
+          ],
+          "relative_change_of_means": -0.07485764984608734,
+          "seed_count": 3
+        },
+        "sma_entry_K": {
+          "continued_10case_250_seed_values": [
+            1.260807719438005,
+            1.2788717766857387,
+            1.3467556198058133
+          ],
+          "continued_better_seeds": 3,
+          "continued_mean": 1.2954783719765188,
+          "reference_10case_200_seed_values": [
+            1.264661493985084,
+            1.4257318094803084,
+            1.3667019872259667
+          ],
+          "reference_mean": 1.3523650968971197,
+          "relative_change_by_seed": [
+            -0.003047277524782843,
+            -0.1030067729554982,
+            -0.014594525804882408
+          ],
+          "relative_change_of_means": -0.04206462075302175,
+          "seed_count": 3
+        },
+        "sma_late_K": {
+          "continued_10case_250_seed_values": [
+            1.7800490102421969,
+            2.272787886009267,
+            2.327031229309644
+          ],
+          "continued_better_seeds": 2,
+          "continued_mean": 2.1266227085203693,
+          "reference_10case_200_seed_values": [
+            1.9725773964226296,
+            2.27190877368348,
+            2.6859950438701583
+          ],
+          "reference_mean": 2.310160404658756,
+          "relative_change_by_seed": [
+            -0.09760244973383192,
+            0.00038694877891654045,
+            -0.13364276876821624
+          ],
+          "relative_change_of_means": -0.07944803130044897,
+          "seed_count": 3
+        },
+        "sma_late_middle_radial_K": {
+          "continued_10case_250_seed_values": [
+            2.6406305767684346,
+            3.28095311952809,
+            3.4008912184832125
+          ],
+          "continued_better_seeds": 3,
+          "continued_mean": 3.107491638259912,
+          "reference_10case_200_seed_values": [
+            2.857542789736915,
+            3.3873926709645406,
+            3.9227323222014143
+          ],
+          "reference_mean": 3.3892225943009566,
+          "relative_change_by_seed": [
+            -0.07590864911893436,
+            -0.03142226537502146,
+            -0.13303000583668367
+          ],
+          "relative_change_of_means": -0.08312553932420397,
+          "seed_count": 3
+        },
+        "state_c3s4": {
+          "htf2_K": {
+            "continued_10case_250_seed_values": [
+              0.16251011173096572,
+              0.267031754277163,
+              0.23164663007408803
+            ],
+            "continued_mean": 0.22039616536073892,
+            "reference_10case_200_seed_values": [
+              0.1768381483685013,
+              0.3082554112722362,
+              0.26097474569662826
+            ],
+            "reference_mean": 0.24868943511245525,
+            "relative_change_by_seed": [
+              -0.08102344867171052,
+              -0.13373214382493503,
+              -0.11237913287070656
+            ],
+            "relative_change_of_means": -0.11376948819286337
+          },
+          "htf4_K": {
+            "continued_10case_250_seed_values": [
+              0.2053411159083243,
+              0.09328011901310126,
+              0.12987215748748157
+            ],
+            "continued_mean": 0.14283113080296905,
+            "reference_10case_200_seed_values": [
+              0.24631678989921182,
+              0.2088719816128349,
+              0.15537146148146713
+            ],
+            "reference_mean": 0.2035200776645046,
+            "relative_change_by_seed": [
+              -0.16635355635989735,
+              -0.5534100921874467,
+              -0.16411832488958822
+            ],
+            "relative_change_of_means": -0.2981963625307723
+          },
+          "memory_K": {
+            "continued_10case_250_seed_values": [
+              0.12615297930901956,
+              0.14784078203221773,
+              0.14264664764649077
+            ],
+            "continued_mean": 0.1388801363292427,
+            "reference_10case_200_seed_values": [
+              0.12824479704636774,
+              0.11666986886591714,
+              0.1474192622746177
+            ],
+            "reference_mean": 0.13077797606230088,
+            "relative_change_by_seed": [
+              -0.01631113141059337,
+              0.2671719225306044,
+              -0.03237443027788567
+            ],
+            "relative_change_of_means": 0.0619535529673747
+          },
+          "side_K": {
+            "continued_10case_250_seed_values": [
+              0.45757311788034843,
+              0.44943016702657124,
+              0.4386749592420487
+            ],
+            "continued_mean": 0.44855941471632277,
+            "reference_10case_200_seed_values": [
+              0.44515730215818805,
+              0.4446133850988758,
+              0.43384699878367244
+            ],
+            "reference_mean": 0.44120589534691207,
+            "relative_change_by_seed": [
+              0.027890850407185752,
+              0.010833641291802865,
+              0.01112825597943945
+            ],
+            "relative_change_of_means": 0.016666865622066984
+          },
+          "sma_K": {
+            "continued_10case_250_seed_values": [
+              0.9909582158099115,
+              0.9313179676993523,
+              1.1012954167466416
+            ],
+            "continued_mean": 1.0078572000853019,
+            "reference_10case_200_seed_values": [
+              0.8861935430188594,
+              1.068802303807149,
+              1.1476689909747597
+            ],
+            "reference_mean": 1.0342216126002561,
+            "relative_change_by_seed": [
+              0.11821872729309946,
+              -0.12863401923636197,
+              -0.040406750197834684
+            ],
+            "relative_change_of_means": -0.025492034002914
+          },
+          "u_m": {
+            "continued_10case_250_seed_values": [
+              4.14687584675248e-06,
+              4.471431889040598e-06,
+              4.444487615573769e-06
+            ],
+            "continued_mean": 4.354265117122282e-06,
+            "reference_10case_200_seed_values": [
+              4.818363716080704e-06,
+              6.017931765592424e-06,
+              4.812927129144421e-06
+            ],
+            "reference_mean": 5.2164075369391825e-06,
+            "relative_change_by_seed": [
+              -0.13936014566256472,
+              -0.2569819560590486,
+              -0.07655206565243566
+            ],
+            "relative_change_of_means": -0.16527512731928484
+          },
+          "w_m": {
+            "continued_10case_250_seed_values": [
+              0.00015281959472527687,
+              0.00013063782271840503,
+              0.00012767677625196442
+            ],
+            "continued_mean": 0.0001370447312318821,
+            "reference_10case_200_seed_values": [
+              0.00016058899109810124,
+              0.0001381962181962157,
+              0.0001321840945867497
+            ],
+            "reference_mean": 0.0001436564346270222,
+            "relative_change_by_seed": [
+              -0.04838062883201111,
+              -0.05469321502762836,
+              -0.0340987949335102
+            ],
+            "relative_change_of_means": -0.0460244152119339
+          },
+          "xi": {
+            "continued_10case_250_seed_values": [
+              0.0,
+              0.0005634097718808323,
+              0.0002730537849658083
+            ],
+            "continued_mean": 0.00027882118561554686,
+            "reference_10case_200_seed_values": [
+              0.0,
+              0.0,
+              0.00010440057493702391
+            ],
+            "reference_mean": 3.4800191645674637e-05,
+            "relative_change_by_seed": [
+              0.0,
+              null,
+              1.615443306998249
+            ],
+            "relative_change_of_means": 7.0120589120434325
+          }
+        }
+      }
+    },
+    "case_key_to_parameter_group": {
+      "case_48ecc8c5a868a44b": "Parameter 2",
+      "case_acad98a6ef5bd1e7": "Parameter 1"
+    },
+    "decision": "local diagnostic only; never auto-promote from the reused two-case cohort",
+    "gates": {
+      "Both c3s4 entry fields do not regress beyond 1e-12 K": false,
+      "Both groups c3s4 HTF future regression <= 5% for each seed": true,
+      "Every c3s4 state block regression <= 5% for every group and seed": false,
+      "Parameter 1 c3s4 SMA future regression <= 5% for each seed": false,
+      "Parameter 2 c3s4 SMA future regression <= 5% for each seed": true,
+      "Parameter 2 c3s4 SMA late error improves for all seeds": false,
+      "Parameter 2 c3s4 SMA late middle-radial error improves for all seeds": true
+    }
+  },
+  "decision": "not promoted; diagnostic only on the reused two-case three-cycle cohort",
+  "fit_records": {
+    "20261121": {
+      "case_visit_count_by_parameter": {
+        "Parameter 1": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 46.4,
+          "total_visits": 232
+        },
+        "Parameter 2": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 53.6,
+          "total_visits": 268
+        }
+      },
+      "case_visits_total": 500,
+      "completed_updates": 250,
+      "constant_learning_rate": 2.9999999999999997e-05,
+      "continuation_history_sha256": "d4c79e21c05e7b13bd07b8d1ab1d04227113d65d2d32d7d6c85ff69071d8d2db",
+      "continuation_seconds": 15.911223900009645,
+      "continuation_updates": 50,
+      "final_model_sha256": "5613cee3c7eb18e7f25ecdb1c520b2582592815f818ed2f898abb7b2bb966937",
+      "frozen_buffers_unchanged": true,
+      "numpy_rng_restored_and_saved": true,
+      "one_case_from_each_parameter_per_batch": true,
+      "optimizer_state_restored_and_saved": true,
+      "seed": 20261121,
+      "source_model_sha256": "97d6a2fe666deb6b245be8a33bb49b22a763e7dede5f68c95562dedebb858999",
+      "source_trainable_parameter_sha256": "fe6b5085ecb03f0df188bcd7075633cdc744dd93200ec48184a323a90008ee76",
+      "source_training_state_sha256": "d7615064211a8555b7c37cb7746cb353722d4cb9a9e5919dd96a7ea5c2f257cc",
+      "torch_rng_restored_and_saved": true
+    },
+    "20261122": {
+      "case_visit_count_by_parameter": {
+        "Parameter 1": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 49.8,
+          "total_visits": 249
+        },
+        "Parameter 2": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 50.2,
+          "total_visits": 251
+        }
+      },
+      "case_visits_total": 500,
+      "completed_updates": 250,
+      "constant_learning_rate": 2.9999999999999997e-05,
+      "continuation_history_sha256": "53330cfae08ee6a8cbd877380ccf224e4f25fc86ae670ebbe9f64f504f159a27",
+      "continuation_seconds": 15.335340299992822,
+      "continuation_updates": 50,
+      "final_model_sha256": "b44322ad474d2ca4ed79c61ce9a0010534933822fe521f16ad2ec049936edf87",
+      "frozen_buffers_unchanged": true,
+      "numpy_rng_restored_and_saved": true,
+      "one_case_from_each_parameter_per_batch": true,
+      "optimizer_state_restored_and_saved": true,
+      "seed": 20261122,
+      "source_model_sha256": "0cbd749e4f2f8262eab6094bbed88b8400071c8a176ef1dee8c1c4be9320305d",
+      "source_trainable_parameter_sha256": "df8e400e13f2b9bdbb3725e6645701839a90622f1a94634434717a7b2e9b1254",
+      "source_training_state_sha256": "9810455c5fa642378e958be5d42d0d30389f510631f1f485783bb111fd9ef989",
+      "torch_rng_restored_and_saved": true
+    },
+    "20261123": {
+      "case_visit_count_by_parameter": {
+        "Parameter 1": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 48.0,
+          "total_visits": 240
+        },
+        "Parameter 2": {
+          "continuation_visits_per_case": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "mean_visits_per_case": 52.0,
+          "total_visits": 260
+        }
+      },
+      "case_visits_total": 500,
+      "completed_updates": 250,
+      "constant_learning_rate": 2.9999999999999997e-05,
+      "continuation_history_sha256": "b44cbdc1084c63e264fadbf0daaab8078b4ba27e5da4f8b77df1a41e0089a885",
+      "continuation_seconds": 15.963513900001999,
+      "continuation_updates": 50,
+      "final_model_sha256": "6166d3c70add15c0723d2f22afc88f5574a07f5d98c8574ed26124bab7ebad66",
+      "frozen_buffers_unchanged": true,
+      "numpy_rng_restored_and_saved": true,
+      "one_case_from_each_parameter_per_batch": true,
+      "optimizer_state_restored_and_saved": true,
+      "seed": 20261123,
+      "source_model_sha256": "5b80865701689996012b97bf750b7b28e23a616e0405a586ec8dc7b854ed58b7",
+      "source_trainable_parameter_sha256": "824b6a8bd645c5312215d59e4229baba6b69399293da4e7ad01c3a13b6bb61f3",
+      "source_training_state_sha256": "0815a3ec07c53f72371112c377d01d6dbe778a193cfaa7e6e5787335016d38e4",
+      "torch_rng_restored_and_saved": true
+    }
+  },
+  "fresh_solver_calls": 0,
+  "fresh_training_seconds": 47.210078100004466,
+  "limitations": [
+    "The two three-cycle cases were previously inspected and are not independent confirmation.",
+    "Only one reserved case is available in each Parameter group.",
+    "The continuation adds 25% more optimizer updates and is not an equal-compute comparison.",
+    "The balanced batch sampler tests a sampling mechanism, not a new physical model or unseen-parameter transfer.",
+    "No conclusion is made about longer-cycle stability, energy closure, solver accuracy, or experimental/FE agreement."
+  ],
+  "official_test_labels_loaded": false,
+  "preflight": {
+    "additional_updates": 150,
+    "checkpoints": [
+      {
+        "numpy_rng_restored": true,
+        "optimizer_restored": true,
+        "seed": 20261121,
+        "source_updates": 200,
+        "torch_rng_restored": true
+      },
+      {
+        "numpy_rng_restored": true,
+        "optimizer_restored": true,
+        "seed": 20261122,
+        "source_updates": 200,
+        "torch_rng_restored": true
+      },
+      {
+        "numpy_rng_restored": true,
+        "optimizer_restored": true,
+        "seed": 20261123,
+        "source_updates": 200,
+        "torch_rng_restored": true
+      }
+    ],
+    "exact_additional_visits_per_case": 10,
+    "fit_case_count_by_parameter": {
+      "Parameter 1": 5,
+      "Parameter 2": 5
+    },
+    "fresh_solver_calls": 0,
+    "learning_rate": 2.9999999999999997e-05,
+    "official_test_labels_loaded": false,
+    "output_exists": false,
+    "source_checkpoint_count": 6,
+    "source_run_exact_replay": true,
+    "status": "preflight_passed"
+  },
+  "status": "completed_hro_archived_multicycle_stratified_exposure",
+  "total_elapsed_seconds": 50.75897860000259,
+  "training_fit_count": 3
+}

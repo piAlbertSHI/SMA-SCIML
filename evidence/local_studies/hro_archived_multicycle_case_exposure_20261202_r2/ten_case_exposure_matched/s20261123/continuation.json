@@ -1,0 +1,56 @@
+{
+  "case_visit_count_by_parameter": {
+    "Parameter 1": {
+      "maximum": 61,
+      "mean": 48.6,
+      "minimum": 43,
+      "visits_per_case": [
+        48,
+        61,
+        43,
+        45,
+        46
+      ]
+    },
+    "Parameter 2": {
+      "maximum": 59,
+      "mean": 51.4,
+      "minimum": 45,
+      "visits_per_case": [
+        56,
+        45,
+        45,
+        59,
+        52
+      ]
+    }
+  },
+  "case_visits_total": 500,
+  "completed_updates": 250,
+  "constant_learning_rate": 2.9999999999999997e-05,
+  "continuation_history_sha256": "3fe6f2f359d688daddf5fd49714916b65a5585b100b49758964dbf9c1c5aaa53",
+  "continuation_seconds": 15.46440889997757,
+  "continuation_updates": 50,
+  "final_model_sha256": "f6d38065b5e07169303450f2023e3e8b06cf660f8e3d68f31feee5abc3f12647",
+  "fit_case_count": 10,
+  "fit_case_keys": [
+    "case_73593b1957933098",
+    "case_9daa27634fd94a55",
+    "case_923994fed09a4dfc",
+    "case_e0fda06dd87d1d2f",
+    "case_b034c6f65d59fcb4",
+    "case_b926426542c3339b",
+    "case_24594dcd99eece29",
+    "case_9b9ae87d7beea564",
+    "case_2e5a583ddec3b6e2",
+    "case_4b417dd1008a835c"
+  ],
+  "frozen_buffers_unchanged": true,
+  "numpy_rng_restored_and_saved": true,
+  "optimizer_state_saved": true,
+  "seed": 20261123,
+  "source_model_sha256": "5b80865701689996012b97bf750b7b28e23a616e0405a586ec8dc7b854ed58b7",
+  "source_trainable_parameter_sha256": "824b6a8bd645c5312215d59e4229baba6b69399293da4e7ad01c3a13b6bb61f3",
+  "source_training_state_sha256": "0815a3ec07c53f72371112c377d01d6dbe778a193cfaa7e6e5787335016d38e4",
+  "torch_rng_restored_and_saved": true
+}
