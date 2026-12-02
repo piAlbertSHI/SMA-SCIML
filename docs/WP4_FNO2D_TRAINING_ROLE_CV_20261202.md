@@ -33,6 +33,8 @@ The six stratified folds hold out one complete Parameter 2 condition and five or
 
 All **18/18 checkpoints** passed an independent replay audit. The maximum prediction difference was **0 K** at the saved precision, the exact-entry gate error was **0 K**, OOF scores were recomputed, and the evidence-file hashes matched. The protocol and verification record bind the dataset and fold assignments to the preceding verified comparison.
 
+A read-only fit-gap audit then recomputed predictions on each fit's own fold-training records and compared them with the saved held-out predictions. The mean full-field RMSE was 0.559 K on training records and 0.628 K on held-out records. Most of the aggregate gap was modest; the clear exception was one high-pressure Parameter 2 condition in fold 6 (2.875 K held out versus 0.714 K across the fold's Parameter 2 training cases). Its pressure exceeded that fold's training range. The audit replayed all 18 checkpoints exactly and made no new training or solver calls. This post-hoc diagnostic does not establish pressure causality or imply that longer training would resolve the case. See the [bilingual fit-gap audit](WP4_FNO2D_TRAINING_FIT_GAP_20261202.md).
+
 This is training-role cross-validation on 37 selected existing conditions. Parameter 2 contributes only six conditions, with one held out per fold. Both groups are represented in every fold, so this does not test transfer to an unseen parameter set. It also does not establish official test performance, long-horizon rollout accuracy, grid transfer, energy closure or physical-solver replacement. FNO2D is therefore retained as a research candidate and is not promoted as the default model.
 
 ### Evidence and replay
@@ -81,6 +83,8 @@ FNO2D 的合并全场 RMSE 略低于 DeepONet，但明显高于 Fourier 特征�
 ### 复核与结论边界
 
 **18/18 个检查点**均通过独立回放核验。预测最大差值为 **0 K**，入口场门控误差为 **0 K**，OOF 分数已重新计算，证据文件哈希全部一致。协议和核验记录将数据与折分绑定到此前已通过核验的模型对照。
+
+随后进行的只读拟合差距审计，使用每个拟合自身折内的训练记录重新计算预测，并与保存的留出预测比较。训练记录全场 RMSE 均值为 0.559 K，留出记录为 0.628 K；总体差距较小，主要例外是第 6 折一个高压力 Parameter 2 工况（留出误差 2.875 K，该折 Parameter 2 训练工况均值 0.714 K）。其压力超出该折训练范围。审计对 18 个检查点均精确回放，未新增训练或求解器调用。该事后诊断不能证明压力具有因果作用，也不能说明延长训练会解决该工况。详见[双语拟合差距审计](WP4_FNO2D_TRAINING_FIT_GAP_20261202.md)。
 
 本结果是在 37 个经过筛选的既有工况上进行训练角色内交叉验证。Parameter 2 仅含六个工况，每折留出一个；所有折仍包含两个参数组，因此不能证明对未见参数集的迁移能力。本结果也不构成正式测试性能、长时滚动精度、网格迁移、能量闭合或替代物理求解器的证据。因此，FNO2D 保留为研究候选，不晋级为默认模型。
 
