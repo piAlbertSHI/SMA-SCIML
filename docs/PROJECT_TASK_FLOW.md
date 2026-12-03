@@ -130,6 +130,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `P2-OPERATOR-READOUT-PRESCREEN-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Applied fixed strengths `{0.25, 0.50, 0.75, 1.00}` to the declared stage-2 SMA mask using saved OOF predictions; all four strengths improve the protected-region diagnostic and preserve the declared guards on the reused OOF labels. | `operator_readout_prescreen_20261203_r1/verification.json`; upstream/design hashes, four-strength recomputation, exact entry gate, protected-region and Parameter 1/Parameter 2 metrics, zero training/solver calls and no-promotion status all pass. Independent validation remains required. |
 | `P2-ADVANCED-OPERATOR-BOUNDARY-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Reconciled saved graph, FNO2D, Fourier-feature operator, DeepONet and POD/Ridge branch evidence; current FNO2D and path-graph interfaces pass deterministic shape, finite-value, grid-policy and exact-entry smoke checks. | `advanced_operator_boundary_20261203_r1/verification.json`; source hashes and saved evidence statuses pass, FNO2D rejects nonuniform grids, graph accepts them, all entry gates are 0 K, and no training/solver/calibration/test access occurred. Independent grid/topology truth remains open. |
 | `P2-PUBLIC-RELEASE-AUDIT-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Static private-release readiness audit is complete; keep the repository private while the remaining release gates are resolved. | `evidence/local_studies/release_readiness_20261203_r1/audit.json`; required files, bilingual markers, sensitive-pattern scan and clean-environment evidence pass. License selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open; `public_release_ready` is false. |
+| `P2-PUBLIC-SHOWCASE-LOGIC-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Offline explorer logic and presentation terminology were rechecked against the current source-bound showcase. | `evidence/local_studies/showcase_logic_audit_20261203_r1/verification.json`; eight mock DOM/canvas checks pass across six segments, with no external resources. Real-browser rendering remains unverified because local-file navigation was denied by browser policy. |
 | `P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION` | `BLOCKED_INPUT` | Apply the protected readout only after an independent frozen validation cohort or newly authorized data decision is available. | Do not tune on the reused OOF labels or sealed test role. Resume with an approved protocol and budget when independent validation inputs exist. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
@@ -322,10 +323,33 @@ Local commit: `3894d14` contains the report, audit script, evidence bundle and t
 Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input).
 ```
 
+### Current task record
+
+```text
+ID: P2-PUBLIC-SHOWCASE-LOGIC-20261203-R1
+Revision: r1
+State: VERIFIED-OPEN-BOUNDARY
+Date opened: 2026-12-03
+Objective: Recheck the local interactive showcase logic and public-facing terminology after the README and release-audit synchronization.
+Inputs and frozen split: assets/showcase/explorer.html, assets/showcase/manifest.json, examples/test_field_explorer.cjs and the current README. No model arrays or physical labels were changed.
+Existing evidence checked: release_browser_logic_20261124 and the static private-release audit r1.
+Hypothesis / reason this is not a repeat: the source-bound showcase and README were updated after earlier release records; the current browser-logic contract needed a fresh hash-linked check.
+Code entry point: examples/test_field_explorer.cjs
+Output directory: evidence/local_studies/showcase_logic_audit_20261203_r1/
+Expected budget: under 1 minute CPU; mock DOM/canvas replay only.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: embedded data, no external resources, statistics, segment switching, error view, time slider, play/pause and reset pass across all six segments; source hashes match; real-browser status is recorded separately.
+Verification record: evidence/local_studies/showcase_logic_audit_20261203_r1/verification.json; all eight offline checks pass and source hashes match. Real-browser rendering remains unverified because local-file navigation was denied by browser policy.
+Local commit: pending; no GitHub push.
+Next dependent task: P2-PUBLIC-RELEASE-AUDIT remaining license, ownership, browser and independent-validation gates.
+```
+
 ### P2: advanced operators and release readiness
 
 9. `P2-ADVANCED-OPERATOR` — `OPTIONAL`. Consider 2-D FNO, graph operators, topology transfer and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval; existing evidence must be reused first.
-10. `P2-PUBLIC-RELEASE-AUDIT` — `VERIFIED-OPEN-BOUNDARY`. Static audit r1 is complete, but license selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open. Keep the repository private; no public change is implied by local completion.
+10. `P2-PUBLIC-RELEASE-AUDIT` — `VERIFIED-OPEN-BOUNDARY`. Static audit r1 and the offline showcase logic audit are complete, but license selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open. Keep the repository private; no public change is implied by local completion.
 
 ## 6. Per-task record template
 
@@ -402,6 +426,7 @@ Next dependent task:
 - **2026-12-03 / `advanced-operator-boundary-committed`:** The current-source advanced-operator boundary audit is committed in `5feae63`. FNO2D and path-graph interface checks passed, while independent grid/topology transfer remains open.
 - **2026-12-03 / `release-readiness-r1`:** Recorded the static private-release audit in `evidence/local_studies/release_readiness_20261203_r1/audit.json`. Required files, bilingual markers, sensitive-text scan and clean-environment evidence pass; licensing, browser, ownership and independent-validation gates remain open, so the repository stays private.
 - **2026-12-03 / `local-commit-1fb3274`:** Committed the README terminology cleanup, the corrected operator/release task-flow records and the release-readiness audit evidence. Unrelated historical research artifacts remain unstaged; no GitHub push was made.
+- **2026-12-03 / `showcase-logic-r1`:** Replayed the current offline explorer contract. Embedded data, no-external-resource policy, statistics, segment switching, error view, time slider, play/pause and reset all passed across six segments. Real-browser rendering remains open because local-file navigation was denied by browser policy.
 
 ## 8. Rule for updating this ledger
 

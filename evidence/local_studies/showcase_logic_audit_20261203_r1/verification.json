@@ -1,0 +1,26 @@
+{
+  "status": "passed_offline_explorer_logic_contracts",
+  "date": "2026-12-03",
+  "scope": "mock DOM/canvas logic only; no physical solver, model fitting, external resource or network call",
+  "command": "node examples/test_field_explorer.cjs assets/showcase/explorer.html",
+  "segments": 6,
+  "checks": [
+    "embedded_data",
+    "no_external_resources",
+    "statistics",
+    "segment_change",
+    "error_view",
+    "time_slider",
+    "play_pause",
+    "reset"
+  ],
+  "real_browser_rendering_verified": false,
+  "browser_policy_note": "Real browser navigation of the local file was denied by the local browser URL policy; no workaround was attempted.",
+  "source_sha256": {
+    "README.md": "7466042bad587a587ae6bcf471265f578204f249e4aac51f8c080c394e05a007",
+    "assets/showcase/explorer.html": "cf8033454f8720cfd343e504faa2cdec592e901dfc19bc11a74be05e2412bb32",
+    "examples/test_field_explorer.cjs": "34e3db4c34cfa7ea0cc07b3197282080ec8b57022f44bc0f9b93a50df866718f",
+    "assets/showcase/manifest.json": "80050f72887e79d071fe96523e2fb10ce7674b316b4120bb7d5702557234a16e"
+  },
+  "public_release_decision": "keep_private_until_real_browser_acceptance_and_other_release_gates_are closed"
+}
