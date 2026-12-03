@@ -339,6 +339,10 @@ See the [three-cycle audit](../evidence/local_studies/hro_parameter_joint_three_
 
 随后将联合读出放到归档的两个三循环测试工况上做选择后的历史核验。c3s4 SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**；对应 HTF 场 RMSE 在数值精度内保持不变。逐种子变化方向并不完全一致，因此该结果仍属于诊断证据，不新增晋级门。详见[三循环审计](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
 
+A follow-up historical replay now separates the ordinary continuation and the selected composite checkpoint by parameter group, stage, normalized time and radius. The arithmetic mean over non-entry time-radius windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**); Parameter 2 improves **3.35%**, while Parameter 1 changes by only **−0.06%**. The largest localized regression is Parameter 1 c3s4 SMA at late time and middle radius (**+12.27%**), and the largest improvement is Parameter 2 c3s2 SMA at late time and center radius (**−14.14%**). The result supports a targeted continuation study, not a universal checkpoint replacement. The [bilingual report](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [verified evidence](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json) are now part of the local status record.
+
+后续历史回放进一步按参数组、阶段、归一化时间和径向位置，分开比较普通续接与复合检查点。非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）；Parameter 2 改善 **3.35%**，Parameter 1 变化仅为 **−0.06%**。最大局部退步是 Parameter 1 的 c3s4 SMA 后段中间径向区域（**+12.27%**），最大改善是 Parameter 2 的 c3s2 SMA 后段中心径向区域（**−14.14%**）。该结果支持有针对性的续接研究，不支持用复合检查点全面替换默认方案。[双语报告](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)和[核验证据](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)已纳入本地状态记录。
+
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验
