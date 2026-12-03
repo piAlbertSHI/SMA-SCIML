@@ -36,7 +36,7 @@ The Fourier-feature operator gave the best pooled field and SMA scores, while th
 
 The archive contains two report-facing parameter groups. Its geometry and operating controls vary continuously and are already explicit model inputs. There is no third independent parameter group in this archive; adding one requires a separately sourced dataset or a newly authorized simulation budget.
 
-The Fourier-feature operator in this comparison is a branch–trunk model with Fourier coordinate embeddings. It is distinct from the spectral FNO2D model. A matched FNO2D comparison on these six folds would require 18 fits at 150 updates. Based on the prior 12-fit FNO2D run and the larger fold batches, the estimated CPU budget is about **130 minutes**, above the user's two-hour approval threshold. That run remains pending approval.
+The Fourier-feature operator in this comparison is a branch–trunk model with Fourier coordinate embeddings. It is distinct from the spectral FNO2D model. The matched FNO2D comparison has since been completed on the same six folds: 18 fits at 150 updates took **139.3 CPU minutes**, with no calibration or test fields read and no physical solver calls. FNO2D achieved **0.684 ± 0.077 K** full-field RMSE, below DeepONet (**0.708 ± 0.050 K**) but above the Fourier-feature operator (**0.457 ± 0.011 K**) and dense field MLP (**0.478 ± 0.008 K**). It remains a research candidate and is not promoted as the default. See the [matched FNO2D comparison](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md) for the full metrics and replay evidence.
 
 ### Evidence and reproduction
 

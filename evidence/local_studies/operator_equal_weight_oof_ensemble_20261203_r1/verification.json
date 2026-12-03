@@ -1,0 +1,31 @@
+{
+  "all_source_and_candidate_predictions_finite": true,
+  "calibration_and_test_fields_read": false,
+  "candidate_entry_gate_max_error_K": 0.0,
+  "case_metrics_csv_sha256": "93cfd8fd3460d50221d768bc4853a1c60291b10581330acdec259dd99b72fd29",
+  "dataset_content_hashes_match": true,
+  "each_case_scored_once_per_fold": true,
+  "fold_assignments_match": true,
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "held_out_field_records": 74,
+  "model_promotion": false,
+  "parameter_group_case_counts": {
+    "Parameter 1": 31,
+    "Parameter 2": 6
+  },
+  "protocol_sha256": "1ede88bf0e42d253b22ac939c67a9a70c58c547804641a210a14015b34f01cb8",
+  "saved_prediction_file_count": 78,
+  "saved_prediction_files_hash_matched": true,
+  "source_entry_gate_max_error_K": 0.0,
+  "source_manifest_sha256": "508e2a38a2f038c9132a8a839db3a82238f43b302f9ab67b0ceced1eecbab45b",
+  "source_run_count": 2,
+  "source_run_verifications_passed": true,
+  "stage_record_counts": {
+    "stage_2": 37,
+    "stage_4": 37
+  },
+  "status": "verified_operator_oof_equal_weight_ensemble_audit",
+  "summary_bytes_sha256": "3d0b633d094c2c6f5ebd81067814342c5d4e52d42572adf16c1e3a39b6252c79",
+  "unique_training_role_cases": 37
+}

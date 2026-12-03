@@ -1,0 +1,157 @@
+{
+  "audit_script_sha256": "6d104ed4ec654b27ac22cc221eff43ddaee437b7ad5d905927436d0dc4f7817b",
+  "candidate_definitions": {
+    "four_family_equal_mean": {
+      "equal_weight_per_family": 0.25,
+      "included_families": [
+        "Dense MLP",
+        "DeepONet",
+        "Fourier-feature operator",
+        "FNO2D"
+      ]
+    },
+    "three_family_equal_mean": {
+      "equal_weight_per_family": 0.3333333333333333,
+      "included_families": [
+        "Dense MLP",
+        "DeepONet",
+        "Fourier-feature operator"
+      ]
+    }
+  },
+  "date": "2026-12-03",
+  "frozen_evaluation": {
+    "calibration_and_test_fields_read": false,
+    "field_shape_per_record": [
+      2,
+      50,
+      101
+    ],
+    "fold_count": 6,
+    "fresh_training_calls_allowed": 0,
+    "original_roles": {
+      "calibration": 13,
+      "test": 13,
+      "training": 37
+    },
+    "physical_solver_calls_allowed": 0,
+    "seeds": [
+      "20261121",
+      "20261122",
+      "20261123"
+    ],
+    "stages": [
+      2,
+      4
+    ],
+    "used_role": "training only"
+  },
+  "pilot_disclosure": "Before this persistent audit, a non-persisted exploratory screen evaluated POD-to-neural convex weights in 0.25 increments on the same training-role OOF labels. The present analysis is therefore exploratory and cannot be used to claim independent performance or promote a model.",
+  "purpose": "Fixed-weight arithmetic-mean diagnostic using already saved, matched training-role OOF predictions.",
+  "source_file_sha256": {
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_01/seed_20261121/validation_predictions.npz": "e735446a02ddfce8c626445cfc6c6f503408fb1720669313d61bfa232fbaf792",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_01/seed_20261122/validation_predictions.npz": "4e380f0766389b29de0f6bd6b7464d230f1b4714dbff1c786aa1f140e0688e7c",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_01/seed_20261123/validation_predictions.npz": "63edab58b12d92b69ecd08597733976f8cf979944247df760dff839d1e240a5f",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_02/seed_20261121/validation_predictions.npz": "6450eae518e79d2435292d00c080c2cf0bae232843b5ccee579f6bd88ee82c16",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_02/seed_20261122/validation_predictions.npz": "912fddb0cde9eb6c183ffc7029ab05456cdfe77ebb73171a7a4b3138e505fbed",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_02/seed_20261123/validation_predictions.npz": "e362ab32e6724661266327930e0b8b340451d68bcec57a2703d787032713bcc3",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_03/seed_20261121/validation_predictions.npz": "e1c0f502c55bddb7b089f29d701893628feea87d102e76d2cfe9784b4584f38e",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_03/seed_20261122/validation_predictions.npz": "51eaedc5a006d3b8a428913d5e0aff499104f42769c8d08a9b0bbbed7667cd9c",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_03/seed_20261123/validation_predictions.npz": "88dccaa29191b408cfca449293d96465feb49bc4072117c1f7d2ed4f91154ab8",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_04/seed_20261121/validation_predictions.npz": "718f2c54cf75593971936637fab756a7e00b7d9a5e50b67b465e4b0505317fde",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_04/seed_20261122/validation_predictions.npz": "7337110c6d0dc905e9221379c520a60074ba7d1f4a6e6de7b41376e32f42eaf5",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_04/seed_20261123/validation_predictions.npz": "3f5f77cdf84ba1af059c202fd1f32f4f3559b4e03935ce3e6c54bc1b6dcb158b",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_05/seed_20261121/validation_predictions.npz": "b943e4d18286e88755df5322744f1d897dd1ccbf9c2156c0dfa502f2881e27c9",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_05/seed_20261122/validation_predictions.npz": "b40c6a2bbd47d30109aa8f60f0e3c2f443e78b8176362261ea348a6cde73be2f",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_05/seed_20261123/validation_predictions.npz": "631af37a102b1b7b473188d7c6bd27ab5a3aef5045af80a3490d4bddc723ba43",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_06/seed_20261121/validation_predictions.npz": "0020ffe373410fab1f46551fa1251d55fae521f5209067ddb841e83c2c5d7485",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_06/seed_20261122/validation_predictions.npz": "56671b124e3ee9e8cce1bb6c1890bfe870e1b57fc4ef3a92a04e8b97b059aa5e",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/neural/fno2d/fold_06/seed_20261123/validation_predictions.npz": "6dd65fcaca21bcec22cb4e41e84200f60d775f6bd9bff5e18cef8d64fd33382b",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/protocol.json": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/summary.json": "66837ebc5f2f993d99f03e54b2e1fbc9da037646d0122c3eee7ca56084d8cc8a",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/verification.json": "08284191e8c4c9b480033abeab8ca5741e6c14d5461c9890cadf631556acfa5d",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_01/seed_20261121/validation_predictions.npz": "a88d8794802c8d49bf732800821cced33815b361098f12b5094e179338bd6abe",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_01/seed_20261122/validation_predictions.npz": "c76f504892526aa7ad27cd0e1b604c77e18ba2eab9b6555ef3ef864c6464fc5a",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_01/seed_20261123/validation_predictions.npz": "ed905ea64ff6047ff3783f93bfe88de32bcd59dd0d3a2911b8757de4c99f800d",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_02/seed_20261121/validation_predictions.npz": "26991af4dce0f9777c49bde3d30c7134b8a789c5f5541d45ec15e811bb4644cb",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_02/seed_20261122/validation_predictions.npz": "170b0130433125fd8fcae14ffc14de16bf576fe52f50ef18521a946538f29ce9",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_02/seed_20261123/validation_predictions.npz": "86818a2f9e8bfe9be1d37a79f1a5485930bd77def2aba076be5dfc9096923c11",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_03/seed_20261121/validation_predictions.npz": "c0d2df54984c13dce279978d583ac476b66c3c51e5981501cfeef57bbd2a95f9",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_03/seed_20261122/validation_predictions.npz": "6be48ef1b6e54401befecd101964d718c0c90a88a88d648881d8683b049422c2",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_03/seed_20261123/validation_predictions.npz": "af5d70861f588de65486b4208ea25e727f8011ff90f65c27b5c10cd07ded1f9f",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_04/seed_20261121/validation_predictions.npz": "6a0d51b4f296566d87d94e8aa9cac02fdd8fd167c4a94d3508c892ee17efe33d",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_04/seed_20261122/validation_predictions.npz": "e13dfd561e6bac376c108625c1ff481c1ecb74bb04c47f41fa6ed4e0f7a014e2",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_04/seed_20261123/validation_predictions.npz": "b1a7e5ce59a8daf97196d9386cbd2f16282ea92570030259d0e8c90f15b8b3e8",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_05/seed_20261121/validation_predictions.npz": "6842d43b1ed591fbd9f05da25fb62d4a39c3e328380474ef7157d328616adf58",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_05/seed_20261122/validation_predictions.npz": "ceed8aee16dde9546060a0251f814d2a0c9f4a904081a90d70e3337f212de259",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_05/seed_20261123/validation_predictions.npz": "2d6948de80e6368fe636a8f7a06e3fa30069c6a4e12e2177b2b21dfb375652b9",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_06/seed_20261121/validation_predictions.npz": "504abcb8ce9675d2dadd2e82a16359aef737abb73c0041b4b9d2a9da3964a520",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_06/seed_20261122/validation_predictions.npz": "baa9060dd1f98641d3620a110f033572e8992ff784a9317bd1f95260235fd66b",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/deeponet/fold_06/seed_20261123/validation_predictions.npz": "0552213c5e0c8613ad9458d43d7aca13c80d46770cb25c7ae518ba7e3b6e079e",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_01/seed_20261121/validation_predictions.npz": "3c9c8da22d55273ccac502517eeec636a1b4f04bb23513526d537704233e7225",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_01/seed_20261122/validation_predictions.npz": "0e95b251505d463fa4c7e61bbe85ce1b5e0bcf299e2400f427a56a48316c4e04",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_01/seed_20261123/validation_predictions.npz": "974c79220fe7af37496d1de411bfc25ce33ee05884cb244121886807027e0ca7",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_02/seed_20261121/validation_predictions.npz": "1b66ab1c164547612c754f992803c0f8f45d4141e579b6d644edd5e206de54b9",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_02/seed_20261122/validation_predictions.npz": "5ec98164e8a228110b06277957706c7e3b64f4f052a29b9256ef221c8ce9180a",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_02/seed_20261123/validation_predictions.npz": "f641420dcbf7dcbbf2e8befb4f751aa87b4224dd9219084d096c7976ed094ded",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_03/seed_20261121/validation_predictions.npz": "b11fac0d48b9cdacecf3be9306595093947258c8c9cacde17389354444ac7d81",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_03/seed_20261122/validation_predictions.npz": "b14130a7d182edb860124cd8b066ff87638a8e9d6f8deb280cf8f987ec001937",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_03/seed_20261123/validation_predictions.npz": "1becb17aa4bda4cb31305280e67e094258abdd5ffc79e08f8f62f75ec7ea0e1b",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_04/seed_20261121/validation_predictions.npz": "7c5e893b7e6a584be85040034e4ffb0f42bfb9cc5b1f1b6d99e3058302b825d8",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_04/seed_20261122/validation_predictions.npz": "83a6a71bde6115cfb63a6fb406b7803ae36d4cec55780dd724b764bc25637f4a",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_04/seed_20261123/validation_predictions.npz": "c5aa1005fc47e33e85e93167d3c29443d9f6f0a2eea82990cc01b46f679cb480",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_05/seed_20261121/validation_predictions.npz": "411561cbe37d0aa7c9a25e11779722fba58d1d7c57e260ed399b57bb4e6d9a64",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_05/seed_20261122/validation_predictions.npz": "24ac7a0ccee66d50b33ead43bb53117f4bafcef41461c68949ad11161272ff44",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_05/seed_20261123/validation_predictions.npz": "67f77832dbc603eebc7c50390b1e25dad438d431d1debebccf3c2cd6a6a17fd1",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_06/seed_20261121/validation_predictions.npz": "3a14c4cf569b5dea7aa59f04ae6256b9b48ef7cf4d18b5743f02a4e0d9e97791",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_06/seed_20261122/validation_predictions.npz": "be6adadac89c54295dca20cea3db870ed3a21dce9487a15d06c4e5b8a348a4e0",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/dense_mlp/fold_06/seed_20261123/validation_predictions.npz": "6b0eb9822aa7d69aed75f623a4f5aa0bf43533762741fdeff5cf9d3cdf58d7a4",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_01/seed_20261121/validation_predictions.npz": "62401acabc4d19131ac6ca0cd27ae3162d34b8d0723d886341235d0d85ea9c23",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_01/seed_20261122/validation_predictions.npz": "02547ef419dba0520f508df14536905b5cb334978326eea50193ea44d1a40657",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_01/seed_20261123/validation_predictions.npz": "8929cae125439a634df34cb83cbacb94fbdbdf3883fbc083e944ac15e14e77e8",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_02/seed_20261121/validation_predictions.npz": "de315158cd25b772c990701ea333c42e10884af81a866c2e7b49a39b1160cd5a",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_02/seed_20261122/validation_predictions.npz": "a2f7d9a652279c071d8a75bd2a4e2e2f2013cbbadc1df782b8cd1723e1cb3b11",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_02/seed_20261123/validation_predictions.npz": "744ab4b6bacdd19c1b1df46deb471c057f4260380688f3ec6fa2fcfaabfe8d46",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_03/seed_20261121/validation_predictions.npz": "f311e5354d6aeb1e5126fab6ede7e12d19647431523a37fe6aa5d313d1b681f6",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_03/seed_20261122/validation_predictions.npz": "fa03206eb6b617b5eadc91ecf3f4b308203e9675b9d3026a500ef81607ee3cc7",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_03/seed_20261123/validation_predictions.npz": "c5fdd9a4afb9aab6d5a7fcaab31263d205affcf3ef6481597a77f01560284ace",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_04/seed_20261121/validation_predictions.npz": "a3cbe3d833e95caf8d49901c23506a8218dbc0b726a54c83872181c31827c7ed",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_04/seed_20261122/validation_predictions.npz": "61d55e706966c72e24ae0639b0d51a5b5b4328f4507f069090d1b428e49a30c8",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_04/seed_20261123/validation_predictions.npz": "ed54155ddd0a63b1c38507a3296671b97ea89ab77dbc59859b64b3d4add28b35",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_05/seed_20261121/validation_predictions.npz": "3ffc5c05decaa8489e88420ac40e9ba2992908c2530035a6d61ba036fa334803",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_05/seed_20261122/validation_predictions.npz": "6affabe10f5e30596b867a7d38b39d9db2f26006a4e60e8068706631ee2c2e83",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_05/seed_20261123/validation_predictions.npz": "553550ca982624cf25441c55ed4a104d7790b8ce06c573d465fff09536a48a02",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_06/seed_20261121/validation_predictions.npz": "375a4f420b212d30fa2242510a3bca14810d471e28c90b758697ab91dec7bc56",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_06/seed_20261122/validation_predictions.npz": "1ffedf993880b3a782fd8737f85b7c947be026e0a0ee309c158ba9640ef7d3f0",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/neural/fourier_feature_operator/fold_06/seed_20261123/validation_predictions.npz": "edc274c6e7c6496a1a54a459daa28d2019321c9acefb4f82fb1dcfa977ff079e",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_01/validation_predictions.npz": "fefafd2a3bd7567fb94153ae811833750df8de7ddd2c95b762f06d1e68effcec",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_02/validation_predictions.npz": "d9ccff529cfc0807deb744c9219941e5b01529d1ef0033563938f5915f20c3ec",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_03/validation_predictions.npz": "444d3f0d72cc69f715b9a318093d758ab83a7b71eb12086fc58bca0c570892d6",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_04/validation_predictions.npz": "47208be7b44682efd9d1ab7770764978fbcdc7544184460ac81a9d0fa2094fb4",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_05/validation_predictions.npz": "cc1e9916643b88b3c72016b0fdb85606423dd04b314b9b6501ba265ab2cfc4b6",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/pod_ridge/fold_06/validation_predictions.npz": "7d1a16349bb33a8a6141df4de8229e1b42354cac323517971bf69bfb06f92741",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/protocol.json": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/summary.json": "305cbc6edc73772bafeb93bb8a4ec52a83e56bb6863f56d0b4f4f01a9c4a5fb1",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/verification.json": "df488558a7db5b9481013da410de3abbdac3f236a567866908c6e62ffd0c95f6"
+  },
+  "source_runs": {
+    "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+    "fno2d_cv": {
+      "directory": "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1",
+      "protocol_sha256": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+      "status": "completed_training_role_fno2d_case_cv",
+      "summary_sha256": "66837ebc5f2f993d99f03e54b2e1fbc9da037646d0122c3eee7ca56084d8cc8a",
+      "verification_sha256": "08284191e8c4c9b480033abeab8ca5741e6c14d5461c9890cadf631556acfa5d"
+    },
+    "fno2d_fold_assignment_sha256": "45a854ba60d8e761c51a83caa8bfd7f5ee8fd840059ad1124e267e33cc1aa7ce",
+    "operator_cv": {
+      "directory": "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1",
+      "protocol_sha256": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+      "status": "completed_training_role_operator_case_cv",
+      "summary_sha256": "305cbc6edc73772bafeb93bb8a4ec52a83e56bb6863f56d0b4f4f01a9c4a5fb1",
+      "verification_sha256": "df488558a7db5b9481013da410de3abbdac3f236a567866908c6e62ffd0c95f6"
+    },
+    "operator_fold_assignment_sha256": "45a854ba60d8e761c51a83caa8bfd7f5ee8fd840059ad1124e267e33cc1aa7ce"
+  },
+  "status": "prepared_operator_oof_ensemble_audit"
+}

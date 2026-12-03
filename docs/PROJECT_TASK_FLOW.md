@@ -13,8 +13,8 @@ This file is the recovery point for long, multi-stage work. After a context comp
 This pointer is the first place to read after context compression. It is deliberately short and operational; the detailed evidence and history remain below.
 
 - **Last verified checkpoint:** WP4 quarantine audit r3 is committed; WP5 evidence-readiness r2 is verified; WP6 evidence-readiness r6 is committed in `ab1482d`; grid/geometry boundary audit is committed in `71d4c5c`.
-- **Current action:** both WP6 spread/error audits are verified; preserve the validity exclusions, OOF row counts and calibration boundary. Do not retune against the two repeatedly reused third-cycle holdouts.
-- **Next eligible research action:** `P2-ADVANCED-OPERATOR` is the remaining optional model-development branch using current data. Start from a distinct low-cost hypothesis grounded in the completed MLP/DeepONet/Fourier-feature/POD-Ridge/FNO2D comparisons; do not rerun a completed comparison. Any proposed screen over two hours needs a concrete budget approval first. Full material calibration, failure linkage, long-horizon physical accuracy, energy closure, and independent uncertainty calibration remain input-gated.
+- **Current action:** the WP4 report consistency recheck and the fixed-weight operator ensemble audit are verified; preserve the OOF selection-bias disclosure and do not promote an ensemble from these reused labels.
+- **Next eligible research action:** `P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1` will localize where the four-family mean gains or loses against the Fourier-feature family mean using the same saved OOF predictions. This is a read-only diagnostic with no new training or solver calls. Do not rerun any operator training or comparison. Any later screen over two hours needs a concrete budget approval first. Full material calibration, failure linkage, long-horizon physical accuracy, energy closure, and independent uncertainty calibration remain input-gated.
 - **Hard stops:** longer-horizon physical accuracy, field-to-energy/COP claims, unseen material or geometry transfer, and full SMA calibration require new physical exports, independent labels, or a user-approved budget. They are not substitutes for a model-only experiment.
 - **No-repeat rule:** if a task appears in the completed table or has a `verification.json` whose checks all pass, do not regenerate it to recover context. WP5 evidence-readiness is complete, and its untracked report/evidence are not a request to commit WP5. WP6 evidence-readiness is already committed in `ab1482d`; both spread/error audits are verified. OOF r1 is superseded for its duplicate-row export defect; use only the unique-row r2 result.
 
@@ -121,8 +121,10 @@ If only the report is written, the task is not complete. If only a model checkpo
 | ID | State | Exact next action | Completion gate |
 |---|---|---|---|
 | `WP4-QUARANTINE-AUDIT-CURRENT` | `VERIFIED` | Current script passed `py_compile` and both generation and `--verify-only` against `evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/`. | Audit hash `cb2e87fe57884b28d5e114a75a76dd5477b59b55f065ff50235b0d3057459dbc`; 63/63 exact matches, 0 outside provenance, 0/43 in quarantine, no raw replay files, zero fresh solver/training calls. |
-| `WP4-DOC-CONSISTENCY` | `VERIFIED` | The stale pending sentence in the operator report was replaced with the completed FNO2D result and evidence pointer. | `rg` finds no pending statement for the completed matched FNO2D comparison. |
+| `WP4-DOC-CONSISTENCY` | `VERIFIED` | A follow-up check found one stale English sentence despite the earlier completion record; it now reports the completed matched FNO2D result and links its evidence. | Both language sections agree that the six-fold comparison completed; no pending-approval wording remains for FNO2D. |
 | `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, `25560c2`, and `94da5af` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
+| `P2-OPERATOR-OOF-ENSEMBLE-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Fixed equal-weight means were recomputed from saved OOF outputs: three neural operator families and the same set plus FNO2D. | `operator_equal_weight_oof_ensemble_20261203_r1/verification.json`; 78 saved prediction arrays hash-match, 37 unique cases are covered once, all entry gates are zero, and no training/solver/calibration/test access occurred. Exploratory only; no promotion. |
+| `P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1` | `OPEN` | Localize time, radius and channel regions where the verified four-family mean changes the error relative to the Fourier-feature family mean. | Use only the same 74 aligned OOF records; report signed RMSE changes by channel, stage, time bin and radial bin; bind source hashes; no weight fitting, training, solver, calibration or test access. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
 | `P0-MULTICYCLE-LONGER-HORIZON-BOUNDARY-AUDIT` | `VERIFIED` | Read-only inventory of the archived physical horizon and the saved 6/12-cycle model-only records. | 12 physical cases: 10 two-cycle and 2 three-cycle; 0 physical labels beyond cycle 3. The hash-linked boundary record is `evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json`; no training or solver calls. |
@@ -157,7 +159,7 @@ The queue contains only work that is still actionable or explicitly waiting for 
 
 - `P1-WP5-FULL-MATERIAL-CALIBRATION` — `BLOCKED_INPUT`. The WP5 evidence-readiness audit is closed and is not to be rerun or staged as current work. Full SMA material calibration is a distinct future scope requiring independent SMA observations, an identifiable constitutive parameterization, measurement/sensor sensitivity and frozen held-stage validation. No current input supports that work.
 
-### Current task record
+### Most recently completed task record
 
 ```text
 ID: P1-WP6-OOF-SPREAD-ERROR-20261203-R2
@@ -179,6 +181,48 @@ Verification record: evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/
 Local commit: `e7faf11` contains the two WP6 spread/error audits, their reports/evidence and this taskflow; no GitHub push.
 GitHub action: none
 Next dependent task: `P2-ADVANCED-OPERATOR`; first identify a distinct existing-data hypothesis from the completed operator comparison and estimate its budget. WP2 failure linkage, longer-horizon physical accuracy, energy closure and independent calibration remain input-gated.
+```
+
+### Current task record
+
+```text
+ID: P2-OPERATOR-OOF-ENSEMBLE-20261203-R1
+Revision: r1
+State: VERIFIED-OPEN-BOUNDARY
+Date opened: 2026-12-03
+Objective: Determine whether an unweighted mean across existing neural operator families reduces field error without weakening exact stage-entry preservation.
+Inputs and frozen split: saved six-fold, case-grouped OOF predictions from evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/ and evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/. Use the same 37 original training-role cases, stages 2 and 4, and the archived 50x101 grid. Calibration/test fields remain sealed.
+Candidates fixed before this audit: arithmetic mean of three seed-averaged families (Dense MLP, DeepONet, Fourier-feature operator); arithmetic mean of those three plus FNO2D. No learned weights, parameter-group routing, or post-hoc per-case gating. Compare with each family seed-mean, especially Fourier-feature operator. POD/Ridge remains a separately reported deterministic reference and is not included in the neural average.
+Selection-bias disclosure: a preliminary, non-persisted exploratory screen evaluated POD-to-neural convex weights in 0.25 increments against these same OOF labels. It informed this diagnostic's scope, so all resulting comparisons are exploratory; no model promotion or independent-performance claim is permitted.
+Code entry point: examples/audit_operator_equal_weight_ensemble.py
+Output directory: evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/
+Expected budget: under 2 minutes CPU; saved prediction arrays only.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: verify source run verification and hashes; identical six fold holdouts and dataset content hashes; 37 unique case hashes, each held out exactly once; aligned targets/groups/stages across every saved neural seed; finite predictions; exact entry preservation before and after averaging; deterministic overall, Parameter 1/Parameter 2, stage and case-level summaries; report all fixed candidates and the selection-bias limitation; training calls 0; solver calls 0.
+Verification record: evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/verification.json; generation and --verify-only passed. The four-family mean is 0.425 K full-field RMSE, 0.439 K SMA and 0.411 K HTF; no candidate was promoted.
+Local commit: pending with the report, audit script, evidence bundle and task-flow update; no GitHub push.
+Next dependent task: P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1.
+```
+
+### Current task record
+
+```text
+ID: P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1
+Revision: r1
+State: OPEN
+Date opened: 2026-12-03
+Objective: Explain the four-family equal-mean result by locating where it improves or worsens the Fourier-feature family mean in time, radius and field channel.
+Inputs and frozen split: evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/summary.json and the 78 hash-bound saved prediction arrays listed in its protocol. Use 37 original training-role cases, stages 2 and 4, and the 2-channel 50x101 field grid. Calibration/test fields remain sealed.
+Hypothesis / reason this is not a repeat: the fixed-weight audit established a pooled improvement but a SMA trade-off. This diagnostic decomposes that trade-off spatially and temporally without fitting another model or selecting weights.
+Code entry point: examples/audit_operator_residual_localization.py
+Output directory: evidence/local_studies/operator_residual_localization_20261203_r1/
+Expected budget: under 2 minutes CPU; saved arrays only.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: verify the upstream ensemble bundle, recompute aligned predictions and truth, report signed RMSE and bias changes for each channel, stage, time bin and radial bin, include Parameter 1/Parameter 2 counts, preserve exact entry gates, and write a verification record with zero training/solver calls. No candidate promotion.
 ```
 
 ### P2: advanced operators and release readiness
@@ -217,6 +261,8 @@ Next dependent task:
 - **2026-12-03 / `flow-20261203-01`:** Created the persistent task flow after identifying that context compression could cause a completed FNO2D comparison to be mistaken for a pending run. Recorded the matched six-fold FNO2D result as verified and added an explicit no-rerun guard.
 - **2026-12-03 / `wp4-audit-r3`:** Regenerated the current WP4 quarantine audit after the audit script's output pointer was finalized. The r3 evidence is the current verification target; r1/r2 remain historical snapshots.
 - **2026-12-03 / `doc-sync-fno2d`:** Corrected the stale pending sentence in `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md` so the operator comparison report points to the completed matched FNO2D report.
+- **2026-12-03 / `doc-sync-recheck-diagnosis`:** A direct content check found the English pending-approval sentence still present in the committed report, contrary to the earlier ledger assertion. No model result or checkpoint was rerun; the discrepancy was isolated to report text.
+- **2026-12-03 / `doc-sync-recheck-verified`:** Replaced the stale English sentence with the completed 18-fit result and report link. The English and Chinese sections now agree; no training or physical-solver calls were made.
 - **2026-12-03 / `local-commit-25560c2`:** Finalized the ledger checkpoint after the audit and report corrections. No GitHub push was made.
 - **2026-12-03 / `late-time-recheck`:** Independently replay-verified the saved third-cycle comparison and the protected Parameter 1 SMA screen. No new training or physical-solver calls were made.
 - **2026-12-03 / `memory-audit-r4-diagnosis`:** The HTF stage-propagation verifier passed. The c3s4 memory verifier stopped on a precise source-hash mismatch: the saved protocol binds `hierarchical_operator.py` to the pre-adapter hash, while the current source is later. The failed verification is preserved; the repair is a new current-source replay, not a blind retry.

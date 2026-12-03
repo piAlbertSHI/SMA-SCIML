@@ -1,0 +1,372 @@
+{
+  "model_decision": "No candidate promoted; use the existing Fourier-feature operator and MLP results as the verified reference until independent evaluation is available.",
+  "paired_candidate_comparisons": {
+    "four_family_equal_mean": {
+      "case_level_change_vs_fourier_feature_family_mean": {
+        "by_parameter_group": {
+          "1": {
+            "case_count": 31,
+            "improved_cases": 27,
+            "mean_case_rmse_change_K": -0.04960224559275682,
+            "median_case_rmse_change_K": -0.05608077618740903,
+            "unchanged_cases": 0,
+            "worsened_cases": 4
+          },
+          "2": {
+            "case_count": 6,
+            "improved_cases": 4,
+            "mean_case_rmse_change_K": 0.019109621453136754,
+            "median_case_rmse_change_K": -0.056846254740898494,
+            "unchanged_cases": 0,
+            "worsened_cases": 2
+          }
+        },
+        "overall": {
+          "case_count": 37,
+          "improved_cases": 31,
+          "mean_case_rmse_change_K": -0.0384597806663957,
+          "median_case_rmse_change_K": -0.05608077618740903,
+          "unchanged_cases": 0,
+          "worsened_cases": 6
+        }
+      },
+      "relative_change_vs_fourier_feature_family_mean_percent": {
+        "field_rmse_K": -3.159843388780692,
+        "htf_rmse_K": -10.55093314619927,
+        "sma_rmse_K": 5.100347222345936
+      }
+    },
+    "three_family_equal_mean": {
+      "case_level_change_vs_fourier_feature_family_mean": {
+        "by_parameter_group": {
+          "1": {
+            "case_count": 31,
+            "improved_cases": 18,
+            "mean_case_rmse_change_K": -0.0005509539666411588,
+            "median_case_rmse_change_K": -0.005264472546875121,
+            "unchanged_cases": 0,
+            "worsened_cases": 13
+          },
+          "2": {
+            "case_count": 6,
+            "improved_cases": 4,
+            "mean_case_rmse_change_K": -0.008142043519817668,
+            "median_case_rmse_change_K": -0.013640197900499973,
+            "unchanged_cases": 0,
+            "worsened_cases": 2
+          }
+        },
+        "overall": {
+          "case_count": 37,
+          "improved_cases": 22,
+          "mean_case_rmse_change_K": -0.0017819414617508628,
+          "median_case_rmse_change_K": -0.005934394438838864,
+          "unchanged_cases": 0,
+          "worsened_cases": 15
+        }
+      },
+      "relative_change_vs_fourier_feature_family_mean_percent": {
+        "field_rmse_K": -0.018018097994998428,
+        "htf_rmse_K": -9.663504646001964,
+        "sma_rmse_K": 10.54561611132494
+      }
+    }
+  },
+  "prediction_aggregation": {
+    "POD_Ridge_inclusion": "Reported as a separate deterministic baseline; excluded from neural family means.",
+    "candidate_stage": "Arithmetic mean across the included family means; fixed equal family weights.",
+    "candidate_weights": {
+      "four_family_equal_mean": {
+        "DeepONet": 0.25,
+        "Dense MLP": 0.25,
+        "FNO2D": 0.25,
+        "Fourier-feature operator": 0.25
+      },
+      "three_family_equal_mean": {
+        "DeepONet": 0.3333333333333333,
+        "Dense MLP": 0.3333333333333333,
+        "Fourier-feature operator": 0.3333333333333333
+      }
+    },
+    "first_stage": "Arithmetic mean of the three saved seed predictions within each neural family and fold.",
+    "weight_fitting_or_case_routing": false
+  },
+  "scores": {
+    "DeepONet": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6247208667352723,
+          "htf_rmse_K": 0.7040906448325969,
+          "sma_rmse_K": 0.5336747010381488
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.9514935983210545,
+          "htf_rmse_K": 0.9695001061936132,
+          "sma_rmse_K": 0.9331396891047287
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.7401408942128574,
+          "htf_rmse_K": 0.8640163983958035,
+          "sma_rmse_K": 0.5908407144701189
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.632290702747596,
+          "htf_rmse_K": 0.6237175047887824,
+          "sma_rmse_K": 0.6407492019364152
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.6883313432015343,
+        "htf_rmse_K": 0.7535077512795739,
+        "sma_rmse_K": 0.6163003689994487
+      }
+    },
+    "Dense MLP": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.42032780430635835,
+          "htf_rmse_K": 0.35822776634559533,
+          "sma_rmse_K": 0.4743667289819704
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6488639518562254,
+          "htf_rmse_K": 0.3986941302277131,
+          "sma_rmse_K": 0.8264937063032745
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4648408299697148,
+          "htf_rmse_K": 0.4356201025383543,
+          "sma_rmse_K": 0.4923302963238606
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4653195051729124,
+          "htf_rmse_K": 0.27717035475527446,
+          "sma_rmse_K": 0.596842590834102
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.46508022915476493,
+        "htf_rmse_K": 0.36509469955799895,
+        "sma_rmse_K": 0.5470878352293641
+      }
+    },
+    "FNO2D": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.3645576860987621,
+          "htf_rmse_K": 0.4250320097317151,
+          "sma_rmse_K": 0.2918088478624086
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 1.3104124626693108,
+          "htf_rmse_K": 1.1402935925108966,
+          "sma_rmse_K": 1.4608532327091208
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6410282616312843,
+          "htf_rmse_K": 0.657497332018426,
+          "sma_rmse_K": 0.6241247654185053
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6072128456842341,
+          "htf_rmse_K": 0.5404819986557794,
+          "sma_rmse_K": 0.6673035958669375
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.6243495303810085,
+        "htf_rmse_K": 0.6018403162310972,
+        "sma_rmse_K": 0.6460750002382267
+      }
+    },
+    "Fourier-feature operator": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.38023000257303935,
+          "htf_rmse_K": 0.43055241177280335,
+          "sma_rmse_K": 0.3221402341062187
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6658170622824283,
+          "htf_rmse_K": 0.588502948099504,
+          "sma_rmse_K": 0.735043536758877
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.43222555640559135,
+          "htf_rmse_K": 0.5121764653251052,
+          "sma_rmse_K": 0.3336362264313146
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.44633912863146347,
+          "htf_rmse_K": 0.400785953664058,
+          "sma_rmse_K": 0.48765546735434
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.4393390202096879,
+        "htf_rmse_K": 0.45986634595680465,
+        "sma_rmse_K": 0.41780437194212505
+      }
+    },
+    "POD/Ridge": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 1.0677794211473903,
+          "htf_rmse_K": 1.3234780332163318,
+          "sma_rmse_K": 0.727125628791574
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 1.5168374610366893,
+          "htf_rmse_K": 1.7310255845741518,
+          "sma_rmse_K": 1.2669420633786599
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 1.2958786325682123,
+          "htf_rmse_K": 1.6269800390624083,
+          "sma_rmse_K": 0.843527600725788
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.9886501443562714,
+          "htf_rmse_K": 1.122435330212089,
+          "sma_rmse_K": 0.833664887927416
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 1.1525472958370377,
+        "htf_rmse_K": 1.3976632495017955,
+        "sma_rmse_K": 0.8386107435959891
+      }
+    },
+    "four_family_equal_mean": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.337141589938917,
+          "htf_rmse_K": 0.3623804109553407,
+          "sma_rmse_K": 0.30985374144734823
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.7273117891594583,
+          "htf_rmse_K": 0.6041113265444713,
+          "sma_rmse_K": 0.832474853939351
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.4279704959611004,
+          "htf_rmse_K": 0.47189559580668194,
+          "sma_rmse_K": 0.3789881759166599
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.42292775201935867,
+          "htf_rmse_K": 0.3401850459797625,
+          "sma_rmse_K": 0.4919450186230603
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.4254565952252582,
+        "htf_rmse_K": 0.41134615523303275,
+        "sma_rmse_K": 0.4391138456213151
+      }
+    },
+    "three_family_equal_mean": {
+      "by_parameter_group": {
+        "Parameter 1": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.3832051091390964,
+          "htf_rmse_K": 0.391583512564207,
+          "sma_rmse_K": 0.3746393786409687
+        },
+        "Parameter 2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.6566189247586255,
+          "htf_rmse_K": 0.5215333420154836,
+          "sma_rmse_K": 0.7683097017925178
+        }
+      },
+      "by_stage": {
+        "stage_2": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.43692671936866595,
+          "htf_rmse_K": 0.4822067318359875,
+          "sma_rmse_K": 0.3863762207597486
+        },
+        "stage_4": {
+          "entry_max_abs_error_K": 0.0,
+          "field_rmse_K": 0.44158067274763213,
+          "htf_rmse_K": 0.3356129995760375,
+          "sma_rmse_K": 0.5266411449973096
+        }
+      },
+      "overall": {
+        "entry_max_abs_error_K": 0.0,
+        "field_rmse_K": 0.43925985967449627,
+        "htf_rmse_K": 0.4154271402498694,
+        "sma_rmse_K": 0.4618644171034738
+      }
+    }
+  },
+  "selection_bias_and_scope": "Exploratory only. A preliminary non-persisted screen inspected convex blend weights against these same OOF labels. The fixed means are useful diagnostics but do not provide an independent model-selection estimate, promotion evidence, calibration/test performance, material transfer, or physical-solver replacement evidence.",
+  "status": "computed_training_role_operator_oof_ensemble_audit",
+  "study_design": {
+    "calibration_and_test_fields_read": false,
+    "evaluated_stages": [
+      2,
+      4
+    ],
+    "field_shape_per_record": [
+      2,
+      50,
+      101
+    ],
+    "fold_count": 6,
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "held_out_field_records": 74,
+    "metric": "Pooled RMSE over held-out case records, both field channels and all 50x101 grid nodes.",
+    "parameter_group_case_counts": {
+      "Parameter 1": 31,
+      "Parameter 2": 6
+    },
+    "training_role_cases": 37
+  }
+}
