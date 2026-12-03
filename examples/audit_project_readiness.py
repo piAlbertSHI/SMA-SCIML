@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261130_r125"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/project_readiness_20261203_r131"
 
 
 def _read(path: Path) -> dict[str, object]:
@@ -94,6 +94,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_archive_components": ROOT / "evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json",
         "wp2_wp4_replay_recovery": ROOT / "evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json",
         "wp4_fno2d_resolution_transfer": ROOT / "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json",
+        "wp4_quarantine_scan": ROOT / "evidence/local_studies/wp4_quarantine_candidate_scan_20261202_r2/verification.json",
+        "wp4_fno2d_training_fit_gap": ROOT / "evidence/local_studies/fno2d_training_fit_gap_20261202_r1/verification.json",
+        "wp4_fno2d_log_pressure_screen": ROOT / "evidence/local_studies/fno2d_log_pressure_screen_20261202_r2/verification.json",
+        "wp4_fno2d_pressure_support_response": ROOT / "evidence/local_studies/fno2d_pressure_support_response_20261203_r2/verification.json",
         "hro_c3s4_htf_gradient_localization": ROOT / "evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/audit.json",
         "hro_htf_mid_proxy_gradient": ROOT / "evidence/local_studies/hro_htf_mid_proxy_gradient_20261128_r1/audit.json",
         "hro_htf_early_outer_tradeoff": ROOT / "evidence/local_studies/hro_htf_early_outer_tradeoff_20261128_r1/summary.json",
@@ -197,6 +201,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
         "wp2_wp4_archive_components": "verified_legacy_components_current_replay_missing",
         "wp2_wp4_replay_recovery": "passed_learning_integrity_audit",
         "wp4_fno2d_resolution_transfer": "completed_fno2d_resolution_transfer_diagnostic",
+        "wp4_quarantine_scan": "verified_wp4_quarantine_candidates_not_replayable",
+        "wp4_fno2d_training_fit_gap": "verified_training_role_fno2d_fit_gap_audit",
+        "wp4_fno2d_log_pressure_screen": "verified_fno2d_log_pressure_multiseed_training_role_screen",
+        "wp4_fno2d_pressure_support_response": "verified_fno2d_pressure_support_response_audit",
         "hro_c3s4_htf_gradient_localization": "completed_hro_c3s4_htf_gradient_localization",
         "hro_htf_mid_proxy_gradient": "completed_hro_htf_mid_proxy_gradient",
         "hro_htf_early_outer_tradeoff": "completed_hro_htf_early_outer_tradeoff_audit",
@@ -324,6 +332,10 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
             "legacy WP2-WP4 component inventory with current replay incompatibility recorded",
             "current WP2-WP4 existing-data replay recovered from the adjacent archived dataset",
             "checkpoint-only c3s4 HTF gradient localization with no selection or promotion",
+            "WP4 same-case quarantine scan with no exact request match or replayable raw bundle",
+            "18-checkpoint FNO2D training-versus-held-out fit-gap audit",
+            "three-seed FNO2D pressure-coordinate sensitivity screen with repaired JSON replay gate",
+            "six-case FNO2D pressure-support response join with descriptive boundary preserved",
             "all-radius mid-time HTF proxy gradient alignment audit on the fitting split",
             "early-outer HTF time-radius trade-off audit with material-stratified rejection evidence",
             "matched early-outer HTF continuation gate rejection with exact sampling alignment",
