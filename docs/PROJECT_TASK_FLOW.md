@@ -1,0 +1,155 @@
+# SMA-SCIML continuous task flow
+
+**Ledger version:** 2026-12-03 / `flow-20261203-01`  
+**Repository:** `SMA-SCIML`  
+**Working branch:** `codex/hro-sma-rollout-repair`  
+**Latest recorded commit at ledger creation:** `6ead234`  
+**GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
+
+This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
+
+## 1. Restore protocol after context compression
+
+Run these checks in order:
+
+1. Read this ledger from top to bottom.
+2. Read the latest `docs/PROJECT_STATUS.md` and the report named in the relevant task row.
+3. Inspect `git status --short --branch`; preserve unrelated changes and never stage the whole worktree.
+4. Check for a live process. If one exists, identify its exact PID/session and reuse it; do not launch a second copy.
+5. For any proposed experiment, open its `protocol.json`, `summary.json`, and `verification.json` (or the equivalent audit record) before deciding that it is unfinished.
+6. Compare the requested work with the task IDs below. If an ID is already complete, move to the next open ID or perform only the missing documentation/audit step.
+7. Write a new ledger entry before starting a new computation. The entry must state the input data, expected output directory, budget, solver-call policy, and completion gate.
+
+The ledger is authoritative for workflow state. Historical chat text is context only and can be stale.
+
+## 2. Non-repeat and evidence rules
+
+### Completion states
+
+- `OPEN`: planned but not started.
+- `ACTIVE`: a foreground process is currently running; its PID and session are recorded in the entry.
+- `VERIFY_PENDING`: the run exists but replay, hash, or gate checks are incomplete.
+- `VERIFIED`: the result exists, the independent verification passed, and no required scientific gate is missing for the stated claim.
+- `COMMITTED`: the relevant source, evidence, and report have been committed locally.
+- `REJECTED`: the candidate was tested and failed its stated gate; preserve it as a negative result and do not rerun without a new hypothesis.
+- `SUPERSEDED`: a newer evidence revision replaced the record; retain the old record as history.
+- `BLOCKED_INPUT`: the next step requires user data, an approved physical-simulation budget, or a missing external artifact.
+
+### A task may advance only when
+
+- its output directory and protocol are unique;
+- the result summary and verification record agree;
+- the relevant checkpoint replay or deterministic recomputation passes;
+- the run did not read sealed calibration/test data outside its protocol;
+- physical solver calls equal the protocol declaration;
+- the result is written into this ledger and the appropriate project report.
+
+If only the report is written, the task is not complete. If only a model checkpoint exists, the task is `VERIFY_PENDING`.
+
+### Do not repeat these actions
+
+- Do not rerun the matched six-fold FNO2D comparison. It is complete and verified (18 fits, 139.3 minutes, zero physical-solver calls).
+- Do not rerun the four-fold eight-case FNO2D capacity comparison. It is a historical completed screen.
+- Do not rerun the FNO2D Parameter 2 localization, side-state range, pressure-support, or log-pressure diagnostics unless a new, explicitly stated hypothesis changes the protocol.
+- Do not rerun HRO or multicycle training simply to regenerate a chart; use the saved checkpoints and predictions first.
+- Do not restart a process because a tool call yielded a session ID. Reuse the original foreground session until natural exit.
+- Do not treat a stale report sentence as evidence that an already completed experiment is pending. Check the evidence directory and verification record.
+
+## 3. Execution and budget contract
+
+- Existing data only unless a task is explicitly approved for new data.
+- No physical simulation reruns for WP2–WP4 learning audits unless the user approves the required budget.
+- Runs estimated at **two hours or less** may start directly when they are within the current objective.
+- Runs estimated at **more than two hours** require a concrete user approval stating the number of fits, updates, expected CPU time, data split, and solver-call policy.
+- Use one real foreground process, one session, and one natural wait. No timer, watchdog, background monitor, polling loop, heartbeat automation, or deliberate retry.
+- After a nonzero exit or failed gate: preserve the failed evidence, diagnose the cause, apply a targeted repair, and verify the repair before any new run.
+- Use `Parameter 1` and `Parameter 2` in reports, figures, filenames, and user-facing explanations. Internal legacy aliases may remain in source compatibility code but must not leak into presentation artifacts.
+
+## 4. Current state ledger
+
+### Completed or verified work
+
+| ID | State | Evidence / report | Result that must not be rerun |
+|---|---|---|---|
+| `WP2-SCALAR-RELIABILITY` | `VERIFIED` | `docs/WP2_SCALAR_RELIABILITY.md` and its linked audit records | Scalar proxy baselines, split checks, and replay checks are complete. |
+| `WP3-RESTART-SERIALIZATION` | `VERIFIED` | `docs/WP3_WP4_AUDIT_20261202.md` | Existing HRO checkpoints replayed across sealed cases and cycle boundaries; do not retrain for this audit. |
+| `WP4-EXPORT-SEMANTICS` | `VERIFIED-OPEN-GATE` | `docs/HRO_ENERGY_BOUNDARY_AUDIT.md`, `docs/WP3_WP4_AUDIT_20261202.md` | Source-to-export audit is complete; the missing physical fields remain an open scientific boundary. |
+| `WP4-FNO2D-CASE-CV` | `VERIFIED` | `docs/FNO2D_CASE_CV_20261201.md`, `evidence/local_studies/fno2d_case_cv_20261201_r1/` | Four-fold capacity screen on eight cases is complete; FNO2D remains a research branch. |
+| `WP4-OPERATOR-ROLE-CV` | `VERIFIED` | `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md`, `evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/` | Six-fold MLP, DeepONet, Fourier-feature operator and POD/Ridge comparison is complete. |
+| `WP4-FNO2D-MATCHED-CV` | `VERIFIED` | `docs/WP4_FNO2D_TRAINING_ROLE_CV_20261202.md`, `evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/` | Same six folds, three seeds, 18 fits, 150 updates/fit, 139.3 CPU minutes, zero solver calls, 18/18 replay pass. **Do not restart.** |
+| `WP4-FNO2D-P2-DIAGNOSTICS` | `VERIFIED` | `docs/WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md`, `docs/WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md` | Saved-OOF localization and input/pressure diagnostics are complete; no causal claim was established. |
+| `WP4-FNO2D-PRESSURE-SUPPORT` | `VERIFIED` | `docs/WP4_FNO2D_PRESSURE_SUPPORT_RESPONSE_20261203.md`, `evidence/local_studies/fno2d_pressure_support_response_20261203_r2/` | Multiseed pressure-coordinate screen and audit are complete; no automatic model promotion. |
+| `HRO-MULTICYCLE-ARCHIVE` | `VERIFIED` | `docs/HRO_12H_STAGE_REPORT.md` and linked `hro_archived_multicycle_*` evidence | Existing-data multicycle exposure, continuation, and error localization are complete for the recorded cohorts. |
+| `HRO-THIRD-CYCLE-SCREENS` | `VERIFIED-RESEARCH-CANDIDATES` | `docs/HRO_12H_STAGE_REPORT.md` and linked HRO reports | Protected and specialized candidates are recorded; rejected trade-offs remain negative evidence. |
+
+### Current task in progress
+
+| ID | State | Exact next action | Completion gate |
+|---|---|---|---|
+| `WP4-QUARANTINE-AUDIT-CURRENT` | `VERIFIED` | Current script passed `py_compile` and both generation and `--verify-only` against `evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/`. | Audit hash `cb2e87fe57884b28d5e114a75a76dd5477b59b55f065ff50235b0d3057459dbc`; 63/63 exact matches, 0 outside provenance, 0/43 in quarantine, no raw replay files, zero fresh solver/training calls. |
+| `WP4-DOC-CONSISTENCY` | `VERIFIED` | The stale pending sentence in the operator report was replaced with the completed FNO2D result and evidence pointer. | `rg` finds no pending statement for the completed matched FNO2D comparison. |
+| `LOCAL-COMMIT-AUDIT-BUNDLE` | `ACTIVE-LOCAL` | Stage only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commit created; unrelated existing worktree changes remain unstaged; no GitHub push. |
+
+## 5. Ordered open work queue
+
+The queue is deliberately ordered. Complete the first open item that does not depend on a missing physical field or a user decision. Add a new row when a result changes the order.
+
+### P0: current model and existing-data stability
+
+1. `P0-HRO-LATE-TIME-RECHECK` — reconcile the late-time SMA/HTF error conclusions against the already completed protected candidates and record only missing audits. Reuse saved predictions; no retraining unless a new hypothesis is written.
+2. `P0-HRO-THIRD-CYCLE-PROPAGATION` — quantify error propagation from entry fields, hidden state, and stage restart using archived predictions and continuation records. Separate early-entry and late-platform effects.
+3. `P0-MULTICYCLE-LONGER-HORIZON` — determine whether any existing cohort supports a longer forecast without new simulation. If not, mark `BLOCKED_INPUT` instead of manufacturing evidence.
+
+### P0: physical and energy contract
+
+4. `P0-ENERGY-CONTRACT-FIELD-MATRIX` — keep the eight missing boundaries explicit: signed mass flow, pressure command, port-temperature ownership, mechanical work, capacity/latent storage, restart storage ownership, ambient heat, and independent closure residual. This is an audit/document task until the required fields are available.
+5. `P0-FIELD-TO-ENERGY-GATE` — do not claim autonomous COP/SCP prediction until the independent energy closure and field-to-energy contract pass.
+
+### P1: generalization and WP2/WP5/WP6
+
+6. `P1-MATERIAL-GENERALIZATION` — identify whether a third material/parameter group exists in the archive. If absent, record the boundary and request a new-data decision; do not relabel Parameter 1/2 as unseen transfer.
+7. `P1-GRID-GEOMETRY-GENERALIZATION` — use existing resolution-transfer and coordinate-grid evidence first; require a frozen-case audit before any new fit.
+8. `P1-WP2-FAILURE-LINKAGE` — complete the independent failure-label reliability and link scalar failure events to the state/field model without mixing non-exportable negatives with physical failures.
+9. `P1-WP5-INVERSE-SENSITIVITY` — finish noise, observation-location, identifiability-interval, and end-of-sequence stability checks using existing manufactured-heat data.
+10. `P1-WP6-UNCERTAINTY-ACTIVE-LEARNING` — document calibration, extrapolation risk, frozen-solver replay and rejection rules. Treat current ensemble spread as descriptive until independent calibration passes.
+
+### P2: advanced operators and release readiness
+
+11. `P2-ADVANCED-OPERATOR` — consider 2-D FNO, graph operators, topology transfer, and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval.
+12. `P2-PUBLIC-RELEASE-AUDIT` — clean-environment install, inference smoke test, browser showcase check, license review, data/weight authorization, and private-to-public release gate. No public change is implied by local completion.
+
+## 6. Per-task record template
+
+Copy this block when adding a task. Never overwrite the old record; append a new revision when inputs or code change.
+
+```text
+ID:
+Revision:
+State:
+Date opened:
+Objective:
+Inputs and frozen split:
+Existing evidence checked:
+Hypothesis / reason this is not a repeat:
+Code entry point:
+Output directory:
+Expected budget:
+Physical solver calls allowed:
+Calibration/test data allowed:
+Completion gate:
+Failure diagnosis and repair:
+Verification record:
+Local commit:
+GitHub action:
+Next dependent task:
+```
+
+## 7. Change log
+
+- **2026-12-03 / `flow-20261203-01`:** Created the persistent task flow after identifying that context compression could cause a completed FNO2D comparison to be mistaken for a pending run. Recorded the matched six-fold FNO2D result as verified and added an explicit no-rerun guard.
+- **2026-12-03 / `wp4-audit-r3`:** Regenerated the current WP4 quarantine audit after the audit script's output pointer was finalized. The r3 evidence is the current verification target; r1/r2 remain historical snapshots.
+- **2026-12-03 / `doc-sync-fno2d`:** Corrected the stale pending sentence in `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md` so the operator comparison report points to the completed matched FNO2D report.
+
+## 8. Rule for updating this ledger
+
+Every meaningful run, audit, failure, repair, or user decision adds one dated line to the change log and updates exactly one task state. If the next action changes because of new evidence, revise the ordered queue and record why. The ledger must be updated before the next long process starts and after its natural exit, before any new task is selected.

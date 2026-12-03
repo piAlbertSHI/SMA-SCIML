@@ -17,7 +17,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "evidence/local_studies/wp4_quarantine_candidate_scan_20261202_r1"
+DEFAULT_OUTPUT = ROOT / "evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3"
 REQUIRED_RAW_FILES = {
     "source_artifact": "sciml_case_v11.mat",
     "run_result": "run_result.mat",
@@ -147,6 +147,8 @@ def build_audit(solver_root: Path, dataset_root: Path) -> dict[str, Any]:
         "non_provenance_directories": 0,
         "quarantine_directories": 0,
         "current_request_hash_matches": 0,
+        "exact_request_hash_matches_anywhere": 0,
+        "exact_request_hash_matches_outside_declared_provenance": 0,
         "exact_request_hash_matches_in_quarantine": 0,
         "request_output_directories_present": 0,
         "source_artifact_anywhere": 0,
@@ -204,6 +206,11 @@ def build_audit(solver_root: Path, dataset_root: Path) -> dict[str, Any]:
             candidate_request_path = candidate / "sciml_case_request.json"
             candidate_request_hash = _sha(candidate_request_path) if candidate_request_path.is_file() else None
             exact_request_match = candidate_request_hash == row["source_request_sha256"]
+            if exact_request_match:
+                counts["exact_request_hash_matches_anywhere"] += 1
+                counts["exact_request_hash_matches_outside_declared_provenance"] += int(
+                    not in_declared
+                )
             if in_quarantine and exact_request_match:
                 exact_quarantine_match = True
             candidate_request = _read_json(candidate_request_path) if candidate_request_path.is_file() else {}
@@ -275,6 +282,14 @@ def build_audit(solver_root: Path, dataset_root: Path) -> dict[str, Any]:
         parameter_counts[parameter_label]["cases"] += 1
         parameter_counts[parameter_label]["quarantine_case_ids"] += int(bool(quarantine_candidates))
         counts["exact_request_hash_matches_in_quarantine"] += int(exact_quarantine_match)
+        exact_anywhere = sum(
+            int(candidate["request_hash_matches_current"])
+            for candidate in candidate_records
+        )
+        exact_outside_declared = sum(
+            int(candidate["request_hash_matches_current"] and not candidate["in_declared_provenance"])
+            for candidate in candidate_records
+        )
         per_case.append({
             "case_key": case_key,
             "parameter_label": parameter_label,
@@ -282,6 +297,8 @@ def build_audit(solver_root: Path, dataset_root: Path) -> dict[str, Any]:
             "request_output_directory_present": output_exists,
             "candidate_directory_count": len(candidates),
             "case_spec_match_in_any_candidate": case_spec_matches,
+            "exact_request_hash_match_count_anywhere": exact_anywhere,
+            "exact_request_hash_match_count_outside_declared_provenance": exact_outside_declared,
             "quarantine_candidate_count": len(quarantine_candidates),
             "quarantine_request_hash_match": exact_quarantine_match,
             "candidates": candidate_records,
@@ -359,6 +376,10 @@ def verify(output: Path, solver_root: Path, dataset_root: Path) -> dict[str, Any
         raise ValueError("Unexpected dataset case count")
     if counts["current_request_hash_matches"] != 63:
         raise ValueError("Not all current source requests match their recorded hashes")
+    if counts["exact_request_hash_matches_anywhere"] < 63:
+        raise ValueError("Not every current request directory was found during the same-case scan")
+    if counts["exact_request_hash_matches_outside_declared_provenance"] != 0:
+        raise ValueError("An exact request match exists outside the declared provenance roots")
     if counts["exact_request_hash_matches_in_quarantine"] != 0:
         raise ValueError("A quarantine request unexpectedly matches a current dataset request")
     if any(counts[f"{name}_anywhere"] for name in REQUIRED_RAW_FILES):
@@ -372,6 +393,10 @@ def verify(output: Path, solver_root: Path, dataset_root: Path) -> dict[str, Any
         "audit_sha256": _sha(output / "audit.json"),
         "case_count": saved["case_count"],
         "case_directory_counts": counts,
+        "exact_request_hash_matches_anywhere": counts["exact_request_hash_matches_anywhere"],
+        "exact_request_hash_matches_outside_declared_provenance": counts[
+            "exact_request_hash_matches_outside_declared_provenance"
+        ],
         "exact_request_hash_matches_in_quarantine": counts["exact_request_hash_matches_in_quarantine"],
         "fresh_solver_calls": 0,
         "fresh_training_calls": 0,
