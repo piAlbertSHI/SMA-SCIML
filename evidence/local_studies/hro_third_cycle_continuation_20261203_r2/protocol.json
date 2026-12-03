@@ -1,0 +1,24 @@
+{
+  "status": "written_before_hro_third_cycle_continuation_comparison",
+  "experiment": "hro_third_cycle_continuation_20261203_r2",
+  "runs": {
+    "ordinary_continuation": "evidence/local_studies/hro_composite_postselection_three_cycle_20261127_r1/ordinary_continuation",
+    "selected_composite": "evidence/local_studies/hro_composite_postselection_three_cycle_20261127_r1/selected_composite"
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "sealed_test_case_count": 4,
+  "third_cycle_field_row_count": 4,
+  "third_cycle_case_ids": [
+    "confirm_temporal12_06_confirm50_reca_011_r38_t190_p0972_v1230_t2p4_1c_3c",
+    "confirm_temporal12_12_confirm50_recas_031_r38_t190_p1752_v1230_t2p4_1c_3c"
+  ],
+  "data_snapshot_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "data_provenance_sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation_limit": "Historical saved-prediction comparison; no checkpoint promotion or independent generalization claim."
+}

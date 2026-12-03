@@ -351,3 +351,13 @@ independent material/grid, energy closure and long-horizon truth remain open.
 该分支登记为本地研究候选，不替换默认检查点，因为独立材料/网格、能量闭合和长时真值
 仍未完成。完整协议与结果见
 [HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)。
+
+## Third-cycle continuation comparison / 第三循环续接对照
+
+The sealed historical replay now separates the ordinary continuation from the selected composite checkpoint by parameter group, stage, normalized time and radius. Across the four third-cycle field rows and both channels, the arithmetic mean of the non-entry time-radius RMSE windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**). The Parameter 2 mean change is **−3.35%**, while the Parameter 1 mean change is only **−0.06%** because local regressions offset local gains. The largest localized regression is Parameter 1 c3s4 SMA at late time and middle radius (**+12.27%**); the largest improvement is Parameter 2 c3s2 SMA at late time and center radius (**−14.14%**). This confirms a targeted late-SMA benefit with a remaining Parameter 1 trade-off, so the composite checkpoint remains a research continuation and the protected-state reference remains the default.
+
+第三循环封存历史回放现已按参数组、阶段、归一化时间和径向位置，将普通续接与复合检查点分开比较。四个第三循环场记录、两个通道合并后，非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）。Parameter 2 平均变化为 **−3.35%**，Parameter 1 平均变化仅为 **−0.06%**，因为局部收益与局部退步相互抵消。最大局部退步是 Parameter 1 的 c3s4 SMA 后段中间径向区域（**+12.27%**）；最大改善是 Parameter 2 的 c3s2 SMA 后段中心径向区域（**−14.14%**）。该结果确认了有针对性的 SMA 后段收益，同时保留 Parameter 1 取舍，因此复合检查点继续作为研究续接方案，状态保护参考继续作为默认方案。
+
+The machine-readable evidence and exact replay command are recorded in [HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [hro_third_cycle_continuation_20261203_r2/summary.json](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json). No new training or physical-solver call was made.
+
+机器可读证据和精确回放命令见[HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)及[hro_third_cycle_continuation_20261203_r2/summary.json](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)。本轮没有新增训练或物理求解器调用。
