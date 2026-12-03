@@ -176,7 +176,7 @@ Calibration/test data allowed: none. Score only the frozen OOF predictions and l
 Completion gate: verify source hashes, prediction/verification linkage, exact 29-case valid OOF set, one held-out fold per case, both policies and three seeds, group counts, exactly 348 unique case-policy-target rows, finite outputs, reproducible spread/error summaries, scale-aware member-MSE identity, training calls 0, solver calls 0.
 Failure diagnosis and repair: r1 summary metrics reproduce, but its CSV repeats rows across aggregate groups. Preserve r1 and verify the corrected unique-row r2 bundle independently.
 Verification record: evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/verification.json; generation, --verify-only, and independent row/key-count review passed, 13/13 gates.
-Local commit: pending; stage only the two WP6 spread/error audits, their reports/evidence and this taskflow.
+Local commit: `e7faf11` contains the two WP6 spread/error audits, their reports/evidence and this taskflow; no GitHub push.
 GitHub action: none
 Next dependent task: `P2-ADVANCED-OPERATOR`; first identify a distinct existing-data hypothesis from the completed operator comparison and estimate its budget. WP2 failure linkage, longer-horizon physical accuracy, energy closure and independent calibration remain input-gated.
 ```
@@ -248,6 +248,7 @@ Next dependent task:
 - **2026-12-03 / `wp6-oof-spread-error-r1-verified`:** Recomputed the 348 saved case-policy-target rows and verified all 29 valid train-role cases, four held-out folds, both policies, three seeds and six targets. Across all cases, spread/error rank correlation is positive for every target under both policies (median rho 0.388 and 0.600); Parameter 1 results are also positive on five/six and six/six targets respectively, while Parameter 2 remains n=4. New training and solver calls are zero; neither policy nor spread scale is promoted.
 - **2026-12-03 / `wp6-oof-spread-error-r1-export-diagnosis`:** Independent row-count verification found 696 rows instead of the expected 348 because subgroup summaries repeated case-level CSV rows. The numerical summary remains unchanged; r1 is preserved as superseded verification-defect evidence. Added an exact unique-row gate and opened r2.
 - **2026-12-03 / `wp6-oof-spread-error-r2-verified`:** Corrected the case export and independently confirmed exactly 348 rows and 348 unique case-policy-target keys across 29 valid cases, two policies and six targets. Generation and `--verify-only` passed all 13 gates. The OOF spread/error statistics remain descriptive; no new training, solver, calibration/test access or threshold selection occurred.
+- **2026-12-03 / `wp6-spread-error-local-commit`:** Committed the two WP6 spread/error audits, their r1/r2 evidence, bilingual reports and task-flow update as `e7faf11`. GitHub was not updated; unrelated untracked work remains unstaged.
 
 ## 8. Rule for updating this ledger
 
