@@ -401,7 +401,7 @@ Next dependent task:
 - **2026-12-03 / `operator-readout-prescreen-committed`:** The fixed-strength protected readout pre-screen is committed in `3894d14`. It remains an OOF sensitivity diagnostic only; independent frozen validation is still required before any readout selection or promotion.
 - **2026-12-03 / `advanced-operator-boundary-committed`:** The current-source advanced-operator boundary audit is committed in `5feae63`. FNO2D and path-graph interface checks passed, while independent grid/topology transfer remains open.
 - **2026-12-03 / `release-readiness-r1`:** Recorded the static private-release audit in `evidence/local_studies/release_readiness_20261203_r1/audit.json`. Required files, bilingual markers, sensitive-text scan and clean-environment evidence pass; licensing, browser, ownership and independent-validation gates remain open, so the repository stays private.
-- **2026-12-03 / `local-commit-c1d0d57`:** Committed the README terminology cleanup, the corrected operator/release task-flow records and the release-readiness audit evidence. Unrelated historical research artifacts remain unstaged; no GitHub push was made.
+- **2026-12-03 / `local-commit-1fb3274`:** Committed the README terminology cleanup, the corrected operator/release task-flow records and the release-readiness audit evidence. Unrelated historical research artifacts remain unstaged; no GitHub push was made.
 
 ## 8. Rule for updating this ledger
 
