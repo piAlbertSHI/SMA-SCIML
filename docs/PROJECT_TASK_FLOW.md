@@ -3,7 +3,7 @@
 **Ledger version:** 2026-12-03 / `flow-20261203-01`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
-**Latest recorded commit:** `9dca988`
+**Latest recorded commit:** `25560c2`
 **GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
 
 This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
@@ -88,7 +88,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 |---|---|---|---|
 | `WP4-QUARANTINE-AUDIT-CURRENT` | `VERIFIED` | Current script passed `py_compile` and both generation and `--verify-only` against `evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/`. | Audit hash `cb2e87fe57884b28d5e114a75a76dd5477b59b55f065ff50235b0d3057459dbc`; 63/63 exact matches, 0 outside provenance, 0/43 in quarantine, no raw replay files, zero fresh solver/training calls. |
 | `WP4-DOC-CONSISTENCY` | `VERIFIED` | The stale pending sentence in the operator report was replaced with the completed FNO2D result and evidence pointer. | `rg` finds no pending statement for the completed matched FNO2D comparison. |
-| `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commit `b490e76` contains only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commit created; unrelated existing worktree changes remain unstaged; no GitHub push. |
+| `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, and `25560c2` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
 
 ## 5. Ordered open work queue
 
@@ -149,7 +149,7 @@ Next dependent task:
 - **2026-12-03 / `flow-20261203-01`:** Created the persistent task flow after identifying that context compression could cause a completed FNO2D comparison to be mistaken for a pending run. Recorded the matched six-fold FNO2D result as verified and added an explicit no-rerun guard.
 - **2026-12-03 / `wp4-audit-r3`:** Regenerated the current WP4 quarantine audit after the audit script's output pointer was finalized. The r3 evidence is the current verification target; r1/r2 remain historical snapshots.
 - **2026-12-03 / `doc-sync-fno2d`:** Corrected the stale pending sentence in `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md` so the operator comparison report points to the completed matched FNO2D report.
-- **2026-12-03 / `local-commit-9dca988`:** Committed the persistent task flow, current WP4 r3 audit evidence, and documentation consistency repair locally. No GitHub push was made.
+- **2026-12-03 / `local-commit-25560c2`:** Finalized the ledger checkpoint after the audit and report corrections. No GitHub push was made.
 
 ## 8. Rule for updating this ledger
 
