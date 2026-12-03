@@ -1,6 +1,6 @@
 # SMA-SCIML continuous task flow
 
-**Ledger version:** 2026-12-03 / `flow-20261203-06`
+**Ledger version:** 2026-12-03 / `flow-20261203-07`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
 **Current local checkpoint:** verify with `git log -1 --oneline`; the commit hash is recorded only in the change log after each local checkpoint.
@@ -131,6 +131,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `P2-ADVANCED-OPERATOR-BOUNDARY-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Reconciled saved graph, FNO2D, Fourier-feature operator, DeepONet and POD/Ridge branch evidence; current FNO2D and path-graph interfaces pass deterministic shape, finite-value, grid-policy and exact-entry smoke checks. | `advanced_operator_boundary_20261203_r1/verification.json`; source hashes and saved evidence statuses pass, FNO2D rejects nonuniform grids, graph accepts them, all entry gates are 0 K, and no training/solver/calibration/test access occurred. Independent grid/topology truth remains open. |
 | `P2-PUBLIC-RELEASE-AUDIT-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Static private-release readiness audit is complete; keep the repository private while the remaining release gates are resolved. | `evidence/local_studies/release_readiness_20261203_r1/audit.json`; required files, bilingual markers, sensitive-pattern scan and clean-environment evidence pass. License selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open; `public_release_ready` is false. |
 | `P2-PUBLIC-SHOWCASE-LOGIC-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Offline explorer logic and presentation terminology were rechecked against the current source-bound showcase. | `evidence/local_studies/showcase_logic_audit_20261203_r1/verification.json`; eight mock DOM/canvas checks pass across six segments, with no external resources. Real-browser rendering remains unverified because local-file navigation was denied by browser policy. |
+| `P2-DISTRIBUTION-INTEGRITY-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Reconciled the curated distribution manifest after the first integrity run diagnosed 14 stale hashes; no files were missing. | `evidence/bundle_manifest.json` and `python -m examples.validate_bundle`; 4,168 bound files and 1,260 local links pass hash and link checks, with the known-pattern scan clear. This is a portable-bundle integrity result, not independent scientific validation. |
 | `P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION` | `BLOCKED_INPUT` | Apply the protected readout only after an independent frozen validation cohort or newly authorized data decision is available. | Do not tune on the reused OOF labels or sealed test role. Resume with an approved protocol and budget when independent validation inputs exist. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
@@ -346,6 +347,30 @@ Local commit: `adb3198`; no GitHub push.
 Next dependent task: P2-PUBLIC-RELEASE-AUDIT remaining license, ownership, browser and independent-validation gates.
 ```
 
+### Current task record
+
+```text
+ID: P2-DISTRIBUTION-INTEGRITY-20261203-R1
+Revision: r1
+State: VERIFIED-OPEN-BOUNDARY
+Date opened: 2026-12-03
+Objective: Repair and reverify the curated private-distribution manifest after a hash-integrity failure.
+Inputs and frozen split: evidence/bundle_manifest.json and every bound file listed by its files map. No model arrays, calibration/test labels or physical solver were opened.
+Existing evidence checked: the first `python -m examples.validate_bundle` run stopped on a stale hash for docs/DATA_COVERAGE_AUDIT.md; a read-only inventory found 14 stale hashes and zero missing files.
+Hypothesis / reason this is not a repeat: the manifest had not been synchronized with later terminology and audit-document commits; updating only the 14 measured hash values restores the declared bundle contract.
+Code entry point: examples/validate_bundle.py
+Output directory: evidence/bundle_manifest.json (manifest repair; no generated model output)
+Expected budget: under 1 minute CPU for the final hash/link replay.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: all manifest hashes match, all relative Markdown links resolve, and the known sensitive-pattern scan passes.
+Failure diagnosis and repair: the initial failure was a stale manifest hash set, not a missing file or broken link. Replaced the 14 measured stale hashes and reran the validator once.
+Verification record: `python -m examples.validate_bundle` returned `passed_distribution_integrity`, with 4,168 bound files and 1,260 local links checked.
+Local commit: pending; no GitHub push.
+Next dependent task: P2-PUBLIC-RELEASE-AUDIT remaining license, ownership, browser and independent-validation gates.
+```
+
 ### P2: advanced operators and release readiness
 
 9. `P2-ADVANCED-OPERATOR` — `OPTIONAL`. Consider 2-D FNO, graph operators, topology transfer and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval; existing evidence must be reused first.
@@ -427,6 +452,8 @@ Next dependent task:
 - **2026-12-03 / `release-readiness-r1`:** Recorded the static private-release audit in `evidence/local_studies/release_readiness_20261203_r1/audit.json`. Required files, bilingual markers, sensitive-text scan and clean-environment evidence pass; licensing, browser, ownership and independent-validation gates remain open, so the repository stays private.
 - **2026-12-03 / `local-commit-1fb3274`:** Committed the README terminology cleanup, the corrected operator/release task-flow records and the release-readiness audit evidence. Unrelated historical research artifacts remain unstaged; no GitHub push was made.
 - **2026-12-03 / `showcase-logic-r1`:** Replayed the current offline explorer contract. Embedded data, no-external-resource policy, statistics, segment switching, error view, time slider, play/pause and reset all passed across six segments. Real-browser rendering remains open because local-file navigation was denied by browser policy.
+- **2026-12-03 / `distribution-integrity-diagnosis`:** The first portable-bundle validation stopped on a stale hash for an existing `docs/DATA_COVERAGE_AUDIT.md`. A complete read-only comparison found 14 stale hashes and zero missing files; the mismatch was confined to later document/script/README edits.
+- **2026-12-03 / `distribution-integrity-r1-verified`:** Updated only the 14 measured manifest hashes and reran the validator. Hashes, 1,260 local Markdown links and the known-pattern scan now pass for 4,168 bound files; no model or solver work was performed.
 
 ## 8. Rule for updating this ledger
 
