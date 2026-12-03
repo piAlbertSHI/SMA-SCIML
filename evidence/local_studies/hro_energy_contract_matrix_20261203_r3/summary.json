@@ -1,0 +1,403 @@
+{
+  "status": "verified_current_read_only_energy_contract_matrix",
+  "schema": "energy_contract_matrix_current_v1",
+  "audit_date": "2026-12-03",
+  "archive_inventory": {
+    "dataset_root": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910",
+    "case_count": 63,
+    "cycle_count": 63,
+    "stage_presence": {
+      "stage2_hold_exchange": 63,
+      "stage4_cooldown_exchange": 63
+    },
+    "required_trajectory_records": {
+      "stage2_hold_exchange/time_local_s": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage2_hold_exchange/mass_flow_t_kgps": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage2_hold_exchange/pressure_pi_command_MPa_t": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage2_hold_exchange/htf_T_in_t_K": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage2_hold_exchange/htf_T_out_t_K": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage2_hold_exchange/htf_internal_T_K_t": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/time_local_s": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/mass_flow_t_kgps": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/pressure_pi_command_MPa_t": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/htf_T_in_t_K": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/htf_T_out_t_K": {
+        "present": 63,
+        "finite": 63
+      },
+      "stage4_cooldown_exchange/htf_internal_T_K_t": {
+        "present": 63,
+        "finite": 63
+      }
+    },
+    "case_index_sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90",
+    "cycle_index_sha256": "b1b5e8101538eb771bfc4dbc531778fa74fcf9add347d649c3c939cd9cd3a433",
+    "fields_h5_sha256": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28"
+  },
+  "source_audits": {
+    "archived_energy_contract": {
+      "path": "evidence/local_studies/hro_energy_boundary_20261124/audit.json",
+      "sha256": "7fa425a70ec5f30e6e4e21deb2d72ac58068dad89b5edefd2c230506b1285c9b"
+    },
+    "source_semantics": {
+      "path": "evidence/local_studies/hro_energy_source_semantics_20261202_r1/audit.json",
+      "sha256": "e3a27f35d2337c56bf23cb59bcd16a1008e4d1a8fdf22adaeb5f1acf4be904ac"
+    },
+    "wp4_export_increment": {
+      "path": "evidence/local_studies/wp4_export_increment_20261202_r1/audit.json",
+      "sha256": "33b495af2111535908a4df6939ea9038c63f95ffc56ab35284bdb9dc46a66345"
+    }
+  },
+  "boundary_count": 8,
+  "open_boundary_count": 8,
+  "boundaries": [
+    {
+      "id": "signed_mass_flow",
+      "label": "Signed mass flow",
+      "status": "values_present_sign_convention_open",
+      "archive_paths": [
+        "stage2_hold_exchange/mass_flow_t_kgps",
+        "stage4_cooldown_exchange/mass_flow_t_kgps"
+      ],
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_semantics_present": false,
+      "open_reason": "The realized trajectory is finite, but positive direction and stage convention are not exported."
+    },
+    {
+      "id": "pressure_command",
+      "label": "Pressure command",
+      "status": "values_present_command_semantics_open",
+      "archive_paths": [
+        "stage2_hold_exchange/pressure_pi_command_MPa_t",
+        "stage4_cooldown_exchange/pressure_pi_command_MPa_t"
+      ],
+      "archive_value_present": true,
+      "semantic_metadata_present": false,
+      "open_reason": "The MPa-valued trajectory is archived, while the command meaning and sign convention remain undocumented."
+    },
+    {
+      "id": "port_temperature_ownership",
+      "label": "Port-temperature ownership",
+      "status": "values_present_owner_metadata_open",
+      "archive_paths": [
+        "stage2_hold_exchange/htf_T_in_t_K",
+        "stage2_hold_exchange/htf_T_out_t_K",
+        "stage4_cooldown_exchange/htf_T_in_t_K",
+        "stage4_cooldown_exchange/htf_T_out_t_K"
+      ],
+      "related_fields": [
+        "stage2_sma_in_from_cold_T_K",
+        "stage2_sma_out_to_hot_T_K",
+        "stage4_sma_in_from_hot_T_K",
+        "stage4_sma_out_to_chip_T_K"
+      ],
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_semantics_present": false,
+      "open_reason": "Named inlet/outlet values exist, but the owning physical node and direction are not archived."
+    },
+    {
+      "id": "mechanical_work_boundary",
+      "label": "Mechanical-work boundary",
+      "status": "archive_identity_verified_system_boundary_open",
+      "archive_paths": [
+        "performance/W1_J",
+        "performance/Wunload_recovered_J",
+        "performance/Wpump_J",
+        "performance/Wtotal_for_COP_J"
+      ],
+      "work_identity": {
+        "max_plus_identity_residual_J": 0.0,
+        "max_minus_identity_residual_J": 9.480913124003553,
+        "max_pump_stage_identity_residual_J": 2.168404344971009e-19,
+        "max_COP_identity_residual": 0.0,
+        "plus_work_convention_verified": true
+      },
+      "open_reason": "Stored work identities are exact, but the motor/electrical boundary is not defined by the archive contract."
+    },
+    {
+      "id": "storage_decomposition",
+      "label": "Sensible/latent storage decomposition",
+      "status": "aggregate_storage_only",
+      "archive_paths": [
+        "stage2_hold_exchange/energy/Q_sma_state_J",
+        "stage4_cooldown_exchange/energy/Q_sma_state_J"
+      ],
+      "latent_storage": {
+        "archive_paths": [],
+        "status": "not_exported_as_separate_term"
+      },
+      "open_reason": "Aggregate state energy is present; sensible, latent and capacity conventions are not separated."
+    },
+    {
+      "id": "restart_storage_ownership",
+      "label": "Restart storage ownership",
+      "status": "hook_only_export_missing",
+      "archive_paths": [],
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_semantics_present": false,
+      "open_reason": "The hook records a carryover model, but restart ownership is absent from the exported archive."
+    },
+    {
+      "id": "environment_heat",
+      "label": "Ambient/environment heat",
+      "status": "hook_only_export_missing",
+      "archive_paths": [],
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_semantics_present": false,
+      "open_reason": "Environment heat is computed by the hook but is not in the exporter whitelist or archived HDF5."
+    },
+    {
+      "id": "independent_closure_residual",
+      "label": "Independent signed closure residual",
+      "status": "residual_present_independence_unproven",
+      "archive_paths": [
+        "stage2_hold_exchange/energy/official_system_energy_residual_J",
+        "stage4_cooldown_exchange/energy/official_system_energy_residual_J"
+      ],
+      "residual_alias_audit": {
+        "max_pairwise_alias_difference_J": {
+          "official_minus_energy_J": 0.0,
+          "system_minus_energy_J": 0.0
+        },
+        "independent_source_provenance_verified": false
+      },
+      "open_reason": "Residual channels are numerically aliased; an independently sourced signed residual is not verified."
+    }
+  ],
+  "adjacent_open_fields": [
+    {
+      "name": "Q_internal_pipe_fluid_temperature_estimate_J",
+      "tier": "recommended_adjacent",
+      "description": "internal-fluid energy estimate",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "7047",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_stage2_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-2 internal-fluid energy",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1069,1829,4631,7056",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_internal_pipe_fluid_stage4_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-4 internal-fluid energy",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1076,1836,4638,7063",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_environment_stage2_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-2 environment heat",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1070,1830,4632,7057",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_environment_stage4_J",
+      "tier": "recommended_adjacent",
+      "description": "stage-4 environment heat",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1077,1837,4639,7064",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "Q_pipe_carryover_to_next_stage_J",
+      "tier": "recommended_adjacent",
+      "description": "pipe energy carried to next active stage",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "923,1697,4507,5547",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    },
+    {
+      "name": "sma_fluid_T_carryover_diagnostic_K",
+      "tier": "recommended_adjacent",
+      "description": "carryover temperature diagnostic",
+      "hook_present": true,
+      "exporter_present": false,
+      "archive_present": false,
+      "hook_lines": "1057,1817",
+      "exporter_lines": "",
+      "action": "add to exporter exchange_artifact/energy_artifact and preserve type"
+    }
+  ],
+  "work_identity": {
+    "max_plus_identity_residual_J": 0.0,
+    "max_minus_identity_residual_J": 9.480913124003553,
+    "max_pump_stage_identity_residual_J": 2.168404344971009e-19,
+    "max_COP_identity_residual": 0.0,
+    "plus_work_convention_verified": true
+  },
+  "residual_alias_audit": {
+    "max_pairwise_alias_difference_J": {
+      "official_minus_energy_J": 0.0,
+      "system_minus_energy_J": 0.0
+    },
+    "independent_source_provenance_verified": false
+  },
+  "operator_training_snapshot_boundary": {
+    "data/historical12_state.npz": {
+      "present": true,
+      "sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+      "keys": [
+        "after",
+        "before",
+        "case_ids",
+        "case_index",
+        "control",
+        "cycle",
+        "cycles",
+        "field_case_index",
+        "field_cycle",
+        "field_stage",
+        "field_truth",
+        "initial",
+        "sample_ids",
+        "split",
+        "stage"
+      ],
+      "shapes": {
+        "case_ids": [
+          12
+        ],
+        "initial": [
+          12,
+          515
+        ],
+        "control": [
+          12,
+          9
+        ],
+        "cycles": [
+          12
+        ],
+        "split": [
+          12
+        ],
+        "sample_ids": [
+          118
+        ],
+        "case_index": [
+          118
+        ],
+        "cycle": [
+          118
+        ],
+        "stage": [
+          118
+        ],
+        "before": [
+          118,
+          515
+        ],
+        "after": [
+          118,
+          515
+        ],
+        "field_case_index": [
+          20
+        ],
+        "field_cycle": [
+          20
+        ],
+        "field_stage": [
+          20
+        ],
+        "field_truth": [
+          20,
+          2,
+          50,
+          101
+        ]
+      }
+    },
+    "data/historical12_training_fields.npz": {
+      "present": true,
+      "sha256": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096",
+      "keys": [
+        "case_ids",
+        "cycle",
+        "stage",
+        "truth"
+      ],
+      "shapes": {
+        "case_ids": [
+          32
+        ],
+        "cycle": [
+          32
+        ],
+        "stage": [
+          32
+        ],
+        "truth": [
+          32,
+          2,
+          50,
+          101
+        ]
+      }
+    }
+  },
+  "energy_gate_passed": false,
+  "autonomous_field_to_COP_claim": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "The current archive contains observed trajectories and arithmetic work identities, while the latest source/export audits still show missing semantic ownership and no independently sourced closure residual. This record closes the read-only audit step only; it does not open the autonomous field-to-energy gate."
+}

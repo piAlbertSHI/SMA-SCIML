@@ -1,0 +1,15 @@
+{
+  "status": "verified_material_generalization_data_boundary",
+  "protocol_sha256": "adbe3e9502a36fb6eff49e7e457fcd612df992e8ff4828ed421d5c0c7c775f2c",
+  "summary_sha256": "0db839c72e10fd6b01b5724c2b197f1bad25bd886a294036530ce205c9adbf55",
+  "checks": {
+    "current_case_count_63": true,
+    "current_parameter_groups_exactly_two": true,
+    "historical_case_count_12": true,
+    "historical_two_and_three_cycle_counts": true,
+    "current_test_group_is_parameter1_only": true,
+    "parameter3_not_supported": true,
+    "fresh_training_calls_zero": true,
+    "fresh_solver_calls_zero": true
+  }
+}

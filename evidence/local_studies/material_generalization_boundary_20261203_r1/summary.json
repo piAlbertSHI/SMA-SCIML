@@ -1,0 +1,206 @@
+{
+  "status": "verified_material_generalization_data_boundary",
+  "schema": "material_generalization_boundary_v1",
+  "current_single_cycle": {
+    "case_count": 63,
+    "parameter_group_counts": {
+      "Parameter 1": 56,
+      "Parameter 2": 7
+    },
+    "parameter_group_split_counts": {
+      "Parameter 1": {
+        "calibration": 12,
+        "test": 13,
+        "train": 31
+      },
+      "Parameter 2": {
+        "calibration": 1,
+        "train": 6
+      }
+    },
+    "unique_radius_m": [
+      0.032,
+      0.035,
+      0.038,
+      0.04,
+      0.042
+    ],
+    "unique_thickness_m": [
+      0.00016,
+      0.000175,
+      0.00019,
+      0.0002,
+      0.00021
+    ],
+    "unique_exchange_duration_s": [
+      2.0,
+      2.4,
+      2.8
+    ],
+    "parameter_geometry_combinations": [
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "case_count": 13
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "case_count": 9
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "case_count": 10
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "case_count": 10
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "case_count": 14
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "case_count": 4
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "case_count": 2
+      }
+    ],
+    "parameter2_geometry_combination_count": 3,
+    "test_parameter_groups": [
+      "Parameter 1"
+    ]
+  },
+  "historical_multicycle": {
+    "case_count": 12,
+    "cycle_counts": {
+      "two_cycle": 10,
+      "three_cycle": 2
+    },
+    "parameter_group_counts": {
+      "Parameter 1": 6,
+      "Parameter 2": 6
+    },
+    "parameter_group_cycle_counts": {
+      "Parameter 1 / three-cycle": 1,
+      "Parameter 1 / two-cycle": 5,
+      "Parameter 2 / three-cycle": 1,
+      "Parameter 2 / two-cycle": 5
+    },
+    "parameter_geometry_combinations": [
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "case_count": 2
+      },
+      {
+        "parameter_group": "Parameter 1",
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.032,
+        "thickness_m": 0.00016,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.035,
+        "thickness_m": 0.000175,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.038,
+        "thickness_m": 0.00019,
+        "case_count": 1
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.04,
+        "thickness_m": 0.0002,
+        "case_count": 2
+      },
+      {
+        "parameter_group": "Parameter 2",
+        "radius_m": 0.042,
+        "thickness_m": 0.00021,
+        "case_count": 1
+      }
+    ],
+    "exact_condition_overlap_with_current_hro": 0,
+    "physical_fingerprint_match": "0836d35c15f5779549acf979ee4543117c93f4bc2ce76034f9810a8fe01ed279",
+    "source_mat_artifacts_available": 0,
+    "fresh_training_calls": 0,
+    "fresh_solver_calls": 0
+  },
+  "observed_parameter_groups": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "parameter3_supported": false,
+  "parameter3_boundary": {
+    "categorical_groups_observed": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "required_before_parameter3": [
+      "additional compatible cases with a third categorical constitutive group",
+      "declared constitutive parameter metadata and source provenance",
+      "group-held-out frozen evaluation split",
+      "independent physical truth not used for tuning"
+    ],
+    "continuous_variation_is_not_parameter3": true
+  },
+  "generalization_claim_status": {
+    "within_group_interpolation": "descriptive_only",
+    "cross_group_transfer": "not_established",
+    "unseen_parameter_group_transfer": "not_available",
+    "geometry_transfer": "limited_by_fixed_R_over_t_and_group_coverage"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "interpretation": "Both current and historical compatible cohorts contain exactly two categorical parameter groups. The observed continuous geometry and operating variation does not create a third group, and no Parameter 3 claim is supported by existing data."
+}

@@ -18,6 +18,10 @@ The machine-readable record is [coverage.json](../evidence/local_studies/dataset
 
 机器可读记录见 [coverage.json](../evidence/local_studies/dataset_coverage_20261124/coverage.json)。可执行审计只读取现有数据集索引和 HRO 快照。
 
+A current-source material boundary audit is recorded in [material_generalization_boundary_20261203_r1/summary.json](../evidence/local_studies/material_generalization_boundary_20261203_r1/summary.json), with replay checks in [verification.json](../evidence/local_studies/material_generalization_boundary_20261203_r1/verification.json). It binds the current 63-case index and scalar split to the hash-linked 12-case historical expansion. Both cohorts contain exactly **Parameter 1** and **Parameter 2**; the current archive has 56/7 cases and the historical expansion has 6/6 cases, with one three-cycle case per group. No categorical Parameter 3 is present, and continuous geometry or operating variation is not treated as a new material group.
+
+当前源级材料边界审计见 [material_generalization_boundary_20261203_r1/summary.json](../evidence/local_studies/material_generalization_boundary_20261203_r1/summary.json)，回放核验见 [verification.json](../evidence/local_studies/material_generalization_boundary_20261203_r1/verification.json)。该审计将当前 63 工况索引和标量划分与带哈希的 12 工况历史扩展绑定。两套数据都只有 **Parameter 1** 和 **Parameter 2**；当前归档工况数为 56/7，历史扩展为 6/6，每个组各有一个三循环工况。当前没有类别意义上的 Parameter 3，连续几何和运行变化也不作为新的材料组。
+
 ## Claim boundary / 结论边界
 
 The archive supports material-conditioned diagnostics and structured coverage analysis. It does not establish material holdout, independent-grid transfer, thickness-ratio transfer, longer-horizon stability or experimental validity. New design acceptance remains subject to the WP6 risk gate and a frozen solver confirmation.

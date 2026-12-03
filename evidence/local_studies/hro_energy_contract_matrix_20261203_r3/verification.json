@@ -1,0 +1,17 @@
+{
+  "status": "verified_current_read_only_energy_contract_matrix",
+  "protocol_sha256": "f7e54a3566dc38b9048ee0e1ef36a42ecbda56a4deb08a4a961711813bd90236",
+  "summary_sha256": "dfc2ac4955d65025830d405037daed95ab87e78f425fcd681c46afecceefff39",
+  "checks": {
+    "input_hashes_bound": true,
+    "archive_case_count_63": true,
+    "archive_cycle_count_63": true,
+    "exchange_stage_count_126": true,
+    "all_required_trajectories_present_and_finite": true,
+    "all_eight_boundaries_recorded": true,
+    "energy_gate_closed": true,
+    "autonomous_field_to_COP_claim_closed": true,
+    "fresh_training_calls_zero": true,
+    "fresh_solver_calls_zero": true
+  }
+}

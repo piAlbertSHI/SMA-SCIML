@@ -38,9 +38,9 @@ The manifest loader now treats non-string semantic declarations and non-object p
 
 manifest 加载器现在会把非字符串语义声明和非对象端口分组标记为 schema issue。即使这些值转换成字符串后非空，它们仍然阻断能量门。模板级审计见 [hro_energy_contract_manifest_20261127_r1/audit.json](../evidence/local_studies/hro_energy_contract_manifest_20261127_r1/audit.json)，该审计在 0 次训练和 0 次求解器调用下核验了结构门禁。
 
-The current field-level contract matrix is verified by [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json). It checks 63 cases, 126 exchange stages, the stored work identities, the nine unresolved semantic fields and the absence of archived energy channels from the compact HRO snapshots. The matrix is a verification record and does not open the energy gate.
+The historical field-level contract matrix is preserved in [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json). The current-source read-only matrix is [hro_energy_contract_matrix_20261203_r3/summary.json](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/summary.json), with replay checks in [verification.json](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/verification.json). It binds the relocated 63-case archive, the latest source-semantics audit and the WP4 exporter matrix; all 8 boundaries remain open, while the required trajectories and arithmetic work identities remain verifiable. The matrix is a verification record and does not open the energy gate.
 
-当前字段级能量契约矩阵由 [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json) 核验。它检查 63 个工况、126 个换热阶段、存储功恒等关系、9 个未解决语义字段，以及紧凑 HRO 快照中不存在归档能量通道。该矩阵属于核验记录，不会打开能量门。
+历史字段级能量契约矩阵保留在 [hro_energy_contract_matrix_20261126_r1/audit.json](../evidence/local_studies/hro_energy_contract_matrix_20261126_r1/audit.json)。当前源级只读矩阵见 [hro_energy_contract_matrix_20261203_r3/summary.json](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/summary.json)，回放核验见 [verification.json](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/verification.json)。它绑定迁移后的 63 工况归档、最新源语义审计和 WP4 导出矩阵；8 项边界全部保持开放，同时必需轨迹和算术功恒等关系可复核。该矩阵属于核验记录，不会打开能量门。
 
 ## Contract boundary / 契约边界
 

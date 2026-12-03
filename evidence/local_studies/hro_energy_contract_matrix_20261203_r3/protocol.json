@@ -1,0 +1,44 @@
+{
+  "status": "written_before_current_energy_contract_matrix_audit",
+  "schema": "energy_contract_matrix_current_v1",
+  "inputs": {
+    "archived_energy_contract": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/hro_energy_boundary_20261124/audit.json",
+      "sha256": "7fa425a70ec5f30e6e4e21deb2d72ac58068dad89b5edefd2c230506b1285c9b"
+    },
+    "source_semantics": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/hro_energy_source_semantics_20261202_r1/audit.json",
+      "sha256": "e3a27f35d2337c56bf23cb59bcd16a1008e4d1a8fdf22adaeb5f1acf4be904ac"
+    },
+    "wp4_export_increment": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp4_export_increment_20261202_r1/audit.json",
+      "sha256": "33b495af2111535908a4df6939ea9038c63f95ffc56ab35284bdb9dc46a66345"
+    },
+    "case_index.csv": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/case_index.csv",
+      "sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90"
+    },
+    "cycle_index.csv": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/cycle_index.csv",
+      "sha256": "b1b5e8101538eb771bfc4dbc531778fa74fcf9add347d649c3c939cd9cd3a433"
+    },
+    "fields.h5": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/fields.h5",
+      "sha256": "4d9979f58e44cff408f753fcf0a227c28e0d14c33baa42a8aa216ff53f98cc28"
+    }
+  },
+  "required_boundaries": [
+    "signed_mass_flow",
+    "pressure_command",
+    "port_temperature_ownership",
+    "mechanical_work_boundary",
+    "storage_decomposition",
+    "restart_storage_ownership",
+    "environment_heat",
+    "independent_closure_residual"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_data_access": false,
+  "energy_gate_passed": false
+}

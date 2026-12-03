@@ -1,0 +1,33 @@
+{
+  "status": "written_before_material_generalization_boundary_audit",
+  "schema": "material_generalization_boundary_v1",
+  "inputs": {
+    "case_index.csv": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/case_index.csv",
+      "sha256": "2c88c36bbd920a26b0c608d53bd11e029a2c7bf66e63110fc011498a5285ca90"
+    },
+    "quality_report.json": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/quality_report.json",
+      "sha256": "2f91c1b743797c59a8294ec4af0f8a4c29c677ecd35d1a486405bc0636d91e15"
+    },
+    "provenance.json": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v12-learning-existing63-20260910/provenance.json",
+      "sha256": "71eadc7eec4b3f42fcbbb31c1e2b9f34cb1d413131dcb20be83f13a28623f127"
+    },
+    "scalar63.npz": {
+      "path": "$PROJECT_ROOT/data/scalar63.npz",
+      "sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f"
+    },
+    "historical_expansion_audit.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json",
+      "sha256": "20adf3aaa4ad52d515020cc6cefd0c2dbb3186ad77ee83faec3939194ced09ae"
+    }
+  },
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "sealed_test_data_access": false
+}
