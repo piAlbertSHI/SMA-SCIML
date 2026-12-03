@@ -1,0 +1,28 @@
+{
+  "status": "verified_wp6_evidence_readiness_open_boundary",
+  "protocol_sha256": "a48715edffcc55bd5451da7b98778e29129847923124ebb5902f0ec991892eb8",
+  "audit_sha256": "58dbc99746e49ba32b7c6a0ff021e7198a8a62c6fea7ba88ee65285b223d2933",
+  "source_sha256": {
+    "evidence/archive/wp6-uq-r1/protocol.json": "a193340dc77a6139204264760cb15cb5efc899665a28c4b9baacd4c6bd555ef7",
+    "evidence/archive/wp6-uq-r1/summary.json": "76610a31b285b6ee1741a96891612f3166b1af54ebc709f15fd0603ffe2cf3ff",
+    "evidence/archive/wp6-uq-r1/uq_report.json": "5caf4e1479857002eca4a3c797fa52fa23b1109aa435a364e01f41e1a17f663f",
+    "data/uq_predictions.npz": "311ea9fa71d0bdb45e49f7c08ad1f29b6e61db45bf9885dc2fb380757082be2d",
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "evidence/local_studies/wp6_cross_material_calibration_20261124/audit.json": "7f8234a6ecde95566643b4c8298d36a35d14e3f6f01dc1ff4b1382372beee92e",
+    "evidence/local_studies/wp6_valid_only_conformal_20261126/audit.json": "0594fb59cf3268325cbd8f47c270c94423e76550b8b10d23507ab120516087b1",
+    "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "evidence/local_studies/wp6_acceptance_gate_20261124/audit.json": "7fa286873869442d2e315a9d90719d7fdc103188c9375d73b17e18127b74bb10",
+    "evidence/local_studies/wp6_acceptance_matrix_20261126_r1/audit.json": "e3d822fffabc1c0c3bbd33f19ac9f7cabc596c51a0e427fbd3d9749791cf5ce6",
+    "evidence/local_studies/hro_ensemble_uncertainty_20261125/summary.json": "708972afc792628adad7130e78deb522180f591258bbce5b5c85aff2ee5f1b01",
+    "evidence/local_studies/wp6_hro_conformal_20261126/audit.json": "76b3e3a73df9d6560a2eeff1d668d99e59da46eb9263afe4d96d104eb09cfb5e",
+    "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/protocol.json": "a0a24ceef3bd08d1632b9652c08c5a96e05cee5b6a0fe4f7d7bbaefb7567ab04",
+    "evidence/local_studies/wp6_hro_uncertainty_profile_20261126_r1/summary.json": "6058fed59c47fa6cff5b03d0ec839e6e6281862405221eb7588625689e1f16b2",
+    "evidence/archive/wp6-active-r1/protocol.json": "db6a467df3ae7bec2cd1e90940ef059d835d74d3039aa45075a2996f14aa0747",
+    "evidence/archive/wp6-active-r1/summary.json": "8a363a0d680ae7b9838a425889be65d6f2f54932718fcef798235bb00a3cbe5a",
+    "evidence/archive/wp6-uq-active-audit-r1/audit.json": "1da24a2faf008594dc09009acbac3e0a164306ebc653ed7af6cf5b084ff5439e",
+    "evidence/archive/wp6-design-audit-r1/summary.json": "c75949837c278619a7b2021709a32808c350a48f11ae966a593da65b9aba1ce4"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "engineering_acceptance_allowed": false
+}

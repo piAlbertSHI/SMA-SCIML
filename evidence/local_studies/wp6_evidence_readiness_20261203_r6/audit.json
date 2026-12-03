@@ -1,0 +1,231 @@
+{
+  "status": "verified_wp6_evidence_readiness_open_boundary",
+  "scope": "Existing records only; deterministic reconciliation with zero new training and zero physical solver calls.",
+  "scalar_uq": {
+    "status": "verified",
+    "member_count": 5,
+    "train_count": 37,
+    "calibration_count": 13,
+    "test_count": 13,
+    "intervals": [
+      {
+        "nominal_coverage": 0.9,
+        "calibration_count": 13,
+        "order_statistic_rank": 13,
+        "finite_interval_available": true,
+        "test_simultaneous_coverage": 1.0
+      },
+      {
+        "nominal_coverage": 0.95,
+        "calibration_count": 13,
+        "order_statistic_rank": 14,
+        "finite_interval_available": false,
+        "test_simultaneous_coverage": null
+      }
+    ],
+    "material_ood": {
+      "training_count": 43,
+      "id_test_count": 13,
+      "ood_test_count": 7,
+      "uncertainty_auroc": 1.0,
+      "known_category_rule_also_perfect": true,
+      "interpretation": "Parameter 2 is absent from this detector fit; the perfect score is a descriptive category-separation result, not general uncertainty-detection evidence."
+    },
+    "missing_archived_artifacts": [
+      "ensemble.pt",
+      "material_ood_ensemble.pt",
+      "predictions.npz"
+    ],
+    "mismatched_archived_artifacts": [
+      {
+        "path": "protocol.json",
+        "manifest_sha256": "da01624b3397f0a1d14d1d9bcfee7559ce3e0c5aebfabf81ddc68fd74a3f9ef9",
+        "current_sha256": "a193340dc77a6139204264760cb15cb5efc899665a28c4b9baacd4c6bd555ef7"
+      },
+      {
+        "path": "uq_report.json",
+        "manifest_sha256": "da6d5842c3e6d7b0cdd70784597fda7a2729f535e3c1a8152899d139ee0dc7e7",
+        "current_sha256": "5caf4e1479857002eca4a3c797fa52fa23b1109aa435a364e01f41e1a17f663f"
+      }
+    ],
+    "aleatoric_decomposition_verified": false
+  },
+  "cross_parameter_calibration": {
+    "status": "verified",
+    "nominal_coverage": 0.9,
+    "records": {
+      "all_calibration_to_id_test": {
+        "calibration_count": 13,
+        "evaluation_count": 13,
+        "finite_interval_available": true,
+        "order_statistic_rank": 13
+      },
+      "parameter1_calibration_to_parameter1_test": {
+        "calibration_count": 12,
+        "evaluation_count": 13,
+        "finite_interval_available": true,
+        "order_statistic_rank": 12
+      },
+      "parameter1_calibration_to_all_parameter2": {
+        "calibration_count": 12,
+        "evaluation_count": 7,
+        "finite_interval_available": true,
+        "order_statistic_rank": 12
+      },
+      "parameter2_calibration_to_all_parameter2": {
+        "calibration_count": 1,
+        "evaluation_count": 7,
+        "finite_interval_available": false,
+        "order_statistic_rank": 2
+      }
+    },
+    "interpretation": "Parameter 1 calibration transferred to Parameter 2 is descriptive only; the one-case Parameter 2 calibration is finite-sample unbounded."
+  },
+  "valid_only_calibration": {
+    "status": "verified",
+    "valid_case_count": 54,
+    "invalid_case_count": 9,
+    "invalid_counts_by_split": {
+      "train": 8,
+      "calibration": 0,
+      "test": 1
+    },
+    "records": {
+      "all_calibration_to_all_test": {
+        "calibration_count": 13,
+        "evaluation_count": 13,
+        "finite_interval_available": true,
+        "order_statistic_rank": 13
+      },
+      "valid_calibration_to_valid_test": {
+        "calibration_count": 13,
+        "evaluation_count": 12,
+        "finite_interval_available": true,
+        "order_statistic_rank": 13
+      },
+      "valid_calibration_to_all_test": {
+        "calibration_count": 13,
+        "evaluation_count": 13,
+        "finite_interval_available": true,
+        "order_statistic_rank": 13
+      }
+    },
+    "interpretation": "Removing invalid cases changes the historical calibration population but does not create independent calibration or an engineering guarantee."
+  },
+  "hro_uncertainty": {
+    "ensemble": {
+      "sealed_case_count": 4,
+      "state_two_sigma_coverage": 0.22174449067652952,
+      "field_two_sigma_coverage": 0.5352428099952853,
+      "independent_calibration_established": false
+    },
+    "conformal": {
+      "calibration_case_count": 2,
+      "sealed_case_count": 4,
+      "state_coverage": 0.8623593774079211,
+      "field_coverage": 0.8843411126826968,
+      "state_multiplier": 19.930016574915808,
+      "field_multiplier": 7.360374691336494,
+      "independent_calibration_established": false
+    },
+    "spatial_undercoverage": [
+      {
+        "parameter": "Parameter 1",
+        "overall_two_sigma_coverage": 0.47221660941604365,
+        "overall_undercoverage_fraction": 0.5277833905839564,
+        "worst_time_band": [
+          0.6,
+          0.8
+        ],
+        "worst_time_undercoverage_fraction": 0.5831683168316831,
+        "worst_radius_band": [
+          0.8,
+          1.0
+        ],
+        "worst_radius_undercoverage_fraction": 0.9067055393586005
+      },
+      {
+        "parameter": "Parameter 2",
+        "overall_two_sigma_coverage": 0.3574459486765003,
+        "overall_undercoverage_fraction": 0.6425540513234997,
+        "worst_time_band": [
+          0.0,
+          0.2
+        ],
+        "worst_time_undercoverage_fraction": 0.905940594059406,
+        "worst_radius_band": [
+          0.8,
+          1.0
+        ],
+        "worst_radius_undercoverage_fraction": 0.8639455782312925
+      }
+    ],
+    "interpretation": "HRO ensemble spread and conformal multipliers are historical diagnostics. Undercoverage is concentrated in late time and the outer radial band, so they cannot serve as engineering acceptance limits."
+  },
+  "active_learning": {
+    "strategies": [
+      "random",
+      "uncertainty",
+      "composite"
+    ],
+    "budgets": [
+      12,
+      17,
+      22
+    ],
+    "seed_count": 3,
+    "replay_report_count": 9,
+    "final_revealed_count": 22,
+    "calibration_cases_never_queried": true,
+    "test_metrics_used_for_acquisition": false,
+    "fresh_solver_calls": 0,
+    "universal_superiority_claim": false,
+    "audit_hash_mismatches": [
+      {
+        "record": "active_summary",
+        "audit_sha256": "009bebb90999cd7ee16be9f2044993cbc83763565ccc9d581377072e3731a37b",
+        "current_sha256": "8a363a0d680ae7b9838a425889be65d6f2f54932718fcef798235bb00a3cbe5a"
+      },
+      {
+        "record": "uq_summary",
+        "audit_sha256": "fc0e0593269c2520ccf0c431c190d4216c971d9fab00330c995315ab01ce5f3b",
+        "current_sha256": "76610a31b285b6ee1741a96891612f3166b1af54ebc709f15fd0603ffe2cf3ff"
+      }
+    ],
+    "interpretation": "Random, uncertainty and composite acquisition are fixed-budget exploratory comparisons; no strategy is universally promoted."
+  },
+  "acceptance": {
+    "conservative_gate": {
+      "test_case_count": 13,
+      "all_test_cases_rejected": true,
+      "evidence_used": {
+        "independent_calibration": false,
+        "unseen_domain_validation": false,
+        "new_design_solver_confirmation": false,
+        "energy_contract_complete": false,
+        "engineering_limits_declared": false
+      }
+    },
+    "acceptance_matrix": {
+      "all_engineering_acceptance_disabled": true,
+      "matrix_count": 4
+    },
+    "design_audit": {
+      "selection_replayed": true,
+      "actual_normalized_hypervolume_gain": 0.0072487765188036235,
+      "engineering_safety_certified": false
+    }
+  },
+  "open_items": [
+    "independent calibration cohort with a pre-registered split",
+    "accepted-prediction risk after applying any uncertainty threshold",
+    "material and geometry extrapolation beyond the current Parameter 1/Parameter 2 support",
+    "new-design frozen solver confirmation",
+    "engineering rejection limits tied to the physical and energy contract",
+    "aleatoric-noise decomposition from repeated or measured observations"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "engineering_acceptance_allowed": false,
+  "interpretation": "WP6 evidence is sufficient for a bounded research diagnostic. Ensemble spread, conformal intervals and active-learning gains remain descriptive until independent calibration, unseen-domain truth, physical energy semantics and engineering rejection rules are supplied."
+}
