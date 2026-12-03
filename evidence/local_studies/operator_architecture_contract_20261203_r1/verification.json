@@ -1,0 +1,27 @@
+{
+  "all_prediction_shapes_match": true,
+  "all_values_finite": true,
+  "calibration_and_test_fields_read": false,
+  "case_record_contract": true,
+  "entry_gate_exact": true,
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "model_promotion": false,
+  "parameter_group_contract": true,
+  "protocol_sha256": "0c1332e13a1465e1f2b5242930a463e06652fc2bc434cfd841ec2ef3edd094d4",
+  "saved_fixed_candidates_checked": 2,
+  "saved_operator_families_checked": 4,
+  "source_manifest_sha256": "47070c132ecc9717e606cf14d19f9d7909d142be7d9a75196c5affbaff86832f",
+  "source_runs_bound": 2,
+  "stage_contract": true,
+  "status": "verified_operator_architecture_contract_audit",
+  "summary_sha256": "b9be300e8f33517c6b96d1007abf32db178c00c45d1166336745e67591212672",
+  "tensor_interface_contract": true,
+  "truth_shape": [
+    74,
+    2,
+    50,
+    101
+  ],
+  "upstream_ensemble_verification_passed": true
+}

@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "all_entry_gates_exact": true,
+    "all_prediction_shapes_match": true,
+    "all_predictions_finite": true,
+    "candidate_contract": true,
+    "candidate_names": [
+      "four_family_equal_mean",
+      "three_family_equal_mean"
+    ],
+    "case_has_two_stages": true,
+    "case_record_counts": {
+      "max": 2,
+      "min": 2
+    },
+    "channel_contract": true,
+    "channel_count": 2,
+    "exact_entry_error_K": {
+      "DeepONet": 0.0,
+      "Dense MLP": 0.0,
+      "FNO2D": 0.0,
+      "Fourier-feature operator": 0.0,
+      "four_family_equal_mean": 0.0,
+      "three_family_equal_mean": 0.0
+    },
+    "parameter_group_contract": true,
+    "parameter_group_record_counts": {
+      "Parameter 1": 62,
+      "Parameter 2": 12
+    },
+    "parameter_group_values": [
+      1,
+      2
+    ],
+    "radial_node_count": 101,
+    "source_family_names": [
+      "DeepONet",
+      "Dense MLP",
+      "FNO2D",
+      "Fourier-feature operator"
+    ],
+    "stage_contract": true,
+    "stage_record_counts": {
+      "stage_2": 37,
+      "stage_4": 37
+    },
+    "stage_values": [
+      2,
+      4
+    ],
+    "tensor_interface_contract": true,
+    "time_node_count": 50,
+    "time_space_contract": true,
+    "truth_finite": true,
+    "truth_shape": [
+      74,
+      2,
+      50,
+      101
+    ],
+    "unique_case_count": 37
+  },
+  "scope": {
+    "calibration_and_test_fields_read": false,
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "held_out_field_records": 74,
+    "training_role_cases": 37
+  },
+  "source_contract_summary": {
+    "entry_field_nodes": 101,
+    "entry_gate": "exact observed stage-entry field preservation at local time zero",
+    "fno2d_condition_features": 18,
+    "operator_input_features": 220,
+    "output_channels": 2,
+    "output_grid": [
+      50,
+      101
+    ],
+    "public_parameter_group_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "selection_and_promotion": "No selection, routing or promotion is performed by this audit."
+  },
+  "status": "computed_operator_architecture_contract_audit"
+}

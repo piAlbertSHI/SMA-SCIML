@@ -1,0 +1,92 @@
+{
+  "schema": "sma_sciml.operator_readout_constraint_design.v1",
+  "date": "2026-12-03",
+  "status": "design_only_no_fitting",
+  "title": "Protected stage-2 SMA readout design",
+  "objective": "Retain the verified four-family mean's HTF improvement while reducing its stage-2 SMA error in the middle radial bands.",
+  "evidence_basis": {
+    "residual_localization_directory": "evidence/local_studies/operator_residual_localization_20261203_r1",
+    "residual_localization_protocol_sha256": "5e59c1864327696d97d8abd75d207d4fe365efdda3d0b4ba80a71ebfd5002293",
+    "residual_localization_summary_sha256": "425bbc97ed3d1fc21410a00b0cb49abecf469a3e5404b935c40c01de614d0388",
+    "architecture_contract_directory": "evidence/local_studies/operator_architecture_contract_20261203_r1",
+    "architecture_contract_verification_sha256": "cb2ca7025e9e31158ad28d12d07aa9edf405d01390da63b260b0891cc2177f9e",
+    "source_scope": "37 original training-role cases, 74 held-out stage records, stages 2 and 4, 2 channels, 50x101 grid",
+    "new_training_calls": 0,
+    "new_solver_calls": 0
+  },
+  "protected_region": {
+    "primary_channel": "SMA",
+    "primary_stage": 2,
+    "time_indices": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
+    "radial_indices": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79],
+    "monitor_group": "Parameter 2",
+    "reason": "Localization found the largest SMA regression in stage 2, especially Parameter 2 and radial bands r20_39 and r60_79, with late-time degradation through t40_49."
+  },
+  "guard_regions": [
+    {
+      "channel": "HTF",
+      "stages": [2, 4],
+      "time_indices": "all",
+      "radial_indices": "all",
+      "requirement": "Do not lose the four-family mean's HTF reduction in the frozen evaluation objective."
+    },
+    {
+      "channel": "SMA",
+      "stages": [2, 4],
+      "time_indices": "0",
+      "radial_indices": "all",
+      "requirement": "Preserve the exact observed entry field; maximum absolute entry error must remain 0 K."
+    },
+    {
+      "channel": "SMA",
+      "stages": [4],
+      "time_indices": "all",
+      "radial_indices": "all",
+      "requirement": "Do not trade a stage-2 improvement for a material stage-4 regression."
+    }
+  ],
+  "candidate_transformations": [
+    {
+      "name": "masked_readout_blend",
+      "description": "Apply a smooth spatial-temporal mask that blends the four-family mean toward the Fourier-feature family mean only inside the protected SMA region; keep HTF unchanged.",
+      "learned_parameters": false,
+      "entry_preservation": "The mask is zero at time index 0 and the source entry field is copied exactly."
+    },
+    {
+      "name": "constrained_residual_head",
+      "description": "Add a channel- and region-specific residual correction head initialized at zero, with a penalty on stage-2 SMA middle-radius error and a hard entry gate.",
+      "learned_parameters": true,
+      "entry_preservation": "Correction is multiplied by an exact time gate that is zero at local time 0."
+    }
+  ],
+  "frozen_objective": {
+    "primary": "Reduce stage-2 SMA RMSE in the protected region.",
+    "guards": [
+      "Full-field RMSE must not increase by more than 1%.",
+      "HTF RMSE must not increase.",
+      "Stage-4 SMA RMSE must not increase by more than 1%.",
+      "Parameter 2 stage-2 SMA must be reported separately.",
+      "Exact entry error must remain 0 K."
+    ],
+    "selection_rule": "No automatic promotion. A candidate is eligible for a later independent screen only if every guard passes and the protected-region improvement is reproduced outside the reused OOF labels."
+  },
+  "independent_evaluation_requirement": {
+    "required_before_fitting_weights": true,
+    "acceptable_sources": [
+      "frozen calibration-role field records not used in the current OOF audit",
+      "a newly authorized independent field cohort"
+    ],
+    "not_acceptable": [
+      "the same training-role OOF labels for model selection",
+      "the sealed test role as a tuning set",
+      "new physical simulation without explicit user approval"
+    ]
+  },
+  "budget_policy": {
+    "design_step_cpu_minutes": "under 1",
+    "new_training_calls": 0,
+    "physical_solver_calls": 0,
+    "more_than_two_hours_requires_user_approval": true
+  },
+  "decision": "Protocol only. Do not fit, tune, route, promote or update the project default in this step."
+}

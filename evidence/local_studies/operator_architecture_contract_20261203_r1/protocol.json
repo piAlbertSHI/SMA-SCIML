@@ -1,0 +1,143 @@
+{
+  "audit_script_sha256": "1bf7fd189fe58b1218cfd259c8a2886f9eec4d88e62525eb2a8f2aa6623e154f",
+  "date": "2026-12-03",
+  "declared_contracts": {
+    "field_shape_per_record": [
+      2,
+      50,
+      101
+    ],
+    "fno2d_input_and_objective": {
+      "condition_features": "18 existing WP4 features: two stage indicators, two parameter-group indicators, six geometry/operating controls and eight causal side-state values",
+      "entry_field": "two-channel 101-node stage-entry field, standardized by fold training rows only",
+      "loss": "mean squared fold-normalized residual-field error, using the same entry gate, per-channel residual RMS and physical target fields as the matched neural candidates",
+      "output": "two-channel 50x101 space-time field with an exact gated stage-entry condition",
+      "parameter_group_public_labels": [
+        "Parameter 1",
+        "Parameter 2"
+      ]
+    },
+    "fno2d_model": {
+      "configuration": {
+        "condition_dim": 18,
+        "layers": 3,
+        "modes_space": 10,
+        "modes_time": 6,
+        "output_channels": 2,
+        "width": 16
+      },
+      "family": "regular-grid space-time Fourier neural operator",
+      "trainable_parameters": 93762
+    },
+    "operator_models": {
+      "POD_Ridge": {
+        "family": "training-fold proper-orthogonal-decomposition basis with Ridge coefficient regression",
+        "input": "fold-standardized stage/material/geometry/operating/side-state controls and both observed entry profiles",
+        "rank": 16,
+        "ridge_alpha": 1.0,
+        "trainable_parameters": null
+      },
+      "deeponet": {
+        "family": "end-to-end branch-trunk neural operator",
+        "hidden": 128,
+        "input": "fold-standardized stage/material/geometry/operating/side-state controls and both observed entry profiles",
+        "latent": 64,
+        "parameters_per_fit": 86592,
+        "target": "two-channel residual temperature field with a shared exact-entry time gate"
+      },
+      "dense_mlp": {
+        "family": "fully connected fixed-grid field regressor",
+        "hidden": 128,
+        "input": "fold-standardized stage/material/geometry/operating/side-state controls and both observed entry profiles",
+        "parameters_per_fit": 1347700,
+        "target": "two-channel residual temperature field with a shared exact-entry time gate"
+      },
+      "fourier_feature_operator": {
+        "family": "end-to-end branch-trunk operator with Fourier coordinate features",
+        "fourier_bands": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "hidden": 128,
+        "input": "fold-standardized stage/material/geometry/operating/side-state controls and both observed entry profiles",
+        "latent": 64,
+        "parameters_per_fit": 89152,
+        "target": "two-channel residual temperature field with a shared exact-entry time gate"
+      }
+    },
+    "parameter_group_public_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ]
+  },
+  "frozen_checks": {
+    "calibration_and_test_fields_read": false,
+    "field_shape": [
+      2,
+      50,
+      101
+    ],
+    "folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fresh_training_calls_allowed": 0,
+    "physical_solver_calls_allowed": 0,
+    "required_channels": [
+      "SMA",
+      "HTF"
+    ],
+    "required_parameter_groups": [
+      "Parameter 1",
+      "Parameter 2"
+    ],
+    "required_stages": [
+      2,
+      4
+    ],
+    "seeds": [
+      "20261121",
+      "20261122",
+      "20261123"
+    ]
+  },
+  "purpose": "Check shared tensor and interface contracts for the saved WP4 operator candidates and their fixed four-family mean.",
+  "source_file_sha256": {
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/protocol.json": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/summary.json": "66837ebc5f2f993d99f03e54b2e1fbc9da037646d0122c3eee7ca56084d8cc8a",
+    "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1/verification.json": "08284191e8c4c9b480033abeab8ca5741e6c14d5461c9890cadf631556acfa5d",
+    "evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/protocol.json": "1ede88bf0e42d253b22ac939c67a9a70c58c547804641a210a14015b34f01cb8",
+    "evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/summary.json": "3d0b633d094c2c6f5ebd81067814342c5d4e52d42572adf16c1e3a39b6252c79",
+    "evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/verification.json": "9f4acf41a81015b2034eac1403044ac4c9ae867ad42ba81d863515afeea8bba4",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/protocol.json": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/summary.json": "305cbc6edc73772bafeb93bb8a4ec52a83e56bb6863f56d0b4f4f01a9c4a5fb1",
+    "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/verification.json": "df488558a7db5b9481013da410de3abbdac3f236a567866908c6e62ffd0c95f6"
+  },
+  "source_runs": {
+    "fno2d_cv": {
+      "directory": "evidence/local_studies/fno2d_training_role_case_cv_20261202_r1",
+      "protocol_sha256": "14ae7fd2feb558da6ee0a16753a195e14505c8a685c5a6bba1257d0d9f396bdd",
+      "summary_sha256": "66837ebc5f2f993d99f03e54b2e1fbc9da037646d0122c3eee7ca56084d8cc8a",
+      "verification_sha256": "08284191e8c4c9b480033abeab8ca5741e6c14d5461c9890cadf631556acfa5d"
+    },
+    "operator_cv": {
+      "directory": "evidence/local_studies/operator_training_cohort_case_cv_20261202_r1",
+      "protocol_sha256": "b1c1cc7a9dbba004f70e7ef8c97105e8fef71ac6ff8d008fc03c5b6a7d680cbb",
+      "summary_sha256": "305cbc6edc73772bafeb93bb8a4ec52a83e56bb6863f56d0b4f4f01a9c4a5fb1",
+      "verification_sha256": "df488558a7db5b9481013da410de3abbdac3f236a567866908c6e62ffd0c95f6"
+    }
+  },
+  "status": "prepared_operator_architecture_contract_audit",
+  "upstream_ensemble": {
+    "directory": "evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1",
+    "verification_sha256": "9f4acf41a81015b2034eac1403044ac4c9ae867ad42ba81d863515afeea8bba4",
+    "verification_status": "verified_operator_oof_equal_weight_ensemble_audit"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "design_source": "docs/protocols/operator_readout_constraint_design_20261203.json",
+  "design_source_sha256": "892135e361bb2d31d9aebc59744f7c99a79c1237b8321a50353d28cc6b1c84f9",
+  "status": "validated_design_only_no_fitting",
+  "implementation_contract": {
+    "path": "SciML/models/operators/protected_readout.py",
+    "sha256": "8cc3a1a1b8e7cf7334c1b1211d8bc163ade809b3c13a11ecda5bf56b5a67ef19",
+    "smoke_check": "finite (N, C, T, R) blend; stage-2 SMA mask; exact local-time-zero preservation"
+  },
+  "new_training_calls": 0,
+  "new_solver_calls": 0,
+  "calibration_and_test_fields_read": false,
+  "automatic_model_promotion": false,
+  "independent_evaluation_required": true
+}
