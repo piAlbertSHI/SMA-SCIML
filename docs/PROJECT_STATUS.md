@@ -308,6 +308,12 @@ WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)�
 | **WP6 不确定性** | 五成员集成与 13 工况校准已有结果。名义 90% 的六目标同时区间在记录的 13 个测试工况全覆盖，95% 的同一方法所需秩为 14，当前校准数无法给出有限区间。Parameter 1→Parameter 2 转移仍是描述性结果；HRO 原始集成 spread 的两倍覆盖率仅为状态 **0.222**、场 **0.535**，两案例校准后的 HRO conformal 在四个历史案例上为状态 **0.862**、场 **0.884**，且外半径带明显欠覆盖。独立校准、接受预测风险和 aleatoric 分解仍未建立。[WP6 证据就绪度](WP6_EVIDENCE_READINESS_20261203.md) · [核验记录](../evidence/local_studies/wp6_evidence_readiness_20261203_r6/verification.json) | 增加独立案例校准覆盖，分别报告区间宽度、覆盖率和接受预测后的风险。HRO 的经验误差收缩尺度保持为读出参数，与正式区间校准分开。无独立重复观测时保留噪声来源不可辨识的边界。历史 r1 manifest 中缺失/不匹配的二进制与哈希已记录，未在本轮原地修复。 |
 | **WP6 主动学习与逆设计** | 归档池两轮揭示标签，预算 12→17→22，比较随机、不确定性与复合策略；9 个固定预算回放均揭示 22 个工况，校准工况未被查询，测试指标未用于采集，零物理求解器调用。复合策略改善部分标量目标但不存在普遍优越性。设计审计回放的归一化超体积增益为 **0.00725**，工程安全仍未认证。[WP6 证据就绪度](WP6_EVIDENCE_READINESS_20261203.md) · [多样性实验](ACQUISITION_DIVERSITY.md) · [候选回查](<../SciML/docs/learning_closed_loop_report/11_WP6_设计候选与归档回查.md>) | 先固定用途、主目标及支持域，补充独立校准与接受预测风险。工程约束的适用限值、未见候选的冻结求解器回验和安全判断需要后续证据。原稿的安全 Bayesian 优化与 MPC 尚属研究扩展。 |
 
+### Grid and geometry boundary / 网格与几何边界
+
+The existing FNO2D resolution record changes future full-field RMSE by **−0.22%** at 51 query points and **+0.20%** at 201 points relative to 101; HRO coordinate-query changes remain below 1% in aggregate across uniform and nonuniform 51-point queries, and the graph nonuniform-grid diagnostic changes by **−1.11%**. These are interpolation-based robustness checks using the recorded grid and historical cohort. They do not close independent mesh, geometry or thickness-ratio transfer. See [grid and geometry boundary](GRID_GEOMETRY_GENERALIZATION_20261203.md) and its [verification record](../evidence/local_studies/grid_geometry_generalization_20261203_r1/verification.json).
+
+已有 FNO2D 分辨率记录相对 101 点查询在 51 点和 201 点时的未来全场 RMSE 变化分别为 **−0.22%** 和 **+0.20%**；HRO 在均匀与非均匀 51 点查询下的聚合变化均低于 1%，图算子非均匀网格诊断变化为 **−1.11%**。这些都是基于记录网格插值和历史工况的实现稳健性检查，不能闭合独立网格、几何或厚径比迁移。[网格与几何边界](GRID_GEOMETRY_GENERALIZATION_20261203.md) · [核验记录](../evidence/local_studies/grid_geometry_generalization_20261203_r1/verification.json)
+
 ### Latest low-cost HRO update / 最新低成本 HRO 更新
 
 The report-facing material labels are now **Parameter 1** and **Parameter 2**;

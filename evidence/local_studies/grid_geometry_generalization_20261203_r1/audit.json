@@ -1,0 +1,119 @@
+{
+  "status": "verified_grid_geometry_generalization_open_boundary",
+  "fno2d_resolution": {
+    "status": "verified",
+    "model": "SpaceTimeFNO2d",
+    "grid_points": [
+      51,
+      101,
+      201
+    ],
+    "training_field_count": 32,
+    "held_out_field_count": 20,
+    "relative_to_101": {
+      "51": {
+        "field_rmse_K": -0.002216287794858385,
+        "sma_rmse_K": -0.0029537437622935148,
+        "htf_rmse_K": 0.0007848400620125151
+      },
+      "101": {
+        "field_rmse_K": 0.0,
+        "sma_rmse_K": 0.0,
+        "htf_rmse_K": 0.0
+      },
+      "201": {
+        "field_rmse_K": 0.001990231277080534,
+        "sma_rmse_K": 0.0025598157036235136,
+        "htf_rmse_K": -0.00032991707651608415
+      }
+    },
+    "entry_max_abs_error_K": {
+      "51": 0.0,
+      "101": 0.0,
+      "201": 0.0
+    },
+    "independent_grid_truth": false,
+    "historical_test_cohort_reused": true,
+    "source_mismatches": [],
+    "interpretation": "The FNO2D response changes by about 0.2% across 51/101/201 query points, but labels and inputs are interpolated from the recorded 101-point grid."
+  },
+  "hro_coordinate_grid": {
+    "status": "verified",
+    "candidate_count": 2,
+    "grid_definitions": [
+      "grid101",
+      "uniform51",
+      "nonuniform51"
+    ],
+    "row_count": 120,
+    "relative_deltas": {
+      "protected_state_control": {
+        "uniform51": {
+          "future_rmse_relative_to_grid101": -0.0015611621237027196,
+          "entry_rmse_relative_to_grid101": 0.04105588626856527,
+          "c3s4_parameter1_future_rmse_K": 1.0998823564828728,
+          "c3s4_parameter2_future_rmse_K": 1.4956093527226695
+        },
+        "nonuniform51": {
+          "future_rmse_relative_to_grid101": -0.007442216848012495,
+          "entry_rmse_relative_to_grid101": -0.021433741701539333,
+          "c3s4_parameter1_future_rmse_K": 1.0253105853713131,
+          "c3s4_parameter2_future_rmse_K": 1.3918452376855956
+        }
+      },
+      "fluid_separated_balanced": {
+        "uniform51": {
+          "future_rmse_relative_to_grid101": 0.002478403839112353,
+          "entry_rmse_relative_to_grid101": 0.034160368918860984,
+          "c3s4_parameter1_future_rmse_K": 1.1053324724765017,
+          "c3s4_parameter2_future_rmse_K": 1.449724891207579
+        },
+        "nonuniform51": {
+          "future_rmse_relative_to_grid101": 0.003633915185771386,
+          "entry_rmse_relative_to_grid101": -0.022237792232546183,
+          "c3s4_parameter1_future_rmse_K": 1.028091464614721,
+          "c3s4_parameter2_future_rmse_K": 1.3381156508578498
+        }
+      }
+    },
+    "source_summary_mismatch": null,
+    "independent_grid_truth": false,
+    "interpretation": "HRO coordinate queries remain finite on uniform and nonuniform grids, but all reference fields are interpolated from the 101-point archive and the historical test cohort is reused."
+  },
+  "graph_nonuniform_grid": {
+    "status": "verified",
+    "test_field_count": 20,
+    "uniform_grid_rmse_K": 3.1475158992310632,
+    "nonuniform_grid_rmse_K": 3.112540428964066,
+    "relative_rmse_change": -0.011112086924022102,
+    "entry_exact_on_both_grids": true,
+    "checkpoint_sha256": "d31f91998d8271ba90ad481bd597eb1c5fe0cc0e71169127f7dfc560e8e0adc7",
+    "independent_grid_truth": false,
+    "interpretation": "The graph operator is numerically robust to a nonuniform query grid, but the truth is interpolated from the same uniform archive."
+  },
+  "data_coverage": {
+    "single_cycle_case_count": 63,
+    "single_cycle_parameter_counts": {
+      "Parameter 1": 56,
+      "Parameter 2": 7
+    },
+    "single_cycle_geometry_pairs": 5,
+    "historical_multicycle_case_count": 12,
+    "independent_grid_verified": false,
+    "independent_thickness_ratio_verified": false,
+    "material_holdout_verified": false,
+    "interpretation": "The archive contains within-support geometry and coordinate variation, not independent mesh or thickness-ratio truth."
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "independent_grid_truth_verified": false,
+  "independent_thickness_ratio_verified": false,
+  "engineering_acceptance_allowed": false,
+  "open_items": [
+    "independent mesh or grid truth",
+    "frozen geometry holdout with a pre-registered split",
+    "independent thickness-ratio holdout",
+    "unseen-material confirmation remains separate from geometry transfer"
+  ],
+  "interpretation": "Existing results support coordinate-query and resolution robustness diagnostics. They do not establish independent grid, geometry or thickness-ratio generalization."
+}

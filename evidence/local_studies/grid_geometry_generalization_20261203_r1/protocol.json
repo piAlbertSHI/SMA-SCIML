@@ -1,0 +1,18 @@
+{
+  "status": "written_before_grid_geometry_generalization_audit",
+  "scope": "read-only reconciliation of existing resolution, coordinate-query and coverage records",
+  "source_sha256": {
+    "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json": "e9fd1996ea84029edc515cb7e27189223814635e4dbb92f146d8614f9c4fb764",
+    "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/manifest.json": "1cc400b63510724019e63756445ac957c52bf79acf80ee7877c1b8bd0de6faae",
+    "evidence/local_studies/hro_coordinate_grid_transfer_20261126/protocol.json": "d7eb7467010e93ab65eaada3cebf57a09ad0743f9343fb7a92ea107c91179a00",
+    "evidence/local_studies/hro_coordinate_grid_transfer_20261126/summary.json": "728bebd9ed87cb1c90e20701f44ae3d4b92f616ce7c2f6921802f38e919020bf",
+    "evidence/local_studies/graph_operator_nonuniform_grid_20261124/audit.json": "f1b1acc64613a8a804b41e77e4c32d78ce0df41964866c49d29dccea654bd568",
+    "evidence/local_studies/dataset_coverage_20261124/coverage.json": "7d0314deab9d764d78488dbf5ff2de276a4a4a4327d1b59fd83038d5c09f06c6"
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ]
+}
