@@ -1,9 +1,9 @@
 # SMA-SCIML continuous task flow
 
-**Ledger version:** 2026-12-03 / `flow-20261203-01`  
-**Repository:** `SMA-SCIML`  
-**Working branch:** `codex/hro-sma-rollout-repair`  
-**Latest recorded commit:** `b490e76`  
+**Ledger version:** 2026-12-03 / `flow-20261203-01`
+**Repository:** `SMA-SCIML`
+**Working branch:** `codex/hro-sma-rollout-repair`
+**Latest recorded commit:** `9dca988`
 **GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
 
 This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
@@ -149,7 +149,7 @@ Next dependent task:
 - **2026-12-03 / `flow-20261203-01`:** Created the persistent task flow after identifying that context compression could cause a completed FNO2D comparison to be mistaken for a pending run. Recorded the matched six-fold FNO2D result as verified and added an explicit no-rerun guard.
 - **2026-12-03 / `wp4-audit-r3`:** Regenerated the current WP4 quarantine audit after the audit script's output pointer was finalized. The r3 evidence is the current verification target; r1/r2 remain historical snapshots.
 - **2026-12-03 / `doc-sync-fno2d`:** Corrected the stale pending sentence in `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md` so the operator comparison report points to the completed matched FNO2D report.
-- **2026-12-03 / `local-commit-b490e76`:** Committed the persistent task flow, current WP4 r3 audit evidence, and documentation consistency repair locally. No GitHub push was made.
+- **2026-12-03 / `local-commit-9dca988`:** Committed the persistent task flow, current WP4 r3 audit evidence, and documentation consistency repair locally. No GitHub push was made.
 
 ## 8. Rule for updating this ledger
 
