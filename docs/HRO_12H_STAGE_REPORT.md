@@ -386,3 +386,50 @@ See the [bilingual screen report](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_202
 and [machine-readable summary](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json).
 
 详见[双语筛选报告](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)和[机器可读摘要](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
+
+## Current-source c3s4 transition-memory audit / 当前源代码 c3s4 转移—记忆审计
+
+The earlier c3s4 memory replay stopped because its protocol was bound to an
+older `hierarchical_operator.py` hash. The repair reused the same three saved
+checkpoints, two archived three-cycle cases and six memory-reset modes; it did
+not retrain or call the physical solver. The current-source r5 verify-only run
+replayed **3 checkpoints**, **36 controlled rollouts** and **3 gradient rows**.
+Persistent replay was exact: the maximum state and field differences were both
+**0**. The complete protocol, results, audit and verification record are in
+[the r5 evidence bundle](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json).
+
+早先的 c3s4 记忆回放因协议绑定了旧版
+`hierarchical_operator.py` 哈希而停止。修复时复用原有的三个检查点、两个归档三循环工况和六种记忆清零模式，
+没有重新训练，也没有调用物理求解器。当前源代码的 r5 只读核验重放了 **3 个检查点**、**36 次受控回放**和
+**3 行梯度记录**。持续记忆回放完全一致：状态和场的最大差值均为 **0**。完整协议、结果、审计和核验记录见
+[r5 证据包](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json)。
+
+Across the three seeds, the early-outer HTF objective was strongly opposed to
+the future objective in the memory path (mean gradient cosine **−0.97** for
+memory projection and **−0.78** for memory FiLM), while the mid and late HTF
+objectives were aligned with future error (memory-projection cosines **+0.99**
+and **+0.98**). Moving the reset closer to the stage-4 readout increased the
+HTF future error for both report-facing parameter groups: a stage-4 reset
+raised it by **22.6%** for Parameter 1 and **28.7%** for Parameter 2, and late
+HTF error by **39.9%** and **57.9%**, respectively. The SMA future metric
+improved under these artificial resets, so the result identifies a memory
+trade-off rather than a causal repair. The protected-state reference remains
+the default, and the reset results remain diagnostic evidence.
+
+在三个种子上，早段外侧 HTF 目标与 future 目标在记忆路径上明显相反（memory projection 平均梯度余弦为
+**−0.97**，memory FiLM 为 **−0.78**），而中段和后段 HTF 目标与 future 误差同向（memory projection 余弦分别为
+**+0.99** 和 **+0.98**）。将清零位置移近阶段 4 读出后，两个对外参数组的 HTF future 误差都增加：阶段 4 清零使
+Parameter 1、Parameter 2 分别增加 **22.6%**、**28.7%**，后段 HTF 误差分别增加 **39.9%**、**57.9%**。
+人工清零同时降低了 SMA future 指标，因此该结果揭示的是记忆取舍，而不是因果修复。状态保护参考继续作为默认方案，
+清零结果只保留为诊断证据。
+
+This closes the source-hash verification gap for the third-cycle propagation
+audit. It does not close independent material or grid transfer, the physical
+energy contract, or long-horizon physical accuracy. The separate 12-cycle
+ensemble and terminal-memory checks remain numerical-stability evidence only:
+all three members stayed finite and phase-bounded, the cycle-6 restart was
+exact, and mean terminal stage-4 memory grew from **5.25** to **7.75**.
+
+这一步闭合了第三循环传播审计的源代码哈希核验缺口，但没有闭合独立材料/网格迁移、物理能量契约或长时物理精度。
+独立的 12 循环集成与终端记忆检查仍只属于数值稳定性证据：三个成员始终有限且相分数有界，第六循环重启精确一致，
+阶段 4 终端记忆均值从 **5.25** 增至 **7.75**。

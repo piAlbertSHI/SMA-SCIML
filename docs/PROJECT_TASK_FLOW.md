@@ -3,7 +3,7 @@
 **Ledger version:** 2026-12-03 / `flow-20261203-01`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
-**Latest recorded commit:** `94da5af`
+**Current local checkpoint:** verify with `git log -1 --oneline`; the commit hash is recorded only in the change log after each local checkpoint.
 **GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
 
 This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
@@ -89,6 +89,8 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `WP4-QUARANTINE-AUDIT-CURRENT` | `VERIFIED` | Current script passed `py_compile` and both generation and `--verify-only` against `evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/`. | Audit hash `cb2e87fe57884b28d5e114a75a76dd5477b59b55f065ff50235b0d3057459dbc`; 63/63 exact matches, 0 outside provenance, 0/43 in quarantine, no raw replay files, zero fresh solver/training calls. |
 | `WP4-DOC-CONSISTENCY` | `VERIFIED` | The stale pending sentence in the operator report was replaced with the completed FNO2D result and evidence pointer. | `rg` finds no pending statement for the completed matched FNO2D comparison. |
 | `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, `25560c2`, and `94da5af` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
+| `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
+| `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
 
 ## 5. Ordered open work queue
 
@@ -150,6 +152,10 @@ Next dependent task:
 - **2026-12-03 / `wp4-audit-r3`:** Regenerated the current WP4 quarantine audit after the audit script's output pointer was finalized. The r3 evidence is the current verification target; r1/r2 remain historical snapshots.
 - **2026-12-03 / `doc-sync-fno2d`:** Corrected the stale pending sentence in `docs/WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md` so the operator comparison report points to the completed matched FNO2D report.
 - **2026-12-03 / `local-commit-25560c2`:** Finalized the ledger checkpoint after the audit and report corrections. No GitHub push was made.
+- **2026-12-03 / `late-time-recheck`:** Independently replay-verified the saved third-cycle comparison and the protected Parameter 1 SMA screen. No new training or physical-solver calls were made.
+- **2026-12-03 / `memory-audit-r4-diagnosis`:** The HTF stage-propagation verifier passed. The c3s4 memory verifier stopped on a precise source-hash mismatch: the saved protocol binds `hierarchical_operator.py` to the pre-adapter hash, while the current source is later. The failed verification is preserved; the repair is a new current-source replay, not a blind retry.
+- **2026-12-03 / `memory-audit-r5-verified`:** Replayed the same saved HRO checkpoints against the current source hash. The verify-only process passed for 3 checkpoints and 36 controlled rollouts; persistent replay was exact, with 3 gradient rows and zero training or solver calls. The r5 protocol, results, audit and verification record are now the authoritative memory-propagation evidence. The earlier r4 hash-mismatch diagnosis remains preserved as history.
+- **2026-12-03 / `terminal-and-ensemble-verify-recorded`:** Recorded the already completed model-only terminal-memory and 12-cycle ensemble checks in the stage report and project status. They support finite, phase-bounded numerical rollouts and exact restart replay, but do not close long-horizon physical accuracy or hidden-state ownership.
 
 ## 8. Rule for updating this ledger
 

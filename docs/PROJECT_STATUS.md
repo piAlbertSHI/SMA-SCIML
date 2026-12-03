@@ -6,6 +6,19 @@
 
 WP4 隔离区脚本随后完成修正：审计现在同时报告所有同名目录中的精确请求哈希，而不是只报告合并隔离区。修正版在 63 个工况、314 个同名目录上复核得到 **63** 个精确匹配，全部位于声明 provenance 目录；provenance 外为 **0**，合并隔离区为 **0/43**。原始 artifact、`run_result.mat`、阶段 2/4 检查点和请求记录输出目录仍为 **0**。由于审计脚本在证据生成后继续做了输出指针修正，r1/r2 作为历史快照保留；按最终脚本重新生成并通过严格复核的结果保存在 [r3 复核证据](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json)。
 
+P0 第三循环传播审计的源代码哈希缺口也已修复。当前源代码 r5 只读回放复用了 3 个 HRO 检查点、2 个归档三循环工况和 6 种记忆清零模式，共 36 次受控回放；3 行梯度记录和持续记忆回放均通过，状态与场最大差值为 **0**，新增训练和物理求解器调用均为 **0**。梯度定位显示早段外侧 HTF 与 future 在记忆路径上相反，而中后段 HTF 与 future 同向；阶段 4 人工清零使 Parameter 1/2 的后段 HTF 误差分别上升 **39.9%/57.9%**，因此该结果支持保留状态保护参考，不支持把清零当作修复。详见 [r5 核验记录](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json)。
+
+The source-hash gap in the P0 third-cycle propagation audit is now closed. The
+current-source r5 verify-only replay reused 3 HRO checkpoints, 2 archived
+three-cycle cases and 6 memory-reset modes for 36 controlled rollouts. All 3
+gradient rows and persistent replays passed with maximum state and field
+differences of **0**; fresh training and solver calls were **0**. The gradient
+diagnostic shows an early-outer HTF/future conflict in the memory path and
+alignment for mid and late HTF. Artificial stage-4 resets increased late HTF
+error by **39.9%/57.9%** for Parameter 1/2, so the protected-state reference
+remains the default and reset deltas remain diagnostic. See the [r5
+verification record](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json).
+
 The latest WP3–WP4 continuation audit passed exact learned-runtime restart serialization for 3 existing HRO checkpoints across 12 sealed cases and 42 cycle boundaries. Zeroing the persisted hidden vector changed every continuation. The WP4 source-to-export audit found all 9 required semantic fields in the hook but none in the legacy exporter or archived 63-case HDF5. A broader scan of 314 same-case directories under `gx101r1/Output` found no exact quarantine request match or replayable raw files; the 43 quarantine cases are all from Parameter 1, and the inspected request differs in implementation fingerprints and key solver settings. Physical restart ownership, independent energy closure and autonomous field-to-COP prediction therefore remain open. See the [WP3–WP4 continuation audit](WP3_WP4_AUDIT_20261202.md) and [quarantine scan evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261202_r2/verification.json).
 
 The WP4 quarantine audit was then corrected to count exact request hashes across every same-case directory. On the 63-case archive and 314 scanned directories, all **63** exact matches are confined to the declared provenance roots; the count outside provenance is **0** and the merge-quarantine count is **0/43**. The compact source artifact, `run_result.mat`, stage-2/stage-4 checkpoints and request-recorded output directories remain absent. Because the audit script's output pointer was refined after the earlier evidence was generated, the 2026-12-03 r1/r2 directories are retained as historical snapshots; the current strict replay is recorded in [the 2026-12-03 r3 evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json).

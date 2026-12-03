@@ -1,0 +1,23 @@
+{
+  "status": "verified_hro_c3s4_transition_memory_audit",
+  "verify_command": "python -m examples.audit_hro_c3s4_transition_memory --output evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5 --verify-only",
+  "protocol_sha256": "fbcf19b2b291ee1688192514f855a76d2378e8c12147a114c0028ea21ed9dd28",
+  "results_sha256": "832dfb81d91203873d6569fc3edec4d2408e9611505c76796c17acb03b972faf",
+  "checkpoint_count": 3,
+  "rollout_count": 36,
+  "gradient_rows_replayed": 3,
+  "all_controlled_rollouts_replayed": 36,
+  "persistent_replay_exact": true,
+  "persistent_replay_max_abs_state": 0.0,
+  "persistent_replay_max_abs_field": 0.0,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "selection_recomputed": false,
+  "candidate_promoted": false,
+  "sealed_test_cases_opened": true,
+  "source_code_sha256": {
+    "examples/audit_hro_c3s4_transition_memory.py": "c2a2902e74c5ca8a3c9cf97b301068e6c44da6fb8ec799a7b7413da3f0755d1a",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88"
+  },
+  "interpretation": "Current-source checkpoint-only replay verification. The controlled reset deltas are attribution diagnostics and do not establish causal generalization or authorize model promotion."
+}
