@@ -1,0 +1,72 @@
+{
+  "audit_script_sha256": "60f5b38261cbae39f934555f4090d8537b58a63e342473a561914a86181be497",
+  "date": "2026-12-03",
+  "design_contract": {
+    "design_status": "design_only_no_fitting",
+    "evidence_directory": "evidence/local_studies/operator_readout_constraint_design_20261203_r1",
+    "evidence_protocol_status": "validated_design_only_no_fitting",
+    "implementation": "SciML/models/operators/protected_readout.py",
+    "implementation_sha256": "8cc3a1a1b8e7cf7334c1b1211d8bc163ade809b3c13a11ecda5bf56b5a67ef19",
+    "protocol": "docs/protocols/operator_readout_constraint_design_20261203.json",
+    "protocol_sha256": "892135e361bb2d31d9aebc59744f7c99a79c1237b8321a50353d28cc6b1c84f9",
+    "verification_sha256": "05f4e067dbe40ef63d7968f352aa616fcd0ef88e1367cd3112b831a2f95c694b",
+    "verification_status": "verified_design_only_no_fitting"
+  },
+  "fallback_prediction": "Fourier-feature operator",
+  "fixed_strengths": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "frozen_evaluation": {
+    "calibration_and_test_fields_read": false,
+    "field_shape_per_record": [
+      2,
+      50,
+      101
+    ],
+    "fresh_training_calls_allowed": 0,
+    "original_roles": {
+      "calibration": 13,
+      "test": 13,
+      "training": 37
+    },
+    "physical_solver_calls_allowed": 0,
+    "stages": [
+      2,
+      4
+    ],
+    "used_role": "training only"
+  },
+  "primary_prediction": "four_family_equal_mean",
+  "protected_readout_config": {
+    "channel_index": 0,
+    "radius_end": 79,
+    "radius_ramp": 0,
+    "radius_start": 20,
+    "stage": 2,
+    "strength": 0.0,
+    "time_end": 49,
+    "time_ramp": 0,
+    "time_start": 10
+  },
+  "purpose": "Fixed-strength masked readout sensitivity diagnostic on already saved training-role OOF predictions.",
+  "selection_and_promotion": {
+    "automatic_model_promotion": false,
+    "case_routing": false,
+    "independent_evaluation_required": true,
+    "same_oof_labels_reused_for_all_strengths": true,
+    "weight_fitting": false
+  },
+  "status": "prepared_operator_readout_prescreen",
+  "upstream_equal_weight_audit": {
+    "directory": "evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1",
+    "protocol_content_sha256": "1ede88bf0e42d253b22ac939c67a9a70c58c547804641a210a14015b34f01cb8",
+    "protocol_sha256": "1ede88bf0e42d253b22ac939c67a9a70c58c547804641a210a14015b34f01cb8",
+    "saved_prediction_file_count": 84,
+    "source_manifest_sha256": "508e2a38a2f038c9132a8a839db3a82238f43b302f9ab67b0ceced1eecbab45b",
+    "summary_sha256": "3d0b633d094c2c6f5ebd81067814342c5d4e52d42572adf16c1e3a39b6252c79",
+    "verification_sha256": "9f4acf41a81015b2034eac1403044ac4c9ae867ad42ba81d863515afeea8bba4"
+  }
+}
