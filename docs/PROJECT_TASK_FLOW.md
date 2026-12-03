@@ -1,12 +1,39 @@
 # SMA-SCIML continuous task flow
 
-**Ledger version:** 2026-12-03 / `flow-20261203-01`
+**Ledger version:** 2026-12-03 / `flow-20261203-02`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
 **Current local checkpoint:** verify with `git log -1 --oneline`; the commit hash is recorded only in the change log after each local checkpoint.
 **GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
 
 This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
+
+## 0. Current execution pointer
+
+This pointer is the first place to read after context compression. It is deliberately short and operational; the detailed evidence and history remain below.
+
+- **Last verified checkpoint:** WP6 evidence-readiness audit (`wp6_evidence_readiness_20261203_r6`) and the grid/geometry boundary audit are locally committed. WP5 evidence-readiness is also scientifically verified (`wp5_evidence_readiness_20261203_r2`); it is not an active task.
+- **Current action:** continue with the first genuinely open, existing-data audit. Do not rerun or re-open WP5 merely because its already-verified report/evidence is untracked in this checkout; any later Git archival of those files is bookkeeping, not a research stage.
+- **Next eligible research action:** `P1-WP6-ALEATORIC-DECOMPOSITION`, a short read-only boundary diagnostic. It must distinguish what can be computed from existing ensemble/residual records from what remains unidentifiable without repeated or measured observations.
+- **Hard stops:** longer-horizon physical accuracy, field-to-energy/COP claims, unseen material or geometry transfer, and full SMA calibration require new physical exports, independent labels, or a user-approved budget. They are not substitutes for a model-only experiment.
+- **No-repeat rule:** if a task appears in the completed table or has a `verification.json` whose checks all pass, perform only missing documentation or commit work. Never regenerate it to recover context. WP5 evidence readiness and WP6 evidence readiness are both in this category.
+
+### Compression recovery decision order
+
+1. Read this pointer, the completed/open tables, and the latest change-log entry.
+2. Check `git status --short --branch` and identify any foreground process. Reuse a live process/session if one exists; otherwise do not invent one.
+3. For the first candidate task, inspect its protocol, summary, verification record and output directory before changing code or launching anything.
+4. If the task is complete, move to the next queue item. If only its report or commit is missing, finish that bookkeeping step and record it here.
+5. If the task is genuinely open, append a per-task record before execution with frozen inputs, budget, solver policy and completion gate.
+6. After exit, record the result, failure diagnosis if applicable, verification path and local commit before selecting another task.
+
+### Dynamic queue rules
+
+- A completed task is removed from the ordered open queue and retained in the completed or transition table.
+- A failed run stays in the queue as a preserved diagnosis until a specific repair is written; a blind retry is forbidden.
+- A new hypothesis gets a new task ID or revision and a unique output directory. It never reuses an old directory.
+- A task can be split into `AUDIT`, `REPAIR`, `RUN`, `VERIFY` and `COMMIT` subtasks when that prevents a context-compression ambiguity.
+- User decisions, data requirements and budget approvals are recorded as state transitions, not inferred from old chat text.
 
 ## 1. Restore protocol after context compression
 
@@ -103,32 +130,29 @@ If only the report is written, the task is not complete. If only a model checkpo
 
 ## 5. Ordered open work queue
 
-The queue is deliberately ordered. Complete the first open item that does not depend on a missing physical field or a user decision. Add a new row when a result changes the order.
+The queue contains only work that is still actionable or explicitly waiting for an input. Completed audits are not listed again. Select the first item whose inputs are available and whose budget is within the current authorization; otherwise record the reason and continue to the next independent item.
 
 ### P0: current model and existing-data stability
 
-1. `P0-HRO-LATE-TIME-RECHECK` — reconcile the late-time SMA/HTF error conclusions against the already completed protected candidates and record only missing audits. Reuse saved predictions; no retraining unless a new hypothesis is written.
-2. `P0-HRO-THIRD-CYCLE-PROPAGATION` — quantify error propagation from entry fields, hidden state, and stage restart using archived predictions and continuation records. Separate early-entry and late-platform effects.
-3. `P0-MULTICYCLE-LONGER-HORIZON` — `BLOCKED_INPUT` if the boundary audit confirms that no physical labels exceed cycle 3. The existing 6-cycle and 12-cycle artifacts may continue to support model-only numerical stability checks, but they cannot supply a physical accuracy gate.
+1. `P0-MULTICYCLE-LONGER-HORIZON` — `BLOCKED_INPUT`. Existing six-cycle and twelve-cycle artifacts support model-only numerical stability checks, but no physical labels exist beyond cycle 3. Do not claim longer-horizon physical accuracy or start a solver run until a new physical export/simulation decision and approved budget exist.
 
 ### P0: physical and energy contract
 
-4. `P0-ENERGY-CONTRACT-FIELD-MATRIX` — `VERIFIED-OPEN-GATE`; the current read-only matrix is complete, with all eight boundaries still open. Do not rerun it unless one of the bound source hashes changes.
-5. `P0-FIELD-TO-ENERGY-GATE` — `BLOCKED_INPUT`; do not claim autonomous COP/SCP prediction until the independent energy closure and field-to-energy contract pass.
+2. `P0-FIELD-TO-ENERGY-GATE` — `BLOCKED_INPUT`; do not claim autonomous COP/SCP prediction until semantic port ownership, storage decomposition and an independently sourced signed residual are exported.
 
 ### P1: generalization and WP2/WP5/WP6
 
-6. `P1-MATERIAL-GENERALIZATION` — identify whether a third material/parameter group exists in the archive. If absent, record the boundary and request a new-data decision; do not relabel Parameter 1/2 as unseen transfer.
-7. `P1-GRID-GEOMETRY-GENERALIZATION-20261203` — `VERIFIED-OPEN-BOUNDARY`; existing resolution-transfer, coordinate-query and coverage evidence is reconciled. Keep independent mesh, geometry and thickness-ratio transfer open until a frozen external grid/geometry cohort exists.
-8. `P1-WP2-FAILURE-LINKAGE` — `VERIFIED-OPEN-BOUNDARY`; the source-level audit is complete. Keep independent full-cycle failure-label reliability and state–field binding open until a shared case-level export exists. Do not rerun this audit unless one of its bound source hashes changes.
-9. `P1-WP5-INVERSE-SENSITIVITY` — `VERIFIED-OPEN-BOUNDARY`; the existing evidence is reconciled. Keep manufactured-equation identifiability separate from conditional SMA effective-rate fitting. Do not rerun the 12-fit or 60-fit studies unless a new hypothesis and protocol are recorded. Full material calibration remains dependent on independent, informative observations.
-10. `P1-WP6-EVIDENCE-READINESS-20261203` — reconcile the existing uncertainty, cross-parameter, HRO and active-learning evidence with deterministic checks before any new experiment. Treat current ensemble spread as descriptive until independent calibration passes.
-11. `P1-WP6-UNCERTAINTY-ACTIVE-LEARNING` — after the readiness audit, document calibration, extrapolation risk, frozen-solver replay and rejection rules. Do not start a new >2-hour screen without a new protocol and approval.
+3. `P1-MATERIAL-GENERALIZATION` — `BLOCKED_INPUT`. The current and historical cohorts contain only Parameter 1 and Parameter 2. Keep unseen-material claims closed until an independent material group or an approved data-generation decision exists.
+4. `P1-GRID-GEOMETRY-GENERALIZATION` — `VERIFIED-OPEN-BOUNDARY`. Existing interpolation diagnostics are reconciled; independent mesh, geometry and thickness-ratio transfer still require a frozen external cohort.
+5. `P1-WP2-FAILURE-LINKAGE` — `VERIFIED-OPEN-BOUNDARY`. Static labels are internally reconciled but do not bind to the current scalar or HRO case IDs. Keep failure prediction closed until a shared case-level export exists.
+6. `P1-WP5-FULL-MATERIAL-CALIBRATION` — `VERIFIED-OPEN-BOUNDARY`. The existing manufactured-equation and conditional thermal-response studies are fully audited. The next admissible step requires independent SMA observations, an identifiable constitutive parameterization, measurement/sensor sensitivity and frozen held-stage validation.
+7. `P1-WP6-CALIBRATION-AND-RISK` — `VERIFIED-OPEN-BOUNDARY`. The readiness audit is complete. Remaining work is independent calibration, accepted-prediction risk, material/geometry extrapolation, frozen-solver replay and engineering rejection rules; any new screen above two hours needs approval.
+8. `P1-WP6-ALEATORIC-DECOMPOSITION` — `OPEN`. Define an existing-data-only diagnostic that separates optimizer/ensemble spread from observation noise without presenting it as calibrated engineering uncertainty. Write the protocol and expected gate before any run.
 
 ### P2: advanced operators and release readiness
 
-12. `P2-ADVANCED-OPERATOR` — consider 2-D FNO, graph operators, topology transfer, and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval.
-13. `P2-PUBLIC-RELEASE-AUDIT` — clean-environment install, inference smoke test, browser showcase check, license review, data/weight authorization, and private-to-public release gate. No public change is implied by local completion.
+9. `P2-ADVANCED-OPERATOR` — `OPTIONAL`. Consider 2-D FNO, graph operators, topology transfer and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval; existing evidence must be reused first.
+10. `P2-PUBLIC-RELEASE-AUDIT` — `OPEN-LATER`. Clean-environment install, inference smoke test, browser showcase check, license review, data/weight authorization and private-to-public release gate. No public change is implied by local completion.
 
 ## 6. Per-task record template
 
@@ -183,6 +207,7 @@ Next dependent task:
 - **2026-12-03 / `wp6-evidence-readiness-diagnosis`:** The first five audit attempts stopped on historical evidence-format and manifest issues: optional interval fields were absent in older records, two binary UQ artifacts were missing from the archive, the archived UQ protocol hash did not match its old manifest, and the active/UQ summary hashes in the active-learning audit were stale. These were preserved in r1–r5 and handled as explicit provenance gaps; no training, solver, or blind retry was performed.
 - **2026-12-03 / `wp6-evidence-readiness-r6-verified`:** The repaired read-only audit passed generation and `--verify-only` in `evidence/local_studies/wp6_evidence_readiness_20261203_r6/`. It recomputed the scalar finite-sample rank/coverage logic, verified the 95% unbounded interval, Parameter 1→Parameter 2 transfer boundary, valid-only case counts, HRO undercoverage profile, nine active-learning replays and the design acceptance matrix. Fresh training calls and solver calls were zero; engineering acceptance remains disabled and six open items remain. The missing/stale historical manifest entries are recorded rather than repaired in place.
 - **2026-12-03 / `grid-geometry-generalization-r1-verified`:** Reconciled the existing FNO2D 51/101/201-point resolution record, HRO 101/uniform51/nonuniform51 coordinate-query record, graph nonuniform-grid diagnostic and dataset coverage. FNO2D relative changes are −0.22%/+0.20%, HRO aggregate future-RMSE changes are below 1%, and graph change is −1.11%; all use interpolated truth from the recorded grid. Independent mesh, geometry and thickness-ratio transfer remain open. Fresh training and solver calls were zero.
+- **2026-12-03 / `no-repeat-wp5-correction`:** Confirmed that WP5 evidence readiness is already scientifically verified and WP6 is already committed (`ab1482d`). The untracked WP5 report/evidence in this checkout is not a new experiment and is not selected as the next research task; the queue advances to the existing-data WP6 aleatoric-decomposition boundary.
 
 ## 8. Rule for updating this ledger
 
