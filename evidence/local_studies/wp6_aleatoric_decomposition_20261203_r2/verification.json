@@ -1,0 +1,32 @@
+{
+  "status": "verified_descriptive_ensemble_spread_residual_audit",
+  "source_sha256": {
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "data/uq_predictions.npz": "311ea9fa71d0bdb45e49f7c08ad1f29b6e61db45bf9885dc2fb380757082be2d",
+    "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "evidence/local_studies/wp6_evidence_readiness_20261203_r6/audit.json": "58dbc99746e49ba32b7c6a0ff021e7198a8a62c6fea7ba88ee65285b223d2933",
+    "examples/audit_wp6_aleatoric_decomposition.py": "bda5f064c8f4f971a392616332ce5ca1cf6224a21e27b4d8ecb99a8485b031df"
+  },
+  "protocol_sha256": "68ccfde1ba20881883bf8a01287a3a00ebff48631b0355926c9b01ecaef42de3",
+  "summary_sha256": "43e2b7ce4c254ed08ef061124039127ccb7f53cd11f6d2c7a2a8c669f1d52a2f",
+  "case_metrics_sha256": "f37eb9ab8ff669fb94c211521fb91dd9d0fd1d25ab26eadc6a7822cec2ce74c8",
+  "max_casewise_decomposition_abs_error": 1.7621459846850485e-12,
+  "max_casewise_decomposition_relative_error": 3.1105628547160333e-14,
+  "checks": {
+    "source_hashes_bound": true,
+    "63_unique_case_ids_reconciled": true,
+    "54_valid_and_9_invalid_cases_reconciled": true,
+    "valid_only_split_counts_29_13_12": true,
+    "five_members_and_six_targets_verified": true,
+    "all_recomputed_outputs_finite": true,
+    "member_mse_identity_relative_error_below_1e-12": true,
+    "training_calls_zero": true,
+    "physical_solver_calls_zero": true,
+    "aleatoric_noise_identification_not_claimed": true,
+    "engineering_acceptance_not_enabled": true
+  },
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "aleatoric_noise_identifiable": false,
+  "engineering_acceptance_allowed": false
+}

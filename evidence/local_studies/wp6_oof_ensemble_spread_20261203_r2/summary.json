@@ -1,0 +1,434 @@
+{
+  "status": "verified_descriptive_oof_ensemble_spread_audit",
+  "case_count": 29,
+  "group_counts": {
+    "all_valid_oof": 29,
+    "Parameter 1": 25,
+    "Parameter 2": 4
+  },
+  "fold_counts": {
+    "1": 8,
+    "2": 7,
+    "3": 7,
+    "4": 7
+  },
+  "seed_count": 3,
+  "seed_values": [
+    701,
+    702,
+    703
+  ],
+  "policies": {
+    "all_train_rows": {
+      "case_count": 29,
+      "groups": {
+        "all_valid_oof": {
+          "case_count": 29,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.49888201089918405,
+              "rms_seed_spread": 0.14983609865678912,
+              "mean_seed_spread": 0.0838756752251749,
+              "spearman_spread_vs_absolute_residual": 0.45073891625615753,
+              "pearson_spread_vs_absolute_residual": 0.5808054923903294,
+              "seed_variance_fraction_of_member_mse": 0.0827424751720969,
+              "max_casewise_decomposition_relative_error": 2.1094237467877974e-15
+            },
+            "Wpump_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.0001390257569664269,
+              "rms_seed_spread": 2.8609684286971582e-05,
+              "mean_seed_spread": 2.0948997656884768e-05,
+              "spearman_spread_vs_absolute_residual": 0.2492610837438423,
+              "pearson_spread_vs_absolute_residual": 0.6192984933013477,
+              "seed_variance_fraction_of_member_mse": 0.0406277477306732,
+              "max_casewise_decomposition_relative_error": 3.705769144237564e-22
+            },
+            "COP": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.04697521097170042,
+              "rms_seed_spread": 0.017266157298138483,
+              "mean_seed_spread": 0.010807793975200411,
+              "spearman_spread_vs_absolute_residual": 0.35320197044334967,
+              "pearson_spread_vs_absolute_residual": 0.22107168069043368,
+              "seed_variance_fraction_of_member_mse": 0.11902000264432804,
+              "max_casewise_decomposition_relative_error": 3.686287386450715e-17
+            },
+            "SCP_W_per_kg": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 27.237894386365472,
+              "rms_seed_spread": 5.809135405861366,
+              "mean_seed_spread": 4.058432230874069,
+              "spearman_spread_vs_absolute_residual": 0.7325123152709357,
+              "pearson_spread_vs_absolute_residual": 0.7227732917172052,
+              "seed_variance_fraction_of_member_mse": 0.043506865304630764,
+              "max_casewise_decomposition_relative_error": 4.388332711856857e-14
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.06769431952210424,
+              "rms_seed_spread": 0.015261566886248657,
+              "mean_seed_spread": 0.009290779266727334,
+              "spearman_spread_vs_absolute_residual": 0.32857142857142846,
+              "pearson_spread_vs_absolute_residual": 0.8540028609731924,
+              "seed_variance_fraction_of_member_mse": 0.04836849838214187,
+              "max_casewise_decomposition_relative_error": 2.220446049250313e-16
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.27267662668049997,
+              "rms_seed_spread": 0.049013840422529834,
+              "mean_seed_spread": 0.03710805510328928,
+              "spearman_spread_vs_absolute_residual": 0.42216748768472895,
+              "pearson_spread_vs_absolute_residual": 0.5815934328213808,
+              "seed_variance_fraction_of_member_mse": 0.031299064622087036,
+              "max_casewise_decomposition_relative_error": 1.0026889667309162e-15
+            }
+          }
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.19593836806605347,
+              "rms_seed_spread": 0.0722806482889963,
+              "mean_seed_spread": 0.05494542717518297,
+              "spearman_spread_vs_absolute_residual": 0.43076923076923074,
+              "pearson_spread_vs_absolute_residual": 0.5516445947754707,
+              "seed_variance_fraction_of_member_mse": 0.11978292017524232,
+              "max_casewise_decomposition_relative_error": 6.245004513516506e-16
+            },
+            "Wpump_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 3.2440120935901885e-05,
+              "rms_seed_spread": 2.0892658681890382e-05,
+              "mean_seed_spread": 1.560493508992212e-05,
+              "spearman_spread_vs_absolute_residual": 0.12923076923076923,
+              "pearson_spread_vs_absolute_residual": 0.26187883872570866,
+              "seed_variance_fraction_of_member_mse": 0.2931785584020319,
+              "max_casewise_decomposition_relative_error": 2.3161057151484775e-23
+            },
+            "COP": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.031129420089850937,
+              "rms_seed_spread": 0.011066013834089566,
+              "mean_seed_spread": 0.008504315799635174,
+              "spearman_spread_vs_absolute_residual": 0.3130769230769231,
+              "pearson_spread_vs_absolute_residual": 0.4198083311620062,
+              "seed_variance_fraction_of_member_mse": 0.11219143146556623,
+              "max_casewise_decomposition_relative_error": 3.686287386450715e-17
+            },
+            "SCP_W_per_kg": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 9.490945477665333,
+              "rms_seed_spread": 4.723394252715678,
+              "mean_seed_spread": 3.3708519658113945,
+              "spearman_spread_vs_absolute_residual": 0.6646153846153847,
+              "pearson_spread_vs_absolute_residual": 0.7644876617857743,
+              "seed_variance_fraction_of_member_mse": 0.19851188867423855,
+              "max_casewise_decomposition_relative_error": 4.388332711856857e-14
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.022509010834471172,
+              "rms_seed_spread": 0.006857101845374859,
+              "mean_seed_spread": 0.005605906427856222,
+              "spearman_spread_vs_absolute_residual": -0.02846153846153846,
+              "pearson_spread_vs_absolute_residual": 0.30675026262570027,
+              "seed_variance_fraction_of_member_mse": 0.08492312371020971,
+              "max_casewise_decomposition_relative_error": 1.7780915628762273e-17
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.12122978619605472,
+              "rms_seed_spread": 0.038158398263553175,
+              "mean_seed_spread": 0.030202673357651127,
+              "spearman_spread_vs_absolute_residual": 0.2123076923076923,
+              "pearson_spread_vs_absolute_residual": 0.1711899079834374,
+              "seed_variance_fraction_of_member_mse": 0.09014351512806654,
+              "max_casewise_decomposition_relative_error": 4.718447854656915e-16
+            }
+          }
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 1.2507816017550673,
+              "rms_seed_spread": 0.36071544686670426,
+              "mean_seed_spread": 0.2646897255376245,
+              "spearman_spread_vs_absolute_residual": 0.0,
+              "pearson_spread_vs_absolute_residual": -0.07731190090981897,
+              "seed_variance_fraction_of_member_mse": 0.07678385342414817,
+              "max_casewise_decomposition_relative_error": 2.1094237467877974e-15
+            },
+            "Wpump_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.0003654475460801979,
+              "rms_seed_spread": 5.6622273322995944e-05,
+              "mean_seed_spread": 5.4349388700401284e-05,
+              "spearman_spread_vs_absolute_residual": 0.39999999999999997,
+              "pearson_spread_vs_absolute_residual": 0.6345454546217343,
+              "seed_variance_fraction_of_member_mse": 0.023443469870817878,
+              "max_casewise_decomposition_relative_error": 3.705769144237564e-22
+            },
+            "COP": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.09970885498662688,
+              "rms_seed_spread": 0.03736331386892503,
+              "mean_seed_spread": 0.025204532572483142,
+              "spearman_spread_vs_absolute_residual": -0.7999999999999999,
+              "pearson_spread_vs_absolute_residual": -0.3583344587660683,
+              "seed_variance_fraction_of_member_mse": 0.12312867016504142,
+              "max_casewise_decomposition_relative_error": 3.642919299551295e-17
+            },
+            "SCP_W_per_kg": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 69.39602415841412,
+              "rms_seed_spread": 10.25760984684838,
+              "mean_seed_spread": 8.355808887515787,
+              "spearman_spread_vs_absolute_residual": 0.19999999999999998,
+              "pearson_spread_vs_absolute_residual": 0.8732973860946655,
+              "seed_variance_fraction_of_member_mse": 0.02138142415588126,
+              "max_casewise_decomposition_relative_error": 2.697779459808125e-15
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.17336862227101754,
+              "rms_seed_spread": 0.037346523090957616,
+              "mean_seed_spread": 0.03232123450967178,
+              "spearman_spread_vs_absolute_residual": 0.39999999999999997,
+              "pearson_spread_vs_absolute_residual": 0.7068434270014964,
+              "seed_variance_fraction_of_member_mse": 0.04434654500375975,
+              "max_casewise_decomposition_relative_error": 2.220446049250313e-16
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.668731488130572,
+              "rms_seed_spread": 0.09119588269899158,
+              "mean_seed_spread": 0.08026669101352775,
+              "spearman_spread_vs_absolute_residual": 0.0,
+              "pearson_spread_vs_absolute_residual": 0.4990898828722874,
+              "seed_variance_fraction_of_member_mse": 0.018257632045577562,
+              "max_casewise_decomposition_relative_error": 1.0026889667309162e-15
+            }
+          }
+        }
+      }
+    },
+    "valid_physics_train_only": {
+      "case_count": 29,
+      "groups": {
+        "all_valid_oof": {
+          "case_count": 29,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.581435194922062,
+              "rms_seed_spread": 0.2304309647186389,
+              "mean_seed_spread": 0.11689482976336227,
+              "spearman_spread_vs_absolute_residual": 0.3620689655172413,
+              "pearson_spread_vs_absolute_residual": 0.7007948176498447,
+              "seed_variance_fraction_of_member_mse": 0.13574421711575815,
+              "max_casewise_decomposition_relative_error": 1.3521616583879118e-15
+            },
+            "Wpump_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.00018880850481197653,
+              "rms_seed_spread": 3.280458652743004e-05,
+              "mean_seed_spread": 2.2131212867017194e-05,
+              "spearman_spread_vs_absolute_residual": 0.5906403940886699,
+              "pearson_spread_vs_absolute_residual": 0.7364589672862368,
+              "seed_variance_fraction_of_member_mse": 0.0293028449530238,
+              "max_casewise_decomposition_relative_error": 2.117582368135751e-22
+            },
+            "COP": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.10227078169737794,
+              "rms_seed_spread": 0.026013524756738585,
+              "mean_seed_spread": 0.01792216078488166,
+              "spearman_spread_vs_absolute_residual": 0.6142857142857141,
+              "pearson_spread_vs_absolute_residual": 0.7603175845866049,
+              "seed_variance_fraction_of_member_mse": 0.060767105086310835,
+              "max_casewise_decomposition_relative_error": 1.5265566588595902e-16
+            },
+            "SCP_W_per_kg": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 45.282953135199946,
+              "rms_seed_spread": 7.673152128285657,
+              "mean_seed_spread": 4.973311282720299,
+              "spearman_spread_vs_absolute_residual": 0.7940886699507387,
+              "pearson_spread_vs_absolute_residual": 0.7688183269943067,
+              "seed_variance_fraction_of_member_mse": 0.02791154764264397,
+              "max_casewise_decomposition_relative_error": 5.861977570020827e-14
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.07997383678615111,
+              "rms_seed_spread": 0.02276621478375869,
+              "mean_seed_spread": 0.012151661537984278,
+              "spearman_spread_vs_absolute_residual": 0.5113300492610836,
+              "pearson_spread_vs_absolute_residual": 0.8608356927116987,
+              "seed_variance_fraction_of_member_mse": 0.07496267094824458,
+              "max_casewise_decomposition_relative_error": 1.1102230246251565e-16
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 29,
+              "ensemble_mean_rmse": 0.3519788522162227,
+              "rms_seed_spread": 0.08523869238105401,
+              "mean_seed_spread": 0.05405752547893935,
+              "spearman_spread_vs_absolute_residual": 0.6088669950738915,
+              "pearson_spread_vs_absolute_residual": 0.7137339052565944,
+              "seed_variance_fraction_of_member_mse": 0.05539742052990409,
+              "max_casewise_decomposition_relative_error": 3.1086244689504383e-15
+            }
+          }
+        },
+        "Parameter 1": {
+          "case_count": 25,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.23891283061926918,
+              "rms_seed_spread": 0.09037526121160411,
+              "mean_seed_spread": 0.06708848587119755,
+              "spearman_spread_vs_absolute_residual": 0.15076923076923077,
+              "pearson_spread_vs_absolute_residual": 0.49858156184813013,
+              "seed_variance_fraction_of_member_mse": 0.12518099337463756,
+              "max_casewise_decomposition_relative_error": 1.3461454173580023e-15
+            },
+            "Wpump_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 3.969186965175539e-05,
+              "rms_seed_spread": 2.1371131437630832e-05,
+              "mean_seed_spread": 1.5502518537617502e-05,
+              "spearman_spread_vs_absolute_residual": 0.4076923076923077,
+              "pearson_spread_vs_absolute_residual": 0.32409071615027035,
+              "seed_variance_fraction_of_member_mse": 0.22474758972334916,
+              "max_casewise_decomposition_relative_error": 2.895132143935597e-23
+            },
+            "COP": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.05559373442252436,
+              "rms_seed_spread": 0.01659334890838034,
+              "mean_seed_spread": 0.012022912997370246,
+              "spearman_spread_vs_absolute_residual": 0.4246153846153846,
+              "pearson_spread_vs_absolute_residual": 0.299923097045799,
+              "seed_variance_fraction_of_member_mse": 0.08180006554635184,
+              "max_casewise_decomposition_relative_error": 1.0061396160665481e-16
+            },
+            "SCP_W_per_kg": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 11.08179836355741,
+              "rms_seed_spread": 3.748610009582642,
+              "mean_seed_spread": 2.9097970180585655,
+              "spearman_spread_vs_absolute_residual": 0.6953846153846154,
+              "pearson_spread_vs_absolute_residual": 0.6163567381376656,
+              "seed_variance_fraction_of_member_mse": 0.10267607971842571,
+              "max_casewise_decomposition_relative_error": 5.861977570020827e-14
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.028913831582400587,
+              "rms_seed_spread": 0.0068357038597125965,
+              "mean_seed_spread": 0.005552105257429804,
+              "spearman_spread_vs_absolute_residual": 0.51,
+              "pearson_spread_vs_absolute_residual": 0.48570108700601133,
+              "seed_variance_fraction_of_member_mse": 0.05293408287093646,
+              "max_casewise_decomposition_relative_error": 3.8163916471489756e-17
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 25,
+              "ensemble_mean_rmse": 0.15345393918760436,
+              "rms_seed_spread": 0.04837990385964651,
+              "mean_seed_spread": 0.033758131204688215,
+              "spearman_spread_vs_absolute_residual": 0.4238461538461538,
+              "pearson_spread_vs_absolute_residual": 0.2631564720888263,
+              "seed_variance_fraction_of_member_mse": 0.09041059215402904,
+              "max_casewise_decomposition_relative_error": 5.898059818321144e-16
+            }
+          }
+        },
+        "Parameter 2": {
+          "case_count": 4,
+          "targets": {
+            "Qcool_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 1.4471485907695205,
+              "rms_seed_spread": 0.5778542765172449,
+              "mean_seed_spread": 0.4281844790893916,
+              "spearman_spread_vs_absolute_residual": 0.7999999999999999,
+              "pearson_spread_vs_absolute_residual": 0.42418263927596633,
+              "seed_variance_fraction_of_member_mse": 0.13751824686079803,
+              "max_casewise_decomposition_relative_error": 1.3521616583879118e-15
+            },
+            "Wpump_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.0004986042469432527,
+              "rms_seed_spread": 7.033838665110499e-05,
+              "mean_seed_spread": 6.356055242576528e-05,
+              "spearman_spread_vs_absolute_residual": 0.7999999999999999,
+              "pearson_spread_vs_absolute_residual": 0.5420854998708706,
+              "seed_variance_fraction_of_member_mse": 0.01951258827857036,
+              "max_casewise_decomposition_relative_error": 2.117582368135751e-22
+            },
+            "COP": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.23772541313705556,
+              "rms_seed_spread": 0.05643784177733258,
+              "mean_seed_spread": 0.054792459456828,
+              "spearman_spread_vs_absolute_residual": 0.39999999999999997,
+              "pearson_spread_vs_absolute_residual": 0.5139051668793863,
+              "seed_variance_fraction_of_member_mse": 0.05335518547955625,
+              "max_casewise_decomposition_relative_error": 1.5265566588595902e-16
+            },
+            "SCP_W_per_kg": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 118.73886592059183,
+              "rms_seed_spread": 18.41289438703247,
+              "mean_seed_spread": 17.870275436856137,
+              "spearman_spread_vs_absolute_residual": 0.0,
+              "pearson_spread_vs_absolute_residual": 0.21017299108260123,
+              "seed_variance_fraction_of_member_mse": 0.023482184811906028,
+              "max_casewise_decomposition_relative_error": 1.6918031805964325e-15
+            },
+            "deltaT_hot_cold_max_K": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.20284130565497163,
+              "rms_seed_spread": 0.058869653367385526,
+              "mean_seed_spread": 0.05339888829144973,
+              "spearman_spread_vs_absolute_residual": 0.19999999999999998,
+              "pearson_spread_vs_absolute_residual": 0.8508960529849726,
+              "seed_variance_fraction_of_member_mse": 0.07768702338827062,
+              "max_casewise_decomposition_relative_error": 1.1102230246251565e-16
+            },
+            "Wtotal_for_COP_J": {
+              "case_count": 4,
+              "ensemble_mean_rmse": 0.8666143135084968,
+              "rms_seed_spread": 0.19505642020285485,
+              "mean_seed_spread": 0.18092873969300893,
+              "spearman_spread_vs_absolute_residual": -0.7999999999999999,
+              "pearson_spread_vs_absolute_residual": -0.7731942234332444,
+              "seed_variance_fraction_of_member_mse": 0.048217691222032025,
+              "max_casewise_decomposition_relative_error": 3.1086244689504383e-15
+            }
+          }
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "spread_definition": "Population standard deviation across three seed-specific predictions for each case held out by its recorded fold.",
+    "validity_boundary": "Only the 29 reconciled physics-valid train-role cases are scored; Parameter 1 has 25 cases and Parameter 2 has 4.",
+    "policy_boundary": "The all-row and valid-only policies differ in both training count and label composition. Their descriptive differences do not identify a causal effect or promote a policy.",
+    "uncertainty_boundary": "Seed spread is a model-variation diagnostic, not a posterior distribution or aleatoric-noise estimate. Parameter 2 correlations with four cases are especially exploratory.",
+    "data_boundary": "No calibration/test rows, thresholds, new fits, or physical-solver outputs are used."
+  },
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "threshold_selection": false,
+  "engineering_acceptance_allowed": false
+}

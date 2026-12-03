@@ -1,0 +1,48 @@
+{
+  "task_id": "P1-WP6-OOF-SPREAD-ERROR-20261203-R2",
+  "revision": "r2",
+  "status": "read_only_recomputation",
+  "source_sha256": {
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/protocol.json": "9a99c4a160e001f1379c4fb7d3fcad7e4713e7fbdc131fa3a1f2679767d64e2a",
+    "evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json": "94930a403eb8490c3fe6b34445762f332db723e50fc65fa65f35e49d26586a8b",
+    "evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/predictions.npz": "35e31c2ad2c47bb886d583a1d334318ba0aba714f853911c01a41ef17402870b",
+    "evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json": "9c45bad6afcdeb168d7e129fdf96d2c7ee0b47e97c117279ef4479ab27e74c38",
+    "examples/audit_wp6_oof_ensemble_spread.py": "d596317452f55ab1357fed8943adf0f82f3d79ab60e9ecc1a3a9a26e791e9cff"
+  },
+  "case_count": 29,
+  "group_counts": {
+    "all_valid_oof": 29,
+    "Parameter 1": 25,
+    "Parameter 2": 4
+  },
+  "fold_count": 4,
+  "seed_count": 3,
+  "seed_values": [
+    701,
+    702,
+    703
+  ],
+  "policy_names": [
+    "all_train_rows",
+    "valid_physics_train_only"
+  ],
+  "target_names": [
+    "Qcool_J",
+    "Wpump_J",
+    "COP",
+    "SCP_W_per_kg",
+    "deltaT_hot_cold_max_K",
+    "Wtotal_for_COP_J"
+  ],
+  "scope": "Existing WP2 train-role out-of-fold predictions; no calibration/test data.",
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "output_files": [
+    "protocol.json",
+    "summary.json",
+    "case_metrics.csv",
+    "verification.json"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "task_id": "P1-WP6-ALEATORIC-DECOMPOSITION-20261203-R1",
+  "revision": "r1",
+  "status": "read_only_diagnostic",
+  "source_sha256": {
+    "data/scalar63.npz": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f",
+    "data/uq_predictions.npz": "311ea9fa71d0bdb45e49f7c08ad1f29b6e61db45bf9885dc2fb380757082be2d",
+    "evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84",
+    "evidence/local_studies/wp6_evidence_readiness_20261203_r6/audit.json": "58dbc99746e49ba32b7c6a0ff021e7198a8a62c6fea7ba88ee65285b223d2933",
+    "examples/audit_wp6_aleatoric_decomposition.py": "a18bb19520c2b45b61cfeaead75ad19da69be546a0a677f2e13985186adbf03d"
+  },
+  "raw_split_counts": {
+    "train": 37,
+    "calibration": 13,
+    "test": 13
+  },
+  "valid_only_split_counts": {
+    "train": 29,
+    "calibration": 13,
+    "test": 12
+  },
+  "valid_case_count": 54,
+  "excluded_invalid_case_count": 9,
+  "member_count": 5,
+  "target_names": [
+    "Qcool_J",
+    "Wpump_J",
+    "COP",
+    "SCP_W_per_kg",
+    "deltaT_hot_cold_max_K",
+    "Wtotal_for_COP_J"
+  ],
+  "spread_definition": "Population standard deviation across the five saved member predictions, ddof=0.",
+  "error_definition": "Residual of the ensemble mean against the archived target; case validity is inherited from the verified WP2 reconciliation.",
+  "allowed_operations": [
+    "read archived arrays",
+    "recompute descriptive metrics",
+    "verify algebraic member-MSE identity"
+  ],
+  "prohibited_operations": [
+    "fit or refit",
+    "select thresholds",
+    "promote a model",
+    "call physical solver",
+    "claim aleatoric-noise identification"
+  ],
+  "fresh_training_calls": 0,
+  "fresh_physical_solver_calls": 0,
+  "output_files": [
+    "protocol.json",
+    "summary.json",
+    "case_metrics.csv",
+    "verification.json"
+  ]
+}
