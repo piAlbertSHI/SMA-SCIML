@@ -249,7 +249,11 @@ def _aggregate(output: Path, summaries: list[dict[str, Any]]) -> dict[str, Any]:
                 "sample_sd_paired_delta_K": statistics.stdev(values),
                 "mean_paired_relative_change_percent": statistics.mean(relative),
                 "sample_sd_paired_relative_change_percent": statistics.stdev(relative),
-                "per_seed_delta_K": dict(zip(seeds, values, strict=True)),
+                # JSON object keys are strings.  Keep the in-memory aggregate
+                # canonical in the same representation as the persisted
+                # summary so verify-only replay is stable across a write/read
+                # round trip.
+                "per_seed_delta_K": dict(zip((str(seed) for seed in seeds), values, strict=True)),
             }
         case_deltas.append({"case_sha256": case_hash, "seed_count": len(rows), "metrics": metrics})
 

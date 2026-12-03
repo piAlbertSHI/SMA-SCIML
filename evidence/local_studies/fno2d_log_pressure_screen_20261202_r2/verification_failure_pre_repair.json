@@ -1,0 +1,21 @@
+{
+  "status": "failed_before_verification_repair",
+  "experiment": "fno2d_log_pressure_multiseed_training_role_screen",
+  "observed_failure": {
+    "stage": "final multiseed summary verification",
+    "error_type": "ValueError",
+    "message": "multiseed summary does not recompute from verified seed outputs"
+  },
+  "diagnosis": {
+    "cause": "per_seed_delta_K was aggregated with integer seed keys in memory, while JSON persisted object keys as strings",
+    "affected_values": "108 key-type comparisons",
+    "training_artifacts_reused": true,
+    "physical_solver_calls": 0,
+    "training_rerun": false
+  },
+  "repair": {
+    "action": "normalize aggregate seed keys to strings before comparison",
+    "script": "examples/confirm_fno2d_log_pressure_multiseed.py",
+    "verification_required": true
+  }
+}

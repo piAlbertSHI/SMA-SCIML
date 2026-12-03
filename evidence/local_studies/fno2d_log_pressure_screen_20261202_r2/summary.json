@@ -1,0 +1,520 @@
+{
+  "artifact_sha256": {
+    "protocol.json": "fb578fd7f73f8a9e524a48347c9cd6d2dc0786fd80967687a9a17ff0c87abca9",
+    "seed_20261121/neural/fno2d/fold_01/seed_20261121/metrics.json": "f3282f81d7f094279aa7187555e9d27cbddfcd365aaa25efb1507eaf27e58dcf",
+    "seed_20261121/neural/fno2d/fold_01/seed_20261121/model.pt": "4d315065b4c5bc132105b7fc2f1172a6b5ad51352208051fbe8b2621793264c8",
+    "seed_20261121/neural/fno2d/fold_01/seed_20261121/training_history.json": "3fbb165d1267220e84615061494ec8287d36d5e677cb133f8484965c26389e10",
+    "seed_20261121/neural/fno2d/fold_01/seed_20261121/training_state.pt": "6b50fc83831e2d8bbb4ca0de158de78d0be5efb551de10bcabc1e069addac3d6",
+    "seed_20261121/neural/fno2d/fold_01/seed_20261121/validation_predictions.npz": "66fc08bfbe774bdb1a1ed6094a85aa0148c7a17df2edf8d3d9bdfa789dd6f39d",
+    "seed_20261121/neural/fno2d/fold_02/seed_20261121/metrics.json": "5899a1ca49697c7c78469b9bb503ada5e42c77e6cf73bab3f3f6e6e7cefd9c3e",
+    "seed_20261121/neural/fno2d/fold_02/seed_20261121/model.pt": "5042554423d85f2c2bb5247b6018a3ebff2dfe02e4ccecde05227572ef031053",
+    "seed_20261121/neural/fno2d/fold_02/seed_20261121/training_history.json": "44f9eae7a8ff4896b949b824812374dcb5e160d3d157da4a3070cde93256fda8",
+    "seed_20261121/neural/fno2d/fold_02/seed_20261121/training_state.pt": "d23f80e8e1abc7963bd610ae44f968fd38a36b8c9a1bac656886e12aab762b0d",
+    "seed_20261121/neural/fno2d/fold_02/seed_20261121/validation_predictions.npz": "fd438ad0224bc9dc496918cf39608a8473e4ff03cdf1367e62ce3ee846e6fa0f",
+    "seed_20261121/neural/fno2d/fold_03/seed_20261121/metrics.json": "94efe0e7bb17b9ace91c8c0652f95e4b37627cb78193217426370ef71b22b36a",
+    "seed_20261121/neural/fno2d/fold_03/seed_20261121/model.pt": "88d75abdb8eb8e369f37d92e016b0adc695b829a65c4d931da8c9b007968950f",
+    "seed_20261121/neural/fno2d/fold_03/seed_20261121/training_history.json": "99872fa02e900fe24139da9f8f79916d50fac4a9351e11c5c56d8e1ea7d5ba8f",
+    "seed_20261121/neural/fno2d/fold_03/seed_20261121/training_state.pt": "b29629df246caa12a819651baea101f8c4dd6440eac3ba93e28b6fd9d353221f",
+    "seed_20261121/neural/fno2d/fold_03/seed_20261121/validation_predictions.npz": "e8aac369991113abb2adb747a83dd17a70fd5f7573cd13d108b4aeb2d12efbfb",
+    "seed_20261121/neural/fno2d/fold_04/seed_20261121/metrics.json": "77ae956b0023370f2df1418cc87ec4a6c94cecb2f03898cb26c0e8be566045f8",
+    "seed_20261121/neural/fno2d/fold_04/seed_20261121/model.pt": "f4c633cf2a2c134daa899ae1529946c30869587eb2fb95ecb47599aab6bb434a",
+    "seed_20261121/neural/fno2d/fold_04/seed_20261121/training_history.json": "f9a161d201e17bbd7a7d38febbaa9fb410b9e190eed2be323bc9d6871bdae8c7",
+    "seed_20261121/neural/fno2d/fold_04/seed_20261121/training_state.pt": "de72bd48961885f59694e20999482336d199f5294abd567ab9189c0641ed776d",
+    "seed_20261121/neural/fno2d/fold_04/seed_20261121/validation_predictions.npz": "57458d7326a69d29a4a84680bd5e2750de79865081c6e5366ce662909d9cef6b",
+    "seed_20261121/neural/fno2d/fold_05/seed_20261121/metrics.json": "2b2e69f09fe425df62643ca134dfbdd6b7d1f478f84a7df32884f0e4e14009b7",
+    "seed_20261121/neural/fno2d/fold_05/seed_20261121/model.pt": "972c729f1f9718d5f3f053f4027b6905166ecd93a58dc58838f02f0436d8da56",
+    "seed_20261121/neural/fno2d/fold_05/seed_20261121/training_history.json": "0e99b8648ddf3c69c5213bf2d8da93d1e06ef136c58751827ee28ce80e605820",
+    "seed_20261121/neural/fno2d/fold_05/seed_20261121/training_state.pt": "6fd1d213860407d047bc180c99e0a8fe84845cc962c0315125d8b4b1e388a863",
+    "seed_20261121/neural/fno2d/fold_05/seed_20261121/validation_predictions.npz": "136011cdb61315d8a965814be74cf22154797aa9e36042ee020bbb8590d33e64",
+    "seed_20261121/neural/fno2d/fold_06/seed_20261121/metrics.json": "ec493b6b0afc7d038d8068c6ea728c929f5cdccdd3d855d56f7dc1b37f5ff117",
+    "seed_20261121/neural/fno2d/fold_06/seed_20261121/model.pt": "c32fbfafb8e360bda6c81aaf3748ca441178120f27292043fc0a5627e9d42c1e",
+    "seed_20261121/neural/fno2d/fold_06/seed_20261121/training_history.json": "30c6473a57f7fd886890a2266806411fb496119094c3861b1108eced29c5f24a",
+    "seed_20261121/neural/fno2d/fold_06/seed_20261121/training_state.pt": "6160d766997fbeef686f511391e9cc52b5b6147d68c9a52162c6400071a07448",
+    "seed_20261121/neural/fno2d/fold_06/seed_20261121/validation_predictions.npz": "7a908874b9fcd25b5dad690aa9127d072578f7f9f85d910abee32fe5659558c6",
+    "seed_20261121/protocol.json": "d2f7f2bf99ff075d6539c1fa4066d6e60f6c9f070a01ebc6fe2814213f261703",
+    "seed_20261121/summary.json": "a4f1843ea5c77ed6b62cf0b9a35b4bc1d6333b15acd9652a088216913213177f",
+    "seed_20261121/verification.json": "855e2bc2f25fdf672673438a08b4cbe875dda066ddddb7bf7f36d23960815189",
+    "seed_20261122/neural/fno2d/fold_01/seed_20261122/metrics.json": "879780dab35407427924b5850857fe48161c221b0cb35076c32a7adc42ce3a26",
+    "seed_20261122/neural/fno2d/fold_01/seed_20261122/model.pt": "71ccc860e67e6893aa386459881ca606fbe245bd5de11983ba1f905702f6fa20",
+    "seed_20261122/neural/fno2d/fold_01/seed_20261122/training_history.json": "bb806e83a7da2c10ed5d293ea64c9ae3487d4f4c5a9864dc2b1910b99abd537a",
+    "seed_20261122/neural/fno2d/fold_01/seed_20261122/training_state.pt": "8ba14a9157b26fa35b4398831fec3925ac7e7cab11d5df6ec672bc97144ba6e4",
+    "seed_20261122/neural/fno2d/fold_01/seed_20261122/validation_predictions.npz": "5cf867928ebca96dc24ff76e41e43a204661f0ff712397535870239bb3090d1f",
+    "seed_20261122/neural/fno2d/fold_02/seed_20261122/metrics.json": "114251225f29b1624fd62b43d10ee243b52a03717a7941eb02005b273ce89443",
+    "seed_20261122/neural/fno2d/fold_02/seed_20261122/model.pt": "945d0287b7e4609f794eb424cea7331976e7064492641ce164b71a1b1957486b",
+    "seed_20261122/neural/fno2d/fold_02/seed_20261122/training_history.json": "155faf47ae20612eeba175430a37ea7f9c63994fd8036559af1cff5873ae6875",
+    "seed_20261122/neural/fno2d/fold_02/seed_20261122/training_state.pt": "6dffd360fb9bdeb26b27ef09a46a13c8dd850547686fc7c36c25f52cefa7cd20",
+    "seed_20261122/neural/fno2d/fold_02/seed_20261122/validation_predictions.npz": "e10fc2e910f6e968fd00b2b922ad2403c85e434bfe6cb0835a50dfeacd6e2253",
+    "seed_20261122/neural/fno2d/fold_03/seed_20261122/metrics.json": "5f5aa2a975f234153f45618532b17f58921727f2a2e1fbf1db3983f76340abc5",
+    "seed_20261122/neural/fno2d/fold_03/seed_20261122/model.pt": "7f00384fb2b7d475999aced796b887b8ef16ff0f33625d04c0885e05ff309cad",
+    "seed_20261122/neural/fno2d/fold_03/seed_20261122/training_history.json": "896ba5b652f0224ba51df2a02b69d395ea567955b8af1b4c33e4457e2440e6fb",
+    "seed_20261122/neural/fno2d/fold_03/seed_20261122/training_state.pt": "3a58f8e42ef3111fa029ec7f3c238d8b7193aef66fba9137d0d3293545d1350d",
+    "seed_20261122/neural/fno2d/fold_03/seed_20261122/validation_predictions.npz": "960a33a415ef5956a64e241d612601a59d744cb8bae6eaa5f72608dba461ae14",
+    "seed_20261122/neural/fno2d/fold_04/seed_20261122/metrics.json": "ea7400d84ccc40cfd73991a37c717d68d0f35ab5c6566693cd4bc94a067baa54",
+    "seed_20261122/neural/fno2d/fold_04/seed_20261122/model.pt": "bb71d57d894caedb34df6a038eaea2ba1c1a470287477d33bcebe1274dc34b67",
+    "seed_20261122/neural/fno2d/fold_04/seed_20261122/training_history.json": "77f19feab5a4dd74ae94e1dae6cd25bc5b70e05ae7647e2930fd7fe7717f37a7",
+    "seed_20261122/neural/fno2d/fold_04/seed_20261122/training_state.pt": "bd3bf37e81d76f0c38dc74250e5c78720681fea2476c6501c5ce9731abdab201",
+    "seed_20261122/neural/fno2d/fold_04/seed_20261122/validation_predictions.npz": "c47c7c72d317cd853d7ab0d2e367862981ff393516dc20c74e7254f36e75c09c",
+    "seed_20261122/neural/fno2d/fold_05/seed_20261122/metrics.json": "5dfb67c32d073b36ff50d1b7978b7678fcbbbf0ec092722b8005ba0d80a06a07",
+    "seed_20261122/neural/fno2d/fold_05/seed_20261122/model.pt": "d2b2f9841241d0439a90bcb2b2389722d7449afb230af59e4dc06a2420e37d75",
+    "seed_20261122/neural/fno2d/fold_05/seed_20261122/training_history.json": "c3f3c764b98595eed802d37d4a3bc3be89e6968d7771d77c725b9a9b03b02943",
+    "seed_20261122/neural/fno2d/fold_05/seed_20261122/training_state.pt": "3b83f36cbf4ac75890d328a370474d6496f442e671946ab3bc05a362f0493022",
+    "seed_20261122/neural/fno2d/fold_05/seed_20261122/validation_predictions.npz": "1793c4320f37730233dca663dbb111624e35a16dfcf931c851d3f42037b86209",
+    "seed_20261122/neural/fno2d/fold_06/seed_20261122/metrics.json": "2eaaa76727f1e0ed0224b5e1f8262d9cdea6a78a56bee2032c2958eb3dbc7704",
+    "seed_20261122/neural/fno2d/fold_06/seed_20261122/model.pt": "ab06e803344a5c65849eafd09ba679954228b586ef49d3776cb9e0374af92c32",
+    "seed_20261122/neural/fno2d/fold_06/seed_20261122/training_history.json": "1c8bb1da75ae8e087f44cb399ef29b926fa09869db73ee11561f6343ec9128ca",
+    "seed_20261122/neural/fno2d/fold_06/seed_20261122/training_state.pt": "000fe0f56b82f8cde112bcfdad509d9a5299580840ddcadeb47bfff6ae13300e",
+    "seed_20261122/neural/fno2d/fold_06/seed_20261122/validation_predictions.npz": "d84c44b08b64c89a9a32f48b4474a4ef39414d5727d7c4400c9eac2a581c2e57",
+    "seed_20261122/protocol.json": "ebe6a1ef9fe17b0bdaca6972449db2b68c0a876cc11aed593b0a887ba80d0ae2",
+    "seed_20261122/summary.json": "3493fd83a6439cc94771f43c8a5fe22f6ffdde75df3743f22ee612b29e25ef64",
+    "seed_20261122/verification.json": "18cfd0e44d731f3fa30ce021d72ecc6060af5dbfba55c084cd8b1911ff67773c",
+    "seed_20261123/neural/fno2d/fold_01/seed_20261123/metrics.json": "31d9e774d9453ed5549464845f60ef44d7c35130e39fc7818d78d9e25731e0ff",
+    "seed_20261123/neural/fno2d/fold_01/seed_20261123/model.pt": "1e6618834090edbd315a9f1c0c531361402d53d032d1ece52f3302fb08c1fc43",
+    "seed_20261123/neural/fno2d/fold_01/seed_20261123/training_history.json": "e053a8fbbd3d12fb4171dd70206bfe6170f08ae563f4951912f4156c3147833c",
+    "seed_20261123/neural/fno2d/fold_01/seed_20261123/training_state.pt": "17ae20b128e302b6912f722c04f716d2d0b3c294e92d5b2cce698b9b09aa8880",
+    "seed_20261123/neural/fno2d/fold_01/seed_20261123/validation_predictions.npz": "34eaeb933bccf03185f53a4153658d0bcd91d3cac149d6f5bfa195dcb06e5bd5",
+    "seed_20261123/neural/fno2d/fold_02/seed_20261123/metrics.json": "7f33301bf3ed6681b498b5f943598a6da0ecf7df79231268b87e6cde74b1b242",
+    "seed_20261123/neural/fno2d/fold_02/seed_20261123/model.pt": "0c84b60577fee0b8cac0dff45285d636325dfb756f997fea4828c61c72bb05b6",
+    "seed_20261123/neural/fno2d/fold_02/seed_20261123/training_history.json": "53f5c18c472fb57d877895ac80fb3c65bcb2bc19ceec4ea52285962906b01ccd",
+    "seed_20261123/neural/fno2d/fold_02/seed_20261123/training_state.pt": "967843b58bc3ec4f58c2827a3ff73738d1f83e05869dcead0635f14441068ee5",
+    "seed_20261123/neural/fno2d/fold_02/seed_20261123/validation_predictions.npz": "c458addf61b22a3822a23c1b9b09087692a7d059872ec2d27a064a5fd277863e",
+    "seed_20261123/neural/fno2d/fold_03/seed_20261123/metrics.json": "90134dd681303b1de9dbc7476ad6b8db9146a563e66d75e761892bed2d3b5e60",
+    "seed_20261123/neural/fno2d/fold_03/seed_20261123/model.pt": "0d82bc8493ca4d29d98ce14268c59b0fb3656b056da9512004cecadfd2153955",
+    "seed_20261123/neural/fno2d/fold_03/seed_20261123/training_history.json": "badc0c74c2bdb3435d140d8ab94f0d7db885c0a68901b76cae27c0ab52635cf8",
+    "seed_20261123/neural/fno2d/fold_03/seed_20261123/training_state.pt": "d9f69642edd2674409e62c7cfc4d6b411d0f0b3b889b612854c4609f5fcc917e",
+    "seed_20261123/neural/fno2d/fold_03/seed_20261123/validation_predictions.npz": "a851c270064326fad693257052696d6f9eda07edff3542fa18d8fefc9bd4c28b",
+    "seed_20261123/neural/fno2d/fold_04/seed_20261123/metrics.json": "00ec8ce21b7db359d94afd629404f764cae18056bf843c79dc916adfa497f578",
+    "seed_20261123/neural/fno2d/fold_04/seed_20261123/model.pt": "4a46d187bc6dd4622f1df8737bc7c46672ac4b1c53f6a56415a7bebc14e1ca36",
+    "seed_20261123/neural/fno2d/fold_04/seed_20261123/training_history.json": "6babcfed6563b4ae50772b707dd397b15229bf76ad3bbfb620c5745bd040fde9",
+    "seed_20261123/neural/fno2d/fold_04/seed_20261123/training_state.pt": "0742987ed46e4bc65af998eccece5119954e1595aa41cd8892859bea447e5652",
+    "seed_20261123/neural/fno2d/fold_04/seed_20261123/validation_predictions.npz": "7d26db385c17863d43f5918c689e998b007a49685532f8856cbaa86773b76862",
+    "seed_20261123/neural/fno2d/fold_05/seed_20261123/metrics.json": "27f7ce3ea070a68aed5f0d6f5665c1e0dd965a75884f45888ac896989040ddab",
+    "seed_20261123/neural/fno2d/fold_05/seed_20261123/model.pt": "75607cfd6efc710501eca2759baad95962d19201e53cae4cc34a6cd1eaa45cf9",
+    "seed_20261123/neural/fno2d/fold_05/seed_20261123/training_history.json": "caf8fec7443b28b4a5e88d1edec3e375e64d2305c462bb64955823da22c85a0d",
+    "seed_20261123/neural/fno2d/fold_05/seed_20261123/training_state.pt": "0d8151a2f5a22a6cc1331ad170771c98e35a3eb39bf3b75d77acf6df4938d112",
+    "seed_20261123/neural/fno2d/fold_05/seed_20261123/validation_predictions.npz": "23163d9cae1875662261cba1295e50821519903ac4d9805ed0bb25a98bf4bd68",
+    "seed_20261123/neural/fno2d/fold_06/seed_20261123/metrics.json": "c944f33e53ee2a5d10adc7d1c849d7b310253473a0e0f335b1210e9329d33064",
+    "seed_20261123/neural/fno2d/fold_06/seed_20261123/model.pt": "de19ac9bc1f60f4f9249462bd02eb691cceada8b0fac076b53ffadc485e4323b",
+    "seed_20261123/neural/fno2d/fold_06/seed_20261123/training_history.json": "ad5eac7d54fa35761d078ffc9a6d09e1483355f752c49ff16d3aa45107abbfbe",
+    "seed_20261123/neural/fno2d/fold_06/seed_20261123/training_state.pt": "69d34cdb35e64aecb50cc428651ba21dde79ac36e02bb42b858927369a3e8a6c",
+    "seed_20261123/neural/fno2d/fold_06/seed_20261123/validation_predictions.npz": "b93ec0ece132d405494c9799becf0e75c71b2a6271018368bbc0d9da71281825",
+    "seed_20261123/protocol.json": "e5c4e081a9eebd8f1fd8253655481217202da3f5b0660611770a63b2c6bff56a",
+    "seed_20261123/summary.json": "e39d31fdbe570248239343c6539d4934ce21843f47f7485612e8c63d5bf3559e",
+    "seed_20261123/verification.json": "597f264a7976599e08469e348bd925265c5f5c0236138ec8794f6dbcc3ec3593"
+  },
+  "calibration_and_test_fields_read": false,
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "fit_count": 18,
+  "fold_count": 6,
+  "fresh_solver_calls": 0,
+  "output_path": "evidence/local_studies/fno2d_log_pressure_screen_20261202_r2",
+  "paired_oof_delta_across_seeds": {
+    "field_rmse_K": {
+      "mean_paired_delta_K": -0.004605256782298321,
+      "mean_paired_relative_change_percent": -0.5650181027638204,
+      "per_seed": [
+        {
+          "paired_delta_K": 0.009361131572693804,
+          "paired_relative_change_percent": 1.391708797273097,
+          "raw_pressure_K": 0.6726357978792639,
+          "seed": 20261121,
+          "transformed_pressure_K": 0.6819969294519577
+        },
+        {
+          "paired_delta_K": -0.0020182932713619373,
+          "paired_relative_change_percent": -0.3289231830044196,
+          "raw_pressure_K": 0.6136062690767584,
+          "seed": 20261122,
+          "transformed_pressure_K": 0.6115879758053965
+        },
+        {
+          "paired_delta_K": -0.02115860864822683,
+          "paired_relative_change_percent": -2.7578399225601387,
+          "raw_pressure_K": 0.7672167073636753,
+          "seed": 20261123,
+          "transformed_pressure_K": 0.7460580987154485
+        }
+      ],
+      "raw_pressure_mean_across_seeds_K": 0.6844862581065658,
+      "sample_sd_paired_delta_K": 0.015423453599739177,
+      "sample_sd_paired_relative_change_percent": 2.0848247535271542,
+      "transformed_pressure_mean_across_seeds_K": 0.6798810013242675
+    },
+    "htf_rmse_K": {
+      "mean_paired_delta_K": -0.005610685931495348,
+      "mean_paired_relative_change_percent": -0.8826586927718867,
+      "per_seed": [
+        {
+          "paired_delta_K": -0.00025643737298675084,
+          "paired_relative_change_percent": -0.03882867341868438,
+          "raw_pressure_K": 0.6604330006890038,
+          "seed": 20261121,
+          "transformed_pressure_K": 0.660176563316017
+        },
+        {
+          "paired_delta_K": -0.00676126039867464,
+          "paired_relative_change_percent": -1.1832776912219816,
+          "raw_pressure_K": 0.5714009863307932,
+          "seed": 20261122,
+          "transformed_pressure_K": 0.5646397259321185
+        },
+        {
+          "paired_delta_K": -0.009814360022824653,
+          "paired_relative_change_percent": -1.425869713674994,
+          "raw_pressure_K": 0.6883069279541266,
+          "seed": 20261123,
+          "transformed_pressure_K": 0.678492567931302
+        }
+      ],
+      "raw_pressure_mean_across_seeds_K": 0.6400469716579745,
+      "sample_sd_paired_delta_K": 0.004881735096096958,
+      "sample_sd_paired_relative_change_percent": 0.7407763147608595,
+      "transformed_pressure_mean_across_seeds_K": 0.6344362857264791
+    },
+    "sma_rmse_K": {
+      "mean_paired_delta_K": -0.0033771666522268706,
+      "mean_paired_relative_change_percent": -0.21334848037094092,
+      "per_seed": [
+        {
+          "paired_delta_K": 0.018519350886956998,
+          "paired_relative_change_percent": 2.705051043715981,
+          "raw_pressure_K": 0.6846211249868545,
+          "seed": 20261121,
+          "transformed_pressure_K": 0.7031404758738115
+        },
+        {
+          "paired_delta_K": 0.0020909014534190584,
+          "paired_relative_change_percent": 0.3201553014597149,
+          "raw_pressure_K": 0.6530897485957003,
+          "seed": 20261122,
+          "transformed_pressure_K": 0.6551806500491194
+        },
+        {
+          "paired_delta_K": -0.030741752297056668,
+          "paired_relative_change_percent": -3.6652517862885188,
+          "raw_pressure_K": 0.8387350744104313,
+          "seed": 20261123,
+          "transformed_pressure_K": 0.8079933221133746
+        }
+      ],
+      "raw_pressure_mean_across_seeds_K": 0.7254819826643287,
+      "sample_sd_paired_delta_K": 0.025081644649673534,
+      "sample_sd_paired_relative_change_percent": 3.2184871058327302,
+      "transformed_pressure_mean_across_seeds_K": 0.7221048160121019
+    }
+  },
+  "paired_oof_delta_by_parameter_group": {
+    "1": {
+      "field_rmse_K": {
+        "mean_paired_delta_K": -0.003695406672798903,
+        "mean_paired_relative_change_percent": -0.7309378616924411,
+        "sample_sd_paired_delta_K": 0.00653829950495074,
+        "sample_sd_paired_relative_change_percent": 1.297968770404797
+      },
+      "htf_rmse_K": {
+        "mean_paired_delta_K": -0.004919887732614869,
+        "mean_paired_relative_change_percent": -0.9766441812658622,
+        "sample_sd_paired_delta_K": 0.005264374739870846,
+        "sample_sd_paired_relative_change_percent": 0.9918506560561006
+      },
+      "sma_rmse_K": {
+        "mean_paired_delta_K": -0.002018577515686811,
+        "mean_paired_relative_change_percent": -0.25467085011588697,
+        "sample_sd_paired_delta_K": 0.008773294858249455,
+        "sample_sd_paired_relative_change_percent": 1.9835822496679074
+      }
+    },
+    "2": {
+      "field_rmse_K": {
+        "mean_paired_delta_K": -0.008190956152792564,
+        "mean_paired_relative_change_percent": -0.49647615277881313,
+        "sample_sd_paired_delta_K": 0.037278805776797444,
+        "sample_sd_paired_relative_change_percent": 2.5462640771832303
+      },
+      "htf_rmse_K": {
+        "mean_paired_delta_K": -0.008312073636809561,
+        "mean_paired_relative_change_percent": -0.7376945962839124,
+        "sample_sd_paired_delta_K": 0.01354695948744874,
+        "sample_sd_paired_relative_change_percent": 1.1907542065071184
+      },
+      "sma_rmse_K": {
+        "mean_paired_delta_K": -0.007491079097378635,
+        "mean_paired_relative_change_percent": -0.2537088796290295,
+        "sample_sd_paired_delta_K": 0.060589877352124955,
+        "sample_sd_paired_relative_change_percent": 3.6436401115009787
+      }
+    }
+  },
+  "parameter_2_case_paired_deltas": [
+    {
+      "case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": 0.024923849058001008,
+          "mean_paired_relative_change_percent": 3.3689193564574618,
+          "per_seed_delta_K": {
+            "20261121": 0.02685181393055791,
+            "20261122": 0.011925830093573508,
+            "20261123": 0.03599390314987161
+          },
+          "sample_sd_paired_delta_K": 0.012149313625599829,
+          "sample_sd_paired_relative_change_percent": 1.2513278807187482
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": 0.023044547293159228,
+          "mean_paired_relative_change_percent": 2.932269076041617,
+          "per_seed_delta_K": {
+            "20261121": 0.03244788798980258,
+            "20261122": 0.005448961237702776,
+            "20261123": 0.031236792651972323
+          },
+          "sample_sd_paired_delta_K": 0.015250251619417912,
+          "sample_sd_paired_relative_change_percent": 1.85742677706534
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": 0.02732452447934704,
+          "mean_paired_relative_change_percent": 4.002330394169828,
+          "per_seed_delta_K": {
+            "20261121": 0.020856425691566982,
+            "20261122": 0.019672206277766446,
+            "20261123": 0.0414449414687077
+          },
+          "sample_sd_paired_delta_K": 0.012242966383604682,
+          "sample_sd_paired_relative_change_percent": 1.2521639685118018
+        }
+      },
+      "seed_count": 3
+    },
+    {
+      "case_sha256": "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": 0.07274348153355492,
+          "mean_paired_relative_change_percent": 10.094687039144418,
+          "per_seed_delta_K": {
+            "20261121": 0.16074474736044786,
+            "20261122": 0.043788072993179994,
+            "20261123": 0.01369762424703691
+          },
+          "sample_sd_paired_delta_K": 0.07768221074858563,
+          "sample_sd_paired_relative_change_percent": 10.306395902283
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": 0.05203224780004534,
+          "mean_paired_relative_change_percent": 7.293228024030705,
+          "per_seed_delta_K": {
+            "20261121": 0.11174141343787614,
+            "20261122": 0.005524027801804388,
+            "20261123": 0.038831302160455494
+          },
+          "sample_sd_paired_delta_K": 0.05432524254133662,
+          "sample_sd_paired_relative_change_percent": 7.244068003156091
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": 0.08611570502690817,
+          "mean_paired_relative_change_percent": 10.959502196450575,
+          "per_seed_delta_K": {
+            "20261121": 0.207041481501405,
+            "20261122": 0.07218459275792144,
+            "20261123": -0.02087895917860194
+          },
+          "sample_sd_paired_delta_K": 0.11459707123975933,
+          "sample_sd_paired_relative_change_percent": 16.143646015978078
+        }
+      },
+      "seed_count": 3
+    },
+    {
+      "case_sha256": "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": -0.010123280346206501,
+          "mean_paired_relative_change_percent": -1.522796297293616,
+          "per_seed_delta_K": {
+            "20261121": -0.0047776837583330956,
+            "20261122": -0.014478187676772225,
+            "20261123": -0.011113969603514184
+          },
+          "sample_sd_paired_delta_K": 0.004925550017137362,
+          "sample_sd_paired_relative_change_percent": 0.7680900759364395
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": -0.009481473450541289,
+          "mean_paired_relative_change_percent": -1.222609223213758,
+          "per_seed_delta_K": {
+            "20261121": -0.005243930568319732,
+            "20261122": -0.00785397962408274,
+            "20261123": -0.015346510159221394
+          },
+          "sample_sd_paired_delta_K": 0.0052442426253937,
+          "sample_sd_paired_relative_change_percent": 0.565822402209463
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": -0.010945344083570266,
+          "mean_paired_relative_change_percent": -1.970029099656943,
+          "per_seed_delta_K": {
+            "20261121": -0.004276471114944891,
+            "20261122": -0.02361383098040326,
+            "20261123": -0.004945730155362649
+          },
+          "sample_sd_paired_delta_K": 0.010976333500181979,
+          "sample_sd_paired_relative_change_percent": 1.9729645035991883
+        }
+      },
+      "seed_count": 3
+    },
+    {
+      "case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": -0.04120187736951886,
+          "mean_paired_relative_change_percent": -1.2122842621531185,
+          "per_seed_delta_K": {
+            "20261121": 0.0443647994373948,
+            "20261122": -0.017089342998144463,
+            "20261123": -0.1508810885478069
+          },
+          "sample_sd_paired_delta_K": 0.09983135744414436,
+          "sample_sd_paired_relative_change_percent": 3.1955786455445034
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": -0.04566531942399606,
+          "mean_paired_relative_change_percent": -1.9772337448268564,
+          "per_seed_delta_K": {
+            "20261121": -0.020435537442824003,
+            "20261122": -0.06070126001082077,
+            "20261123": -0.05585916081834341
+          },
+          "sample_sd_paired_delta_K": 0.021983355186607732,
+          "sample_sd_paired_relative_change_percent": 0.9838211847451421
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": -0.03680076410112291,
+          "mean_paired_relative_change_percent": -0.6819888840451067,
+          "per_seed_delta_K": {
+            "20261121": 0.094660409819872,
+            "20261122": 0.012517911674840843,
+            "20261123": -0.21758061379808158
+          },
+          "sample_sd_paired_delta_K": 0.16185753934468988,
+          "sample_sd_paired_relative_change_percent": 4.487397175140761
+        }
+      },
+      "seed_count": 3
+    },
+    {
+      "case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": 0.0032524794805041854,
+          "mean_paired_relative_change_percent": 1.5738424112130065,
+          "per_seed_delta_K": {
+            "20261121": -0.03192832752480168,
+            "20261122": -0.01378238054785963,
+            "20261123": 0.055468146514173866
+          },
+          "sample_sd_paired_delta_K": 0.04612131568755159,
+          "sample_sd_paired_relative_change_percent": 6.948050224504284
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": -0.006815000357614287,
+          "mean_paired_relative_change_percent": -0.6653352726996525,
+          "per_seed_delta_K": {
+            "20261121": -0.012250049019577824,
+            "20261122": -0.03875802707065068,
+            "20261123": 0.030563075017385644
+          },
+          "sample_sd_paired_delta_K": 0.034978687999172045,
+          "sample_sd_paired_relative_change_percent": 5.791835359294976
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": 0.013033239655196574,
+          "mean_paired_relative_change_percent": 3.6385741522923194,
+          "per_seed_delta_K": {
+            "20261121": -0.04830299863486576,
+            "20261122": 0.008635104148285389,
+            "20261123": 0.0787676134521701
+          },
+          "sample_sd_paired_delta_K": 0.06364937400317736,
+          "sample_sd_paired_relative_change_percent": 8.82779198479398
+        }
+      },
+      "seed_count": 3
+    },
+    {
+      "case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+      "metrics": {
+        "field_rmse_K": {
+          "mean_paired_delta_K": -0.008934513918333479,
+          "mean_paired_relative_change_percent": -0.9527763267511417,
+          "per_seed_delta_K": {
+            "20261121": 0.0006247476564245069,
+            "20261122": -0.02296101560313424,
+            "20261123": -0.004467273808290706
+          },
+          "sample_sd_paired_delta_K": 0.012411254279264807,
+          "sample_sd_paired_relative_change_percent": 1.4060721422901326
+        },
+        "htf_rmse_K": {
+          "mean_paired_delta_K": 0.004600359875224336,
+          "mean_paired_relative_change_percent": 0.5303306832931999,
+          "per_seed_delta_K": {
+            "20261121": -0.0041383635903532445,
+            "20261122": 0.01967307037017374,
+            "20261123": -0.001733627154147488
+          },
+          "sample_sd_paired_delta_K": 0.013108609406810561,
+          "sample_sd_paired_relative_change_percent": 1.4483790817080828
+        },
+        "sma_rmse_K": {
+          "mean_paired_delta_K": -0.02326024713619279,
+          "mean_paired_relative_change_percent": -2.538820145253226,
+          "per_seed_delta_K": {
+            "20261121": 0.004298054593387057,
+            "20261122": -0.0676221697252345,
+            "20261123": -0.006456626276730937
+          },
+          "sample_sd_paired_delta_K": 0.03879305249656975,
+          "sample_sd_paired_relative_change_percent": 4.334390200465405
+        }
+      },
+      "seed_count": 3
+    }
+  ],
+  "per_seed_summary_paths": [
+    "seed_20261121/summary.json",
+    "seed_20261122/summary.json",
+    "seed_20261123/summary.json"
+  ],
+  "preflight": {
+    "calibration_and_test_fields_read": false,
+    "estimated_training_minutes": 138.97106548166582,
+    "fit_count": 18,
+    "folds_and_seeds": {
+      "fold_count": 6,
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ]
+    },
+    "fresh_solver_calls": 0,
+    "output": "evidence/local_studies/fno2d_log_pressure_screen_20261202_r2",
+    "promotion_permitted": false,
+    "status": "passed_fno2d_log_pressure_multiseed_preflight",
+    "total_updates": 2700,
+    "training_role_case_count": 37,
+    "updates_per_fit": 150
+  },
+  "promotion_decision": "No promotion; post-hoc same-cohort sensitivity screen only.",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "status": "completed_fno2d_log_pressure_multiseed_training_role_screen",
+  "total_updates": 2700,
+  "training_case_count": 37,
+  "training_field_record_count": 74,
+  "training_wall_seconds": 7349.444618800015,
+  "updates_per_fit": 150
+}

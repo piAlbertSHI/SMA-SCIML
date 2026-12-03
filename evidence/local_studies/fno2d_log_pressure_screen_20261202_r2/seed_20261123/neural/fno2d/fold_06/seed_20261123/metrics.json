@@ -1,0 +1,152 @@
+{
+  "checkpoint_replay_max_abs_difference": 0.0,
+  "checkpoint_sha256": "de19ac9bc1f60f4f9249462bd02eb691cceada8b0fac076b53ffadc485e4323b",
+  "fold": 6,
+  "fresh_solver_calls": 0,
+  "model": "fno2d",
+  "parameter_count": 93762,
+  "protocol_sha256": "e5c4e081a9eebd8f1fd8253655481217202da3f5b0660611770a63b2c6bff56a",
+  "seed": 20261123,
+  "status": "completed_training_role_fno2d_fit",
+  "training_case_hashes": [
+    "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+    "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+    "12a3ddf7ebf8504b5ba3c0f8bc2924828bcfe930add3af2c654895deb1a2b51c",
+    "139636fd0ef6c812e1b6a3c6437a731169b9de1ea8ef391f11f87c15f97927a3",
+    "17bbb124ef982684085a10e03875a420c33812ea75c74efb40399926a917adf6",
+    "2372ca0b219c947d5831ee803f9117517895486b33b723afb29358e6fc2335ff",
+    "312a953d5642c52e4ea97c4a045ec1b99ca0cb840317c07aab76d8be97b79449",
+    "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35",
+    "3ce7363a33b76ebbb1ab3eaebcfd679f882a16e0210693880ba1f45eb1cbadfd",
+    "58e57ddff8066c2755f7cebd75f69236538af768daa55d48acefdf62741a3fa8",
+    "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+    "6766933e323b3975df92646b2fc25881ba6d8ffd5321ed38fc0672b2e1e85e85",
+    "682fbf8a7f7cfb45128baa1b866591d8445d2e4b69ec69e56d1b054c41d39788",
+    "6f17f03f5258c84a0e37e096236755da16bce6038a4af33286e46bfcb183bdf9",
+    "726f48be4ce0747411b47516542030ea26760afddf2a82f2b8afd3173809cfd1",
+    "7787f3cffbf7efda0e7ee240b266fabc36a821cd5936264fd4c9dfddbad3c516",
+    "859e16c7534ca71ff56a73bdf734696902ae6e08a068f70ca7b4631c5a007365",
+    "8ae74b8ad1f3a35285a3d012b683db45517fc3660f2666bc4f6bec0364bebca3",
+    "a06c66ff8d00919e9127d5c6f30d7d21205616bc95933c2c9334ea462aa3cab5",
+    "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+    "b2c33ff0be88afa7e279ebe948f8956cdf0e115195a9e6237a4d8cd13bd0e724",
+    "befc2a181e956f69b54b73fac0fdd0b4a5f2c74c5291482af32960e1dfdc811c",
+    "c14866f6fd2a64733211e2a439acc621f18fd0525c46f95844e9ceaa66427064",
+    "c2f0f6bb21704454a1bcdad7875235874e8f73375a5f4c5d7cfac19cc5296038",
+    "c675cb7907ea2a10b58990bc624f3e8380f91037436e07afd623e780b648abc8",
+    "cbd2e7165c2db3f952eaf0b7b3f9dc54208643ad4674f164e29692098f54c038",
+    "d1c70092d2fc9a748f0553cd1cef6271cfd796fc1240c503b6edc68d4293501a",
+    "e6cb6450ffb6b2eadd19b3349bc46d9c677570c30ed104b0b50ea51b9a65f90f",
+    "e7c8855866dd0854287660f208c7084b79c0d3781b1714147eb0612115557fd7",
+    "f7ce4e34efdc4d03b1f0c340973fba7c7ad4a8a116a46292ac62c892733b07da",
+    "fd0193a34c3bd19736ebc69a5f053425761675c43e6ed67198733cf0992a39bf"
+  ],
+  "training_loss_first": 1.1672100323517143,
+  "training_loss_last": 0.020197502913705208,
+  "training_seconds": 195.29077860002872,
+  "updates": 150,
+  "validation": {
+    "by_case": {
+      "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466": {
+        "field_rmse_K": 0.37024998812698445,
+        "htf_rmse_K": 0.37677344713181915,
+        "parameter_group": 1,
+        "record_count": 2,
+        "sma_rmse_K": 0.3636095116364128
+      },
+      "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4": {
+        "field_rmse_K": 3.0881987750381867,
+        "htf_rmse_K": 2.3831310821110105,
+        "parameter_group": 2,
+        "record_count": 2,
+        "sma_rmse_K": 3.659867428442063
+      },
+      "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea": {
+        "field_rmse_K": 0.7214364436294131,
+        "htf_rmse_K": 0.9256654092802289,
+        "parameter_group": 1,
+        "record_count": 2,
+        "sma_rmse_K": 0.4290508529945803
+      },
+      "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0": {
+        "field_rmse_K": 0.4143388057151431,
+        "htf_rmse_K": 0.4283394267390746,
+        "parameter_group": 1,
+        "record_count": 2,
+        "sma_rmse_K": 0.39984825539664814
+      },
+      "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62": {
+        "field_rmse_K": 0.3503114163884202,
+        "htf_rmse_K": 0.43984521254650744,
+        "parameter_group": 1,
+        "record_count": 2,
+        "sma_rmse_K": 0.2279744852040245
+      },
+      "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533": {
+        "field_rmse_K": 0.2933810032075701,
+        "htf_rmse_K": 0.3084182749928611,
+        "parameter_group": 1,
+        "record_count": 2,
+        "sma_rmse_K": 0.2775301672550001
+      }
+    },
+    "by_parameter": {
+      "1": {
+        "case_count": 5,
+        "field_rmse_K": 0.4556364215734471,
+        "htf_rmse_K": 0.5423790166019222,
+        "sma_rmse_K": 0.3478995540072505
+      },
+      "2": {
+        "case_count": 1,
+        "field_rmse_K": 3.0881987750381867,
+        "htf_rmse_K": 2.3831310821110105,
+        "sma_rmse_K": 3.659867428442063
+      }
+    },
+    "by_stage": {
+      "2": {
+        "case_count": 6,
+        "field_rmse_K": 1.4612052586306439,
+        "htf_rmse_K": 1.1777414943354658,
+        "sma_rmse_K": 1.6979889835391033
+      },
+      "4": {
+        "case_count": 6,
+        "field_rmse_K": 1.1789305879933585,
+        "htf_rmse_K": 0.998158915259377,
+        "sma_rmse_K": 1.3354525234919266
+      }
+    },
+    "entry_max_abs_error_K": 0.0,
+    "field_rmse_K": 1.3275914543179714,
+    "htf_rmse_K": 1.091649267757578,
+    "sma_rmse_K": 1.5275143257464252
+  },
+  "validation_cases": [
+    {
+      "case_sha256": "12385f3767f2e48cc54322a5e8289f85da6f5f5363eca633068b0a7579512466",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+      "parameter_group": 2
+    },
+    {
+      "case_sha256": "aeb6e850c51afbe47212af7aa62297cdd404b64e1ec84990fe89982ad2bf71ea",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "c2ce6dd5e9503aac72943a24a7229b8c4d8e8704f84d35f24ff574f8f24f18a0",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "c4808a19b642aa31d6b9bfbde82a986eb8f0040b427eca4b83db80b59f7bef62",
+      "parameter_group": 1
+    },
+    {
+      "case_sha256": "e1f02999bd44a7373a1e7b91e4140465f27dccb60105dfa4feb5f8ef32e67533",
+      "parameter_group": 1
+    }
+  ]
+}
