@@ -1,0 +1,115 @@
+{
+  "branch_matrix": [
+    {
+      "entry_contract": "exact",
+      "field_rmse_K": 1.0912786010164741,
+      "grid_evidence": "recorded uniform grid only",
+      "model": "POD/Ridge rank-16",
+      "promotion_status": "reference only",
+      "role": "deterministic same-split reference"
+    },
+    {
+      "entry_contract": "exact",
+      "field_rmse_K_observed_entry": 3.8919926017552995,
+      "grid_evidence": {
+        "independent_grid_truth": false,
+        "resolution_relative_change_201_vs_101": 0.001990231277080534,
+        "resolution_relative_change_51_vs_101": -0.002216287794858385,
+        "uniform_grid_required": true
+      },
+      "model": "SpaceTimeFNO2d",
+      "normalized_parity_field_rmse_K": 1.9326957397668607,
+      "promotion_status": "research branch",
+      "role": "regular-grid spectral research branch"
+    },
+    {
+      "entry_contract": "exact",
+      "field_rmse_K_observed_entry": 2.9576085331782997,
+      "grid_evidence": {
+        "independent_grid_truth": false,
+        "interpolated_relative_change": -0.011112086924022102,
+        "nonuniform_query_supported": true
+      },
+      "model": "PathGraphSpaceTimeOperator",
+      "promotion_status": "research branch",
+      "role": "path-graph spatial research branch"
+    },
+    {
+      "entry_contract": "exact in the matched WP4 contract",
+      "grid_evidence": "no independent grid truth in this audit",
+      "model": "Fourier-feature operator / DeepONet",
+      "promotion_status": "research references",
+      "role": "matched case-grouped coordinate/operator references"
+    }
+  ],
+  "calibration_and_test_fields_read": false,
+  "decision": {
+    "automatic_model_promotion": false,
+    "conclusion": "The graph and FNO2D branches have complementary interfaces: graph supports nonuniform queries, while FNO2D provides regular-grid spectral mixing. Existing diagnostics use interpolated truth and cannot establish mesh or topology transfer. Keep both as research branches and reserve the next substantive experiment for an independent frozen cohort or an explicitly authorized new-data budget.",
+    "independent_validation_required": true,
+    "new_training_required_for_next_step": true,
+    "new_training_started": false
+  },
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "interface_contract": {
+    "source_channel_count": 2,
+    "source_entry_gate_exact": true,
+    "source_operator_shape": [
+      74,
+      2,
+      50,
+      101
+    ],
+    "source_parameter_groups": [
+      1,
+      2
+    ],
+    "source_radial_nodes": 101,
+    "source_stages": [
+      2,
+      4
+    ],
+    "source_time_nodes": 50
+  },
+  "smoke_check": {
+    "batch": 2,
+    "dtype": "float64",
+    "fno2d": {
+      "entry_max_abs_error_K": 0.0,
+      "finite": true,
+      "nonuniform_grid_rejected": true,
+      "output_shape": [
+        2,
+        2,
+        7,
+        11
+      ],
+      "parameter_count": 3458,
+      "uniform_grid": true
+    },
+    "path_graph": {
+      "entry_max_abs_error_nonuniform_K": 0.0,
+      "entry_max_abs_error_uniform_K": 0.0,
+      "finite": true,
+      "nonuniform_grid": true,
+      "nonuniform_output_shape": [
+        2,
+        2,
+        7,
+        11
+      ],
+      "parameter_count": 530,
+      "uniform_grid": true,
+      "uniform_output_shape": [
+        2,
+        2,
+        7,
+        11
+      ]
+    },
+    "space_nodes": 11,
+    "time_nodes": 7
+  },
+  "status": "computed_advanced_operator_boundary_audit"
+}

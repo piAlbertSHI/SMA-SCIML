@@ -13,7 +13,7 @@ This file is the recovery point for long, multi-stage work. After a context comp
 This pointer is the first place to read after context compression. It is deliberately short and operational; the detailed evidence and history remain below.
 
 - **Last verified checkpoint:** WP4 quarantine audit r3 is committed; WP5 evidence-readiness r2 is verified; WP6 evidence-readiness r6 is committed in `ab1482d`; grid/geometry boundary audit is committed in `71d4c5c`.
-- **Current action:** the WP4 report consistency recheck, fixed-weight operator ensemble audit, residual localization, interface contract audit, protected-readout design and fixed-strength readout pre-screen are verified. The pre-screen remains an exploratory sensitivity diagnostic on reused OOF predictions; no readout strength is promoted.
+- **Current action:** the WP4 report consistency recheck, fixed-weight operator ensemble audit, residual localization, interface contract audit, protected-readout design, fixed-strength readout pre-screen and advanced-operator boundary audit are verified. The readout and advanced-operator results remain exploratory and no candidate is promoted.
 - **Next eligible research action:** `P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION` remains input-blocked until an independent frozen validation cohort is available. The contract-safe readout implementation is present locally, with a deterministic smoke check and exact entry preservation. No fitting screen may use the reused OOF labels for selection. Do not rerun any operator training or comparison. Any later screen over two hours needs a concrete budget approval first. Full material calibration, failure linkage, long-horizon physical accuracy, energy closure, and independent uncertainty calibration remain input-gated.
 - **Hard stops:** longer-horizon physical accuracy, field-to-energy/COP claims, unseen material or geometry transfer, and full SMA calibration require new physical exports, independent labels, or a user-approved budget. They are not substitutes for a model-only experiment.
 - **No-repeat rule:** if a task appears in the completed table or has a `verification.json` whose checks all pass, do not regenerate it to recover context. WP5 evidence-readiness is complete, and its untracked report/evidence are not a request to commit WP5. WP6 evidence-readiness is already committed in `ab1482d`; both spread/error audits are verified. OOF r1 is superseded for its duplicate-row export defect; use only the unique-row r2 result.
@@ -128,6 +128,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `P2-OPERATOR-ARCHITECTURE-CONTRACT-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | The saved operator families and fixed candidates share the expected tensor, stage, channel, parameter-group and exact-entry contracts. | `operator_architecture_contract_20261203_r1/verification.json`; all six prediction sets have shape `(74, 2, 50, 101)`, exact entry error 0 K, 37 two-stage cases, finite values, and zero training/solver/calibration/test access. |
 | `P2-OPERATOR-READOUT-CONSTRAINT-DESIGN-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Frozen design and a reusable contract-safe masked readout implementation are present; no fitting or weight selection was performed. | `operator_readout_constraint_design_20261203_r1/verification.json`; protected region, guards, two candidate transformations, independent-evaluation requirement and no-promotion rule are recorded; smoke check passed and entry gate is exact. |
 | `P2-OPERATOR-READOUT-PRESCREEN-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Applied fixed strengths `{0.25, 0.50, 0.75, 1.00}` to the declared stage-2 SMA mask using saved OOF predictions; all four strengths improve the protected-region diagnostic and preserve the declared guards on the reused OOF labels. | `operator_readout_prescreen_20261203_r1/verification.json`; upstream/design hashes, four-strength recomputation, exact entry gate, protected-region and Parameter 1/Parameter 2 metrics, zero training/solver calls and no-promotion status all pass. Independent validation remains required. |
+| `P2-ADVANCED-OPERATOR-BOUNDARY-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Reconciled saved graph, FNO2D, Fourier-feature operator, DeepONet and POD/Ridge branch evidence; current FNO2D and path-graph interfaces pass deterministic shape, finite-value, grid-policy and exact-entry smoke checks. | `advanced_operator_boundary_20261203_r1/verification.json`; source hashes and saved evidence statuses pass, FNO2D rejects nonuniform grids, graph accepts them, all entry gates are 0 K, and no training/solver/calibration/test access occurred. Independent grid/topology truth remains open. |
 | `P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION` | `BLOCKED_INPUT` | Apply the protected readout only after an independent frozen validation cohort or newly authorized data decision is available. | Do not tune on the reused OOF labels or sealed test role. Resume with an approved protocol and budget when independent validation inputs exist. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
@@ -279,6 +280,28 @@ Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input).
 ### Current task record
 
 ```text
+ID: P2-ADVANCED-OPERATOR-BOUNDARY-20261203-R1
+Revision: r1
+State: VERIFIED-OPEN-BOUNDARY
+Date opened: 2026-12-03
+Objective: Reconcile the existing advanced operator branches and verify their current interface and grid-policy contracts without starting another training screen.
+Inputs and frozen split: saved operator_branch_comparison_20261124, graph_operator_nonuniform_grid_20261124, fno2d_resolution_transfer_20261127_r2, normalized operator parity, and the matched WP4 operator contract. Source field roles remain unchanged and calibration/test fields remain sealed.
+Hypothesis / reason this is not a repeat: the previous comparisons reported branch-level scores but did not provide one current-source boundary record distinguishing regular-grid spectral support from path-graph nonuniform-query support.
+Code entry point: examples/audit_advanced_operator_boundary.py
+Output directory: evidence/local_studies/advanced_operator_boundary_20261203_r1/
+Expected budget: under 2 minutes CPU; saved JSON plus deterministic implementation smoke checks.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: bind source hashes and statuses; confirm saved branch scope and preprocessing limits; instantiate current FNO2D and graph implementations; verify finite outputs, expected shapes, grid-policy behavior and exact time-zero entry; write explicit independent-grid/topology boundary and no-promotion decision.
+Verification record: evidence/local_studies/advanced_operator_boundary_20261203_r1/verification.json; generation and --verify-only passed. FNO2D requires uniform grids, graph accepts a nonuniform increasing grid, and both preserve the entry field exactly.
+Local commit: pending with the audit script, report, evidence bundle and task-flow update; no GitHub push.
+Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input); no new advanced training is justified until an independent frozen cohort or approved data budget exists.
+```
+
+### Current task record
+
+```text
 ID: P2-OPERATOR-READOUT-PRESCREEN-20261203-R1
 Revision: r1
 State: VERIFIED-OPEN-BOUNDARY
@@ -373,6 +396,7 @@ Next dependent task:
 - **2026-12-03 / `operator-architecture-contract-r1-verified`:** Verified common `(74, 2, 50, 101)` tensor shape, stages 2/4, Parameter 1/Parameter 2 coverage, finite values and exact 0 K entry gates for four source families and two fixed candidates.
 - **2026-12-03 / `operator-readout-constraint-design-r1-verified`:** Recorded a frozen protected stage-2 SMA readout design and implemented a reusable contract-safe masked readout with an exact entry gate. The next validation step is input-blocked until an independent frozen cohort is available; no fitting or promotion was performed.
 - **2026-12-03 / `operator-readout-prescreen-r1-verified`:** Recomputed fixed masked blends at strengths 0.25, 0.50, 0.75 and 1.00 from the saved four-family and Fourier-feature OOF predictions. All four reduce the protected stage-2 SMA region error on the reused OOF labels; strength 1.00 is the largest sensitivity effect, with unchanged HTF and stage-4 SMA guards and exact 0 K entry error. The result is exploratory only; no winner or default-model promotion was selected, and independent validation remains input-blocked.
+- **2026-12-03 / `advanced-operator-boundary-r1-verified`:** Reconciled saved branch evidence and ran deterministic current-source smoke checks. FNO2D requires uniform time/space grids; the path-graph operator accepts a strictly increasing nonuniform spatial grid; both return finite fields with exact time-zero entry preservation. Existing nonuniform/resolution results use interpolated truth, so independent mesh/topology transfer remains open. No training, solver, calibration/test access or promotion occurred.
 
 ## 8. Rule for updating this ledger
 

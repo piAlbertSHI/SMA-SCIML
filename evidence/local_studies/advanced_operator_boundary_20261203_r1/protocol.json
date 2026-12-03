@@ -1,0 +1,32 @@
+{
+  "audit_script_sha256": "f55091ee6dda043b9af1dfb08fec8967b647528f5258932cc9c6fc9d38f039c8",
+  "date": "2026-12-03",
+  "purpose": "Bind saved advanced operator evidence and verify current interface/grid contracts without fitting.",
+  "scope": {
+    "calibration_and_test_fields_read": false,
+    "fresh_training_calls_allowed": 0,
+    "independent_grid_truth_available": false,
+    "physical_solver_calls_allowed": 0,
+    "saved_evidence_only": true
+  },
+  "smoke_configuration": {
+    "batch": 2,
+    "condition_dim": 9,
+    "entry_contract": "exact local-time-zero preservation",
+    "fno2d_grid_policy": "uniform time and uniform space required",
+    "path_graph_grid_policy": "strictly increasing time and space; nonuniform space accepted",
+    "space_nodes": 11,
+    "time_nodes": 7
+  },
+  "source_files": {
+    "SciML/models/operators/fno2d.py": "2b16b4ba148c95e9ee88b4295bb5a8921965b749da3160b9e235449d12603aaa",
+    "SciML/models/operators/graph_operator.py": "7b39974e75a54d68d9df3af59ebe70cf3a3a20fd93f5c059ea78329853d7dca9",
+    "evidence/local_studies/fno2d_resolution_transfer_20261127_r2/summary.json": "e9fd1996ea84029edc515cb7e27189223814635e4dbb92f146d8614f9c4fb764",
+    "evidence/local_studies/graph_operator_nonuniform_grid_20261124/audit.json": "f1b1acc64613a8a804b41e77e4c32d78ce0df41964866c49d29dccea654bd568",
+    "evidence/local_studies/operator_architecture_contract_20261203_r1/summary.json": "b9be300e8f33517c6b96d1007abf32db178c00c45d1166336745e67591212672",
+    "evidence/local_studies/operator_architecture_contract_20261203_r1/verification.json": "cb2ca7025e9e31158ad28d12d07aa9edf405d01390da63b260b0891cc2177f9e",
+    "evidence/local_studies/operator_branch_comparison_20261124/comparison.json": "3cfeaf77dd78d48321f1bee448da35c73f410ee0660dd4b77a6bfef5183a577f",
+    "evidence/local_studies/operator_case_grouped_fno2d_normalized_20261201_r1/summary.json": "8017bd4c648e2f19ab57361063926305af97a68d6c490f06033d6aeab8c7dc1c"
+  },
+  "status": "prepared_advanced_operator_boundary_audit"
+}
