@@ -249,7 +249,7 @@ Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: bind upstream hashes; verify all saved prediction shapes, labels, stages and entry gates; report architecture metadata from the source protocols; confirm parameter-group and stage coverage; record no hidden calibration/test access; write a verification record with zero training/solver calls. No candidate promotion.
 Verification record: evidence/local_studies/operator_architecture_contract_20261203_r1/verification.json; generation and --verify-only passed. All six prediction sets have shape `(74, 2, 50, 101)`, exact entry error 0 K, finite values, 37 two-stage cases, and zero training/solver/calibration/test access.
-Local commit: pending with the architecture report, audit script, evidence bundle and task-flow update; no GitHub push.
+Local commit: `6d00e28` contains the architecture report, audit script, evidence bundle, protected-readout design, reusable readout implementation and task-flow update; no GitHub push.
 Next dependent task: P2-OPERATOR-READOUT-CONSTRAINT-DESIGN-20261203-R1.
 ```
 
@@ -271,7 +271,7 @@ Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: record the protected channel/stage/time/radius region, candidate transformation, objective weights, exact-entry preservation rule, independent-evaluation requirement, selection-bias disclosure, no-promotion rule and any future budget threshold. Do not launch fitting in this design step.
 Verification record: evidence/local_studies/operator_readout_constraint_design_20261203_r1/verification.json; JSON/hash validation passed, the contract-safe implementation smoke check passed, and no fitting or solver calls occurred.
-Local commit: pending with the design protocol, evidence record, readout implementation and task-flow update; no GitHub push.
+Local commit: `6d00e28` contains the design protocol, evidence record, readout implementation and task-flow update; no GitHub push.
 Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input).
 ```
 
