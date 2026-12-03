@@ -13,8 +13,8 @@ This file is the recovery point for long, multi-stage work. After a context comp
 This pointer is the first place to read after context compression. It is deliberately short and operational; the detailed evidence and history remain below.
 
 - **Last verified checkpoint:** WP4 quarantine audit r3 is committed; WP5 evidence-readiness r2 is verified; WP6 evidence-readiness r6 is committed in `ab1482d`; grid/geometry boundary audit is committed in `71d4c5c`.
-- **Current action:** the WP4 report consistency recheck and the fixed-weight operator ensemble audit are verified; preserve the OOF selection-bias disclosure and do not promote an ensemble from these reused labels.
-- **Next eligible research action:** `P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1` will localize where the four-family mean gains or loses against the Fourier-feature family mean using the same saved OOF predictions. This is a read-only diagnostic with no new training or solver calls. Do not rerun any operator training or comparison. Any later screen over two hours needs a concrete budget approval first. Full material calibration, failure linkage, long-horizon physical accuracy, energy closure, and independent uncertainty calibration remain input-gated.
+- **Current action:** the WP4 report consistency recheck, fixed-weight operator ensemble audit and residual localization are verified; preserve the OOF selection-bias disclosure and do not promote an ensemble from these reused labels.
+- **Next eligible research action:** `P2-OPERATOR-ARCHITECTURE-CONTRACT-20261203-R1` will perform a read-only architecture and interface audit for the four-family ensemble candidate, including entry preservation, tensor contracts and parameter-group/stage routing assumptions. It will not train or select weights. Do not rerun any operator training or comparison. Any later screen over two hours needs a concrete budget approval first. Full material calibration, failure linkage, long-horizon physical accuracy, energy closure, and independent uncertainty calibration remain input-gated.
 - **Hard stops:** longer-horizon physical accuracy, field-to-energy/COP claims, unseen material or geometry transfer, and full SMA calibration require new physical exports, independent labels, or a user-approved budget. They are not substitutes for a model-only experiment.
 - **No-repeat rule:** if a task appears in the completed table or has a `verification.json` whose checks all pass, do not regenerate it to recover context. WP5 evidence-readiness is complete, and its untracked report/evidence are not a request to commit WP5. WP6 evidence-readiness is already committed in `ab1482d`; both spread/error audits are verified. OOF r1 is superseded for its duplicate-row export defect; use only the unique-row r2 result.
 
@@ -124,7 +124,8 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `WP4-DOC-CONSISTENCY` | `VERIFIED` | A follow-up check found one stale English sentence despite the earlier completion record; it now reports the completed matched FNO2D result and links its evidence. | Both language sections agree that the six-fold comparison completed; no pending-approval wording remains for FNO2D. |
 | `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, `25560c2`, and `94da5af` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
 | `P2-OPERATOR-OOF-ENSEMBLE-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Fixed equal-weight means were recomputed from saved OOF outputs: three neural operator families and the same set plus FNO2D. | `operator_equal_weight_oof_ensemble_20261203_r1/verification.json`; 78 saved prediction arrays hash-match, 37 unique cases are covered once, all entry gates are zero, and no training/solver/calibration/test access occurred. Exploratory only; no promotion. |
-| `P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1` | `OPEN` | Localize time, radius and channel regions where the verified four-family mean changes the error relative to the Fourier-feature family mean. | Use only the same 74 aligned OOF records; report signed RMSE changes by channel, stage, time bin and radial bin; bind source hashes; no weight fitting, training, solver, calibration or test access. |
+| `P2-OPERATOR-RESIDUAL-LOCALIZATION-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Time, radius, channel and parameter-group slices were recomputed from the fixed four-family mean and Fourier-feature family mean. | `operator_residual_localization_20261203_r1/verification.json`; 48 slice rows, exact entry gate 0 K, upstream hashes match, no training/solver/calibration/test access. The HTF gain and SMA trade-off are localized; no routing or promotion. |
+| `P2-OPERATOR-ARCHITECTURE-CONTRACT-20261203-R1` | `OPEN` | Audit the saved ensemble candidate's interface and exact-entry contract before considering any future constrained readout. | Bind upstream protocol and source hashes; check tensor shapes, stages, channels, parameter-group indicators, entry gates and no hidden calibration/test dependencies; no training or solver calls. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
 | `P0-MULTICYCLE-LONGER-HORIZON-BOUNDARY-AUDIT` | `VERIFIED` | Read-only inventory of the archived physical horizon and the saved 6/12-cycle model-only records. | 12 physical cases: 10 two-cycle and 2 three-cycle; 0 physical labels beyond cycle 3. The hash-linked boundary record is `evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json`; no training or solver calls. |
@@ -223,6 +224,25 @@ Fresh training calls allowed: 0
 Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: verify the upstream ensemble bundle, recompute aligned predictions and truth, report signed RMSE and bias changes for each channel, stage, time bin and radial bin, include Parameter 1/Parameter 2 counts, preserve exact entry gates, and write a verification record with zero training/solver calls. No candidate promotion.
+```
+
+### Current task record
+
+```text
+ID: P2-OPERATOR-ARCHITECTURE-CONTRACT-20261203-R1
+Revision: r1
+State: OPEN
+Date opened: 2026-12-03
+Objective: Audit the saved four-family operator candidate's interface and exact-entry contract before any future constrained readout experiment.
+Inputs and frozen split: verified source protocols and predictions referenced by evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/. No dataset field arrays beyond the already saved OOF predictions may be opened. Calibration/test roles remain sealed.
+Hypothesis / reason this is not a repeat: residual localization identified a stage-2 SMA trade-off. Before changing architecture or adding a constraint, verify that all source models use the same channel, stage, entry and parameter-group contracts and that the equal mean cannot introduce a tensor-interface mismatch.
+Code entry point: examples/audit_operator_architecture_contract.py
+Output directory: evidence/local_studies/operator_architecture_contract_20261203_r1/
+Expected budget: under 2 minutes CPU; metadata and saved arrays only.
+Fresh training calls allowed: 0
+Physical solver calls allowed: 0
+Calibration/test data allowed: none.
+Completion gate: bind upstream hashes; verify all saved prediction shapes, labels, stages and entry gates; report architecture metadata from the source protocols; confirm parameter-group and stage coverage; record no hidden calibration/test access; write a verification record with zero training/solver calls. No candidate promotion.
 ```
 
 ### P2: advanced operators and release readiness

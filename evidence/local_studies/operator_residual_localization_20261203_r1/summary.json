@@ -1,0 +1,45 @@
+{
+  "entry_gate": {
+    "baseline_max_abs_error_K": 0.0,
+    "candidate_max_abs_error_K": 0.0
+  },
+  "interpretation": "Rows describe where the fixed four-family mean changes residual error relative to the Fourier-feature family mean. They are an OOF diagnostic on the original training role and do not establish independent generalization or justify routing.",
+  "overall": {
+    "baseline": {
+      "htf_rmse_K": 0.45986634595680465,
+      "mean_bias_K": -0.0005778340537120439,
+      "rmse_K": 0.4393390202096879,
+      "sma_rmse_K": 0.41780437194212505
+    },
+    "candidate": {
+      "htf_rmse_K": 0.41134615523303275,
+      "mean_bias_K": 0.0013640616240230344,
+      "rmse_K": 0.4254565952252582,
+      "sma_rmse_K": 0.4391138456213151
+    },
+    "candidate_minus_baseline": {
+      "delta_htf_rmse_K": -0.048520190723771894,
+      "delta_mean_bias_K": 0.0019418956777350783,
+      "delta_rmse_K": -0.013882424984429709,
+      "delta_sma_rmse_K": 0.02130947367919006
+    }
+  },
+  "row_count": 48,
+  "scope": {
+    "channels": [
+      "SMA",
+      "HTF"
+    ],
+    "held_out_field_records": 74,
+    "parameter_group_case_counts": {
+      "Parameter 1": 31,
+      "Parameter 2": 6
+    },
+    "stages": {
+      "stage_2": 37,
+      "stage_4": 37
+    },
+    "training_role_cases": 37
+  },
+  "status": "computed_operator_residual_localization"
+}
