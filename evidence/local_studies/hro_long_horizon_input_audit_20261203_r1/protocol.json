@@ -1,0 +1,32 @@
+{
+  "status": "written_before_hro_long_horizon_input_audit",
+  "experiment": "hro_long_horizon_input_audit_20261203_r1",
+  "objective": "Determine whether existing physical labels support an accuracy audit beyond the third cycle, while separating them from model-only 6-cycle and 12-cycle rollout evidence.",
+  "inputs": {
+    "physical_snapshot": "data/historical12_state.json",
+    "physical_snapshot_array": "data/historical12_state.npz",
+    "case_validity": "evidence/local_studies/hro_case_validity_20261126/audit.json",
+    "coverage": "evidence/local_studies/dataset_coverage_20261124/coverage.json",
+    "six_cycle_model_only": "evidence/local_studies/wp3_hro_long_horizon_stability_20261124/audit.json",
+    "twelve_cycle_ensemble_model_only": "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json",
+    "twelve_cycle_terminal_profile_model_only": "evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json",
+    "coverage_note": "docs/DATA_COVERAGE_AUDIT.md"
+  },
+  "method": "Read-only JSON and NPZ inventory. No model fitting, checkpoint mutation, physical-solver invocation, label synthesis or test-set reopening.",
+  "budget": {
+    "estimated_cpu_minutes": 1,
+    "fresh_training_calls": 0,
+    "fresh_solver_calls": 0
+  },
+  "source_sha256": {
+    "data/historical12_state.json": "12f0005bd0ba0661a592d6cb666279a6918e130252240bba7818283fe21f7464",
+    "data/historical12_state.npz": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "evidence/local_studies/hro_case_validity_20261126/audit.json": "d938d4f0d20bc0eb416fc046654e1c1b6243961587d1a1c1c6cd66833559da96",
+    "evidence/local_studies/dataset_coverage_20261124/coverage.json": "7d0314deab9d764d78488dbf5ff2de276a4a4a4327d1b59fd83038d5c09f06c6",
+    "evidence/local_studies/wp3_hro_long_horizon_stability_20261124/audit.json": "6efa45596e8d074c543c678064649407f38476ae6cfe891c84d91672b7ccf739",
+    "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json": "7732f75a0ac03cf3c32993495c005b98242219c3f1b657b634d6bca6338dfa5a",
+    "evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json": "6809a3256e2006ed672c5202407725ed5a51d1c9ed00dcca9860af415cd71c8a",
+    "docs/DATA_COVERAGE_AUDIT.md": "3844672b82e2ed3f8d14f407e1b5b196ae2bab03c8e3083b7bdc33a40d363236"
+  },
+  "completion_gate": "The physical case inventory and authoritative coverage record agree on zero labels beyond cycle 3; model-only longer rollouts are recorded separately and cannot satisfy a physical-accuracy gate."
+}

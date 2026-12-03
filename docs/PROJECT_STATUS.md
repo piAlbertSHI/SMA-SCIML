@@ -19,6 +19,20 @@ error by **39.9%/57.9%** for Parameter 1/2, so the protected-state reference
 remains the default and reset deltas remain diagnostic. See the [r5
 verification record](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json).
 
+The longer-horizon input audit is now closed at the data boundary. The
+authoritative physical snapshot contains 10 two-cycle and 2 three-cycle cases,
+with zero physical labels beyond cycle 3. Existing six-cycle and twelve-cycle
+artifacts are model-only numerical-stability checks; they do not provide
+physical truth. The corresponding task is `BLOCKED_INPUT` until new physical
+exports or simulations are approved. The read-only evidence is in the
+[hash-linked boundary audit](../evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json),
+with zero fresh training and solver calls.
+
+更长循环输入边界审计已完成。权威物理快照包含 10 个两循环和 2 个三循环工况，第三循环之后的物理标签为 0。
+现有六循环和十二循环文件只是模型内数值稳定性检查，不提供物理真值。相应任务在取得新的物理导出或仿真批准前标记为
+`BLOCKED_INPUT`。只读证据见[哈希绑定边界审计](../evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json)，
+新增训练和求解器调用均为 0。
+
 The latest WP3–WP4 continuation audit passed exact learned-runtime restart serialization for 3 existing HRO checkpoints across 12 sealed cases and 42 cycle boundaries. Zeroing the persisted hidden vector changed every continuation. The WP4 source-to-export audit found all 9 required semantic fields in the hook but none in the legacy exporter or archived 63-case HDF5. A broader scan of 314 same-case directories under `gx101r1/Output` found no exact quarantine request match or replayable raw files; the 43 quarantine cases are all from Parameter 1, and the inspected request differs in implementation fingerprints and key solver settings. Physical restart ownership, independent energy closure and autonomous field-to-COP prediction therefore remain open. See the [WP3–WP4 continuation audit](WP3_WP4_AUDIT_20261202.md) and [quarantine scan evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261202_r2/verification.json).
 
 The WP4 quarantine audit was then corrected to count exact request hashes across every same-case directory. On the 63-case archive and 314 scanned directories, all **63** exact matches are confined to the declared provenance roots; the count outside provenance is **0** and the merge-quarantine count is **0/43**. The compact source artifact, `run_result.mat`, stage-2/stage-4 checkpoints and request-recorded output directories remain absent. Because the audit script's output pointer was refined after the earlier evidence was generated, the 2026-12-03 r1/r2 directories are retained as historical snapshots; the current strict replay is recorded in [the 2026-12-03 r3 evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json).

@@ -1,0 +1,44 @@
+{
+  "status": "verified_long_horizon_input_boundary",
+  "physical_case_count": 12,
+  "physical_horizon_counts": {
+    "2": 10,
+    "3": 2
+  },
+  "physical_max_cycle_count": 3,
+  "physical_labels_beyond_cycle_3": 0,
+  "physical_longer_than_three_cycle_verified": false,
+  "model_only_evidence": {
+    "six_cycle": {
+      "path": "evidence/local_studies/wp3_hro_long_horizon_stability_20261124/audit.json",
+      "cycles": 6,
+      "physical_accuracy_claim": false,
+      "restart_exact": true,
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0
+    },
+    "twelve_cycle_ensemble": {
+      "path": "evidence/local_studies/hro_ensemble_long_horizon_20261126_r4/summary.json",
+      "cycles": 12,
+      "all_states_finite": true,
+      "phase_range_valid": true,
+      "physical_accuracy_claim": false,
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0
+    },
+    "twelve_cycle_terminal_profile": {
+      "path": "evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json",
+      "cycles": 12,
+      "all_states_finite": true,
+      "phase_range_valid": true,
+      "restart_exact_for_all_cases": true,
+      "terminal_memory_growth_ratio_mean": 0.476726499251038,
+      "physical_accuracy_claim": false,
+      "fresh_training_calls": 0,
+      "fresh_solver_calls": 0
+    }
+  },
+  "decision": "BLOCKED_INPUT",
+  "decision_reason": "Existing data supports model-only stability diagnostics through 12 cycles, but no physical truth or independent labels exist beyond cycle 3. A longer-horizon physical accuracy audit would require new physical export/simulation data and an approved budget.",
+  "next_allowed_action": "Keep model-only stability evidence as diagnostic; request a new-data decision before any physical longer-horizon claim or solver run."
+}

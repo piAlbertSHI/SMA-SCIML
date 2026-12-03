@@ -91,6 +91,8 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, `25560c2`, and `94da5af` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
+| `P0-MULTICYCLE-LONGER-HORIZON-BOUNDARY-AUDIT` | `VERIFIED` | Read-only inventory of the archived physical horizon and the saved 6/12-cycle model-only records. | 12 physical cases: 10 two-cycle and 2 three-cycle; 0 physical labels beyond cycle 3. The hash-linked boundary record is `evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json`; no training or solver calls. |
+| `P0-MULTICYCLE-LONGER-HORIZON` | `BLOCKED_INPUT` | Existing data supports model-only numerical rollouts to 12 cycles but no physical truth beyond cycle 3. | Do not claim longer-horizon physical accuracy or start a solver run. Resume only after a new physical export/simulation data decision and approved budget. |
 
 ## 5. Ordered open work queue
 
@@ -100,7 +102,7 @@ The queue is deliberately ordered. Complete the first open item that does not de
 
 1. `P0-HRO-LATE-TIME-RECHECK` — reconcile the late-time SMA/HTF error conclusions against the already completed protected candidates and record only missing audits. Reuse saved predictions; no retraining unless a new hypothesis is written.
 2. `P0-HRO-THIRD-CYCLE-PROPAGATION` — quantify error propagation from entry fields, hidden state, and stage restart using archived predictions and continuation records. Separate early-entry and late-platform effects.
-3. `P0-MULTICYCLE-LONGER-HORIZON` — determine whether any existing cohort supports a longer forecast without new simulation. If not, mark `BLOCKED_INPUT` instead of manufacturing evidence.
+3. `P0-MULTICYCLE-LONGER-HORIZON` — `BLOCKED_INPUT` if the boundary audit confirms that no physical labels exceed cycle 3. The existing 6-cycle and 12-cycle artifacts may continue to support model-only numerical stability checks, but they cannot supply a physical accuracy gate.
 
 ### P0: physical and energy contract
 
@@ -156,6 +158,8 @@ Next dependent task:
 - **2026-12-03 / `memory-audit-r4-diagnosis`:** The HTF stage-propagation verifier passed. The c3s4 memory verifier stopped on a precise source-hash mismatch: the saved protocol binds `hierarchical_operator.py` to the pre-adapter hash, while the current source is later. The failed verification is preserved; the repair is a new current-source replay, not a blind retry.
 - **2026-12-03 / `memory-audit-r5-verified`:** Replayed the same saved HRO checkpoints against the current source hash. The verify-only process passed for 3 checkpoints and 36 controlled rollouts; persistent replay was exact, with 3 gradient rows and zero training or solver calls. The r5 protocol, results, audit and verification record are now the authoritative memory-propagation evidence. The earlier r4 hash-mismatch diagnosis remains preserved as history.
 - **2026-12-03 / `terminal-and-ensemble-verify-recorded`:** Recorded the already completed model-only terminal-memory and 12-cycle ensemble checks in the stage report and project status. They support finite, phase-bounded numerical rollouts and exact restart replay, but do not close long-horizon physical accuracy or hidden-state ownership.
+- **2026-12-03 / `long-horizon-boundary-audit-verified`:** Recomputed the authoritative HRO horizon inventory. The 12 physical cases contain 10 two-cycle and 2 three-cycle cases, with zero labels beyond cycle 3. The six-cycle and 12-cycle records are model-only stability audits and carry no physical-accuracy claim. The boundary evidence is `evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json`; `P0-MULTICYCLE-LONGER-HORIZON` is now `BLOCKED_INPUT` pending new physical data and an approved budget.
+- **2026-12-03 / `long-horizon-boundary-audit-opened`:** Opened a read-only boundary audit for the next queue item. It will compare the authoritative 12-case physical snapshot and case-validity records with the existing 6-cycle and 12-cycle model-only evidence; no training or physical solver call is authorized or needed for this audit.
 
 ## 8. Rule for updating this ledger
 

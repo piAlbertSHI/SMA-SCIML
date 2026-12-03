@@ -1,0 +1,17 @@
+{
+  "status": "verified_long_horizon_input_boundary",
+  "protocol_sha256": "b70cba65631a98d13e6951faf775b4b5512b35f64649a4171963ee3996281c8f",
+  "summary_sha256": "70e2a439f0edbf4eb274bfef2660f9e49ce93ecec9f6488a0c587c00301de3f0",
+  "physical_case_count": 12,
+  "physical_horizon_counts": {
+    "2": 10,
+    "3": 2
+  },
+  "physical_max_cycle_count": 3,
+  "physical_labels_beyond_cycle_3": 0,
+  "model_only_long_horizon_records_checked": 3,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "decision": "BLOCKED_INPUT",
+  "verification_method": "Recomputed horizon counts from the case-validity records and the 12-case state snapshot, then checked the recorded model-only audit statuses and no-accuracy-claim flags."
+}

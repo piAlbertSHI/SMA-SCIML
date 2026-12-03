@@ -433,3 +433,27 @@ exact, and mean terminal stage-4 memory grew from **5.25** to **7.75**.
 这一步闭合了第三循环传播审计的源代码哈希核验缺口，但没有闭合独立材料/网格迁移、物理能量契约或长时物理精度。
 独立的 12 循环集成与终端记忆检查仍只属于数值稳定性证据：三个成员始终有限且相分数有界，第六循环重启精确一致，
 阶段 4 终端记忆均值从 **5.25** 增至 **7.75**。
+
+## Longer-horizon physical-data boundary / 更长循环物理数据边界
+
+A read-only inventory of the authoritative historical snapshot confirms that
+the physical cohort contains **10 two-cycle cases and 2 three-cycle cases**;
+there are **0 physical labels beyond cycle 3**. The saved six-cycle and
+twelve-cycle records are model-only rollouts with finite states, bounded phase
+and exact restart checks. They are useful numerical-stability diagnostics, but
+they cannot provide a physical-accuracy gate for cycles 4–12. The boundary
+audit made **0** training calls and **0** physical-solver calls and is recorded
+in [the hash-linked input audit](../evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json).
+
+对权威历史快照进行只读盘点确认，现有物理队列包含 **10 个两循环工况和 2 个三循环工况**，
+**没有任何第三循环之后的物理标签**。已保存的六循环和十二循环记录都是模型内推演，虽然状态有限、相分数有界且重启核验精确，
+但只能作为数值稳定性诊断，不能为第 4–12 循环提供物理精度门禁。本次边界审计新增训练调用 **0** 次、物理求解器调用 **0** 次，
+哈希绑定证据见[更长循环输入审计](../evidence/local_studies/hro_long_horizon_input_audit_20261203_r1/verification.json)。
+
+The longer-horizon physical-accuracy task is therefore `BLOCKED_INPUT` in the
+task flow. The next permitted step is a new physical-export or simulation-data
+decision with an explicit budget; model-only rollouts may continue as stability
+diagnostics but must not be relabeled as longer-horizon validation.
+
+因此，更长循环物理精度任务在任务流中标记为 `BLOCKED_INPUT`。下一步必须先取得新的物理导出或仿真数据决定，并明确预算；
+模型内推演可以继续作为稳定性诊断，但不能改写为更长循环验证。
