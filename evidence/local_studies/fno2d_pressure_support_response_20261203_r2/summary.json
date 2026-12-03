@@ -1,0 +1,229 @@
+{
+  "aggregate": {
+    "largest_log_pressure_worsening_case_fingerprint": "10329572",
+    "largest_log_pressure_worsening_delta_K": 0.07274348153355492,
+    "largest_raw_fno2d_error_K": 2.8749819630610816,
+    "largest_raw_fno2d_error_case_fingerprint": "4c365b25",
+    "pressure_outside_fold_training_range_case_count": 1,
+    "pressure_outside_fold_training_range_fingerprints": [
+      "4c365b25"
+    ],
+    "spearman_pressure_support_excess_z_vs_log_pressure_paired_delta": -0.6546536707079771,
+    "spearman_pressure_support_excess_z_vs_raw_fno2d_rmse": 0.6546536707079771
+  },
+  "calibration_and_test_fields_read": false,
+  "fresh_solver_calls": 0,
+  "fresh_training_calls": 0,
+  "interpretation_boundary": "This six-case, same-cohort analysis describes pressure support and saved OOF behavior. It does not estimate a causal effect, does not validate an unseen parameter group, and was not used to tune or promote FNO2D.",
+  "parameter_2_case_count": 6,
+  "parameter_2_records": [
+    {
+      "case_fingerprint": "0ec72e6f",
+      "case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+      "fold_training_pressure_range_MPa": [
+        0.724,
+        1.642
+      ],
+      "held_out_fold": 4,
+      "htf_paired_delta_K": 0.023044547293159228,
+      "log_pressure_full_field_paired_delta_K": 0.024923849058001008,
+      "log_pressure_full_field_relative_change_percent": 3.3689193564574618,
+      "log_pressure_full_field_rmse_K": 0.7386597550214047,
+      "log_pressure_full_field_seed_values_K": [
+        0.7469363209651907,
+        0.6151436762473741,
+        0.853899267851649
+      ],
+      "out_of_range_static_controls": [],
+      "pressure_MPa": 1.251,
+      "pressure_model_standardized_value": 1.5017605055102214,
+      "pressure_outside_fold_training_range": false,
+      "pressure_support_excess_z": 0.0,
+      "raw_fno2d_full_field_rmse_K": 0.7137359059634036,
+      "raw_fno2d_full_field_seed_values_K": [
+        0.7200845070346328,
+        0.6032178461538006,
+        0.8179053647017774
+      ],
+      "sma_paired_delta_K": 0.02732452447934704
+    },
+    {
+      "case_fingerprint": "10329572",
+      "case_sha256": "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+      "fold_training_pressure_range_MPa": [
+        0.724,
+        1.642
+      ],
+      "held_out_fold": 5,
+      "htf_paired_delta_K": 0.05203224780004534,
+      "log_pressure_full_field_paired_delta_K": 0.07274348153355492,
+      "log_pressure_full_field_relative_change_percent": 10.094687039144418,
+      "log_pressure_full_field_rmse_K": 0.7524853358978956,
+      "log_pressure_full_field_seed_values_K": [
+        0.8987685935860069,
+        0.7497848896886818,
+        0.6089025244189983
+      ],
+      "out_of_range_static_controls": [],
+      "pressure_MPa": 1.24,
+      "pressure_model_standardized_value": 1.4183859530420893,
+      "pressure_outside_fold_training_range": false,
+      "pressure_support_excess_z": 0.0,
+      "raw_fno2d_full_field_rmse_K": 0.6797418543643406,
+      "raw_fno2d_full_field_seed_values_K": [
+        0.738023846225559,
+        0.7059968166955018,
+        0.5952049001719614
+      ],
+      "sma_paired_delta_K": 0.08611570502690817
+    },
+    {
+      "case_fingerprint": "363dc694",
+      "case_sha256": "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35",
+      "fold_training_pressure_range_MPa": [
+        0.73,
+        1.642
+      ],
+      "held_out_fold": 1,
+      "htf_paired_delta_K": -0.009481473450541289,
+      "log_pressure_full_field_paired_delta_K": -0.010123280346206501,
+      "log_pressure_full_field_relative_change_percent": -1.522796297293616,
+      "log_pressure_full_field_rmse_K": 0.6586202252028954,
+      "log_pressure_full_field_seed_values_K": [
+        0.6701351266003325,
+        0.6337729052991823,
+        0.6719526437091714
+      ],
+      "out_of_range_static_controls": [],
+      "pressure_MPa": 1.289,
+      "pressure_model_standardized_value": 1.6456264727524912,
+      "pressure_outside_fold_training_range": false,
+      "pressure_support_excess_z": 0.0,
+      "raw_fno2d_full_field_rmse_K": 0.6687435055491019,
+      "raw_fno2d_full_field_seed_values_K": [
+        0.6749128103586656,
+        0.6482510929759545,
+        0.6830666133126856
+      ],
+      "sma_paired_delta_K": -0.010945344083570266
+    },
+    {
+      "case_fingerprint": "4c365b25",
+      "case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+      "fold_training_pressure_range_MPa": [
+        0.724,
+        1.289
+      ],
+      "held_out_fold": 6,
+      "htf_paired_delta_K": -0.04566531942399606,
+      "log_pressure_full_field_paired_delta_K": -0.04120187736951886,
+      "log_pressure_full_field_relative_change_percent": -1.2122842621531185,
+      "log_pressure_full_field_rmse_K": 2.8337800856915627,
+      "log_pressure_full_field_seed_values_K": [
+        2.727353832860211,
+        2.68578764917629,
+        3.0881987750381867
+      ],
+      "out_of_range_static_controls": [
+        "pressure_Pa"
+      ],
+      "pressure_MPa": 1.642,
+      "pressure_model_standardized_value": 4.21075443344284,
+      "pressure_outside_fold_training_range": true,
+      "pressure_support_excess_z": 2.0916153320546984,
+      "raw_fno2d_full_field_rmse_K": 2.8749819630610816,
+      "raw_fno2d_full_field_seed_values_K": [
+        2.682989033422816,
+        2.7028769921744344,
+        3.2390798635859936
+      ],
+      "sma_paired_delta_K": -0.03680076410112291
+    },
+    {
+      "case_fingerprint": "5ad78c01",
+      "case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+      "fold_training_pressure_range_MPa": [
+        0.724,
+        1.642
+      ],
+      "held_out_fold": 2,
+      "htf_paired_delta_K": -0.006815000357614287,
+      "log_pressure_full_field_paired_delta_K": 0.0032524794805041854,
+      "log_pressure_full_field_relative_change_percent": 1.5738424112130065,
+      "log_pressure_full_field_rmse_K": 0.8002327118993594,
+      "log_pressure_full_field_seed_values_K": [
+        1.1306706447481623,
+        0.6360809237971345,
+        0.6339465671527813
+      ],
+      "out_of_range_static_controls": [
+        "flush_volume_target_ratio"
+      ],
+      "pressure_MPa": 1.167,
+      "pressure_model_standardized_value": 1.0524597675485805,
+      "pressure_outside_fold_training_range": false,
+      "pressure_support_excess_z": 0.0,
+      "raw_fno2d_full_field_rmse_K": 0.7969802324188552,
+      "raw_fno2d_full_field_seed_values_K": [
+        1.162598972272964,
+        0.6498633043449942,
+        0.5784784206386074
+      ],
+      "sma_paired_delta_K": 0.013033239655196574
+    },
+    {
+      "case_fingerprint": "add143b8",
+      "case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+      "fold_training_pressure_range_MPa": [
+        0.724,
+        1.642
+      ],
+      "held_out_fold": 3,
+      "htf_paired_delta_K": 0.004600359875224336,
+      "log_pressure_full_field_paired_delta_K": -0.008934513918333479,
+      "log_pressure_full_field_relative_change_percent": -0.9527763267511417,
+      "log_pressure_full_field_rmse_K": 1.0790542229028122,
+      "log_pressure_full_field_seed_values_K": [
+        1.1114310143348711,
+        0.8743558386110662,
+        1.251375815762499
+      ],
+      "out_of_range_static_controls": [],
+      "pressure_MPa": 1.254,
+      "pressure_model_standardized_value": 1.494588344299601,
+      "pressure_outside_fold_training_range": false,
+      "pressure_support_excess_z": 0.0,
+      "raw_fno2d_full_field_rmse_K": 1.0879887368211456,
+      "raw_fno2d_full_field_seed_values_K": [
+        1.1108062666784466,
+        0.8973168542142005,
+        1.2558430895707897
+      ],
+      "sma_paired_delta_K": -0.02326024713619279
+    }
+  ],
+  "schema": "fno2d_pressure_support_response_audit_v1",
+  "seed_count": 3,
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "source_evidence": {
+    "multiseed_pressure_screen": "evidence/local_studies/fno2d_log_pressure_screen_20261202_r2",
+    "static_input_range": "evidence/local_studies/fno2d_parameter2_input_range_20261202_r2"
+  },
+  "source_sha256": {
+    "audit_script": "1565d641311d4924a77fe41b9e4733b38f31bc5b278fcea2862315d64e3fbb07",
+    "input_range_summary": "d03108101da7e18f720190e1eec5d55ae46b09213491205da44d7360cbeb303d",
+    "input_range_verification": "2c0df145b767dff3696c1e5a94510b9d3600412ad235a32154a0a050dd416408",
+    "log_screen_summary": "7972eea2487de530655f5aac8f87a7865e8ca68d33a3c8aa6a560b2755341db7",
+    "log_screen_verification": "6c45d3440f35a49220c6c4154b343ff7f50dbded334833be95f9c66188d6355c"
+  },
+  "source_verification": {
+    "input_range_status": "verified_training_role_static_input_range_audit",
+    "pressure_screen_status": "verified_fno2d_log_pressure_multiseed_training_role_screen"
+  },
+  "status": "completed_fno2d_pressure_support_response_audit",
+  "training_role_case_count": 37
+}

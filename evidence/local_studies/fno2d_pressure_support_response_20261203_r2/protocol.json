@@ -1,0 +1,23 @@
+{
+  "data_contract": {
+    "calibration_and_test_fields_read": false,
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "training_role_only": true
+  },
+  "inputs": {
+    "multiseed_pressure_screen": "evidence/local_studies/fno2d_log_pressure_screen_20261202_r2",
+    "static_input_range": "evidence/local_studies/fno2d_parameter2_input_range_20261202_r2"
+  },
+  "output_path": "evidence/local_studies/fno2d_pressure_support_response_20261203_r2",
+  "purpose": "Read-only join of verified FNO2D pressure support and three-seed saved OOF response.",
+  "schema": "fno2d_pressure_support_response_protocol_v1",
+  "source_sha256": {
+    "audit_script": "1565d641311d4924a77fe41b9e4733b38f31bc5b278fcea2862315d64e3fbb07",
+    "input_range_summary": "d03108101da7e18f720190e1eec5d55ae46b09213491205da44d7360cbeb303d",
+    "input_range_verification": "2c0df145b767dff3696c1e5a94510b9d3600412ad235a32154a0a050dd416408",
+    "log_screen_summary": "7972eea2487de530655f5aac8f87a7865e8ca68d33a3c8aa6a560b2755341db7",
+    "log_screen_verification": "6c45d3440f35a49220c6c4154b343ff7f50dbded334833be95f9c66188d6355c"
+  },
+  "status": "prepared_fno2d_pressure_support_response_audit"
+}
