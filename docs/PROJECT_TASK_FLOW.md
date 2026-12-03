@@ -3,7 +3,7 @@
 **Ledger version:** 2026-12-03 / `flow-20261203-01`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
-**Latest recorded commit:** `25560c2`
+**Latest recorded commit:** `94da5af`
 **GitHub policy:** keep the repository private; do not push from this flow unless the user explicitly requests it.
 
 This file is the recovery point for long, multi-stage work. After a context compression, restart, or handoff, read this file before interpreting an old conversation or starting a computation. A task marked `VERIFIED`, `COMMITTED`, `REJECTED`, or `SUPERSEDED` must not be rerun merely because an older message describes it as pending.
@@ -88,7 +88,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 |---|---|---|---|
 | `WP4-QUARANTINE-AUDIT-CURRENT` | `VERIFIED` | Current script passed `py_compile` and both generation and `--verify-only` against `evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/`. | Audit hash `cb2e87fe57884b28d5e114a75a76dd5477b59b55f065ff50235b0d3057459dbc`; 63/63 exact matches, 0 outside provenance, 0/43 in quarantine, no raw replay files, zero fresh solver/training calls. |
 | `WP4-DOC-CONSISTENCY` | `VERIFIED` | The stale pending sentence in the operator report was replaced with the completed FNO2D result and evidence pointer. | `rg` finds no pending statement for the completed matched FNO2D comparison. |
-| `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, and `25560c2` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
+| `LOCAL-COMMIT-AUDIT-BUNDLE` | `COMMITTED` | Commits `b490e76`, `9dca988`, `25560c2`, and `94da5af` contain only the audit script, current r3 evidence, the two audit/status reports, this ledger, and the corrected operator report. | Local commits created; unrelated existing worktree changes remain unstaged; no GitHub push. |
 
 ## 5. Ordered open work queue
 
