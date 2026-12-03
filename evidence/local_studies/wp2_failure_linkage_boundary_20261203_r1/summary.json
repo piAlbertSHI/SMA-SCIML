@@ -1,0 +1,196 @@
+{
+  "status": "verified_wp2_failure_linkage_boundary",
+  "schema": "wp2_failure_linkage_boundary_v1",
+  "audit_date": "2026-12-03",
+  "static_failure_corpus": {
+    "event_rows": 270,
+    "physical_design_event_rows": 256,
+    "solver_validation_event_rows": 14,
+    "matched_physical_design_rows": 256,
+    "unmatched_physical_design_rows": 0,
+    "failure_stage_counts": {
+      "axisymmetric_design_quality_gate": 256,
+      "contract_evaluation": 9,
+      "stage4_cooldown_exchange": 2,
+      "artifact_generation": 3
+    },
+    "failure_class_counts": {
+      "design_valid_false": 256,
+      "validation_contract_failure": 9,
+      "runtime_exception": 2,
+      "empty_output_directory": 3
+    },
+    "physical_design_join_verified": true,
+    "solver_validation_is_separate_scope": true
+  },
+  "current_scalar_snapshot": {
+    "case_count": 63,
+    "parameter_group_counts": {
+      "Parameter 1": 56,
+      "Parameter 2": 7
+    },
+    "split_counts": {
+      "Parameter 1": {
+        "calibration": 12,
+        "test": 13,
+        "train": 31
+      },
+      "Parameter 2": {
+        "calibration": 1,
+        "train": 6
+      }
+    },
+    "case_ids_sha256": "7825bace519d65ce84efe85f82519ed6476aa177c1fde8b7087ad32314dcdf1a",
+    "failure_labels_bound": false,
+    "failure_label_contract_bound_count": 0,
+    "static_event_case_overlap_count": 0,
+    "reconciliation": {
+      "status": "verified_scalar63_failure_labels_reconciled",
+      "case_count": 63,
+      "valid_physics_case_count": 54,
+      "invalid_case_count": 9,
+      "invalid_case_counts_by_label": {
+        "physics_invalid_case_index": 3,
+        "execution_domain_failure": 3,
+        "completed_nonexportable_negative": 3
+      },
+      "invalid_case_counts_by_split": {
+        "train": 8,
+        "test": 1
+      },
+      "label_counts_by_parameter_group": {
+        "Parameter 1": {
+          "completed_nonexportable_negative": 2,
+          "execution_domain_failure": 2,
+          "physics_invalid_case_index": 3,
+          "valid_physics_case": 49
+        },
+        "Parameter 2": {
+          "completed_nonexportable_negative": 1,
+          "execution_domain_failure": 1,
+          "valid_physics_case": 5
+        }
+      },
+      "label_counts_by_split": {
+        "calibration": {
+          "valid_physics_case": 13
+        },
+        "test": {
+          "execution_domain_failure": 1,
+          "valid_physics_case": 12
+        },
+        "train": {
+          "completed_nonexportable_negative": 3,
+          "execution_domain_failure": 2,
+          "physics_invalid_case_index": 3,
+          "valid_physics_case": 29
+        }
+      },
+      "invalid_case_ids": [
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "physics_invalid_case_index"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "execution_domain_failure"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "completed_nonexportable_negative"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "physics_invalid_case_index"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "physics_invalid_case_index"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "train",
+          "failure_class": "completed_nonexportable_negative"
+        },
+        {
+          "parameter_group": "Parameter 1",
+          "split": "test",
+          "failure_class": "execution_domain_failure"
+        },
+        {
+          "parameter_group": "Parameter 2",
+          "split": "train",
+          "failure_class": "execution_domain_failure"
+        },
+        {
+          "parameter_group": "Parameter 2",
+          "split": "train",
+          "failure_class": "completed_nonexportable_negative"
+        }
+      ],
+      "target_policy": {
+        "finite_target_rows_preserved": true,
+        "invalid_targets_imputed": false,
+        "invalid_rows_allowed_in_physics_valid_claims": false,
+        "interpretation": "Historical scalar targets remain available for traceability, but nine reconciled invalid cases are excluded from physics-valid performance claims. This audit does not rewrite scalar63 or retrain a model."
+      }
+    }
+  },
+  "hro_state_field_snapshot": {
+    "case_count": 12,
+    "parameter_group_counts": {
+      "Parameter 1": 6,
+      "Parameter 2": 6
+    },
+    "split_counts": {
+      "test": 4,
+      "train": 8
+    },
+    "cycle_counts": {
+      "three_cycle": 2,
+      "two_cycle": 10
+    },
+    "parameter_group_cycle_counts": {
+      "Parameter 1 / three_cycle": 1,
+      "Parameter 1 / two_cycle": 5,
+      "Parameter 2 / three_cycle": 1,
+      "Parameter 2 / two_cycle": 5
+    },
+    "case_ids_sha256": "a052fe3c6637b7934160ef47ffbd5da73a9c68393e24e45791fdbb7ae85646ad",
+    "failure_labels_bound": false,
+    "scalar_case_exact_intersection_count": 0,
+    "scalar_case_signature_intersection_count": 0
+  },
+  "linkage_boundary": {
+    "scalar_to_hro_exact_case_overlap": 0,
+    "scalar_to_hro_canonical_signature_overlap": 0,
+    "state_field_failure_binding_established": false,
+    "scalar_failure_prediction_authorized_for_hro": false,
+    "missing_labels_are_not_pass_labels": true,
+    "failure_classes_must_remain_separate": [
+      "physics_invalid_case_index",
+      "execution_domain_failure",
+      "completed_nonexportable_negative",
+      "solver_validation_event"
+    ],
+    "interpretation": "The archived static failure corpus is internally joined and auditable, but it is a separate cohort from both the current 63-case scalar snapshot and the 12-case HRO state-field snapshot. The current scalar snapshot has no bound failure-label column. No failure label is transferred, imputed, or used to authorize an HRO failure predictor."
+  },
+  "source_semantics": {
+    "current_scalar_contract_status": "verified_scalar63_failure_labels_unbound",
+    "hro_binding_status": "completed_wp2_hro_binding_boundary_audit",
+    "reconciliation_status": "verified_scalar63_failure_labels_reconciled",
+    "static_failure_status": "verified_archived_failure_label_partition",
+    "hro_binding_protocol_sha256": "966203c7047979f15b1b3f56feecc239bc3fb3d8aeb9b957e7783ceec6fd51ba",
+    "source_json_read_for_provenance": [
+      "data/historical12_state.json"
+    ]
+  },
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "calibration_or_test_data_used_for_model_selection": false
+}

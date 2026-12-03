@@ -1,0 +1,60 @@
+{
+  "status": "written_before_wp2_failure_linkage_boundary_audit",
+  "schema": "wp2_failure_linkage_boundary_v1",
+  "inputs": {
+    "scalar63.npz": {
+      "path": "$PROJECT_ROOT/data/scalar63.npz",
+      "sha256": "63f5bc0b9c19580c1354edde558b1b05f4bf89cb92484fec8d3f21d9bdd8ac5f"
+    },
+    "historical12_state.npz": {
+      "path": "$PROJECT_ROOT/data/historical12_state.npz",
+      "sha256": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f"
+    },
+    "historical12_state.json": {
+      "path": "$PROJECT_ROOT/data/historical12_state.json",
+      "sha256": "12f0005bd0ba0661a592d6cb666279a6918e130252240bba7818283fe21f7464"
+    },
+    "scalar_failure_reconciliation.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json",
+      "sha256": "8dae5bb4fd5ef0d6f54636620476ed219df0fc97f426b3b2a91d59cac2715c84"
+    },
+    "hro_binding_audit.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp2_hro_binding_20261126_r1/audit.json",
+      "sha256": "e0c53f0256324c32a189d7a98d9c7d8ff92cda768692511a97f9d941c57b29cf"
+    },
+    "hro_binding_protocol.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp2_hro_binding_20261126_r1/protocol.json",
+      "sha256": "966203c7047979f15b1b3f56feecc239bc3fb3d8aeb9b957e7783ceec6fd51ba"
+    },
+    "current_failure_contract.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp2_failure_label_contract_20261124_r4/audit.json",
+      "sha256": "23c4b10f074b4f99e711ac1c0b90cda0916413b03574c31539a47659da64842d"
+    },
+    "static_failure_audit.json": {
+      "path": "$PROJECT_ROOT/evidence/local_studies/wp2_failure_label_linkage_curated_20261124/audit.json",
+      "sha256": "cda12fb99ddc141ae33d894b97ba84a1e16d8221a7fcc9392b9272583025cb1c"
+    },
+    "static_failure_events.csv": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v1.0/failure_events.csv",
+      "sha256": "0727d513c50320b8b3ec74da5031e7b396953e62470c09d404f7882578fd5694"
+    },
+    "static_scalar_cases.csv": {
+      "path": "$SOURCE_REPOSITORY_ROOT/SciML/datasets/v1.0/scalar_cases.csv",
+      "sha256": "fb160cd8a4684690381df85b856156db354c6a2c91ed4789967e0f3044cba9e1"
+    }
+  },
+  "public_parameter_labels": [
+    "Parameter 1",
+    "Parameter 2"
+  ],
+  "failure_class_policy": {
+    "physics_invalid_case_index": "physical validity negative",
+    "execution_domain_failure": "solver/execution-domain failure",
+    "completed_nonexportable_negative": "completed run without an exportable observation contract",
+    "solver_validation_event": "separate validation scope, not a physical-design label"
+  },
+  "fitting": false,
+  "fresh_training_calls": 0,
+  "fresh_solver_calls": 0,
+  "calibration_or_test_data_used_for_model_selection": false
+}

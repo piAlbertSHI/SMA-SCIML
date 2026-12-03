@@ -72,6 +72,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 | ID | State | Evidence / report | Result that must not be rerun |
 |---|---|---|---|
 | `WP2-SCALAR-RELIABILITY` | `VERIFIED` | `docs/WP2_SCALAR_RELIABILITY.md` and its linked audit records | Scalar proxy baselines, split checks, and replay checks are complete. |
+| `P1-WP2-FAILURE-LINKAGE` | `VERIFIED-OPEN-BOUNDARY` | `docs/WP2_FAILURE_LABEL_LINKAGE.md`, `evidence/local_studies/wp2_failure_linkage_boundary_20261203_r1/verification.json` | Static failure labels are internally joined, but the current 63-case scalar snapshot has no bound labels and has zero case/signature overlap with the 12-case HRO state-field cohort. Physical-invalid, execution-domain and non-exportable negatives remain separate; no HRO failure prediction is authorized. |
 | `WP3-RESTART-SERIALIZATION` | `VERIFIED` | `docs/WP3_WP4_AUDIT_20261202.md` | Existing HRO checkpoints replayed across sealed cases and cycle boundaries; do not retrain for this audit. |
 | `WP4-EXPORT-SEMANTICS` | `VERIFIED-OPEN-GATE` | `docs/HRO_ENERGY_BOUNDARY_AUDIT.md`, `docs/WP3_WP4_AUDIT_20261202.md` | Source-to-export audit is complete; the missing physical fields remain an open scientific boundary. |
 | `WP4-FNO2D-CASE-CV` | `VERIFIED` | `docs/FNO2D_CASE_CV_20261201.md`, `evidence/local_studies/fno2d_case_cv_20261201_r1/` | Four-fold capacity screen on eight cases is complete; FNO2D remains a research branch. |
@@ -116,7 +117,7 @@ The queue is deliberately ordered. Complete the first open item that does not de
 
 6. `P1-MATERIAL-GENERALIZATION` — identify whether a third material/parameter group exists in the archive. If absent, record the boundary and request a new-data decision; do not relabel Parameter 1/2 as unseen transfer.
 7. `P1-GRID-GEOMETRY-GENERALIZATION` — use existing resolution-transfer and coordinate-grid evidence first; require a frozen-case audit before any new fit.
-8. `P1-WP2-FAILURE-LINKAGE` — complete the independent failure-label reliability and link scalar failure events to the state/field model without mixing non-exportable negatives with physical failures.
+8. `P1-WP2-FAILURE-LINKAGE` — `VERIFIED-OPEN-BOUNDARY`; the source-level audit is complete. Keep independent full-cycle failure-label reliability and state–field binding open until a shared case-level export exists. Do not rerun this audit unless one of its bound source hashes changes.
 9. `P1-WP5-INVERSE-SENSITIVITY` — finish noise, observation-location, identifiability-interval, and end-of-sequence stability checks using existing manufactured-heat data.
 10. `P1-WP6-UNCERTAINTY-ACTIVE-LEARNING` — document calibration, extrapolation risk, frozen-solver replay and rejection rules. Treat current ensemble spread as descriptive until independent calibration passes.
 
@@ -169,6 +170,8 @@ Next dependent task:
 - **2026-12-03 / `field-to-energy-gate-blocked-input`:** The current matrix confirms that the next field-to-energy step requires a physical export increment: flow sign, port ownership, storage decomposition and an independently sourced residual are still absent. The task remains input-blocked and must not be substituted with model-only COP arithmetic.
 - **2026-12-03 / `material-generalization-boundary-opened`:** Opened a current-data-only material coverage audit. It will bind the 63-case current index, its quality/provenance records and the hash-linked 12-case historical expansion audit, then distinguish categorical material groups from continuous geometry/operating variation. No training or physical-solver calls are authorized or needed.
 - **2026-12-03 / `material-generalization-boundary-verified`:** The current-data-only audit passed. The 63-case archive contains Parameter 1/2 counts of 56/7 and the current test split contains Parameter 1 only; the hash-linked 12-case historical expansion contains 6 cases per group, with 5 two-cycle and 1 three-cycle case per group. Across both cohorts there is no categorical Parameter 3, and continuous geometry/operating variation is not relabeled as one. No training or physical-solver calls were made.
+- **2026-12-03 / `wp2-failure-linkage-boundary-diagnosis`:** The first generator attempt stopped before writing an evidence directory because it assumed a non-existent `data/scalar63.json` sidecar. The current `scalar63.npz` snapshot and existing hash-linked contract audits already contain the required source; the repair removed only that unused input and preserved the failed path assumption as a diagnosis. No computation was retried blindly.
+- **2026-12-03 / `wp2-failure-linkage-boundary-verified`:** The repaired read-only audit passed generation and `--verify-only`. It binds the 270-row static event partition, the 63-case scalar reconciliation, the 12-case HRO snapshot and the existing binding contracts. The current scalar snapshot has 54 physics-valid and 9 invalid cases, zero overlap with the static failure archive, and zero exact/signature overlap with HRO; failure classes remain separate, and scalar risk prediction for HRO remains unauthorized. Fresh training and solver calls were zero.
 
 ## 8. Rule for updating this ledger
 

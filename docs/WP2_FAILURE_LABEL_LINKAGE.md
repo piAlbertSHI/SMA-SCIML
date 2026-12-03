@@ -21,3 +21,17 @@ The repository now exposes [`SciML/evaluation/failure_label_contract.py`](../Sci
 The scalar risk cohort also has no exact case-ID or canonical design-signature overlap with the 12-case HRO state-field snapshot. The machine-readable boundary audit is [wp2_hro_binding_20261126_r1/audit.json](../evidence/local_studies/wp2_hro_binding_20261126_r1/audit.json). It keeps state–field failure binding and scalar-risk prediction for HRO unauthorized.
 
 标量风险工况与 12 例 HRO 状态—场快照之间也没有 case ID 或规范化设计签名交集。机器可读边界审计见 [wp2_hro_binding_20261126_r1/audit.json](../evidence/local_studies/wp2_hro_binding_20261126_r1/audit.json)。在共享工况级绑定导出前，状态—场失败绑定和将标量风险模型用于 HRO 的结论继续未授权。
+
+## Current source-level boundary audit / 当前源级边界审计（2026-12-03）
+
+The current 63-case scalar snapshot has been reconciled against its archived case index and attrition ledger. It contains 54 physics-valid cases and 9 invalid cases: 3 physical-validity negatives, 3 execution-domain failures, and 3 completed but non-exportable negatives. Eight of the nine invalid records are in the training split and one is in the test split. These categories remain separate; they are not collapsed into a single failure target.
+
+当前 63 例标量快照已经与归档工况索引和 attrition ledger 完成对账。其中 54 例为物理有效工况，9 例为无效工况：3 例物理有效性负例、3 例执行域失败、3 例已完成但不可导出的负例。9 个无效记录中 8 个位于训练划分，1 个位于测试划分。这些类别继续分开保留，不合并成单一失败目标。
+
+The boundary audit confirms that the scalar snapshot has no bound failure-label column and has zero case-ID overlap with the 270-row static failure-event archive. The 12-case HRO state-field snapshot also has zero exact case-ID overlap and zero canonical design-signature overlap with the scalar snapshot. It contains 10 two-cycle and 2 three-cycle cases. Therefore the archived static risk labels cannot be transferred to the current scalar snapshot or used as an HRO failure predictor.
+
+边界审计确认，当前标量快照没有绑定失败标签列，与 270 条静态失败事件归档的 case ID 交集为 0。12 例 HRO 状态—场快照与当前标量快照的精确 case ID 交集和规范化设计签名交集也均为 0；其中包含 10 个两循环工况和 2 个三循环工况。因此，静态风险标签不能迁移到当前标量快照，也不能用于 HRO 失败预测。
+
+The machine-readable result is [wp2_failure_linkage_boundary_20261203_r1](../evidence/local_studies/wp2_failure_linkage_boundary_20261203_r1/verification.json). This closes the current source-level boundary audit only. Independent full-cycle failure-label reliability and state–field failure binding remain open until a shared case-level export is produced.
+
+机器可读结果见 [wp2_failure_linkage_boundary_20261203_r1](../evidence/local_studies/wp2_failure_linkage_boundary_20261203_r1/verification.json)。本结果只闭合当前源级边界审计；完整循环独立失败标签可靠性和状态—场失败绑定仍然开放，直到生成共享的工况级导出。

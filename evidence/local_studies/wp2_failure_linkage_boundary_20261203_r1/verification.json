@@ -1,0 +1,19 @@
+{
+  "status": "verified_wp2_failure_linkage_boundary",
+  "protocol_sha256": "d45838473ddd92ea60743fc81fce7217ae323b1f12a67c9318635e8b093ade39",
+  "summary_sha256": "e03a6d718972ebac01588cdd9cc9642f19a2c7210d01271705753e0a0cdf7798",
+  "checks": {
+    "static_physical_design_join_verified": true,
+    "static_solver_validation_separate": true,
+    "current_scalar_case_count_63": true,
+    "current_scalar_failure_labels_unbound": true,
+    "current_static_event_overlap_zero": true,
+    "hro_case_count_12": true,
+    "scalar_hro_exact_overlap_zero": true,
+    "scalar_hro_signature_overlap_zero": true,
+    "hro_failure_prediction_unauthorized": true,
+    "failure_class_separation_recorded": true,
+    "fresh_training_calls_zero": true,
+    "fresh_solver_calls_zero": true
+  }
+}
