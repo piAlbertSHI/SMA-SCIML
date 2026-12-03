@@ -1,0 +1,133 @@
+{
+  "status": "written_before_continuation",
+  "candidate": "matched_continuation_control",
+  "projection_strength": 0.0,
+  "seed": 20261122,
+  "source_checkpoint": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010/s20261122/model.pt",
+  "source_training_state": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/composite_projection_010/s20261122/training_state.pt",
+  "source_checkpoint_sha256": "0117292a7e7d148b08ed00f701ae6fd5e9145e60786aa2b39b674b71fa182705",
+  "source_training_state_sha256": "7fb086019cee6fe26c42db245d3a685b42d47ebb9335388d3f3ebd6faef9f1e5",
+  "appended_updates": 120,
+  "optimizer": "AdamW",
+  "learning_rate": 3e-05,
+  "scheduler": "disabled during fixed-rate continuation",
+  "batch_cases": 2,
+  "batch_sampling": "material_stratified",
+  "late_field_objective": null,
+  "late_field_objectives": [
+    {
+      "material": "recA",
+      "field_channel": "SMA",
+      "decoded_stages": [
+        "c2s4"
+      ],
+      "start_fraction": 0.6,
+      "end_fraction": 1.0,
+      "weight": 1.0,
+      "position_window": [
+        0.3333333333333333,
+        1.0
+      ],
+      "field_keys": [
+        "c2s4"
+      ],
+      "normalization": "saved decoder field scale"
+    }
+  ],
+  "protected_objectives": [
+    "base_joint",
+    "entry_field",
+    "protected_field_0",
+    "protected_field_1",
+    "protected_field_2",
+    "protected_field_3"
+  ],
+  "protected_field_objectives": [
+    {
+      "material": "recA",
+      "channel": 0,
+      "field_keys": [
+        "c1s2",
+        "c1s4",
+        "c2s2",
+        "c2s4"
+      ],
+      "start_fraction": 0.6,
+      "end_fraction": 1.0,
+      "weight": 1.0
+    },
+    {
+      "material": "recA",
+      "channel": 1,
+      "field_keys": [
+        "c1s2",
+        "c1s4",
+        "c2s2",
+        "c2s4"
+      ],
+      "start_fraction": 0.6,
+      "end_fraction": 1.0,
+      "weight": 1.0
+    },
+    {
+      "material": "recAS",
+      "channel": 0,
+      "field_keys": [
+        "c1s2",
+        "c1s4",
+        "c2s2",
+        "c2s4"
+      ],
+      "start_fraction": 0.6,
+      "end_fraction": 1.0,
+      "weight": 1.0
+    },
+    {
+      "material": "recAS",
+      "channel": 1,
+      "field_keys": [
+        "c1s2",
+        "c1s4",
+        "c2s2",
+        "c2s4"
+      ],
+      "start_fraction": 0.6,
+      "end_fraction": 1.0,
+      "weight": 1.0
+    }
+  ],
+  "auxiliary_parameter_modules": null,
+  "auxiliary_field_channel": 0,
+  "auxiliary_field_channels": [
+    0
+  ],
+  "gradient_rule": "base joint gradient plus weighted auxiliary gradient after removing the component opposing every active protected gradient",
+  "training_case_ids": [
+    "confirm_temporal12_01_confirm50_reca_015_r32_t160_p0742_v1019_t2p4_1c_2c",
+    "confirm_temporal12_04_confirm50_reca_022_r40_t200_p0871_v0962_t2p8_1c_2c",
+    "confirm_temporal12_05_confirm50_reca_023_r42_t210_p0943_v1000_t2p0_1c_2c",
+    "confirm_temporal12_07_confirm50_recas_042_r32_t160_p1724_v1000_t2p8_1c_2c",
+    "confirm_temporal12_09_confirm50_recas_040_r38_t190_p1276_v0923_t2p0_1c_2c",
+    "confirm_temporal12_11_confirm50_recas_033_r42_t210_p1612_v0981_t2p4_1c_2c"
+  ],
+  "training_cycles": [
+    1,
+    2
+  ],
+  "fresh_solver_calls": 0,
+  "sealed_test_cases_opened": false,
+  "data_sha256": {
+    "state": "b1b5e8686ff033a85755f053a11366eac3602074c7702f71ba09100af5dac41f",
+    "fields": "15f5cf30948efea558ba514cafea99f146dcdc13435b66b906e58d582a721096"
+  },
+  "source_code_sha256": {
+    "examples/hro_gradient_surgery_screen.py": "7c19cdf8395685b142c138f211ab757a7b56058036799648846c931c1701f8db",
+    "SciML/models/v13/gradient_surgery.py": "c72b6e9024ee66755ba061af3df62ed7fac4fe0027eec560a40324e980069158",
+    "SciML/models/v13/hierarchical_operator.py": "689d9ddc001c671fea1cab1f91d8592cc17f452ec8cbaeddbbe98289fa0d2b88"
+  },
+  "source_run_protocol": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/protocol.json",
+  "source_run_protocol_sha256": "aaba48de82d32051849348746460ed1a11733958aba8518c2f6ff2d1e2d2eb54",
+  "source_run_summary": "evidence/local_studies/hro_composite_late_field_screen_20261127_r1/summary.json",
+  "source_run_summary_sha256": "92d5ee8f53c0dd4360720e5898baa3e5456a6556f514e5341af53d5b7976b86e",
+  "note": "This is a continuation from an archived checkpoint. It is not an exact reproduction of the historical source training run."
+}

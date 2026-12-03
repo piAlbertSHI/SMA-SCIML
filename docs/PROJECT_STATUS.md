@@ -343,6 +343,25 @@ A follow-up historical replay now separates the ordinary continuation and the se
 
 后续历史回放进一步按参数组、阶段、归一化时间和径向位置，分开比较普通续接与复合检查点。非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）；Parameter 2 改善 **3.35%**，Parameter 1 变化仅为 **−0.06%**。最大局部退步是 Parameter 1 的 c3s4 SMA 后段中间径向区域（**+12.27%**），最大改善是 Parameter 2 的 c3s2 SMA 后段中心径向区域（**−14.14%**）。该结果支持有针对性的续接研究，不支持用复合检查点全面替换默认方案。[双语报告](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)和[核验证据](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)已纳入本地状态记录。
 
+The next protected Parameter 1 stage-4 SMA screen tested auxiliary strengths
+0.02 and 0.05 for 120 continuation updates across three seeds. The late-SMA
+proxy improved by **6.72%** and **11.66%**, but both branches failed the
+registered per-seed entry, material-future and Parameter 2 late-SMA protection
+gates. The stronger branch also increased the Parameter 2 late-SMA proxy by
+**0.97%** and HTF future error by **0.17%**. All nine checkpoints replayed
+exactly, with zero physical-solver calls and no sealed test access. The result
+is retained as a negative control; the state-protected reference remains the
+default checkpoint. See the [bilingual screen report](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+and [verified evidence](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json).
+
+下一轮 Parameter 1 阶段 4 SMA 保护筛选在三个种子上分别追加 120 次续接更新，
+测试辅助强度 **0.02** 和 **0.05**。后段 SMA 代理分别改善 **6.72%** 和 **11.66%**，
+但两个分支均未通过登记的逐种子入口门、材料后续场门和 Parameter 2 后段 SMA 保护门。
+更强分支还使 Parameter 2 后段 SMA 代理增加 **0.97%**，HTF 后续场误差增加 **0.17%**。
+9 个检查点均精确重放，物理求解器调用为 0，也未打开封存测试工况。该结果作为负面对照
+保留，状态保护参考继续是默认检查点。详见[双语筛选报告](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+和[核验证据](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
+
 原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验

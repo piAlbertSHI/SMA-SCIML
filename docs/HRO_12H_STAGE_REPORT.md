@@ -361,3 +361,28 @@ The sealed historical replay now separates the ordinary continuation from the se
 The machine-readable evidence and exact replay command are recorded in [HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [hro_third_cycle_continuation_20261203_r2/summary.json](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json). No new training or physical-solver call was made.
 
 机器可读证据和精确回放命令见[HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)及[hro_third_cycle_continuation_20261203_r2/summary.json](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)。本轮没有新增训练或物理求解器调用。
+
+## Protected Parameter 1 late-SMA screen / 受保护的 Parameter 1 后段 SMA 筛选
+
+The resumed low-cost screen tested a Parameter 1 c2s4 late-SMA auxiliary
+objective at strengths **0.02** and **0.05**, with three seeds and 120
+continuation updates per branch. The late-SMA proxy decreased by **6.72%** and
+**11.66%**, respectively. Both candidates nevertheless failed the registered
+per-seed entry, material-future and Parameter 2 late-SMA protection gates. The
+stronger branch increased the Parameter 2 late-SMA proxy by **0.97%** and HTF
+future error by **0.17%**. Nine checkpoints replayed exactly, no sealed test
+case was opened and the physical solver was called **0** times. The branches
+are retained as negative controls; the state-protected reference remains the
+default checkpoint.
+
+本次恢复的低成本筛选测试了 Parameter 1 c2s4 后段 SMA 辅助目标，强度为 **0.02** 和
+**0.05**，三个种子、每支 120 次续接更新。后段 SMA 代理分别下降 **6.72%** 和
+**11.66%**。但两个候选均未通过登记的逐种子入口门、材料后续场门和 Parameter 2
+后段 SMA 保护门。更强分支使 Parameter 2 后段 SMA 代理增加 **0.97%**，HTF 后续场
+误差增加 **0.17%**。9 个检查点全部精确重放，未打开封存测试工况，物理求解器调用为
+**0**。两个分支作为负面对照保留，状态保护参考继续是默认检查点。
+
+See the [bilingual screen report](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+and [machine-readable summary](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json).
+
+详见[双语筛选报告](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)和[机器可读摘要](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
