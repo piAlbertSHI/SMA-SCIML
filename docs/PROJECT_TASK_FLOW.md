@@ -367,7 +367,7 @@ Calibration/test data allowed: none.
 Completion gate: all manifest hashes match, all relative Markdown links resolve, and the known sensitive-pattern scan passes.
 Failure diagnosis and repair: the initial failure was a stale manifest hash set, not a missing file or broken link. Replaced the 14 measured stale hashes and reran the validator once.
 Verification record: `python -m examples.validate_bundle` returned `passed_distribution_integrity`, with 4,168 bound files and 1,260 local links checked.
-Local commit: pending; no GitHub push.
+Local commit: `ecc98dd`; no GitHub push.
 Next dependent task: P2-PUBLIC-RELEASE-AUDIT remaining license, ownership, browser and independent-validation gates.
 ```
 
