@@ -342,7 +342,7 @@ Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: embedded data, no external resources, statistics, segment switching, error view, time slider, play/pause and reset pass across all six segments; source hashes match; real-browser status is recorded separately.
 Verification record: evidence/local_studies/showcase_logic_audit_20261203_r1/verification.json; all eight offline checks pass and source hashes match. Real-browser rendering remains unverified because local-file navigation was denied by browser policy.
-Local commit: pending; no GitHub push.
+Local commit: `adb3198`; no GitHub push.
 Next dependent task: P2-PUBLIC-RELEASE-AUDIT remaining license, ownership, browser and independent-validation gates.
 ```
 
