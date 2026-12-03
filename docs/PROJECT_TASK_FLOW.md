@@ -1,6 +1,6 @@
 # SMA-SCIML continuous task flow
 
-**Ledger version:** 2026-12-03 / `flow-20261203-05`
+**Ledger version:** 2026-12-03 / `flow-20261203-06`
 **Repository:** `SMA-SCIML`
 **Working branch:** `codex/hro-sma-rollout-repair`
 **Current local checkpoint:** verify with `git log -1 --oneline`; the commit hash is recorded only in the change log after each local checkpoint.
@@ -129,6 +129,7 @@ If only the report is written, the task is not complete. If only a model checkpo
 | `P2-OPERATOR-READOUT-CONSTRAINT-DESIGN-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Frozen design and a reusable contract-safe masked readout implementation are present; no fitting or weight selection was performed. | `operator_readout_constraint_design_20261203_r1/verification.json`; protected region, guards, two candidate transformations, independent-evaluation requirement and no-promotion rule are recorded; smoke check passed and entry gate is exact. |
 | `P2-OPERATOR-READOUT-PRESCREEN-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Applied fixed strengths `{0.25, 0.50, 0.75, 1.00}` to the declared stage-2 SMA mask using saved OOF predictions; all four strengths improve the protected-region diagnostic and preserve the declared guards on the reused OOF labels. | `operator_readout_prescreen_20261203_r1/verification.json`; upstream/design hashes, four-strength recomputation, exact entry gate, protected-region and Parameter 1/Parameter 2 metrics, zero training/solver calls and no-promotion status all pass. Independent validation remains required. |
 | `P2-ADVANCED-OPERATOR-BOUNDARY-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Reconciled saved graph, FNO2D, Fourier-feature operator, DeepONet and POD/Ridge branch evidence; current FNO2D and path-graph interfaces pass deterministic shape, finite-value, grid-policy and exact-entry smoke checks. | `advanced_operator_boundary_20261203_r1/verification.json`; source hashes and saved evidence statuses pass, FNO2D rejects nonuniform grids, graph accepts them, all entry gates are 0 K, and no training/solver/calibration/test access occurred. Independent grid/topology truth remains open. |
+| `P2-PUBLIC-RELEASE-AUDIT-20261203-R1` | `VERIFIED-OPEN-BOUNDARY` | Static private-release readiness audit is complete; keep the repository private while the remaining release gates are resolved. | `evidence/local_studies/release_readiness_20261203_r1/audit.json`; required files, bilingual markers, sensitive-pattern scan and clean-environment evidence pass. License selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open; `public_release_ready` is false. |
 | `P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION` | `BLOCKED_INPUT` | Apply the protected readout only after an independent frozen validation cohort or newly authorized data decision is available. | Do not tune on the reused OOF labels or sealed test role. Resume with an approved protocol and budget when independent validation inputs exist. |
 | `P0-HRO-LATE-TIME-RECHECK` | `VERIFIED` | `audit_hro_third_cycle_continuation --verify-only` and `hro_parameter1_stage4_sma_protected_screen --verify-only` passed on the saved evidence. | Nine protected-screen checkpoints and the four-row third-cycle comparison replayed with zero new training or solver calls; late SMA/HTF trade-offs remain correctly recorded as research-only. |
 | `P0-HRO-THIRD-CYCLE-PROPAGATION` | `VERIFIED` | Current-source r5 replay passed with `audit_hro_c3s4_transition_memory --verify-only`; the repaired evidence is bound to the current HRO source hash. | 3 checkpoints, 36 controlled rollouts, 3 gradient rows, exact persistent replay (maximum state and field difference 0), zero training calls and zero physical-solver calls. See `evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json`. |
@@ -295,7 +296,7 @@ Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: bind source hashes and statuses; confirm saved branch scope and preprocessing limits; instantiate current FNO2D and graph implementations; verify finite outputs, expected shapes, grid-policy behavior and exact time-zero entry; write explicit independent-grid/topology boundary and no-promotion decision.
 Verification record: evidence/local_studies/advanced_operator_boundary_20261203_r1/verification.json; generation and --verify-only passed. FNO2D requires uniform grids, graph accepts a nonuniform increasing grid, and both preserve the entry field exactly.
-Local commit: pending with the audit script, report, evidence bundle and task-flow update; no GitHub push.
+Local commit: `5feae63` contains the audit script, report, evidence bundle and task-flow update; no GitHub push.
 Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input); no new advanced training is justified until an independent frozen cohort or approved data budget exists.
 ```
 
@@ -317,14 +318,14 @@ Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: bind upstream hashes and the design protocol; recompute all four fixed strengths; report overall, protected-region, stage, channel and Parameter 1/Parameter 2 metrics; exact entry error 0 K; fixed-strength list unchanged; zero training/solver calls; no automatic promotion.
 Verification record: evidence/local_studies/operator_readout_prescreen_20261203_r1/verification.json; generation and --verify-only passed. Strength 1.00 gives the largest protected-region reduction on the reused OOF labels, while all strengths preserve the exact entry gate and the HTF/stage-4 guards; no strength is selected or promoted.
-Local commit: pending with the report, audit script, evidence bundle and task-flow update; no GitHub push.
+Local commit: `3894d14` contains the report, audit script, evidence bundle and task-flow update; no GitHub push.
 Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input).
 ```
 
 ### P2: advanced operators and release readiness
 
 9. `P2-ADVANCED-OPERATOR` — `OPTIONAL`. Consider 2-D FNO, graph operators, topology transfer and multifidelity only after the current operator comparison is fully documented. Any new >2-hour screen needs approval; existing evidence must be reused first.
-10. `P2-PUBLIC-RELEASE-AUDIT` — `OPEN-LATER`. Clean-environment install, inference smoke test, browser showcase check, license review, data/weight authorization and private-to-public release gate. No public change is implied by local completion.
+10. `P2-PUBLIC-RELEASE-AUDIT` — `VERIFIED-OPEN-BOUNDARY`. Static audit r1 is complete, but license selection, real-browser acceptance, ownership/redistribution review, independent scientific validation and a clean working tree remain open. Keep the repository private; no public change is implied by local completion.
 
 ## 6. Per-task record template
 
@@ -397,6 +398,10 @@ Next dependent task:
 - **2026-12-03 / `operator-readout-constraint-design-r1-verified`:** Recorded a frozen protected stage-2 SMA readout design and implemented a reusable contract-safe masked readout with an exact entry gate. The next validation step is input-blocked until an independent frozen cohort is available; no fitting or promotion was performed.
 - **2026-12-03 / `operator-readout-prescreen-r1-verified`:** Recomputed fixed masked blends at strengths 0.25, 0.50, 0.75 and 1.00 from the saved four-family and Fourier-feature OOF predictions. All four reduce the protected stage-2 SMA region error on the reused OOF labels; strength 1.00 is the largest sensitivity effect, with unchanged HTF and stage-4 SMA guards and exact 0 K entry error. The result is exploratory only; no winner or default-model promotion was selected, and independent validation remains input-blocked.
 - **2026-12-03 / `advanced-operator-boundary-r1-verified`:** Reconciled saved branch evidence and ran deterministic current-source smoke checks. FNO2D requires uniform time/space grids; the path-graph operator accepts a strictly increasing nonuniform spatial grid; both return finite fields with exact time-zero entry preservation. Existing nonuniform/resolution results use interpolated truth, so independent mesh/topology transfer remains open. No training, solver, calibration/test access or promotion occurred.
+- **2026-12-03 / `operator-readout-prescreen-committed`:** The fixed-strength protected readout pre-screen is committed in `3894d14`. It remains an OOF sensitivity diagnostic only; independent frozen validation is still required before any readout selection or promotion.
+- **2026-12-03 / `advanced-operator-boundary-committed`:** The current-source advanced-operator boundary audit is committed in `5feae63`. FNO2D and path-graph interface checks passed, while independent grid/topology transfer remains open.
+- **2026-12-03 / `release-readiness-r1`:** Recorded the static private-release audit in `evidence/local_studies/release_readiness_20261203_r1/audit.json`. Required files, bilingual markers, sensitive-text scan and clean-environment evidence pass; licensing, browser, ownership and independent-validation gates remain open, so the repository stays private.
+- **2026-12-03 / `local-commit-c1d0d57`:** Committed the README terminology cleanup, the corrected operator/release task-flow records and the release-readiness audit evidence. Unrelated historical research artifacts remain unstaged; no GitHub push was made.
 
 ## 8. Rule for updating this ledger
 

@@ -180,13 +180,13 @@ A follow-up radial-window screen focused on the Parameter 1 late stage-4 SMA
 region.  It lowered the internal proxy by **11.7%** and **17.4%** for the two
 tested strengths, but both candidates failed the seed-wise entry and
 cross-parameter protection gates.  The candidates were retained as negative
-controls and were not merged into the joint checkpoint.  The [replay-verifiable
-screen record](evidence/local_studies/hro_recA_stage4_sma_late_20261130_r1/summary.json)
+controls and were not merged into the joint checkpoint.  The [bilingual
+screen report](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
 documents the decision.
 
 后续径向窗口筛选聚焦 Parameter 1 阶段 4 SMA 后段区域。两个测试强度使内部代理误差分别
 下降 **11.7%** 和 **17.4%**，但都未通过逐种子入口保护和跨参数集保护门，因此保留为负面
-对照，没有合并到联合检查点。[可回放筛选记录](evidence/local_studies/hro_recA_stage4_sma_late_20261130_r1/summary.json)
+对照，没有合并到联合检查点。[双语筛选报告](docs/HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)
 记录了完整决策。
 
 ![Manufactured-equation inverse sensitivity / 制造方程逆问题敏感性](assets/research_v1/wp5_inverse_sensitivity.png)
