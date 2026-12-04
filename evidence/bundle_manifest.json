@@ -1,5 +1,5 @@
 {
-  "scope": "current curated private distribution",
+  "scope": "current curated public distribution",
   "files": {
     ".gitattributes": "3cf55d3f8feab758f4b30fd684911e9d85f98446c1f7b193f0ace61d6935f18c",
     ".github/ISSUE_TEMPLATE/experiment.md": "d948af39844b2581696251ce5e3cc1ee229d8ab2d70335c5a24a59fc1b88d1f7",
@@ -304,11 +304,11 @@
     "docs/OPERATOR_MATERIAL_STRATIFIED_AUDIT.md": "a43795c4c3aef0204da467e5d0d112454b8208be585a13270278e9631efaa93d",
     "docs/PROJECT_READINESS_20261124.md": "9008ce6ff6504dcb27e1b0d75bfc732341c06cb946dbd679f9af018c2d92b277",
     "docs/PROJECT_STATUS.md": "ba3a9399d828a7f4f78aa60b7287f141d5dfb1243bd94a7da91b8fbed3dd6964",
-    "docs/PUBLIC_RELEASE_CHECKLIST.md": "09ebfade033ff0dd6808b037a7a1b02d7b79af479119828dbd9f7f58d28955f0",
+    "docs/PUBLIC_RELEASE_CHECKLIST.md": "fe133ad5586ccbe6dd88417048014ea1838faf38cf9d4a1096d18205e43725d0",
     "docs/QUICKSTART.md": "331e7e223fddd74ab014bfb9cd3853a5c7d458d27b154d62434b0b08b4dc4568",
-    "docs/README.md": "1c46c5cf97f18561d372f003083f3dda25e343f85b853a77f79400a4e507f977",
-    "docs/GITHUB_UPDATE_BRIEF_20261203.md": "3bf5fbfd1aaa40e5a3e9c3499d6d6b568f3fb86dc3f96b05c501870ee8310eca",
-    "docs/RELEASE_READINESS_AUDIT.md": "92dc163dd11efc530266cf587c92b411f557683b058aac8e061739c8f545bead",
+    "docs/README.md": "16fd430742ab14841b90166d4180e5f902f58b896b96b7de0c7f1980b610b4cf",
+    "docs/GITHUB_UPDATE_BRIEF_20261203.md": "37f673d0188b52727ba4dba1f747e16b0c3c3fef070faa5a8e59ae8cedbe6931",
+    "docs/RELEASE_READINESS_AUDIT.md": "6009b6388b022a243d917a6c6326b1391ccec38f0f35fdbb8fa4c1a52db8a014",
     "docs/RESTART_CONTRACT_MANIFEST_TEMPLATE.json": "c1b301c2a8937c25201835b57ebb83bfbdd6d3b85d22a4daf4c7927ba6a84ca2",
     "docs/RESULTS_GALLERY.md": "aed49a3237b4821583afdb406cbe93675b38a48da8283116384d645f4a7420d5",
     "docs/ROADMAP.md": "ed4e7e57d711dc90127c8c1e70d446a1d1958fe3489bd1d91de5ee20032e78b0",
@@ -3717,7 +3717,7 @@
     "examples/verify_wp6_acceptance_matrix.py": "767f33a8b2578e87ed3b64e4432d6fe95e329d05ade137f641e2d62ea8524f9e",
     "examples/wp5_identifiability_interval.py": "4ce06f0d6a8f451d6ecb11cc3657eac0e40e8a916bad4b03055a5972fbfeacfe",
     "examples/wp5_inverse_sensitivity.py": "5732303fa442f6d601510b1486ebe8a9f94865ba5638bb3237abafade1275748",
-    "README.md": "15ecfc8574645ca10c5a66bdb3cc219f041ee9e09d4ba03e8bfe03886de1b44b",
+    "README.md": "4380be6a1512f290495a6fcc5b772a3a4416624f3a3d35ea8a9d3b2ba7730107",
     "requirements.txt": "710b03021968398b312d69081ab3bc67bcb98550e3618cb627896307dad23de6",
     "SciML/__init__.py": "5873b98123dd50ceea7e98f8f1e39e9cfc3a365bc675692d1602a5ab6f44ed2a",
     "SciML/active_learning/learning_design_loop.py": "39e364b361824a132b4d0a0deb245dcc5efa513511707e15336ab7afcd807b23",
@@ -4169,6 +4169,16 @@
     "evidence/local_studies/hro_parameter_time_gate_head_bank_20261130_r1/summary.json": "6b51efee0c3b9502a91b73bcea85ed3c3930be9f8a510dee3041594f4fc74b93",
     "examples/audit_hro_parameter_routed_three_cycle.py": "55ebc6b18c9bb0c190a0e8fd588736c28f60ba5f93be4e6e42461c8234dccbef",
     "evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/protocol.json": "8d01d332a82e09c47ac5011d5813a963ca390b99ec434ded6b229a11eaaf5209",
-    "evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json": "a75b1479263585a71df3aeecb0cd56719ddf6453469f7a304fd3856088348025"
+    "evidence/local_studies/hro_parameter_routed_three_cycle_postselection_20261130_r1/summary.json": "a75b1479263585a71df3aeecb0cd56719ddf6453469f7a304fd3856088348025",
+    "docs/PROJECT_TASK_FLOW.md": "96fe725c18eeb1419cff9833147fa508b7871eb927f3176248c81689bb0dc751",
+    "docs/HRO_LONG_HORIZON_SHOWCASE_20261203.md": "8bc55ed200fb523178f57000611b333a8f6f1beaa995fdf6cf246ef61b22b481",
+    "examples/generate_hro_long_horizon_showcase.py": "46af5d750f5adac590fe0c8e1e8ada9fc9af4bc5275c945f312fd3a98cd060f1",
+    "assets/hro_long_horizon/hro_long_horizon_projection.png": "b96937fd14470e408fcbbbd30827e9b1e661f9b90ac032006095c5d2e88f9128",
+    "assets/hro_long_horizon/hro_long_horizon_projection.svg": "ed5c3d867f85f89766fb29d866c36c5173ad0395f4612642ba00841a316ca32a",
+    "assets/hro_long_horizon/hro_long_horizon_field_atlas.png": "9cb166f37fb7e1bdc0bb2746acd32042b1b077c87c13801aaaf8f254fec7e18c",
+    "assets/hro_long_horizon/hro_long_horizon_field_atlas.svg": "85398246aa7a34223574f42946f2e9dfb8c7ecd127dd59ebfc53661abbf32088",
+    "evidence/local_studies/hro_model_only_horizon_showcase_20261203_r2/protocol.json": "1eee2f228348296c4a78c94cc5ec890d130959fc99a55e6c0f6e27a0f35a703e",
+    "evidence/local_studies/hro_model_only_horizon_showcase_20261203_r2/summary.json": "b83a5930688d339a949c1dea759b95d86d036f5f9ebe293bdeb0bec8ae49eb30",
+    "evidence/local_studies/hro_model_only_horizon_showcase_20261203_r2/selected_case_stage4_fields.npz": "0269459dac776506a132aa1bc1a975828ffdac5fb15d439fbc68f42e3288aa09"
   }
 }

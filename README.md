@@ -6,8 +6,6 @@
 
 [Architecture / 架构](docs/HRO_MODAL.md) · [Benchmarks / 基准](docs/HRO_MODAL.md#results--结果) · [Documentation / 文档](docs/README.md) · [Quickstart / 使用](docs/QUICKSTART.md)
 
-**Latest verified progress / 最新已核验进展:** [GitHub update brief / GitHub 更新简报](docs/GITHUB_UPDATE_BRIEF_20261203.md)
-
 SMA-SCIML studies the coupled mechanical, phase-transformation and thermal dynamics of pressure-driven shape-memory-alloy cooling. Its **Hierarchical Recurrent Operator (HRO)** combines spatial encoders, latent attention and persistent memory to predict physical states and temperature fields across repeated cycles.
 
 SMA-SCIML 研究压力驱动形状记忆合金制冷中的力学、相变与传热耦合。**分层循环算子（Hierarchical Recurrent Operator，HRO）**融合空间编码、潜变量注意力和持续记忆，预测多循环物理状态与温度场。
@@ -59,6 +57,18 @@ Compared with coordinate HRO, modal HRO reduces third-cycle SMA-state error by *
 相比坐标 HRO，模态 HRO 将第三循环 SMA 状态误差降低 **7.2%**、流体场误差降低 **20.1%**，SMA 场误差增加 **1.7%**。汇总全部四个测试工况及换热阶段，SMA／流体场 RMSE 下降 **18.6%／36.4%**，空间梯度误差显著减小。不同工况改善程度不同，训练预算及空间监督也存在差异；这是在已分析历史测试集上的系统对照，并非独立确证证据。
 
 [Per-case results, diagnostics and protocol / 逐工况结果、诊断与协议](docs/HRO_MODAL.md) · [Residual-cascade comparison / 残差级联对照](docs/MULTICYCLE_BENCHMARK.md)
+
+## Long-horizon model projection / 长循环模型推演
+
+The HRO checkpoints were rolled forward for **30 and 100 cycles** on the eight existing historical training-role cases. The projection is fully autonomous after the declared initial state and controls: no future observations, retraining or physical solver calls were used. The three-seed mean recurrent-memory norm is **10.57** at cycle 30 and **11.93** at cycle 100; all members remain finite and the phase state remains within **[0, 1]**. These trajectories demonstrate the execution envelope of the learned recurrent operator. Physical labels in the archive stop at cycle 3, so cycles 4–100 are model-only projections rather than accuracy validation.
+
+HRO 检查点在现有 8 个历史训练工况上自主推进到 **30 循环和 100 循环**。除声明的初始状态与控制量外，推演没有使用未来观测、重新训练或物理求解器。三种子平均循环记忆范数在第 30 循环为 **10.57**，第 100 循环为 **11.93**；所有成员保持有限，相分数保持在 **[0, 1]**。这些轨迹用于展示学习型循环算子的执行范围。归档物理标签只到第三循环，因此第 4–100 循环属于模型推演，不是精度验证。
+
+![HRO 30/100-cycle projection metrics / HRO 30/100 循环推演指标](assets/hro_long_horizon/hro_long_horizon_projection.png)
+
+![HRO stage-4 field snapshots at cycles 1, 3, 12, 30 and 100 / HRO 第 1、3、12、30、100 循环阶段 4 场快照](assets/hro_long_horizon/hro_long_horizon_field_atlas.png)
+
+[Long-horizon protocol and evidence / 长循环协议与证据](docs/HRO_LONG_HORIZON_SHOWCASE_20261203.md)
 
 ## Field demonstrations / 场演示
 
@@ -225,4 +235,4 @@ python -m examples.modal_showcase --output demo-output-fields
 
 [Training and inference guide / 训练与推理指南](docs/QUICKSTART.md) · [Model catalogue / 模型目录](docs/MODELS.md) · [Contribution guidelines / 开发规范](CONTRIBUTING.md)
 
-**Availability / 获取与许可:** repository access is restricted during release preparation. No open-source or data-redistribution license has been granted. / 仓库在发布准备期间限制访问，目前尚未授予开源或数据再分发许可。 [Distribution policy / 分发规范](docs/PUBLIC_RELEASE_CHECKLIST.md)
+**Availability / 获取与许可:** this repository is publicly visible as a research and engineering showcase. Code, derived data and figures remain subject to the repository's distribution policy; public visibility does not by itself grant unrestricted data redistribution rights. / 本仓库公开展示科研与工程成果。代码、派生数据和图像仍受仓库分发规范约束；公开可见不等于授予不受限制的数据再分发权。[Distribution policy / 分发规范](docs/PUBLIC_RELEASE_CHECKLIST.md)

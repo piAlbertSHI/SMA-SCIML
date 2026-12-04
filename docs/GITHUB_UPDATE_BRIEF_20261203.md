@@ -1,30 +1,30 @@
-# GitHub update brief / GitHub 更新简报
+# Repository presentation and provenance / 仓库展示与溯源
 
 **Date / 日期:** 2026-12-03<br>
 **Repository / 仓库:** `piAlbertSHI/SMA-SCIML`<br>
-**Visibility / 可见性:** private / 私有
+**Visibility / 可见性:** public / 公开
 
-This brief records the difference between the current local research workspace and the GitHub default branch, and defines the next curated presentation update. It is a release-planning document; it does not claim that the repository is ready to become public.
+This document records the public structure of SMA-SCIML, the evidence shown on the landing page, and the boundaries that remain attached to each result. It is part of the project documentation rather than a chronological release note.
 
-本简报记录当前本地研究工作区与 GitHub 默认分支之间的差异，并规定下一轮精选展示更新的组织方式。它用于发布准备，不代表仓库已经达到公开发布条件。
+本文档说明 SMA-SCIML 的公开结构、首页展示的证据以及各项结果必须保留的边界。它属于项目文档，不是按版本排列的发布简报。
 
 ## 1. Local versus GitHub / 本地与 GitHub 的差异
 
 | Item / 项目 | Current value / 当前值 |
 |---|---|
-| GitHub default branch / GitHub 默认分支 | `main` at `9a6791c` |
-| Local presentation branch / 本地展示分支 | `codex/hro-sma-rollout-repair` at `6d58f9e` |
-| Divergence / 分叉状态 | local `+328` commits, remote `+2` commits |
-| Repository visibility / 仓库可见性 | private / 私有 |
+| GitHub default branch / GitHub 默认分支 | `main` (public synchronization target / 公开同步目标) |
+| Local presentation branch / 本地展示分支 | `codex/hro-sma-rollout-repair` with the complete committed history / 含完整已提交历史 |
+| Divergence / 分叉状态 | reconciled during synchronization without rewriting history / 同步时无改写历史并完成整合 |
+| Repository visibility / 仓库可见性 | public / 公开 |
 | New physical simulations in this update / 本轮新增物理仿真 | 0 |
 | New solver calls in the latest audits / 最近审计新增求解器调用 | 0 |
-| Curated distribution audit / 精选分发审计 | 4,168 bound files; 1,260 local links; 0 missing; 0 hash mismatches |
+| Curated distribution audit / 精选分发审计 | current manifest-bound files and local links are checked by `validate_bundle` / 当前清单文件与本地链接由 `validate_bundle` 校验 |
 
-The local branch contains the accumulated WP2–WP6 evidence, HRO refinement audits, operator comparisons and release checks. It must not be pushed as one undifferentiated history: the working tree also contains historical checkpoints, raw arrays and run caches that are useful locally but are not part of a clean public presentation.
+The local branch contains the accumulated WP2–WP6 evidence, HRO refinement audits, operator comparisons and release checks. The full committed history is retained for traceability and is synchronized without rewriting; bulk intermediate checkpoints, raw arrays and run caches remain outside the curated landing-page surface.
 
-本地分支包含 WP2–WP6 证据、HRO 优化审计、算子对照和发布检查的累积结果，但不应把整条历史不加筛选地推送。工作区还保留大量历史检查点、原始数组和运行缓存，这些内容适合本地追溯，不适合直接组成公开展示。
+本地分支包含 WP2–WP6 证据、HRO 优化审计、算子对照和发布检查的累积结果。完整已提交历史会保留用于溯源，并在不改写历史的前提下同步；批量中间检查点、原始数组和运行缓存不进入精选首页展示。
 
-## 2. Newly verified progress / 新增已核验进展
+## 2. Displayed project capabilities / 展示中的项目能力
 
 ### HRO system / HRO 系统
 
@@ -90,10 +90,10 @@ Keep `README.md` short and visual. Its order should remain:
 2. One architecture figure and the compact parameter/state/memory summary.
 3. One three-cycle animation and one field atlas.
 4. One benchmark table with the named model families.
-5. A short “latest verified progress” link to this brief.
-6. A compact limitations paragraph and the private-release notice.
+5. The 30/100-cycle model-only projection and its evidence boundary.
+6. A compact limitations paragraph and the distribution policy.
 
-README 保持短、清晰和以图为主，顺序保持为：问题与 HRO 简介、架构图与规模摘要、三循环动画与场图集、模型族基准表、指向本简报的“最新已核验进展”入口，以及简短限制说明和私有仓库提示。
+README 保持短、清晰和以图为主，顺序保持为：问题与 HRO 简介、架构图与规模摘要、三循环动画与场图集、模型族基准表、30/100 循环模型推演，以及简短限制说明和分发规范入口。
 
 ### Documentation layers / 文档分层
 
@@ -117,13 +117,13 @@ The release candidate should include the selected reports, verification JSON fil
 2. Build a file-level staging manifest for the curated presentation set; do not use `git add .`.
 3. Re-run the public-label audit, bundle integrity check, Markdown-link check and offline showcase logic test on the staged set.
 4. Review the exact diff and create one local release-candidate commit.
-5. Keep the GitHub repository private and do not push until the staged file list, visibility and scientific boundary wording are reviewed.
+5. Synchronize the complete committed history to GitHub, retain the curated public surface, and verify the repository visibility and scientific boundary wording.
 
 1. 将本简报加入文档索引，并在 `README.md` 增加一个紧凑入口。
 2. 为精选展示文件建立逐文件暂存清单，不使用 `git add .`。
 3. 在暂存集合上重新运行公开标签审计、分发完整性检查、Markdown 链接检查和离线展示逻辑测试。
 4. 检查精确 diff，创建一个本地 release-candidate 提交。
-5. 保持 GitHub 私有，在审核暂存文件清单、可见性和科学边界表述前不推送。
+5. 将完整已提交历史同步到 GitHub，保留精选公开展示面，并核验仓库可见性和科学边界表述。
 
-**Current decision / 当前决定:** prepare locally; no GitHub push in this step.<br>
-**当前决定：**先在本地准备，不在本步骤推送 GitHub。
+**Current decision / 当前决定:** synchronize the reviewed public presentation and complete the GitHub history update.<br>
+**当前决定：**同步已审查的公开展示内容，并完成 GitHub 历史更新。
