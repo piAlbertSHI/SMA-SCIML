@@ -6,6 +6,8 @@
 
 [Architecture / 架构](docs/HRO_MODAL.md) · [Benchmarks / 基准](docs/HRO_MODAL.md#results--结果) · [Documentation / 文档](docs/README.md) · [Quickstart / 使用](docs/QUICKSTART.md)
 
+**Latest verified progress / 最新已核验进展:** [GitHub update brief / GitHub 更新简报](docs/GITHUB_UPDATE_BRIEF_20261203.md)
+
 SMA-SCIML studies the coupled mechanical, phase-transformation and thermal dynamics of pressure-driven shape-memory-alloy cooling. Its **Hierarchical Recurrent Operator (HRO)** combines spatial encoders, latent attention and persistent memory to predict physical states and temperature fields across repeated cycles.
 
 SMA-SCIML 研究压力驱动形状记忆合金制冷中的力学、相变与传热耦合。**分层循环算子（Hierarchical Recurrent Operator，HRO）**融合空间编码、潜变量注意力和持续记忆，预测多循环物理状态与温度场。

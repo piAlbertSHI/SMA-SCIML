@@ -6,6 +6,7 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 
 | Topic / 主题 | Reference / 文档 |
 |---|---|
+| GitHub release planning / GitHub 发布规划 | [Current local-to-remote update brief / 当前本地与远端更新简报](GITHUB_UPDATE_BRIEF_20261203.md) |
 | Project and research questions / 项目与研究问题 | [Research overview / 研究概览](SHOWCASE.md) |
 | Work packages and open work / 工作包与研究缺口 | [Project status and priorities / 项目进度与优先级](PROJECT_STATUS.md) |
 | WP2 scalar reliability / WP2 标量可靠性 | [Archived design-law audit / 归档设计规律审计](WP2_SCALAR_RELIABILITY.md) |
