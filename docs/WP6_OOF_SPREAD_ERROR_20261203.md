@@ -28,8 +28,8 @@ This result improves on the in-sample train-role comparison by using saved fold-
 ## Evidence
 
 - Audit entry point: [`audit_wp6_oof_ensemble_spread.py`](../examples/audit_wp6_oof_ensemble_spread.py)
-- Hash-bound protocol, summary, 348 unique case–policy–target rows and verification: [`wp6_oof_ensemble_spread_20261203_r2`](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/)
-- Upstream OOF study: [`WP2 parameter-stratified scalar CV`](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/)
+- Hash-bound [protocol](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/protocol.json), [summary](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/summary.json), and [verification](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/verification.json)
+- Upstream WP2 OOF [summary](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json) and [verification](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json)
 
 New training calls: **0**. New physical-solver calls: **0**. Calibration/test rows used: **0**.
 
@@ -65,7 +65,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test ro
 ## 证据
 
 - 审计入口：[audit_wp6_oof_ensemble_spread.py](../examples/audit_wp6_oof_ensemble_spread.py)
-- 哈希绑定的协议、摘要、348 行唯一逐工况—策略—目标结果及核验：[wp6_oof_ensemble_spread_20261203_r2](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/)
-- 上游折外研究：[WP2 参数分层标量交叉验证](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/)
+- 哈希绑定的[协议](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/protocol.json)、[摘要](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/summary.json)和[核验记录](../evidence/local_studies/wp6_oof_ensemble_spread_20261203_r2/verification.json)
+- 上游 WP2 折外[摘要](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/summary.json)和[核验记录](../evidence/local_studies/wp2_parameter_stratified_scalar_cv_20261201_r1/verification.json)
 
 新增训练调用：**0**。新增物理求解器调用：**0**。使用校准/测试记录：**0**。

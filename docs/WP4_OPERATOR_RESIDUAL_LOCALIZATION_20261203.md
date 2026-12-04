@@ -32,7 +32,7 @@ The ensemble gain is concentrated in HTF, particularly the late-time region and 
 ### Evidence and reproduction
 
 - [Localization script](../examples/audit_operator_residual_localization.py)
-- [Protocol, 48-bin summary, CSV and verification](../evidence/local_studies/operator_residual_localization_20261203_r1/)
+- [Protocol](../evidence/local_studies/operator_residual_localization_20261203_r1/protocol.json), [summary](../evidence/local_studies/operator_residual_localization_20261203_r1/summary.json), [48-bin CSV](../evidence/local_studies/operator_residual_localization_20261203_r1/residual_slices.csv), and [verification](../evidence/local_studies/operator_residual_localization_20261203_r1/verification.json)
 - [Upstream fixed-weight ensemble audit](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)
 
 New training calls: **0**. New physical-solver calls: **0**. Calibration/test fields read: **0**.
@@ -69,7 +69,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 ### 证据与复现
 
 - [残差定位脚本](../examples/audit_operator_residual_localization.py)
-- [协议、48 个分箱摘要、CSV 与核验记录](../evidence/local_studies/operator_residual_localization_20261203_r1/)
+- [协议](../evidence/local_studies/operator_residual_localization_20261203_r1/protocol.json)、[摘要](../evidence/local_studies/operator_residual_localization_20261203_r1/summary.json)、[48 个分箱 CSV](../evidence/local_studies/operator_residual_localization_20261203_r1/residual_slices.csv)和[核验记录](../evidence/local_studies/operator_residual_localization_20261203_r1/verification.json)
 - [上游固定权重集成审计](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)
 
 新增训练调用：**0**。新增物理求解器调用：**0**。读取校准/测试场：**0**。

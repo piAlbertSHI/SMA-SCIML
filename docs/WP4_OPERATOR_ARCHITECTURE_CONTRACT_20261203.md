@@ -19,7 +19,7 @@ The declared source interfaces are consistent: the branch/trunk operator familie
 
 This audit confirms interface compatibility for arithmetic averaging. It does not prove that the four architectures learn the same latent representation, and it does not authorize parameter-group routing, a learned gate, or a new constrained readout. The next technical decision must therefore be based on a separately frozen validation objective rather than on the reused OOF records.
 
-Evidence: [audit script](../examples/audit_operator_architecture_contract.py), [protocol and summary](../evidence/local_studies/operator_architecture_contract_20261203_r1/), [fixed ensemble report](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md).
+Evidence: [audit script](../examples/audit_operator_architecture_contract.py), [protocol](../evidence/local_studies/operator_architecture_contract_20261203_r1/protocol.json), [summary](../evidence/local_studies/operator_architecture_contract_20261203_r1/summary.json), [verification](../evidence/local_studies/operator_architecture_contract_20261203_r1/verification.json), and [fixed ensemble report](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md).
 
 New training calls: **0**. New physical-solver calls: **0**. Calibration/test fields read: **0**.
 
@@ -42,6 +42,6 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 
 本次审计确认了算术平均所需的接口兼容性，但不能证明四个架构学习到相同的潜在表示，也不能据此授权参数组路由、学习门控或新的约束读出。下一项技术决策应基于独立冻结的验证目标，而不能继续从复用的 OOF 记录中选择。
 
-证据见：[审计脚本](../examples/audit_operator_architecture_contract.py)、[协议和摘要](../evidence/local_studies/operator_architecture_contract_20261203_r1/)、[固定集成报告](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)。
+证据见：[审计脚本](../examples/audit_operator_architecture_contract.py)、[协议](../evidence/local_studies/operator_architecture_contract_20261203_r1/protocol.json)、[摘要](../evidence/local_studies/operator_architecture_contract_20261203_r1/summary.json)、[核验记录](../evidence/local_studies/operator_architecture_contract_20261203_r1/verification.json)和[固定集成报告](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)。
 
 新增训练调用：**0**。新增物理求解器调用：**0**。读取校准/测试场：**0**。

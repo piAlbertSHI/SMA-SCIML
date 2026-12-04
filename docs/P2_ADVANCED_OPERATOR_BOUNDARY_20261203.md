@@ -30,7 +30,7 @@ The graph and FNO2D branches are complementary research components. Keep the gra
 ### Evidence and reproduction
 
 - [Audit script](../examples/audit_advanced_operator_boundary.py)
-- [Protocol, summary and verification](../evidence/local_studies/advanced_operator_boundary_20261203_r1/)
+- [Protocol](../evidence/local_studies/advanced_operator_boundary_20261203_r1/protocol.json), [summary](../evidence/local_studies/advanced_operator_boundary_20261203_r1/summary.json), and [verification](../evidence/local_studies/advanced_operator_boundary_20261203_r1/verification.json)
 - [Graph operator branch](GRAPH_OPERATOR_RESEARCH_BRANCH.md)
 - [FNO2D branch](FNO2D_RESEARCH_BRANCH.md)
 - [Normalized operator parity](../evidence/local_studies/operator_case_grouped_fno2d_normalized_20261201_r1/summary.json)
@@ -67,7 +67,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 ### 证据与复核
 
 - [审计脚本](../examples/audit_advanced_operator_boundary.py)
-- [协议、摘要与核验记录](../evidence/local_studies/advanced_operator_boundary_20261203_r1/)
+- [协议](../evidence/local_studies/advanced_operator_boundary_20261203_r1/protocol.json)、[摘要](../evidence/local_studies/advanced_operator_boundary_20261203_r1/summary.json)和[核验记录](../evidence/local_studies/advanced_operator_boundary_20261203_r1/verification.json)
 - [图算子分支](GRAPH_OPERATOR_RESEARCH_BRANCH.md)
 - [FNO2D 分支](FNO2D_RESEARCH_BRANCH.md)
 - [归一化算子对照](../evidence/local_studies/operator_case_grouped_fno2d_normalized_20261201_r1/summary.json)

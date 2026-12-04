@@ -34,7 +34,7 @@ The maximum relative closure error is 3.11×10⁻¹⁴. This identity separates 
 ## Reproducibility and evidence
 
 - Audit entry point: [`audit_wp6_aleatoric_decomposition.py`](../examples/audit_wp6_aleatoric_decomposition.py)
-- Protocol, summary, 324 case–target rows and hash-bound verification: [`wp6_aleatoric_decomposition_20261203_r2`](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/)
+- [Protocol](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/protocol.json), [summary](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/summary.json), and [hash-bound verification](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/verification.json)
 - Validity labels and exclusions: [`WP2 failure-label reconciliation`](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json)
 - Existing WP6 readiness boundary: [`WP6 evidence-readiness report`](WP6_EVIDENCE_READINESS_20261203.md)
 
@@ -78,7 +78,7 @@ $$
 ## 复现与证据
 
 - 审计入口：[audit_wp6_aleatoric_decomposition.py](../examples/audit_wp6_aleatoric_decomposition.py)
-- 协议、摘要、324 行逐工况—目标结果及哈希核验：[wp6_aleatoric_decomposition_20261203_r2](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/)
+- [协议](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/protocol.json)、[摘要](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/summary.json)和[哈希核验](../evidence/local_studies/wp6_aleatoric_decomposition_20261203_r2/verification.json)
 - 有效性标签及排除依据：[WP2 失败标签对账](../evidence/local_studies/wp2_scalar_failure_reconciliation_20261125/audit.json)
 - 现有 WP6 边界：[WP6 证据就绪度报告](WP6_EVIDENCE_READINESS_20261203.md)
 

@@ -29,7 +29,7 @@ This is an exploratory diagnostic with a known selection limitation. Before this
 ### Evidence and reproduction
 
 - [Audit script](../examples/audit_operator_equal_weight_ensemble.py)
-- [Protocol, summary, case metrics and verification](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/)
+- [Protocol](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/protocol.json), [summary](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/summary.json), [case metrics](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/case_metrics.csv), and [verification](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/verification.json)
 - [Verified WP4 operator comparison](WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md)
 - [Verified matched FNO2D comparison](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md)
 
@@ -64,7 +64,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 ### 证据与复现
 
 - [审计脚本](../examples/audit_operator_equal_weight_ensemble.py)
-- [协议、摘要、逐工况指标和核验记录](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/)
+- [协议](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/protocol.json)、[摘要](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/summary.json)、[逐工况指标](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/case_metrics.csv)和[核验记录](../evidence/local_studies/operator_equal_weight_oof_ensemble_20261203_r1/verification.json)
 - [WP4 已核验算子对照](WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md)
 - [WP4 已核验同折 FNO2D 对照](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md)
 

@@ -1,0 +1,1164 @@
+{
+  "access_contract": {
+    "calibration_or_test_fields_read": false,
+    "fresh_solver_calls": 0,
+    "fresh_training_calls": 0,
+    "metadata_role": "the frozen 37-condition training role only"
+  },
+  "dataset_source_content_sha256": "ff28bf6eee81ed41d3a12d41c20ea4370eaf6fcdfa770e3127ae1af96db18f5c",
+  "feature_summary_by_stage": {
+    "chip_temp_in": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.0,
+        "maximum_absolute_z_case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 2.6246692913372702,
+        "maximum_absolute_z_case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    },
+    "cold_buffer_temp_in": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.8209615358013476,
+        "maximum_absolute_z_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 3.2469863121378038,
+        "maximum_absolute_z_case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+        "out_of_training_range_case_count": 1,
+        "parameter_2_case_count": 6
+      }
+    },
+    "cold_sink_temp_in": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.0,
+        "maximum_absolute_z_case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 2.6246692913372702,
+        "maximum_absolute_z_case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    },
+    "hot_buffer_temp_in": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.9586052928075866,
+        "maximum_absolute_z_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 1.7311751423601538,
+        "maximum_absolute_z_case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    },
+    "hot_sink_temp_in": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.9560097485839295,
+        "maximum_absolute_z_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 1.4342731556469723,
+        "maximum_absolute_z_case_sha256": "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    },
+    "simscape_cold_sink_pipe_T_state_in_K": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.8209615358013476,
+        "maximum_absolute_z_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 3.2469863121378038,
+        "maximum_absolute_z_case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+        "out_of_training_range_case_count": 1,
+        "parameter_2_case_count": 6
+      }
+    },
+    "stage2_path_pipe_T_state_in_K": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.0,
+        "maximum_absolute_z_case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 0.0,
+        "maximum_absolute_z_case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    },
+    "stage4_path_pipe_T_state_in_K": {
+      "2": {
+        "maximum_absolute_model_standardized_value": 0.9586052928075866,
+        "maximum_absolute_z_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      },
+      "4": {
+        "maximum_absolute_model_standardized_value": 1.7311751423601538,
+        "maximum_absolute_z_case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+        "out_of_training_range_case_count": 0,
+        "parameter_2_case_count": 6
+      }
+    }
+  },
+  "fold_feature_standardization": "mean and population standard deviation across both stages in fold training rows only",
+  "high_pressure_case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+  "high_pressure_case_side_state_out_of_range_features_by_stage": {
+    "2": [],
+    "4": []
+  },
+  "interpretation_boundary": "The side-state range audit describes fold-local feature extrapolation in six post-hoc selected Parameter 2 OOF conditions. It does not establish causality or generalization.",
+  "parameter_2_case_count": 6,
+  "parameter_2_case_side_state_and_pressure_ranges": [
+    {
+      "case_sha256": "0ec72e6fcb430d553ac68f1e3a0c0f3a2841fbd6352a5d0122e8cd67152792a7",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 0.7137359059634036,
+      "held_out_fold": 4,
+      "pressure_Pa": 1251000.0,
+      "pressure_outside_fold_training_range": false,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.00000000000006,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 1.7683163856595887e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.00000000000006,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 1.7683163856595887e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019542785971,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002405335080828391,
+            "model_standardized_value": -0.8124766535388996,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019542785971,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002405335080828391,
+            "model_standardized_value": 0.18167366807244534,
+            "outside_fold_training_range": false,
+            "value": 293.0023912646442
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.00000000000006,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 1.7683163856595887e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.00000000000006,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 1.7683163856595887e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00514428742,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005403852488598258,
+            "model_standardized_value": -0.951966662834978,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00514428742,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005403852488598258,
+            "model_standardized_value": 0.7221649206230241,
+            "outside_fold_training_range": false,
+            "value": 293.0090467601235
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.07907971198773,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08370622551127686,
+            "model_standardized_value": -0.9447291584910555,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.07907971198773,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08370622551127686,
+            "model_standardized_value": 0.7212250705827367,
+            "outside_fold_training_range": false,
+            "value": 293.1394507403903
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019542785971,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002405335080828391,
+            "model_standardized_value": -0.8124766535388996,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019542785971,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002405335080828391,
+            "model_standardized_value": 0.18167366807244534,
+            "outside_fold_training_range": false,
+            "value": 293.0023912646442
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00514428742,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005403852488598258,
+            "model_standardized_value": -0.951966662834978,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00514428742,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005403852488598258,
+            "model_standardized_value": 0.7221649206230241,
+            "outside_fold_training_range": false,
+            "value": 293.0090467601235
+          }
+        }
+      }
+    },
+    {
+      "case_sha256": "103295725cb4cdd0a9bc18baf9c767071ecbd94940ea0239410973a339d324bf",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 0.6797418543643406,
+      "held_out_fold": 5,
+      "pressure_Pa": 1240000.0,
+      "pressure_outside_fold_training_range": false,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.282886637495093e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.282886637495093e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019382823989,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0024603196718346047,
+            "model_standardized_value": -0.7878172991442731,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019382823989,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0024603196718346047,
+            "model_standardized_value": 1.4836636370054233,
+            "outside_fold_training_range": false,
+            "value": 293.0055885692314
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.282886637495093e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.282886637495093e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511941598273,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374392332990002,
+            "model_standardized_value": -0.9525571758705409,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511941598273,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374392332990002,
+            "model_standardized_value": 1.3234352219096057,
+            "outside_fold_training_range": false,
+            "value": 293.0122320760926
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.0784470230649,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08308950442531485,
+            "model_standardized_value": -0.9441267414874812,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.0784470230649,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08308950442531485,
+            "model_standardized_value": 1.4342731556469723,
+            "outside_fold_training_range": false,
+            "value": 293.1976200687781
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019382823989,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0024603196718346047,
+            "model_standardized_value": -0.7878172991442731,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019382823989,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0024603196718346047,
+            "model_standardized_value": 1.4836636370054233,
+            "outside_fold_training_range": false,
+            "value": 293.0055885692314
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511941598273,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374392332990002,
+            "model_standardized_value": -0.9525571758705409,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511941598273,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374392332990002,
+            "model_standardized_value": 1.3234352219096057,
+            "outside_fold_training_range": false,
+            "value": 293.0122320760926
+          }
+        }
+      }
+    },
+    {
+      "case_sha256": "363dc6946c32a690dfcbf3daec304e015be923d7b11d0426161c0a24f0e95e35",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 0.6687435055491019,
+      "held_out_fold": 1,
+      "pressure_Pa": 1289000.0,
+      "pressure_outside_fold_training_range": false,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.320622857404618e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.320622857404618e-14,
+            "model_standardized_value": 2.449489742783178,
+            "outside_fold_training_range": false,
+            "value": 293.00000000000006
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0018592296646,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002389144983453862,
+            "model_standardized_value": -0.778198760426669,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0018592296646,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002389144983453862,
+            "model_standardized_value": 1.1453387323793125,
+            "outside_fold_training_range": false,
+            "value": 293.0045956099514
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.320622857404618e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.320622857404618e-14,
+            "model_standardized_value": 2.449489742783178,
+            "outside_fold_training_range": false,
+            "value": 293.00000000000006
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.0051131759671,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374886278726066,
+            "model_standardized_value": -0.9513086792802803,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.0051131759671,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374886278726066,
+            "model_standardized_value": 1.3377276482875187,
+            "outside_fold_training_range": false,
+            "value": 293.01230330994855
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.07834349327186,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08302321564084278,
+            "model_standardized_value": -0.943633568841419,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.07834349327186,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08302321564084278,
+            "model_standardized_value": 1.2071182490790622,
+            "outside_fold_training_range": false,
+            "value": 293.17856233196915
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0018592296646,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002389144983453862,
+            "model_standardized_value": -0.778198760426669,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0018592296646,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002389144983453862,
+            "model_standardized_value": 1.1453387323793125,
+            "outside_fold_training_range": false,
+            "value": 293.0045956099514
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.0051131759671,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374886278726066,
+            "model_standardized_value": -0.9513086792802803,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.0051131759671,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005374886278726066,
+            "model_standardized_value": 1.3377276482875187,
+            "outside_fold_training_range": false,
+            "value": 293.01230330994855
+          }
+        }
+      }
+    },
+    {
+      "case_sha256": "4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 2.8749819630610816,
+      "held_out_fold": 6,
+      "pressure_Pa": 1642000.0,
+      "pressure_outside_fold_training_range": true,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.3943117047742588e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.3943117047742588e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019843733814,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002417133196688747,
+            "model_standardized_value": -0.8209615358013476,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019843733814,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002417133196688747,
+            "model_standardized_value": 0.36544666882165733,
+            "outside_fold_training_range": false,
+            "value": 293.0028677066562
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.3943117047742588e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.3943117047742588e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0149691218018,
+            "fold_training_mean": 293.0050812194046,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005300637752276019,
+            "model_standardized_value": -0.9586052928075866,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0149691218018,
+            "fold_training_mean": 293.0050812194046,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005300637752276019,
+            "model_standardized_value": 1.308572034805419,
+            "outside_fold_training_range": false,
+            "value": 293.01201748573385
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2249081561964,
+            "fold_training_mean": 293.07837400079507,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08198033640468148,
+            "model_standardized_value": -0.9560097485839295,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2249081561964,
+            "fold_training_mean": 293.07837400079507,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08198033640468148,
+            "model_standardized_value": 1.4250215374029807,
+            "outside_fold_training_range": false,
+            "value": 293.1951977458153
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019843733814,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002417133196688747,
+            "model_standardized_value": -0.8209615358013476,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.0019843733814,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002417133196688747,
+            "model_standardized_value": 0.36544666882165733,
+            "outside_fold_training_range": false,
+            "value": 293.0028677066562
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0149691218018,
+            "fold_training_mean": 293.0050812194046,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005300637752276019,
+            "model_standardized_value": -0.9586052928075866,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0149691218018,
+            "fold_training_mean": 293.0050812194046,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005300637752276019,
+            "model_standardized_value": 1.308572034805419,
+            "outside_fold_training_range": false,
+            "value": 293.01201748573385
+          }
+        }
+      }
+    },
+    {
+      "case_sha256": "5ad78c01910c179aa2f292fe88ec749d07597d8bb518bc3e0dcacd19e4504d74",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 0.7969802324188552,
+      "held_out_fold": 2,
+      "pressure_Pa": 1167000.0,
+      "pressure_outside_fold_training_range": false,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.00871963692674,
+            "fold_training_mean": 293.0019067885813,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002341391699262274,
+            "model_standardized_value": -0.8143825665409434,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.00871963692674,
+            "fold_training_mean": 293.0019067885813,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002341391699262274,
+            "model_standardized_value": 3.2469863121378038,
+            "outside_fold_training_range": true,
+            "value": 293.0095092553802
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511592731084,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0053852107321197985,
+            "model_standardized_value": -0.9499957504589337,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511592731084,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0053852107321197985,
+            "model_standardized_value": 1.7311751423601538,
+            "outside_fold_training_range": false,
+            "value": 293.01443867026666
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.0786493990935,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08323491282153667,
+            "model_standardized_value": -0.9449087699786536,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.0786493990935,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.08323491282153667,
+            "model_standardized_value": 1.4050360961477188,
+            "outside_fold_training_range": false,
+            "value": 293.19559745606745
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.00871963692674,
+            "fold_training_mean": 293.0019067885813,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002341391699262274,
+            "model_standardized_value": -0.8143825665409434,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.00871963692674,
+            "fold_training_mean": 293.0019067885813,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.002341391699262274,
+            "model_standardized_value": 3.2469863121378038,
+            "outside_fold_training_range": true,
+            "value": 293.0095092553802
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511592731084,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0053852107321197985,
+            "model_standardized_value": -0.9499957504589337,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00511592731084,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0053852107321197985,
+            "model_standardized_value": 1.7311751423601538,
+            "outside_fold_training_range": false,
+            "value": 293.01443867026666
+          }
+        }
+      }
+    },
+    {
+      "case_sha256": "add143b8e83f9d1ba7c7495dce3eb632458d082d6047a698580dbce6552c5351",
+      "fno2d_seed_mean_oof_full_field_rmse_K": 1.0879887368211456,
+      "held_out_fold": 3,
+      "pressure_Pa": 1254000.0,
+      "pressure_outside_fold_training_range": false,
+      "side_states": {
+        "chip_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 2.6246692913372702,
+            "outside_fold_training_range": false,
+            "value": 293.00000000000006
+          }
+        },
+        "cold_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.00206348362013,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0025601363813876937,
+            "model_standardized_value": -0.8060053500022437,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.00206348362013,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0025601363813876937,
+            "model_standardized_value": 0.09140828978089764,
+            "outside_fold_training_range": false,
+            "value": 293.00229750130836
+          }
+        },
+        "cold_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0000000000001,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 292.99999999999994,
+            "fold_training_population_sd": 2.1657364243342925e-14,
+            "model_standardized_value": 2.6246692913372702,
+            "outside_fold_training_range": false,
+            "value": 293.00000000000006
+          }
+        },
+        "hot_buffer_temp_in": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00523386103043,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005521708230452959,
+            "model_standardized_value": -0.9478699003992596,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00523386103043,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005521708230452959,
+            "model_standardized_value": 0.7008295347023474,
+            "outside_fold_training_range": false,
+            "value": 293.00910363724034
+          }
+        },
+        "hot_sink_temp_in": {
+          "2": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.08045109797797,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0855294275163616,
+            "model_standardized_value": -0.9406247687391636,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.2359369493261,
+            "fold_training_mean": 293.08045109797797,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0855294275163616,
+            "model_standardized_value": 0.6033082591954246,
+            "outside_fold_training_range": false,
+            "value": 293.13205170800285
+          }
+        },
+        "simscape_cold_sink_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.00206348362013,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0025601363813876937,
+            "model_standardized_value": -0.8060053500022437,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0095092553802,
+            "fold_training_mean": 293.00206348362013,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0025601363813876937,
+            "model_standardized_value": 0.09140828978089764,
+            "outside_fold_training_range": false,
+            "value": 293.00229750130836
+          }
+        },
+        "stage2_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0,
+            "fold_training_mean": 293.0,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.0,
+            "model_standardized_value": 0.0,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          }
+        },
+        "stage4_path_pipe_T_state_in_K": {
+          "2": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00523386103043,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005521708230452959,
+            "model_standardized_value": -0.9478699003992596,
+            "outside_fold_training_range": false,
+            "value": 293.0
+          },
+          "4": {
+            "fold_training_max": 293.0165882837066,
+            "fold_training_mean": 293.00523386103043,
+            "fold_training_min": 293.0,
+            "fold_training_population_sd": 0.005521708230452959,
+            "model_standardized_value": 0.7008295347023474,
+            "outside_fold_training_range": false,
+            "value": 293.00910363724034
+          }
+        }
+      }
+    }
+  ],
+  "schema": "fno2d_parameter2_side_state_range_audit_v1",
+  "side_state_feature_order": [
+    "hot_sink_temp_in",
+    "cold_sink_temp_in",
+    "chip_temp_in",
+    "hot_buffer_temp_in",
+    "cold_buffer_temp_in",
+    "stage2_path_pipe_T_state_in_K",
+    "stage4_path_pipe_T_state_in_K",
+    "simscape_cold_sink_pipe_T_state_in_K"
+  ],
+  "status": "completed_training_role_parameter2_side_state_range_audit",
+  "training_role_case_count": 37,
+  "training_role_parameter_group_counts": {
+    "Parameter 1": 31,
+    "Parameter 2": 6
+  }
+}

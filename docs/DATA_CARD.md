@@ -12,17 +12,15 @@ Each corpus has its own configuration history and validation scope. Configuratio
 
 各组数据具有各自的配置历史和验证范围。场演示中的配置 A/B 对应归档材料标识 Parameter 1/Parameter 2。63 工况测试分区仅含 Parameter 1，不能证明跨材料泛化；半径与厚度按固定 R/t 联动，几何外推结论因此受限。
 
-## Distributed snapshots / 分发快照
+## Distributed artifacts / 分发内容
 
 | File or collection / 文件或集合 | Contents / 内容 |
 |---|---|
-| `data/scalar63.npz` | Seven inputs, six labels, fixed case IDs and split / 七输入、六标签、固定工况 ID 与划分 |
-| `data/field_demo.npz` | Fixed stage-4 test example with observed entry fields, reference and prediction / 固定第四阶段示例的观测初场、参考与预测 |
-| `data/uq_predictions.npz` | Five-member predictions and calibrated intervals / 五成员预测与校准区间 |
-| `data/historical12_state.npz` | 118 transitions of515 states, 12 initial states, nine controls per case; 20 test exchange fields / 118个515维状态转移、12个初态、九维控制及20段测试换热场 |
-| `data/historical12_training_fields.npz` | 32 exchange fields from the eight training cases; shape32×2×50×101 / 八个训练工况的32段双通道换热场 |
-| [Loading-field snapshot / 加载场快照](../evidence/local_studies/loading_field_benchmark_20261121/loading_data.npz) | Controls, fixed case splits and 200×4×50×51 loading fields from one archive / 单一来源的控制量、固定工况划分及 200×4×50×51 加载场 |
-| `checkpoints/` and experiment directories / 权重及实验目录 | Saved models, protocols, metrics and training records / 模型、协议、指标及训练记录 |
+| `data/historical12_state.json` | Case IDs, split and provenance metadata; numerical state and field arrays are not included / 工况 ID、数据划分及来源元数据；不含数值状态与场数组 |
+| `data/historical12_training_fields.json` | Training-case IDs, sample count and source hashes / 训练工况 ID、样本数及来源哈希 |
+| `data/metrics.json` | Aggregated metrics used by the research summaries / 研究汇报使用的汇总指标 |
+| [`assets/showcase/explorer.html`](../assets/showcase/explorer.html) and [`assets/hro_modal/multicycle_comparison.gif`](../assets/hro_modal/multicycle_comparison.gif) | Pre-rendered field predictions and comparisons for interactive or animated viewing / 可交互或动画展示的预渲染场预测与对照 |
+| Raw arrays and model checkpoints / 原始数组与模型权重 | Not included in this curated distribution. Re-training and exact checkpoint replay require a separately archived, hash-matched bundle / 不随精简分发包提供；重新训练及精确检查点回放需要另行归档且哈希匹配的数据包 |
 
 The residual-cascade fine-tuning study freezes its field decoder. HRO jointly trains the state and field branches using the 32 training exchange fields. The 20 test fields are used only for evaluation. Initial model inputs contain the first mechanical observation and declared thermal defaults; autonomous rollout never consumes later observed states.
 
@@ -30,9 +28,9 @@ The residual-cascade fine-tuning study freezes its field decoder. HRO jointly tr
 
 ## Provenance / 来源
 
-The sealed source HDF5 artifact manifest and all12 request hashes were checked. All118 derived after-states and sample IDs match the archived target arrays exactly. Training-field IDs match the original training split; field-entry reconstruction agrees with the state snapshot within1e-9 K. The raw MAT paths are unavailable, so this snapshot verification is not a fresh raw-source audit.
+The provenance records retain the sealed source HDF5 manifest, request hashes, case IDs and split metadata. The historical state and field arrays used by the reported experiments are not part of this GitHub distribution. The original MAT paths are unavailable, so the recorded snapshot verification is not a fresh raw-source audit.
 
-已核验封存 HDF5 产物清单及12份请求哈希；118个派生后态与样本 ID 均和归档目标数组完全一致。训练场 ID 对应训练分区，初场重构与状态快照在1e-9 K内一致。原始 MAT 路径不可用，因此快照核验不等于新的原始来源审核。
+来源记录保留了封存 HDF5 产物清单、请求哈希、工况 ID 与划分元数据。报告中使用的历史状态和场数组不包含在此 GitHub 分发包中。原始 MAT 路径不可用，因此既有快照核验不等于新的原始来源审核。
 
 [State snapshot provenance / 状态快照来源](../data/historical12_state.json) · [Training-field provenance / 训练场来源](../data/historical12_training_fields.json) · [Distribution manifest / 分发清单](../evidence/bundle_manifest.json)
 

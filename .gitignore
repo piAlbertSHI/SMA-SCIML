@@ -7,6 +7,13 @@ __pycache__/
 demo-output*/
 run-output*/
 learning-exercises*/
+# Keep numerical run bundles local; promote only reviewed summaries, protocols,
+# and display figures into the repository.
+evidence/local_studies/
+evidence/experiments/
+*.pt
+*.npz
+*.npy
 evidence/experiments/hro_spatial_ablation_*/
 evidence/experiments/hro_internal_validation_*/
 evidence/experiments/hro_protected_state_*/

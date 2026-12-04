@@ -53,7 +53,7 @@ The corrected figure below is rendered from the saved profiles without additiona
 
 ![Corrected spatial diagnosis of held-out SMA regressions](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_maps_corrected.png)
 
-Evidence: [diagnostic summary](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json), [render repair record](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json), [saved pointwise maps](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz), and [corrected plotting script](../examples/plot_hro_parameter_sma_failure_maps_corrected.py).
+Evidence: [diagnostic summary](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json), [render repair record](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json), and [corrected plotting script](../examples/plot_hro_parameter_sma_failure_maps_corrected.py). The pointwise profile array is retained in the local research archive and is not part of this curated distribution.
 
 ### Fold-local input-support diagnostic
 
@@ -151,7 +151,7 @@ Parameter 2 第 1 折的影响范围更广。第一循环归一化时间 `0.60` 
 
 ![修正后的 SMA 留出退步时空定位](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_maps_corrected.png)
 
-证据：[诊断汇总](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json)、[绘图修复记录](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json)、[保存的逐点误差图](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/failure_profiles.npz)和[修正绘图脚本](../examples/plot_hro_parameter_sma_failure_maps_corrected.py)。
+证据：[诊断汇总](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/summary.json)、[绘图修复记录](../evidence/local_studies/hro_parameter_sma_failure_maps_20261201_r1/render_repair.json)和[修正绘图脚本](../examples/plot_hro_parameter_sma_failure_maps_corrected.py)。逐点误差剖面数组保留在本地研究归档中，不属于此精选分发包。
 
 ### 折内输入支持度诊断
 

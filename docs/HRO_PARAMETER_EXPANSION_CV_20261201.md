@@ -42,8 +42,8 @@ The two three-cycle conditions remain unopened because the cross-validation gate
 
 - Corrected replay audit: [`summary.json`](../evidence/local_studies/hro_parameter_expansion_cv_audit_20261201_r1/summary.json)
 - Corrected protocol: [`protocol.json`](../evidence/local_studies/hro_parameter_expansion_cv_audit_20261201_r1/protocol.json)
-- Original training branches and failed initial summary: [`r2 study directory`](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/)
-- Preserved first-fold assertion failure: [`r1 study directory`](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r1/)
+- Original training branch summary and protocol: [summary](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/summary.json) · [protocol](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/protocol.json)
+- Preserved first-fold run protocol: [protocol](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r1/protocol.json)
 - Archived cohort contract audit: [`audit.json`](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)
 
 No GitHub update was made.
@@ -90,8 +90,8 @@ No GitHub update was made.
 
 - 修正后的重放审计：[`summary.json`](../evidence/local_studies/hro_parameter_expansion_cv_audit_20261201_r1/summary.json)
 - 修正后的协议：[`protocol.json`](../evidence/local_studies/hro_parameter_expansion_cv_audit_20261201_r1/protocol.json)
-- 原始训练分支及初始汇总：[`r2 研究目录`](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/)
-- 首次断言失败证据：[`r1 研究目录`](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r1/)
+- 原始训练分支汇总与协议：[汇总](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/summary.json) · [协议](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r2/protocol.json)
+- 首次运行协议：[协议](../evidence/local_studies/hro_parameter_expansion_cv_20261130_r1/protocol.json)
 - 归档数据契约审计：[`audit.json`](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)
 
 本轮未更新 GitHub。

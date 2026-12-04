@@ -31,7 +31,7 @@ No strength is selected or promoted. The apparent monotonic improvement is expec
 ### Evidence and reproduction
 
 - [Audit script](../examples/audit_operator_readout_prescreen.py)
-- [Protocol, strength metrics, case metrics and verification](../evidence/local_studies/operator_readout_prescreen_20261203_r1/)
+- [Protocol](../evidence/local_studies/operator_readout_prescreen_20261203_r1/protocol.json), [summary](../evidence/local_studies/operator_readout_prescreen_20261203_r1/summary.json), and [verification](../evidence/local_studies/operator_readout_prescreen_20261203_r1/verification.json)
 - [Protected-readout design](protocols/operator_readout_constraint_design_20261203.json)
 - [Fixed operator ensemble audit](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)
 
@@ -68,7 +68,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 ### 证据与复核
 
 - [审计脚本](../examples/audit_operator_readout_prescreen.py)
-- [协议、强度指标、逐工况指标与核验记录](../evidence/local_studies/operator_readout_prescreen_20261203_r1/)
+- [协议](../evidence/local_studies/operator_readout_prescreen_20261203_r1/protocol.json)、[摘要](../evidence/local_studies/operator_readout_prescreen_20261203_r1/summary.json)和[核验记录](../evidence/local_studies/operator_readout_prescreen_20261203_r1/verification.json)
 - [受保护读出设计](protocols/operator_readout_constraint_design_20261203.json)
 - [固定算子集成审计](WP4_OPERATOR_OOF_ENSEMBLE_20261203.md)
 

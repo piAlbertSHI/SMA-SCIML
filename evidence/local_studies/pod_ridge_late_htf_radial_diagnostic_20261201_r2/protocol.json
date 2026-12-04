@@ -1,0 +1,40 @@
+{
+  "status": "prepared_pod_ridge_late_htf_radial_diagnostic",
+  "purpose": "Localize late Stage-4 HTF residual errors by report-facing parameter group and radial band.",
+  "data_contract": {
+    "training_calls": 0,
+    "physical_solver_calls": 0,
+    "official_test_labels_loaded": false
+  },
+  "source_paths": [
+    "evidence/local_studies/pod_ridge_compact_fno_residual_20261201_r2",
+    "evidence/local_studies/pod_ridge_late_htf_weighted_fno_20261201_r1",
+    "evidence/local_studies/pod_ridge_learned_stage4_late_htf_gate_20261201_r2"
+  ],
+  "evaluation": {
+    "time_indices": [
+      30,
+      49
+    ],
+    "stage": 4,
+    "channel": "HTF temperature",
+    "radial_bins": {
+      "inner": [
+        0,
+        24
+      ],
+      "middle": [
+        25,
+        74
+      ],
+      "outer": [
+        75,
+        100
+      ]
+    },
+    "parameter_labels": [
+      "Parameter 1",
+      "Parameter 2"
+    ]
+  }
+}

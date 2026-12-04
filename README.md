@@ -220,18 +220,20 @@ Matched-budget ablations, stage-consistent state/field coupling, uncertainty und
 
 ## Quickstart / 快速开始
 
-Python 3.12 · PyTorch · CPU. Verification and demonstrations use the bundled data and checkpoints.
+Python 3.12 · PyTorch · CPU. The curated release contains source code, provenance metadata, aggregate results and pre-rendered demonstrations. Raw numerical arrays and trained checkpoints are not included, so training and exact model replay require a matching data/checkpoint bundle.
 
-验证及演示使用仓库内的数据与检查点。
+精简分发包包含源代码、来源元数据、汇总结果和预渲染演示；不包含原始数值数组及训练权重。因此，训练和精确模型回放需要匹配的数据与检查点包。
 
 ```bash
 git clone https://github.com/piAlbertSHI/SMA-SCIML.git
 cd SMA-SCIML
 python -m pip install -r requirements.txt
 python -m examples.validate_bundle
-python -m examples.verify_modal_evidence
-python -m examples.modal_showcase --output demo-output-fields
 ```
+
+[Open the offline field explorer](assets/showcase/explorer.html) in a browser to inspect the stored predictions, or view the three-cycle animation above. The model reports document the training and replay protocols; those commands need the separately archived numerical arrays and checkpoints.
+
+[在浏览器中打开离线场浏览器](assets/showcase/explorer.html)，查看保存的预测结果，或观看上方三循环动画。模型报告记录了训练与回放协议；执行这些命令需要另行取得归档数值数组和检查点。
 
 [Training and inference guide / 训练与推理指南](docs/QUICKSTART.md) · [Model catalogue / 模型目录](docs/MODELS.md) · [Contribution guidelines / 开发规范](CONTRIBUTING.md)
 
