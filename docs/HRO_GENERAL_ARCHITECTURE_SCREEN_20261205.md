@@ -59,6 +59,12 @@ HRO value on this view, but the 16-neighbor version is the better cost-aware
 choice because the extra improvement is only 0.00150 relative L2 for a larger
 local gather.
 
+Increasing the shared diffusion-sorption budget from 200 to 400 updates lowered
+HRO from 0.01551 to 0.01056, while FNO also improved from 0.01008 to 0.00662.
+The extra updates therefore improve convergence but do not change the ranking.
+The 400-update run is retained as a budget-sensitivity result, not as the main
+screen because it costs roughly twice as much CPU.
+
 ## Transient residual diagnostic
 
 A separate residual-output screen was run on the two transient tasks. The first implementation mixed input and target normalization scales; those scores are invalid and retained only as failed implementation evidence. After correcting the baseline conversion, the residual-only HRO scored 0.12835 on diffusion-sorption and 0.10789 on shallow water. Both are worse than the capacity HRO and FNO. The residual path therefore does not advance as a candidate in its current form. Static Darcy was not given a transient residual head.

@@ -43,10 +43,12 @@ SEED = 20261205
 CASE_COUNT = 64
 SPATIAL_STEP = 4
 TIME_INDICES = np.arange(10, 101, 10, dtype=np.int64)
-UPDATES = 200
 BATCH_SIZE = 8
 HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
 LOSS_MODE = os.environ.get("HRO_GENERAL_LOSS", "mse")
+UPDATES = int(os.environ.get("HRO_GENERAL_UPDATES", "200"))
+if UPDATES < 1:
+    raise ValueError("HRO_GENERAL_UPDATES must be positive")
 if LOSS_MODE not in {"mse", "relative_l2"}:
     raise ValueError(f"unsupported HRO_GENERAL_LOSS={LOSS_MODE!r}")
 

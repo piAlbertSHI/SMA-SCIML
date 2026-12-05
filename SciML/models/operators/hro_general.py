@@ -109,6 +109,7 @@ def make_hro_general_config(
         "capacity_local_skip_field",
         "capacity_local_skip_field_wide_stencil",
         "capacity_local_skip_field_wider_stencil",
+        "capacity_direct_time_local_skip_field",
         "capacity_local_skip_field_residual",
         "capacity_local_output",
         "capacity_local_fourier_field",
@@ -122,16 +123,19 @@ def make_hro_general_config(
         attention_layers=4,
         fourier_bands=6,
         local_graph_layers=2,
-        direct_time_branch=variant == "capacity_direct_time",
+        direct_time_branch=variant in {
+            "capacity_direct_time", "capacity_direct_time_local_skip_field"
+        },
         local_query_skip=variant in {
             "capacity_local_skip", "capacity_local_skip_field",
             "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
-            "capacity_local_skip_field_residual"
+            "capacity_local_skip_field_residual", "capacity_direct_time_local_skip_field"
         },
         local_query_relative=variant in {
             "capacity_local_relative", "capacity_local_field", "capacity_local_skip_field",
             "capacity_local_skip_field_residual", "capacity_local_skip_field_wide_stencil",
             "capacity_local_skip_field_wider_stencil",
+            "capacity_direct_time_local_skip_field",
             "capacity_local_output",
             "capacity_local_fourier_field",
         },
@@ -144,6 +148,7 @@ def make_hro_general_config(
             "capacity_local_field", "capacity_local_skip_field",
             "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
             "capacity_local_skip_field_residual",
+            "capacity_direct_time_local_skip_field",
             "capacity_local_fourier_field"
         },
         local_raw_output=variant == "capacity_local_output",
