@@ -140,6 +140,8 @@ class HROGeneralOperatorTests(unittest.TestCase):
             ("capacity_local_relative", False),
             ("capacity_local_field", False),
             ("capacity_local_skip_field", False),
+            ("capacity_local_skip_field_wide_stencil", False),
+            ("capacity_local_skip_field_wider_stencil", False),
             ("capacity_local_skip_field_residual", True),
             ("capacity_local_output", False),
             ("capacity_local_fourier_field", False),

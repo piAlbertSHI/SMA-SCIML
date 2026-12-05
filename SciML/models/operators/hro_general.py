@@ -89,7 +89,6 @@ def make_hro_general_config(
         boundary_dim=boundary_dim,
         event_types=4,
         attention_heads=4,
-        local_neighbors=8,
     )
     if variant == "control":
         return HROGeneralConfig(
@@ -99,6 +98,7 @@ def make_hro_general_config(
             attention_layers=2,
             fourier_bands=4,
             local_graph_layers=1,
+            local_neighbors=8,
         )
     if variant not in {
         "capacity_balanced",
@@ -107,6 +107,8 @@ def make_hro_general_config(
         "capacity_local_relative",
         "capacity_local_field",
         "capacity_local_skip_field",
+        "capacity_local_skip_field_wide_stencil",
+        "capacity_local_skip_field_wider_stencil",
         "capacity_local_skip_field_residual",
         "capacity_local_output",
         "capacity_local_fourier_field",
@@ -122,11 +124,15 @@ def make_hro_general_config(
         local_graph_layers=2,
         direct_time_branch=variant == "capacity_direct_time",
         local_query_skip=variant in {
-            "capacity_local_skip", "capacity_local_skip_field", "capacity_local_skip_field_residual"
+            "capacity_local_skip", "capacity_local_skip_field",
+            "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
+            "capacity_local_skip_field_residual"
         },
         local_query_relative=variant in {
             "capacity_local_relative", "capacity_local_field", "capacity_local_skip_field",
-            "capacity_local_skip_field_residual", "capacity_local_output",
+            "capacity_local_skip_field_residual", "capacity_local_skip_field_wide_stencil",
+            "capacity_local_skip_field_wider_stencil",
+            "capacity_local_output",
             "capacity_local_fourier_field",
         },
         # The Fourier-local variant is intended to augment the same gathered
@@ -136,13 +142,19 @@ def make_hro_general_config(
         # local field signal.
         local_raw_field=variant in {
             "capacity_local_field", "capacity_local_skip_field",
-            "capacity_local_skip_field_residual", "capacity_local_fourier_field"
+            "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
+            "capacity_local_skip_field_residual",
+            "capacity_local_fourier_field"
         },
         local_raw_output=variant == "capacity_local_output",
         local_relative_fourier=variant == "capacity_local_fourier_field",
         residual_output=variant in {
             "capacity_transient_residual", "capacity_local_skip_field_residual"
         } and transient,
+        local_neighbors=(
+            24 if variant == "capacity_local_skip_field_wider_stencil" else
+            16 if variant == "capacity_local_skip_field_wide_stencil" else 8
+        ),
     )
 
 
