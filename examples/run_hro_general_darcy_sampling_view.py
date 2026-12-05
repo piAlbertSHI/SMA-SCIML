@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 import traceback
@@ -34,12 +35,17 @@ from SciML.models.operators.general_baselines import (
     RegularGridFNO,
     RegularGridPointAdapter,
 )
-from SciML.models.operators.hro_general import HROGeneralConfig, HROGeneralOperator
+from SciML.models.operators.hro_general import (
+    HROGeneralOperator,
+    make_hro_general_config,
+)
 
 
 SEED = 20261207
 UPDATES = 200
 BATCH_SIZE = 8
+HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
+LOSS_MODE = os.environ.get("HRO_GENERAL_LOSS", "mse")
 INPUT_POINT_COUNT = 512
 QUERY_POINT_COUNT = 512
 SOURCE_RUN = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
@@ -50,7 +56,7 @@ SOURCE_RUN = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
 def make_run_directory() -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
-        f"darcy_sampling_view_{stamp}"
+        f"darcy_sampling_{HRO_VARIANT}_{stamp}"
     )
     path.mkdir(parents=True, exist_ok=False)
     return path
@@ -159,37 +165,40 @@ def make_models(input_coordinates: torch.Tensor, bounds: tuple[tuple[float, floa
         graph_layers=2,
         nearest_nodes=8,
     )
-    hro_config = HROGeneralConfig(
+    torch.manual_seed(SEED + 101)
+    hro_config = make_hro_general_config(
+        spatial_dim=2,
+        input_channels=1,
+        output_channels=1,
+        variant=HRO_VARIANT,
+        transient=False,
+    )
+    hro_model = HROGeneralOperator(hro_config)
+    edges = graph_edges(input_coordinates)
+    adapter = RegularGridPointAdapter((32, 32), bounds, neighbors=8, power=2.0)
+    torch.manual_seed(SEED + 102)
+    fno_model = RegularGridFNO(
         spatial_dim=2,
         input_channels=1,
         output_channels=1,
         width=16,
-        latent_tokens=8,
-        attention_heads=4,
-        attention_layers=2,
+        modes=8,
+        layers=3,
         fourier_bands=4,
-        event_types=4,
-        local_graph_layers=1,
     )
-    edges = graph_edges(input_coordinates)
-    adapter = RegularGridPointAdapter((32, 32), bounds, neighbors=8, power=2.0)
+    torch.manual_seed(SEED + 103)
+    deeponet_model = PointDeepONet(point_config)
+    torch.manual_seed(SEED + 104)
+    graph_model = GraphNeuralOperator(point_config)
     return [
-        Predictor("HRO-General", HROGeneralOperator(hro_config), edges=edges),
+        Predictor("HRO-General", hro_model, edges=edges),
         Predictor(
             "FNO",
-            RegularGridFNO(
-                spatial_dim=2,
-                input_channels=1,
-                output_channels=1,
-                width=16,
-                modes=8,
-                layers=3,
-                fourier_bands=4,
-            ),
+            fno_model,
             adapter=adapter,
         ),
-        Predictor("DeepONet", PointDeepONet(point_config)),
-        Predictor("Graph operator", GraphNeuralOperator(point_config), edges=edges),
+        Predictor("DeepONet", deeponet_model),
+        Predictor("Graph operator", graph_model, edges=edges),
     ]
 
 
@@ -224,6 +233,8 @@ def validation_loss(
     targets: torch.Tensor,
     times: torch.Tensor,
     indices: torch.Tensor,
+    target_mean: torch.Tensor,
+    target_scale: torch.Tensor,
 ) -> float:
     predictor.model.eval()
     losses = []
@@ -233,7 +244,18 @@ def validation_loss(
             prediction = predict_group(
                 predictor, input_coordinates, inputs, query_coordinates, times, group
             )
-            losses.append(torch.mean((prediction - targets.index_select(0, group)) ** 2).item())
+            target = targets.index_select(0, group)
+            if LOSS_MODE == "relative_l2":
+                prediction_native = prediction * target_scale + target_mean
+                target_native = target * target_scale + target_mean
+                delta = prediction_native - target_native
+                axes = tuple(range(1, delta.ndim))
+                case_relative = torch.linalg.vector_norm(delta, dim=axes) / torch.linalg.vector_norm(
+                    target_native, dim=axes
+                ).clamp_min(1e-12)
+                losses.append(torch.mean(case_relative).item())
+            else:
+                losses.append(torch.mean((prediction - target) ** 2).item())
     predictor.model.train()
     return float(np.mean(losses))
 
@@ -248,6 +270,8 @@ def fit(
     train_indices: torch.Tensor,
     validation_indices: torch.Tensor,
     run_dir: Path,
+    target_mean: torch.Tensor,
+    target_scale: torch.Tensor,
 ) -> dict:
     torch.manual_seed(SEED)
     predictor.model.train()
@@ -265,7 +289,18 @@ def fit(
         prediction = predict_group(
             predictor, input_coordinates, inputs, query_coordinates, times, indices
         )
-        loss = torch.mean((prediction - targets.index_select(0, indices)) ** 2)
+        target = targets.index_select(0, indices)
+        if LOSS_MODE == "relative_l2":
+            prediction_native = prediction * target_scale + target_mean
+            target_native = target * target_scale + target_mean
+            delta = prediction_native - target_native
+            axes = tuple(range(1, delta.ndim))
+            loss = torch.mean(
+                torch.linalg.vector_norm(delta, dim=axes)
+                / torch.linalg.vector_norm(target_native, dim=axes).clamp_min(1e-12)
+            )
+        else:
+            loss = torch.mean((prediction - target) ** 2)
         if not torch.isfinite(loss):
             raise FloatingPointError(f"{predictor.name} produced a non-finite training loss")
         loss.backward()
@@ -279,6 +314,8 @@ def fit(
                 targets,
                 times,
                 validation_indices,
+                target_mean,
+                target_scale,
             )
             if score < best_loss:
                 best_loss = score
@@ -299,6 +336,7 @@ def fit(
         "training_seconds": round(time.perf_counter() - started, 3),
         "parameters": sum(parameter.numel() for parameter in predictor.model.parameters()),
         "checkpoint": checkpoint.name,
+        "loss_mode": LOSS_MODE,
     }
 
 
@@ -355,6 +393,8 @@ def run() -> dict:
         "objective": "Darcy discretization-transfer diagnostic using a saved bounded source view; not a final benchmark result.",
         "task": "PDEBench 2D Darcy flow beta=1.0, nonuniform input and alternate query sampling",
         "methods": ["HRO-General", "FNO", "DeepONet", "Graph operator"],
+        "hro_variant": HRO_VARIANT,
+        "loss_mode": LOSS_MODE,
         "same_saved_case_split_for_all_methods": True,
         "seed": SEED,
         "updates_per_method": UPDATES,
@@ -439,6 +479,8 @@ def run() -> dict:
                 train_indices,
                 validation_indices,
                 run_dir,
+                target_mean,
+                target_scale,
             )
             checkpoint_path = run_dir / training["checkpoint"]
             loaded_state = torch.load(checkpoint_path, map_location="cpu", weights_only=True)

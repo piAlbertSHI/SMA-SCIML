@@ -4,7 +4,11 @@ import unittest
 
 import torch
 
-from SciML.models.operators.hro_general import HROGeneralConfig, HROGeneralOperator
+from SciML.models.operators.hro_general import (
+    HROGeneralConfig,
+    HROGeneralOperator,
+    make_hro_general_config,
+)
 
 
 class HROGeneralOperatorTests(unittest.TestCase):
@@ -124,6 +128,73 @@ class HROGeneralOperatorTests(unittest.TestCase):
                 parameters=self.parameters, controls=self.controls, events=invalid_events,
                 input_weights=self.weights, input_boundary=self.boundary,
             )
+
+    def test_screened_architecture_variants_forward_and_backward(self) -> None:
+        query_coordinates = torch.rand(self.batch, 7, 2)
+        base_edges = torch.stack((
+            torch.arange(self.nodes - 1), torch.arange(1, self.nodes)
+        ))
+        variants = (
+            ("capacity_direct_time", False),
+            ("capacity_local_skip", False),
+            ("capacity_local_relative", False),
+            ("capacity_local_field", False),
+            ("capacity_local_skip_field", False),
+            ("capacity_local_skip_field_residual", True),
+            ("capacity_local_output", False),
+            ("capacity_local_fourier_field", False),
+            ("capacity_transient_residual", True),
+        )
+        for variant, transient in variants:
+            with self.subTest(variant=variant):
+                config = make_hro_general_config(
+                    spatial_dim=2,
+                    input_channels=2,
+                    output_channels=2,
+                    variant=variant,
+                    transient=transient,
+                    parameter_dim=3,
+                    control_dim=2,
+                    boundary_dim=1,
+                )
+                model = HROGeneralOperator(config)
+                prediction = model(
+                    self.coordinates,
+                    self.fields,
+                    query_coordinates,
+                    self.times,
+                    parameters=self.parameters,
+                    controls=self.controls,
+                    events=self.events,
+                    input_weights=self.weights,
+                    input_boundary=self.boundary,
+                    query_boundary=torch.randint(0, 2, (self.batch, 7, 1)).float(),
+                    edge_index=base_edges,
+                )
+                self.assertEqual(tuple(prediction.shape), (self.batch, len(self.times), 7, 2))
+                self.assertTrue(torch.isfinite(prediction).all())
+                prediction.square().mean().backward()
+                gradients = [p.grad for p in model.parameters() if p.requires_grad]
+                self.assertTrue(all(g is not None and torch.isfinite(g).all() for g in gradients))
+
+    def test_transient_residual_is_zero_at_time_zero(self) -> None:
+        config = make_hro_general_config(
+            spatial_dim=2,
+            input_channels=2,
+            output_channels=2,
+            variant="capacity_transient_residual",
+            transient=True,
+        )
+        model = HROGeneralOperator(config)
+        prediction = model(
+            self.coordinates,
+            self.fields,
+            self.coordinates,
+            torch.tensor([0.0, 0.3]),
+        )
+        torch.testing.assert_close(
+            prediction[:, 0], torch.zeros_like(prediction[:, 0]), rtol=0, atol=0
+        )
 
 
 if __name__ == "__main__":

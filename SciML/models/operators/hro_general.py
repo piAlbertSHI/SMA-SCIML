@@ -32,6 +32,14 @@ class HROGeneralConfig:
     fourier_bands: int = 6
     event_types: int = 4
     local_graph_layers: int = 1
+    direct_time_branch: bool = False
+    local_query_skip: bool = False
+    local_query_relative: bool = False
+    local_raw_field: bool = False
+    local_raw_output: bool = False
+    local_relative_fourier: bool = False
+    residual_output: bool = False
+    local_neighbors: int = 8
 
     def __post_init__(self) -> None:
         positive = (
@@ -48,8 +56,94 @@ class HROGeneralConfig:
         if self.width % self.attention_heads:
             raise ValueError("width must be divisible by attention_heads")
         if min(self.parameter_dim, self.control_dim, self.boundary_dim,
-               self.fourier_bands, self.event_types, self.local_graph_layers) < 0:
+               self.fourier_bands, self.event_types, self.local_graph_layers,
+               self.local_neighbors) < 0:
             raise ValueError("optional dimensions and layer counts must be nonnegative")
+        if self.local_neighbors < 1:
+            raise ValueError("local_neighbors must be positive")
+
+
+def make_hro_general_config(
+    *,
+    spatial_dim: int,
+    input_channels: int,
+    output_channels: int,
+    variant: str = "control",
+    transient: bool = False,
+    parameter_dim: int = 0,
+    control_dim: int = 0,
+    boundary_dim: int = 0,
+) -> HROGeneralConfig:
+    """Construct a named HRO configuration used by the cross-PDE screens.
+
+    The control configuration matches the original pilot.  The capacity
+    configuration is parameter matched to the 2D FNO pilot, while the three
+    named variants add one architectural change at a time.
+    """
+    common = dict(
+        spatial_dim=spatial_dim,
+        input_channels=input_channels,
+        output_channels=output_channels,
+        parameter_dim=parameter_dim,
+        control_dim=control_dim,
+        boundary_dim=boundary_dim,
+        event_types=4,
+        attention_heads=4,
+        local_neighbors=8,
+    )
+    if variant == "control":
+        return HROGeneralConfig(
+            **common,
+            width=16,
+            latent_tokens=8,
+            attention_layers=2,
+            fourier_bands=4,
+            local_graph_layers=1,
+        )
+    if variant not in {
+        "capacity_balanced",
+        "capacity_direct_time",
+        "capacity_local_skip",
+        "capacity_local_relative",
+        "capacity_local_field",
+        "capacity_local_skip_field",
+        "capacity_local_skip_field_residual",
+        "capacity_local_output",
+        "capacity_local_fourier_field",
+        "capacity_transient_residual",
+    }:
+        raise ValueError(f"unsupported HRO variant {variant!r}")
+    return HROGeneralConfig(
+        **common,
+        width=32,
+        latent_tokens=16,
+        attention_layers=4,
+        fourier_bands=6,
+        local_graph_layers=2,
+        direct_time_branch=variant == "capacity_direct_time",
+        local_query_skip=variant in {
+            "capacity_local_skip", "capacity_local_skip_field", "capacity_local_skip_field_residual"
+        },
+        local_query_relative=variant in {
+            "capacity_local_relative", "capacity_local_field", "capacity_local_skip_field",
+            "capacity_local_skip_field_residual", "capacity_local_output",
+            "capacity_local_fourier_field",
+        },
+        # The Fourier-local variant is intended to augment the same gathered
+        # raw input values used by ``capacity_local_field`` with relative
+        # coordinate features.  Keep both paths enabled so the comparison
+        # isolates the geometric encoding rather than silently dropping the
+        # local field signal.
+        local_raw_field=variant in {
+            "capacity_local_field", "capacity_local_skip_field",
+            "capacity_local_skip_field_residual", "capacity_local_fourier_field"
+        },
+        local_raw_output=variant == "capacity_local_output",
+        local_relative_fourier=variant == "capacity_local_fourier_field",
+        residual_output=variant in {
+            "capacity_transient_residual", "capacity_local_skip_field_residual"
+        } and transient,
+    )
 
 
 class FourierFeatures(nn.Module):
@@ -297,6 +391,56 @@ class HROGeneralOperator(nn.Module):
         self.query_attention = nn.MultiheadAttention(c.width, c.attention_heads,
                                                      dropout=0.0, batch_first=True)
         self.query_norm = nn.LayerNorm(c.width)
+        if c.direct_time_branch:
+            self.direct_time_lift = nn.Sequential(
+                nn.Linear(query_dim + 2 * c.width, c.width),
+                nn.GELU(),
+                nn.Linear(c.width, c.width),
+            )
+            # Start the new path conservatively so the screened variant begins
+            # close to the capacity-matched control and can learn a correction.
+            self.direct_time_scale = nn.Parameter(torch.tensor(-1.5))
+        else:
+            self.direct_time_lift = None
+            self.direct_time_scale = None
+        if c.local_query_skip:
+            self.local_skip_projection = nn.Sequential(
+                nn.Linear(c.width, c.width), nn.GELU(), nn.Linear(c.width, c.width)
+            )
+            self.local_skip_scale = nn.Parameter(torch.tensor(-1.5))
+        else:
+            self.local_skip_projection = None
+            self.local_skip_scale = None
+        if c.local_query_relative or c.local_raw_output:
+            self.local_coordinate_features = FourierFeatures(
+                c.spatial_dim, c.fourier_bands if c.local_relative_fourier else 0
+            )
+            local_coordinate_dim = self.local_coordinate_features.output_dim
+            local_input_dim = c.width + local_coordinate_dim + 1
+            if c.local_raw_field:
+                local_input_dim += c.input_channels
+            self.local_relative_lift = nn.Sequential(
+                nn.Linear(local_input_dim, c.width), nn.GELU(), nn.Linear(c.width, c.width)
+            )
+            self.local_relative_key = nn.Linear(c.width, c.width)
+            self.local_relative_value = nn.Linear(c.width, c.width)
+            self.local_relative_scale = nn.Parameter(torch.tensor(-1.5))
+        else:
+            self.local_coordinate_features = None
+            self.local_relative_lift = None
+            self.local_relative_key = None
+            self.local_relative_value = None
+            self.local_relative_scale = None
+        if c.local_raw_output:
+            self.local_raw_output_lift = nn.Sequential(
+                nn.Linear(c.input_channels + c.spatial_dim + 1, c.width),
+                nn.GELU(),
+                nn.Linear(c.width, c.width),
+            )
+            self.local_raw_output_scale = nn.Parameter(torch.tensor(-1.5))
+        else:
+            self.local_raw_output_lift = None
+            self.local_raw_output_scale = None
         self.output_head = nn.Sequential(
             nn.Linear(c.width, c.width), nn.GELU(), nn.Linear(c.width, c.output_channels)
         )
@@ -346,7 +490,7 @@ class HROGeneralOperator(nn.Module):
         input_boundary: torch.Tensor | None,
         parameters: torch.Tensor | None,
         edge_index: torch.Tensor | None,
-    ) -> torch.Tensor:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         batch, nodes, _ = input_coordinates.shape
         if input_mask is None:
             node_mask = torch.ones((batch, nodes), dtype=torch.bool, device=input_coordinates.device)
@@ -390,11 +534,57 @@ class HROGeneralOperator(nn.Module):
         tokens = self.latent_pool(node_tokens, weights, node_mask)
         for layer in self.latent_blocks:
             tokens = layer(tokens)
-        return tokens
+        return tokens, node_tokens, node_mask
+
+    @staticmethod
+    def _nearest_weighted_values(
+        query_coordinates: torch.Tensor,
+        input_coordinates: torch.Tensor,
+        values: torch.Tensor,
+        node_mask: torch.Tensor,
+        neighbors: int,
+    ) -> torch.Tensor:
+        """Interpolate values at queries using a small coordinate-local stencil."""
+        if values.ndim != 3:
+            raise ValueError("values must have shape [batch, nodes, channels]")
+        distances = torch.cdist(query_coordinates, input_coordinates)
+        distances = distances.masked_fill(~node_mask[:, None, :], float("inf"))
+        count = min(int(neighbors), input_coordinates.shape[1])
+        nearest, indices = torch.topk(distances, count, dim=-1, largest=False)
+        batch_index = torch.arange(values.shape[0], device=values.device)[:, None, None]
+        gathered = values[batch_index, indices]
+        weights = torch.reciprocal(nearest.clamp_min(1e-6))
+        weights = weights / weights.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+        return torch.sum(gathered * weights.unsqueeze(-1), dim=-2)
+
+    @staticmethod
+    def _gather_local_values(
+        query_coordinates: torch.Tensor,
+        input_coordinates: torch.Tensor,
+        values: torch.Tensor,
+        node_mask: torch.Tensor,
+        neighbors: int,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Gather a local stencil together with query-relative geometry."""
+        distances = torch.cdist(query_coordinates, input_coordinates)
+        distances = distances.masked_fill(~node_mask[:, None, :], float("inf"))
+        count = min(int(neighbors), input_coordinates.shape[1])
+        nearest, indices = torch.topk(distances, count, dim=-1, largest=False)
+        batch_index = torch.arange(values.shape[0], device=values.device)[:, None, None]
+        gathered = values[batch_index, indices]
+        gathered_coordinates = input_coordinates[batch_index, indices]
+        relative = gathered_coordinates - query_coordinates[:, :, None, :]
+        valid = torch.isfinite(nearest)
+        valid_values = valid.unsqueeze(-1).to(values.dtype)
+        gathered = gathered * valid_values
+        relative = relative * valid_values
+        distance = torch.where(valid, nearest, torch.zeros_like(nearest)).unsqueeze(-1)
+        return gathered, relative, distance, valid
 
     def _decode(
         self,
         tokens: torch.Tensor,
+        local_features: torch.Tensor | None,
         query_coordinates: torch.Tensor,
         query_time: torch.Tensor,
         context: torch.Tensor,
@@ -413,9 +603,67 @@ class HROGeneralOperator(nn.Module):
             assert parameters is not None
             projected = self.parameter_projection(parameters.to(query_coordinates))
             parts.append(projected[:, None, :].expand(-1, queries, -1))
-        query = self.query_lift(torch.cat(parts, dim=-1)) + context[:, None, :]
+        query_features = torch.cat(parts, dim=-1)
+        query = self.query_lift(query_features) + context[:, None, :]
         attended, _ = self.query_attention(query, tokens, tokens, need_weights=False)
-        return self.output_head(self.query_norm(query + attended))
+        fused = query + attended
+        if self.direct_time_lift is not None:
+            pooled = tokens.mean(dim=1)
+            direct_input = torch.cat(
+                (query_features,
+                 context[:, None, :].expand(-1, queries, -1),
+                 pooled[:, None, :].expand(-1, queries, -1)),
+                dim=-1,
+            )
+            direct = self.direct_time_lift(direct_input)
+            fused = fused + torch.sigmoid(self.direct_time_scale) * direct
+        if self.local_skip_projection is not None:
+            if local_features is None:
+                raise RuntimeError("local query skip requires encoded node features")
+            if isinstance(local_features, tuple):
+                if len(local_features) < 6 or local_features[-1] is None:
+                    raise RuntimeError("combined local query path is missing weighted skip features")
+                skip_features = local_features[-1]
+            else:
+                skip_features = local_features
+            fused = fused + torch.sigmoid(self.local_skip_scale) * self.local_skip_projection(skip_features)
+        if self.local_relative_lift is not None:
+            if local_features is None:
+                raise RuntimeError("relative local query path requires local stencil features")
+            local_nodes, local_relative, local_distance, local_valid, local_raw = local_features[:5]
+            local_geometry = self.local_coordinate_features(local_relative)
+            local_parts = [local_nodes, local_geometry, local_distance]
+            if self.config.local_raw_field:
+                if local_raw is None:
+                    raise RuntimeError("raw local field path requires gathered input fields")
+                local_parts.append(local_raw)
+            local_input = torch.cat(local_parts, dim=-1)
+            local_latent = self.local_relative_lift(local_input)
+            local_keys = self.local_relative_key(local_latent)
+            local_values = self.local_relative_value(local_latent)
+            scores = torch.sum(fused[:, :, None, :] * local_keys, dim=-1)
+            scores = scores / math.sqrt(self.config.width)
+            scores = scores.masked_fill(~local_valid, torch.finfo(scores.dtype).min)
+            local_weights = torch.softmax(scores, dim=-1)
+            local_context = torch.sum(local_weights[..., None] * local_values, dim=-2)
+            fused = fused + torch.sigmoid(self.local_relative_scale) * local_context
+        if self.local_raw_output_lift is not None:
+            if local_features is None or local_features[4] is None:
+                raise RuntimeError("raw local output path requires gathered input fields")
+            _, local_relative, local_distance, local_valid, local_raw = local_features[:5]
+            raw_geometry = self.local_coordinate_features(local_relative)
+            raw_input = torch.cat((local_raw, raw_geometry, local_distance), dim=-1)
+            raw_latent = self.local_raw_output_lift(raw_input)
+            raw_weights = torch.reciprocal(local_distance.squeeze(-1).clamp_min(1e-6))
+            raw_weights = raw_weights.masked_fill(~local_valid, 0.0)
+            raw_weights = raw_weights / raw_weights.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+            raw_context = torch.sum(raw_weights[..., None] * raw_latent, dim=-2)
+            fused = fused + torch.sigmoid(self.local_raw_output_scale) * raw_context
+        output = self.output_head(self.query_norm(fused))
+        if self.config.residual_output:
+            time_gate = query_time[:, None, None].clamp(0.0, 1.0)
+            output = time_gate * output
+        return output
 
     def forward(
         self,
@@ -489,8 +737,45 @@ class HROGeneralOperator(nn.Module):
             "query_boundary", query_coordinates, allow_missing=True
         )
         parameters = None if parameters is None else parameters.to(input_coordinates)
-        tokens = self._encode(input_coordinates, input_fields, input_weights, input_mask,
-                              input_boundary, parameters, edge_index)
+        tokens, node_tokens, node_mask = self._encode(
+            input_coordinates, input_fields, input_weights, input_mask,
+            input_boundary, parameters, edge_index
+        )
+        local_features = None
+        local_skip_features = None
+        if self.local_skip_projection is not None:
+            local_skip_features = self._nearest_weighted_values(
+                query_coordinates,
+                input_coordinates,
+                node_tokens,
+                node_mask,
+                c.local_neighbors,
+            )
+        local_relative_features = None
+        if self.local_relative_lift is not None:
+            local_relative_features = self._gather_local_values(
+                query_coordinates,
+                input_coordinates,
+                node_tokens,
+                node_mask,
+                c.local_neighbors,
+            )
+            local_raw = None
+            if c.local_raw_field or c.local_raw_output:
+                local_raw, _, _, _ = self._gather_local_values(
+                    query_coordinates,
+                    input_coordinates,
+                    input_fields,
+                    node_mask,
+                    c.local_neighbors,
+                )
+            local_relative_features = (*local_relative_features, local_raw, local_skip_features)
+            local_features = local_relative_features
+        elif local_skip_features is not None:
+            local_features = local_skip_features
+        if c.residual_output:
+            if c.input_channels != c.output_channels:
+                raise ValueError("residual_output requires matching input/output channels")
         memory = self.initial_memory.to(tokens).unsqueeze(0).expand(batch, -1)
         outputs: list[torch.Tensor] = []
         previous_time = torch.zeros(batch, dtype=input_coordinates.dtype, device=input_coordinates.device)
@@ -501,8 +786,10 @@ class HROGeneralOperator(nn.Module):
             tokens, memory, context = self.dynamics(
                 tokens, memory, delta_time, step_controls, events[:, index]
             )
-            outputs.append(self._decode(tokens, query_coordinates, current_time, context,
-                                        query_boundary, parameters))
+            outputs.append(self._decode(
+                tokens, local_features, query_coordinates, current_time, context,
+                query_boundary, parameters
+            ))
             previous_time = current_time
         prediction = torch.stack(outputs, dim=1)
 

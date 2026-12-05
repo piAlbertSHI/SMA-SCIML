@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 import traceback
@@ -33,7 +34,10 @@ from SciML.models.operators.general_baselines import (
     RegularGridFNO,
     RegularGridPointAdapter,
 )
-from SciML.models.operators.hro_general import HROGeneralConfig, HROGeneralOperator
+from SciML.models.operators.hro_general import (
+    HROGeneralOperator,
+    make_hro_general_config,
+)
 
 
 FILE_ID = 133219
@@ -44,11 +48,24 @@ CASE_COUNT = 128
 UPDATES = 200
 BATCH_SIZE = 8
 GRID_STEP = 4
+HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
+
+
+def screen_hro_config():
+    return make_hro_general_config(
+        spatial_dim=2,
+        input_channels=1,
+        output_channels=1,
+        variant=HRO_VARIANT,
+        transient=False,
+    )
 
 
 def make_run_directory() -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    base = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / f"darcy_pilot_{stamp}"
+    base = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
+        f"darcy_{HRO_VARIANT}_{stamp}"
+    )
     base.mkdir(parents=True, exist_ok=False)
     return base
 
@@ -58,6 +75,42 @@ def write_json(path: Path, values: dict) -> None:
 
 
 def load_darcy_subset() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict]:
+    saved_source = os.environ.get("HRO_GENERAL_DATA_SOURCE_DIR")
+    if saved_source:
+        source_dir = Path(saved_source).resolve()
+        arrays_path = source_dir / "selected_data_and_predictions.npz"
+        selection_path = source_dir / "data_selection.json"
+        if not arrays_path.is_file() or not selection_path.is_file():
+            raise FileNotFoundError(
+                "offline Darcy source needs selected_data_and_predictions.npz "
+                "and data_selection.json"
+            )
+        with np.load(arrays_path, allow_pickle=False) as arrays:
+            coefficients = np.asarray(arrays["coefficients_32x32"], dtype=np.float32)
+            pressure = np.asarray(arrays["pressure_32x32"], dtype=np.float32)
+            query_coordinates = np.asarray(arrays["query_coordinates"], dtype=np.float32)
+            case_ids = np.asarray(arrays["selected_case_ids"], dtype=np.int64)
+        data_info = json.loads(selection_path.read_text(encoding="utf-8"))
+        if coefficients.shape != (CASE_COUNT, 32, 32) or pressure.shape != coefficients.shape:
+            raise ValueError("offline Darcy source fields do not match the 128-case 32x32 protocol")
+        if query_coordinates.shape != (32 * 32, 2):
+            raise ValueError(f"offline Darcy coordinates are invalid: {query_coordinates.shape}")
+        if case_ids.tolist() != data_info.get("selected_case_ids"):
+            raise ValueError("offline source case IDs do not match the saved selection record")
+        x_axis = np.unique(query_coordinates[:, 0])
+        y_axis = np.unique(query_coordinates[:, 1])
+        if len(x_axis) != 32 or len(y_axis) != 32:
+            raise ValueError("offline Darcy coordinates do not form the expected 32x32 grid")
+        if not (np.isfinite(coefficients).all() and np.isfinite(pressure).all()):
+            raise ValueError("offline Darcy fields contain non-finite values")
+        data_info = dict(data_info)
+        data_info["selected_case_ids"] = case_ids.tolist()
+        data_info["range_bytes_fetched"] = 0
+        data_info["range_transfer_seconds"] = 0.0
+        data_info["source_reused_from_run"] = str(source_dir)
+        data_info["source_read_mode"] = "existing local selected fields; no PDEBench download"
+        return coefficients, pressure, x_axis, y_axis, data_info
+
     rng = np.random.default_rng(SEED)
     window_start = int(rng.integers(0, 10_000 - CASE_COUNT + 1))
     case_ids = np.arange(window_start, window_start + CASE_COUNT, dtype=np.int64)
@@ -136,6 +189,7 @@ class Predictor:
         self.model = model
         self.adapter = adapter
         self.edges = edges
+        self.residual_baseline = None
 
     def __call__(self, coordinates: torch.Tensor, values: torch.Tensor,
                  times: torch.Tensor) -> torch.Tensor:
@@ -144,10 +198,13 @@ class Predictor:
             field_grid = self.model(grid, times)
             return self.adapter.sample(field_grid, coordinates)
         if self.name == "HRO-General":
-            return self.model(
+            prediction = self.model(
                 coordinates, values, coordinates, times,
                 edge_index=self.edges,
             )
+            if self.residual_baseline is not None:
+                prediction = prediction + self.residual_baseline(values).unsqueeze(1)
+            return prediction
         if self.name == "Graph operator":
             return self.model(
                 coordinates, values, coordinates, times,
@@ -162,22 +219,26 @@ def make_predictors(coordinates: torch.Tensor, bounds: tuple[tuple[float, float]
         spatial_dim=2, input_channels=1, output_channels=1,
         width=16, rank=24, fourier_bands=4, graph_layers=2, nearest_nodes=8,
     )
-    hro_config = HROGeneralConfig(
-        spatial_dim=2, input_channels=1, output_channels=1,
-        width=16, latent_tokens=8, attention_heads=4, attention_layers=2,
-        fourier_bands=4, event_types=4, local_graph_layers=1,
-    )
+    torch.manual_seed(SEED + 101)
+    hro_config = screen_hro_config()
+    hro_model = HROGeneralOperator(hro_config)
     adapter = RegularGridPointAdapter(
         (32, 32), bounds, neighbors=8, power=2.0,
     )
+    torch.manual_seed(SEED + 102)
+    fno_model = RegularGridFNO(
+        spatial_dim=2, input_channels=1, output_channels=1,
+        width=16, modes=8, layers=3, fourier_bands=4,
+    )
+    torch.manual_seed(SEED + 103)
+    deeponet_model = PointDeepONet(point_config)
+    torch.manual_seed(SEED + 104)
+    graph_model = GraphNeuralOperator(point_config)
     return [
-        Predictor("HRO-General", HROGeneralOperator(hro_config), edges=edges),
-        Predictor("FNO", RegularGridFNO(
-            spatial_dim=2, input_channels=1, output_channels=1,
-            width=16, modes=8, layers=3, fourier_bands=4,
-        ), adapter=adapter),
-        Predictor("DeepONet", PointDeepONet(point_config)),
-        Predictor("Graph operator", GraphNeuralOperator(point_config), edges=edges),
+        Predictor("HRO-General", hro_model, edges=edges),
+        Predictor("FNO", fno_model, adapter=adapter),
+        Predictor("DeepONet", deeponet_model),
+        Predictor("Graph operator", graph_model, edges=edges),
     ]
 
 
@@ -312,6 +373,7 @@ def run() -> dict:
         "objective": "One-seed pipeline and CPU-cost pilot; not a final benchmark result.",
         "task": "PDEBench 2D Darcy flow, beta=1.0",
         "methods": ["HRO-General", "FNO", "DeepONet", "Graph operator"],
+        "hro_variant": HRO_VARIANT,
         "each_method_receives_same_cases_and_query_points": True,
         "seed": SEED,
         "sample_count": CASE_COUNT,

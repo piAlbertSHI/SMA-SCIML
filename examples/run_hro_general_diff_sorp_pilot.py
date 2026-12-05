@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 import traceback
@@ -29,7 +30,10 @@ from SciML.models.operators.general_baselines import (
     RegularGridFNO,
     RegularGridPointAdapter,
 )
-from SciML.models.operators.hro_general import HROGeneralConfig, HROGeneralOperator
+from SciML.models.operators.hro_general import (
+    HROGeneralOperator,
+    make_hro_general_config,
+)
 
 
 FILE_ID = 133020
@@ -41,16 +45,63 @@ SPATIAL_STEP = 4
 TIME_INDICES = np.arange(10, 101, 10, dtype=np.int64)
 UPDATES = 200
 BATCH_SIZE = 8
+HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
+LOSS_MODE = os.environ.get("HRO_GENERAL_LOSS", "mse")
+if LOSS_MODE not in {"mse", "relative_l2"}:
+    raise ValueError(f"unsupported HRO_GENERAL_LOSS={LOSS_MODE!r}")
+
+
+def screen_hro_config():
+    return make_hro_general_config(
+        spatial_dim=1,
+        input_channels=1,
+        output_channels=1,
+        variant=HRO_VARIANT,
+        transient=True,
+    )
 
 
 def make_run_directory() -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    path = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / f"diff_sorp_pilot_{stamp}"
+    path = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
+        f"diff_sorp_{HRO_VARIANT}_{stamp}"
+    )
     path.mkdir(parents=True, exist_ok=False)
     return path
 
 
 def load_subset() -> tuple[np.ndarray, np.ndarray, dict]:
+    saved_source = os.environ.get("HRO_GENERAL_DATA_SOURCE_DIR")
+    if saved_source:
+        source_dir = Path(saved_source).resolve()
+        arrays_path = source_dir / "selected_data_and_predictions.npz"
+        selection_path = source_dir / "data_selection.json"
+        if not arrays_path.is_file() or not selection_path.is_file():
+            raise FileNotFoundError(
+                "offline diffusion-sorption source needs selected_data_and_predictions.npz "
+                "and data_selection.json"
+            )
+        with np.load(arrays_path, allow_pickle=False) as arrays:
+            initial = np.asarray(arrays["input_initial_fields"], dtype=np.float32)
+            selected = np.asarray(arrays["target_transient_fields"], dtype=np.float32)
+            case_ids = np.asarray(arrays["selected_case_ids"], dtype=np.int64)
+        info = json.loads(selection_path.read_text(encoding="utf-8"))
+        if initial.shape != (CASE_COUNT, 256, 1):
+            raise ValueError(f"offline diffusion-sorption input shape is invalid: {initial.shape}")
+        if selected.shape != (CASE_COUNT, len(TIME_INDICES), 256, 1):
+            raise ValueError(f"offline diffusion-sorption target shape is invalid: {selected.shape}")
+        if case_ids.tolist() != info.get("selected_case_ids"):
+            raise ValueError("offline source case IDs do not match the saved selection record")
+        if not (np.isfinite(initial).all() and np.isfinite(selected).all()):
+            raise ValueError("offline source fields contain non-finite values")
+        info = dict(info)
+        info["selected_case_ids"] = case_ids.tolist()
+        info["range_bytes_fetched"] = 0
+        info["range_transfer_seconds"] = 0.0
+        info["source_reused_from_run"] = str(source_dir)
+        info["source_read_mode"] = "existing local selected fields; no PDEBench download"
+        return initial, selected, info
+
     window_start = int(np.random.default_rng(SEED).integers(0, 10_000 - CASE_COUNT + 1))
     case_ids = np.arange(window_start, window_start + CASE_COUNT, dtype=np.int64)
     remote = HTTPRangeFile(
@@ -106,21 +157,25 @@ def make_models(coordinates: torch.Tensor):
         spatial_dim=1, input_channels=1, output_channels=1,
         width=16, rank=24, fourier_bands=4, graph_layers=2, nearest_nodes=8,
     )
-    hro_config = HROGeneralConfig(
-        spatial_dim=1, input_channels=1, output_channels=1,
-        width=16, latent_tokens=8, attention_heads=4, attention_layers=2,
-        fourier_bands=4, event_types=4, local_graph_layers=1,
-    )
+    torch.manual_seed(SEED + 101)
+    hro_config = screen_hro_config()
+    hro_model = HROGeneralOperator(hro_config)
     edges = graph_edges(coordinates)
     adapter = RegularGridPointAdapter((256,), ((0.0, 1.0),), neighbors=8, power=2.0)
+    torch.manual_seed(SEED + 102)
+    fno_model = RegularGridFNO(
+        spatial_dim=1, input_channels=1, output_channels=1,
+        width=16, modes=8, layers=3, fourier_bands=4,
+    )
+    torch.manual_seed(SEED + 103)
+    deeponet_model = PointDeepONet(config)
+    torch.manual_seed(SEED + 104)
+    graph_model = GraphNeuralOperator(config)
     return [
-        Predictor("HRO-General", HROGeneralOperator(hro_config), edges=edges),
-        Predictor("FNO", RegularGridFNO(
-            spatial_dim=1, input_channels=1, output_channels=1,
-            width=16, modes=8, layers=3, fourier_bands=4,
-        ), adapter=adapter),
-        Predictor("DeepONet", PointDeepONet(config)),
-        Predictor("Graph operator", GraphNeuralOperator(config), edges=edges),
+        Predictor("HRO-General", hro_model, edges=edges),
+        Predictor("FNO", fno_model, adapter=adapter),
+        Predictor("DeepONet", deeponet_model),
+        Predictor("Graph operator", graph_model, edges=edges),
     ]
 
 
@@ -198,6 +253,8 @@ def fit(
     train_indices: torch.Tensor,
     validation_indices: torch.Tensor,
     run_dir: Path,
+    target_mean: torch.Tensor,
+    target_scale: torch.Tensor,
 ) -> dict:
     torch.manual_seed(SEED)
     predictor.model.train()
@@ -214,7 +271,16 @@ def fit(
         optimizer.zero_grad(set_to_none=True)
         prediction = predict_group(predictor, coordinates, inputs, times, indices)
         target = targets.index_select(0, indices)
-        loss = torch.mean((prediction - target).square())
+        if LOSS_MODE == "relative_l2":
+            prediction_native = prediction * target_scale + target_mean
+            target_native = target * target_scale + target_mean
+            delta = prediction_native - target_native
+            loss = torch.mean(
+                torch.linalg.vector_norm(delta, dim=(1, 2, 3))
+                / torch.linalg.vector_norm(target_native, dim=(1, 2, 3)).clamp_min(1e-12)
+            )
+        else:
+            loss = torch.mean((prediction - target).square())
         if not torch.isfinite(loss):
             raise FloatingPointError(f"{predictor.name} produced a non-finite training loss")
         loss.backward()
@@ -225,9 +291,19 @@ def fit(
                 val_prediction = predict_group(
                     predictor, coordinates, inputs, times, validation_indices
                 )
-                val_loss = torch.mean(
-                    (val_prediction - targets.index_select(0, validation_indices)).square()
-                ).item()
+                val_target = targets.index_select(0, validation_indices)
+                if LOSS_MODE == "relative_l2":
+                    val_prediction_native = val_prediction * target_scale + target_mean
+                    val_target_native = val_target * target_scale + target_mean
+                    val_delta = val_prediction_native - val_target_native
+                    val_loss = torch.mean(
+                        torch.linalg.vector_norm(val_delta, dim=(1, 2, 3))
+                        / torch.linalg.vector_norm(
+                            val_target_native, dim=(1, 2, 3)
+                        ).clamp_min(1e-12)
+                    ).item()
+                else:
+                    val_loss = torch.mean((val_prediction - val_target).square()).item()
             predictor.model.train()
             if val_loss < best_loss:
                 best_loss = val_loss
@@ -245,6 +321,7 @@ def fit(
         "updates": UPDATES,
         "best_update": best_update,
         "best_validation_mse_standardized": best_loss,
+        "loss_mode": LOSS_MODE,
         "training_seconds": round(time.perf_counter() - start, 3),
         "parameters": sum(parameter.numel() for parameter in predictor.model.parameters()),
         "checkpoint": checkpoint.name,
@@ -259,6 +336,7 @@ def run() -> dict:
         "objective": "One-seed transient-task pipeline and CPU-cost pilot; not a final benchmark result.",
         "task": "PDEBench 1D diffusion-sorption",
         "methods": ["HRO-General", "FNO", "DeepONet", "Graph operator"],
+        "hro_variant": HRO_VARIANT,
         "same_case_ids_split_and_query_points_for_all_methods": True,
         "seed": SEED,
         "sample_count": CASE_COUNT,
@@ -268,6 +346,7 @@ def run() -> dict:
         "spatial_subsample_step": SPATIAL_STEP,
         "target_time_indices": TIME_INDICES.tolist(),
         "normalization": "global input/output mean and standard deviation fit on training cases only",
+        "loss_mode": LOSS_MODE,
         "physical_solver_calls": 0,
         "full_dataset_download": False,
         "arxiv_edits": 0,
@@ -310,6 +389,14 @@ def run() -> dict:
 
         torch.manual_seed(SEED)
         predictors = make_models(coordinates)
+        if HRO_VARIANT in {
+            "capacity_transient_residual", "capacity_local_skip_field_residual"
+        }:
+            for predictor in predictors:
+                if predictor.name == "HRO-General":
+                    predictor.residual_baseline = lambda values, x_scale=input_scale, x_mean=input_mean, y_mean=target_mean, y_scale=target_scale: (
+                        values * x_scale + x_mean - y_mean
+                    ) / y_scale
         results = {
             "protocol": protocol,
             "data": data_info,
@@ -332,7 +419,7 @@ def run() -> dict:
         for predictor in predictors:
             training = fit(
                 predictor, coordinates, inputs, targets, times,
-                train_indices, validation_indices, run_dir,
+                train_indices, validation_indices, run_dir, target_mean, target_scale,
             )
             checkpoint_path = run_dir / training["checkpoint"]
             loaded_state = torch.load(checkpoint_path, map_location="cpu", weights_only=True)

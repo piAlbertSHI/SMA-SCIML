@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 import traceback
@@ -34,7 +35,10 @@ from SciML.models.operators.general_baselines import (
     RegularGridFNO,
     RegularGridPointAdapter,
 )
-from SciML.models.operators.hro_general import HROGeneralConfig, HROGeneralOperator
+from SciML.models.operators.hro_general import (
+    HROGeneralOperator,
+    make_hro_general_config,
+)
 
 
 FILE_ID = 133021
@@ -47,18 +51,67 @@ GRID_STEP = 4
 TIME_INDICES = np.arange(10, 101, 10, dtype=np.int64)
 UPDATES = 200
 BATCH_SIZE = 4
+HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
+
+
+def screen_hro_config():
+    return make_hro_general_config(
+        spatial_dim=2,
+        input_channels=1,
+        output_channels=1,
+        variant=HRO_VARIANT,
+        transient=True,
+    )
 
 
 def make_run_directory() -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
-        f"shallow_water_pilot_{stamp}"
+        f"shallow_water_{HRO_VARIANT}_{stamp}"
     )
     path.mkdir(parents=True, exist_ok=False)
     return path
 
 
 def load_subset() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict]:
+    saved_source = os.environ.get("HRO_GENERAL_DATA_SOURCE_DIR")
+    if saved_source:
+        source_dir = Path(saved_source).resolve()
+        arrays_path = source_dir / "selected_data_and_predictions.npz"
+        selection_path = source_dir / "data_selection.json"
+        if not arrays_path.is_file() or not selection_path.is_file():
+            raise FileNotFoundError(
+                "offline shallow-water source needs selected_data_and_predictions.npz "
+                "and data_selection.json"
+            )
+        with np.load(arrays_path, allow_pickle=False) as arrays:
+            initial = np.asarray(arrays["input_initial_fields"], dtype=np.float32)
+            future = np.asarray(arrays["target_transient_fields"], dtype=np.float32)
+            query_coordinates = np.asarray(arrays["query_coordinates"], dtype=np.float32)
+            case_ids = np.asarray(arrays["selected_case_ids"], dtype=np.int64)
+        data_info = json.loads(selection_path.read_text(encoding="utf-8"))
+        if initial.shape != (CASE_COUNT, 32, 32, 1):
+            raise ValueError(f"offline source initial-field shape is invalid: {initial.shape}")
+        if future.shape != (CASE_COUNT, len(TIME_INDICES), 32, 32, 1):
+            raise ValueError(f"offline source target-field shape is invalid: {future.shape}")
+        if query_coordinates.shape != (32 * 32, 2):
+            raise ValueError(f"offline source query-coordinate shape is invalid: {query_coordinates.shape}")
+        if case_ids.tolist() != data_info.get("selected_case_ids"):
+            raise ValueError("offline source case IDs do not match the saved selection record")
+        x_axis = np.unique(query_coordinates[:, 0])
+        y_axis = np.unique(query_coordinates[:, 1])
+        if len(x_axis) != 32 or len(y_axis) != 32:
+            raise ValueError("offline source query grid is not the expected 32x32 grid")
+        if not (np.isfinite(initial).all() and np.isfinite(future).all()):
+            raise ValueError("offline source fields contain non-finite values")
+        data_info = dict(data_info)
+        data_info["selected_case_ids"] = case_ids.tolist()
+        data_info["range_bytes_fetched"] = 0
+        data_info["range_transfer_seconds"] = 0.0
+        data_info["source_reused_from_run"] = str(source_dir)
+        data_info["source_read_mode"] = "existing local selected fields; no PDEBench download"
+        return initial, future, x_axis, y_axis, data_info
+
     case_ids = np.arange(CASE_START, CASE_START + CASE_COUNT, dtype=np.int64)
     remote = HTTPRangeFile(
         FILE_ID,
@@ -143,37 +196,34 @@ def make_models(coordinates: torch.Tensor, bounds: tuple[tuple[float, float], ..
         graph_layers=2,
         nearest_nodes=8,
     )
-    hro_config = HROGeneralConfig(
+    torch.manual_seed(SEED + 101)
+    hro_config = screen_hro_config()
+    hro_model = HROGeneralOperator(hro_config)
+    edges = graph_edges(coordinates)
+    adapter = RegularGridPointAdapter((32, 32), bounds, neighbors=8, power=2.0)
+    torch.manual_seed(SEED + 102)
+    fno_model = RegularGridFNO(
         spatial_dim=2,
         input_channels=1,
         output_channels=1,
         width=16,
-        latent_tokens=8,
-        attention_heads=4,
-        attention_layers=2,
+        modes=8,
+        layers=3,
         fourier_bands=4,
-        event_types=4,
-        local_graph_layers=1,
     )
-    edges = graph_edges(coordinates)
-    adapter = RegularGridPointAdapter((32, 32), bounds, neighbors=8, power=2.0)
+    torch.manual_seed(SEED + 103)
+    deeponet_model = PointDeepONet(config)
+    torch.manual_seed(SEED + 104)
+    graph_model = GraphNeuralOperator(config)
     return [
-        Predictor("HRO-General", HROGeneralOperator(hro_config), edges=edges),
+        Predictor("HRO-General", hro_model, edges=edges),
         Predictor(
             "FNO",
-            RegularGridFNO(
-                spatial_dim=2,
-                input_channels=1,
-                output_channels=1,
-                width=16,
-                modes=8,
-                layers=3,
-                fourier_bands=4,
-            ),
+            fno_model,
             adapter=adapter,
         ),
-        Predictor("DeepONet", PointDeepONet(config)),
-        Predictor("Graph operator", GraphNeuralOperator(config), edges=edges),
+        Predictor("DeepONet", deeponet_model),
+        Predictor("Graph operator", graph_model, edges=edges),
     ]
 
 
@@ -314,6 +364,7 @@ def run() -> dict:
         "objective": "One-seed transient-task pipeline and CPU-cost pilot; not a final benchmark result.",
         "task": "PDEBench 2D radial dam-break shallow-water",
         "methods": ["HRO-General", "FNO", "DeepONet", "Graph operator"],
+        "hro_variant": HRO_VARIANT,
         "same_case_ids_split_and_query_points_for_all_methods": True,
         "seed": SEED,
         "sample_count": CASE_COUNT,
@@ -367,6 +418,12 @@ def run() -> dict:
 
         torch.manual_seed(SEED)
         predictors = make_models(coordinates, bounds)
+        if HRO_VARIANT == "capacity_transient_residual":
+            for predictor in predictors:
+                if predictor.name == "HRO-General":
+                    predictor.residual_baseline = lambda values, x_scale=input_scale, x_mean=input_mean, y_mean=target_mean, y_scale=target_scale: (
+                        values * x_scale + x_mean - y_mean
+                    ) / y_scale
         results = {
             "protocol": protocol,
             "data": data_info,
