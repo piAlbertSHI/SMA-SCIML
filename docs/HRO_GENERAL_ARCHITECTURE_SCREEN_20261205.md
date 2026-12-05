@@ -59,6 +59,12 @@ HRO value on this view, but the 16-neighbor version is the better cost-aware
 choice because the extra improvement is only 0.00150 relative L2 for a larger
 local gather.
 
+As a first density-transfer check, the 16-neighbor version was rerun with 256
+input samples and 1024 continuous query points. HRO scored 0.20966 and FNO
+0.15486, compared with 0.21212 and 0.14659 under the 512/512 view. The HRO
+score stayed stable while the FNO score changed with the rasterization view;
+this is useful transfer evidence, but it is not a held-out geometry benchmark.
+
 Increasing the shared diffusion-sorption budget from 200 to 400 updates lowered
 HRO from 0.01551 to 0.01056, while FNO also improved from 0.01008 to 0.00662.
 The extra updates therefore improve convergence but do not change the ranking.
@@ -90,6 +96,6 @@ generalization unless the geometry itself is held out.
 
 ## Reproduction and evidence
 
-The model variants are selected with `HRO_GENERAL_VARIANT` in the PDEBench pilot scripts. Existing sampled fields can be reused with `HRO_GENERAL_DATA_SOURCE_DIR`. The matched matrix is under `.batch_runtime/hro_general_operator_20261204/matched_seed_screen_20261205/`; the relative-coordinate follow-up is under `.batch_runtime/hro_general_operator_20261204/relative_local_screen_20261205/`; the corrected residual diagnostic is under `.batch_runtime/hro_general_operator_20261204/residual_corrected_screen_20261205/`. The combined local-path runs are `darcy_capacity_local_skip_field_20261205T130232Z`, `shallow_water_capacity_local_skip_field_20261205T130840Z`, `diff_sorp_capacity_local_skip_field_20261205T131610Z`, and `darcy_sampling_capacity_local_skip_field_20261205T125934Z`. The 16- and 24-neighbor Darcy sampling runs are `darcy_sampling_capacity_local_skip_field_wide_stencil_20261205T134700Z` and `darcy_sampling_capacity_local_skip_field_wider_stencil_20261205T135203Z`. The relative-L2 diffusion run is `diff_sorp_capacity_local_skip_field_20261205T132033Z`. The corrected residual run is `diff_sorp_capacity_local_skip_field_residual_20261205T133019Z`; the earlier baseline-reinjection failure remains separately retained. All completed comparison runs passed checkpoint replay, and no run called a physical solver.
+The model variants are selected with `HRO_GENERAL_VARIANT` in the PDEBench pilot scripts. Existing sampled fields can be reused with `HRO_GENERAL_DATA_SOURCE_DIR`; the sampling counts are controlled by `HRO_GENERAL_INPUT_POINTS` and `HRO_GENERAL_QUERY_POINTS`. The matched matrix is under `.batch_runtime/hro_general_operator_20261204/matched_seed_screen_20261205/`; the relative-coordinate follow-up is under `.batch_runtime/hro_general_operator_20261204/relative_local_screen_20261205/`; the corrected residual diagnostic is under `.batch_runtime/hro_general_operator_20261204/residual_corrected_screen_20261205/`. The combined local-path runs are `darcy_capacity_local_skip_field_20261205T130232Z`, `shallow_water_capacity_local_skip_field_20261205T130840Z`, `diff_sorp_capacity_local_skip_field_20261205T131610Z`, and `darcy_sampling_capacity_local_skip_field_20261205T125934Z`. The 16- and 24-neighbor Darcy sampling runs are `darcy_sampling_capacity_local_skip_field_wide_stencil_20261205T134700Z` and `darcy_sampling_capacity_local_skip_field_wider_stencil_20261205T135203Z`; the 256-input/1024-query transfer run is `darcy_sampling_capacity_local_skip_field_wide_stencil_20261205T143600Z`. The relative-L2 diffusion run is `diff_sorp_capacity_local_skip_field_20261205T132033Z`. The corrected residual run is `diff_sorp_capacity_local_skip_field_residual_20261205T133019Z`; the earlier baseline-reinjection failure remains separately retained. All completed comparison runs passed checkpoint replay, and no run called a physical solver.
 
 This update changes local research code and records only. It does not modify the arXiv manuscript or GitHub.

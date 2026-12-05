@@ -46,8 +46,10 @@ UPDATES = 200
 BATCH_SIZE = 8
 HRO_VARIANT = os.environ.get("HRO_GENERAL_VARIANT", "control")
 LOSS_MODE = os.environ.get("HRO_GENERAL_LOSS", "mse")
-INPUT_POINT_COUNT = 512
-QUERY_POINT_COUNT = 512
+INPUT_POINT_COUNT = int(os.environ.get("HRO_GENERAL_INPUT_POINTS", "512"))
+QUERY_POINT_COUNT = int(os.environ.get("HRO_GENERAL_QUERY_POINTS", "512"))
+if INPUT_POINT_COUNT < 8 or QUERY_POINT_COUNT < 1:
+    raise ValueError("sampling point counts are invalid")
 SOURCE_RUN = ROOT / ".batch_runtime" / "hro_general_operator_20261204" / (
     "darcy_pilot_20261204T195820Z"
 )
