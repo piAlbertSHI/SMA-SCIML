@@ -65,6 +65,11 @@ The extra updates therefore improve convergence but do not change the ranking.
 The 400-update run is retained as a budget-sensitivity result, not as the main
 screen because it costs roughly twice as much CPU.
 
+Two temporal variants were also screened on the same diffusion-sorption split.
+A direct time-conditioned branch combined with the local path scored 0.01825;
+a learned time gate on the local path scored 0.01675. Both are worse than the
+ungated local path at 0.01551, so they remain negative ablations.
+
 ## Transient residual diagnostic
 
 A separate residual-output screen was run on the two transient tasks. The first implementation mixed input and target normalization scales; those scores are invalid and retained only as failed implementation evidence. After correcting the baseline conversion, the residual-only HRO scored 0.12835 on diffusion-sorption and 0.10789 on shallow water. Both are worse than the capacity HRO and FNO. The residual path therefore does not advance as a candidate in its current form. Static Darcy was not given a transient residual head.

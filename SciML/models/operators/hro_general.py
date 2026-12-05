@@ -38,6 +38,7 @@ class HROGeneralConfig:
     local_raw_field: bool = False
     local_raw_output: bool = False
     local_relative_fourier: bool = False
+    local_time_gate: bool = False
     residual_output: bool = False
     local_neighbors: int = 8
 
@@ -110,6 +111,7 @@ def make_hro_general_config(
         "capacity_local_skip_field_wide_stencil",
         "capacity_local_skip_field_wider_stencil",
         "capacity_direct_time_local_skip_field",
+        "capacity_local_skip_field_time_gate",
         "capacity_local_skip_field_residual",
         "capacity_local_output",
         "capacity_local_fourier_field",
@@ -129,13 +131,15 @@ def make_hro_general_config(
         local_query_skip=variant in {
             "capacity_local_skip", "capacity_local_skip_field",
             "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
-            "capacity_local_skip_field_residual", "capacity_direct_time_local_skip_field"
+            "capacity_local_skip_field_residual", "capacity_direct_time_local_skip_field",
+            "capacity_local_skip_field_time_gate",
         },
         local_query_relative=variant in {
             "capacity_local_relative", "capacity_local_field", "capacity_local_skip_field",
             "capacity_local_skip_field_residual", "capacity_local_skip_field_wide_stencil",
             "capacity_local_skip_field_wider_stencil",
             "capacity_direct_time_local_skip_field",
+            "capacity_local_skip_field_time_gate",
             "capacity_local_output",
             "capacity_local_fourier_field",
         },
@@ -149,10 +153,12 @@ def make_hro_general_config(
             "capacity_local_skip_field_wide_stencil", "capacity_local_skip_field_wider_stencil",
             "capacity_local_skip_field_residual",
             "capacity_direct_time_local_skip_field",
+            "capacity_local_skip_field_time_gate",
             "capacity_local_fourier_field"
         },
         local_raw_output=variant == "capacity_local_output",
         local_relative_fourier=variant == "capacity_local_fourier_field",
+        local_time_gate=variant == "capacity_local_skip_field_time_gate",
         residual_output=variant in {
             "capacity_transient_residual", "capacity_local_skip_field_residual"
         } and transient,
@@ -458,6 +464,15 @@ class HROGeneralOperator(nn.Module):
         else:
             self.local_raw_output_lift = None
             self.local_raw_output_scale = None
+        if c.local_time_gate:
+            self.local_time_gate_lift = nn.Sequential(
+                nn.Linear(1, c.width), nn.GELU(), nn.Linear(c.width, 1)
+            )
+            # Start at an identity multiplier: 2*sigmoid(0) = 1.
+            nn.init.zeros_(self.local_time_gate_lift[-1].weight)
+            nn.init.zeros_(self.local_time_gate_lift[-1].bias)
+        else:
+            self.local_time_gate_lift = None
         self.output_head = nn.Sequential(
             nn.Linear(c.width, c.width), nn.GELU(), nn.Linear(c.width, c.output_channels)
         )
@@ -621,6 +636,11 @@ class HROGeneralOperator(nn.Module):
             projected = self.parameter_projection(parameters.to(query_coordinates))
             parts.append(projected[:, None, :].expand(-1, queries, -1))
         query_features = torch.cat(parts, dim=-1)
+        local_time_gate = None
+        if self.local_time_gate_lift is not None:
+            local_time_gate = 2.0 * torch.sigmoid(
+                self.local_time_gate_lift(time_coordinates)
+            )
         query = self.query_lift(query_features) + context[:, None, :]
         attended, _ = self.query_attention(query, tokens, tokens, need_weights=False)
         fused = query + attended
@@ -643,7 +663,10 @@ class HROGeneralOperator(nn.Module):
                 skip_features = local_features[-1]
             else:
                 skip_features = local_features
-            fused = fused + torch.sigmoid(self.local_skip_scale) * self.local_skip_projection(skip_features)
+            skip_context = self.local_skip_projection(skip_features)
+            if local_time_gate is not None:
+                skip_context = skip_context * local_time_gate
+            fused = fused + torch.sigmoid(self.local_skip_scale) * skip_context
         if self.local_relative_lift is not None:
             if local_features is None:
                 raise RuntimeError("relative local query path requires local stencil features")
@@ -663,6 +686,8 @@ class HROGeneralOperator(nn.Module):
             scores = scores.masked_fill(~local_valid, torch.finfo(scores.dtype).min)
             local_weights = torch.softmax(scores, dim=-1)
             local_context = torch.sum(local_weights[..., None] * local_values, dim=-2)
+            if local_time_gate is not None:
+                local_context = local_context * local_time_gate
             fused = fused + torch.sigmoid(self.local_relative_scale) * local_context
         if self.local_raw_output_lift is not None:
             if local_features is None or local_features[4] is None:
@@ -675,6 +700,8 @@ class HROGeneralOperator(nn.Module):
             raw_weights = raw_weights.masked_fill(~local_valid, 0.0)
             raw_weights = raw_weights / raw_weights.sum(dim=-1, keepdim=True).clamp_min(1e-12)
             raw_context = torch.sum(raw_weights[..., None] * raw_latent, dim=-2)
+            if local_time_gate is not None:
+                raw_context = raw_context * local_time_gate
             fused = fused + torch.sigmoid(self.local_raw_output_scale) * raw_context
         output = self.output_head(self.query_norm(fused))
         if self.config.residual_output:
