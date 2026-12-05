@@ -1,0 +1,65 @@
+{
+  "study": "HRO-General cross-PDE operator pilot",
+  "date": "2026-12-04",
+  "status": "three one-seed pilots plus one sampling-transfer diagnostic completed",
+  "methods": ["HRO-General", "FNO", "DeepONet", "Graph operator"],
+  "common_update_budget": 200,
+  "physical_solver_calls": 0,
+  "github_pushes": 0,
+  "arxiv_edits": 0,
+  "pilots": {
+    "diffusion_sorption": {
+      "run_bundle": ".batch_runtime/hro_general_operator_20261204/diff_sorp_pilot_20261204T202329Z",
+      "case_window": [9829, 9892],
+      "resolution": "256 spatial points; 10 future times",
+      "test_cases": 13,
+      "relative_l2_mean": {
+        "HRO-General": 0.04756743231644997,
+        "FNO": 0.019055380342671506,
+        "DeepONet": 0.0818799097950642,
+        "Graph operator": 0.06202741597707455
+      },
+      "replay": "passed"
+    },
+    "darcy_beta1": {
+      "run_bundle": ".batch_runtime/hro_general_operator_20261204/darcy_pilot_20261204T195820Z",
+      "case_window": [3026, 3153],
+      "resolution": "32x32 grid; static terminal query",
+      "test_cases": 25,
+      "relative_l2_mean": {
+        "HRO-General": 0.4012,
+        "FNO": 0.2270,
+        "DeepONet": 0.4235,
+        "Graph operator": 0.5501
+      },
+      "replay": "passed"
+    },
+    "radial_dam_break": {
+      "run_bundle": ".batch_runtime/hro_general_operator_20261204/shallow_water_pilot_20261204T235705Z",
+      "case_window": [30, 93],
+      "resolution": "32x32 grid; 10 future times",
+      "test_cases": 13,
+      "relative_l2_mean": {
+        "HRO-General": 0.0807653023646428,
+        "FNO": 0.02128822557055033,
+        "DeepONet": 0.08774203807115555,
+        "Graph operator": 0.06007481624300663
+      },
+      "replay": "passed"
+    },
+    "darcy_sampling_view": {
+      "run_bundle": ".batch_runtime/hro_general_operator_20261204/darcy_sampling_view_20261205T002638Z",
+      "case_window": [3026, 3153],
+      "resolution": "512 irregular input nodes; 512 continuous query points",
+      "test_cases": 25,
+      "relative_l2_mean": {
+        "HRO-General": 0.40208551347255705,
+        "FNO": 0.24535735219717025,
+        "DeepONet": 0.4259426128864288,
+        "Graph operator": 0.5400848788022995
+      },
+      "replay": "passed"
+    }
+  },
+  "interpretation_boundary": "Single-seed bounded windows validate the shared interface and provide cost anchors; they do not establish a final ranking, SOTA claim, or unseen-geometry generalization."
+}

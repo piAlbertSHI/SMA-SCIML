@@ -6,6 +6,14 @@ from .metrics import operator_metrics, training_temperature_range
 from .spectral import SpectralResidualBaseline
 from .fno2d import FNO2DConfig, SpaceTimeFNO2d, SpectralConv2d
 from .graph_operator import GraphOperatorConfig, GraphMessageLayer, PathGraphSpaceTimeOperator
+from .hro_general import HROGeneralConfig, HROGeneralOperator
+from .general_baselines import (
+    PointOperatorConfig,
+    PointDeepONet,
+    GraphNeuralOperator,
+    RegularGridFNO,
+    RegularGridPointAdapter,
+)
 
 __all__ = [
     "OperatorBatch",
@@ -21,4 +29,11 @@ __all__ = [
     "GraphOperatorConfig",
     "GraphMessageLayer",
     "PathGraphSpaceTimeOperator",
+    "HROGeneralConfig",
+    "HROGeneralOperator",
+    "PointOperatorConfig",
+    "PointDeepONet",
+    "GraphNeuralOperator",
+    "RegularGridFNO",
+    "RegularGridPointAdapter",
 ]
