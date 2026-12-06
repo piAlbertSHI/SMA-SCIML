@@ -12,7 +12,7 @@ The project has two related data contracts. The archived 63-case HDF5 contains e
 - The archive contains aggregate SMA-state and internal-fluid energy terms and several residual fields. The three system-residual fields are numerically identical in this export, so their independence has not been established.
 - The largest internal-endpoint to named-port temperature gap is about `13 K`. A field endpoint therefore cannot define port ownership by itself.
 
-- `v12-learning-existing63-20260910` 包含 63 个工况和 63 个第一循环，每个循环均有第 2 阶段和第 4 阶段换热记录。
+- `v12-learning-existing63-20260910` 包含 63 个工况和 63 个第一循环，每个循环均有放热阶段和冷却阶段换热记录。
 - 每个换热阶段包含 50 点局部时间、实际质量流量和压力指令轨迹、HTF 进出口温度，以及 `50 × 101` 的内部 HTF 温度场。
 - 已存储性能项包括 `Qcool_J`、`W1_J`、`Wunload_recovered_J`、分阶段泵功、总功和 COP。归档中恒等关系 `Wtotal_for_COP = W1 + Wunload_recovered + Wpump` 的最大残差为 `0 J`，泵功分阶段求和最大残差为 `2.17 × 10⁻¹⁹ J`。
 - 归档包含 SMA 状态能量和内部流体能量的聚合项，以及多个残差字段。三个系统残差字段在该导出中数值完全相同，因此尚未证明它们来自独立来源。

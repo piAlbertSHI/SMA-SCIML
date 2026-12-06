@@ -32,7 +32,7 @@ For the 54 accepted pairs, stage 1 loading fields are elementwise identical. Dif
 
 The accepted pairs are unevenly distributed between the Parameter groups (49 versus 5), so group-specific values should be read with their sample counts. The cooling stage mean future RMS temperature difference is 0.1155 K for Parameter 1 (**n = 49**) and 0.2455 K for Parameter 2 (**n = 5**) on the SMA field; for the internal fluid field it is 0.1942 K and 0.3986 K, respectively. These small samples are descriptive and are not evidence of a calibrated material effect.
 
-有效配对在两个 Parameter 组之间分布不均（49 对比 5），分组数值应结合样本量解读。第 4 阶段 SMA 温度场的平均后续 RMS 差异：Parameter 1（**n = 49**）为 0.1155 K，Parameter 2（**n = 5**）为 0.2455 K；管内流体温度场分别为 0.1942 K 和 0.3986 K。小样本分组仅作描述，不能据此认定材料效应已被校准。
+有效配对在两个 Parameter 组之间分布不均（49 对比 5），分组数值应结合样本量解读。冷却阶段 SMA 温度场的平均后续 RMS 差异：Parameter 1（**n = 49**）为 0.1155 K，Parameter 2（**n = 5**）为 0.2455 K；管内流体温度场分别为 0.1942 K 和 0.3986 K。小样本分组仅作描述，不能据此认定材料效应已被校准。
 
 These are archive-to-archive field discrepancies, not model prediction errors. Cycle-level labels also differ: the paired difference RMSE is 0.207 J for cooling energy and 0.0451 for COP, while loading work is unchanged. The metrics summarize solver-version sensitivity; they do not establish which version is more physically accurate.
 
@@ -40,7 +40,7 @@ These are archive-to-archive field discrepancies, not model prediction errors. C
 
 Selected archived energy terms show the same pattern. For cooling stage, the mean SMA-to-fluid heat term changes by +0.00669 J (pair-difference RMSE 0.207 J); the recorded system energy residual changes by −0.0436 J on average (difference RMSE 0.0734 J). The sampled signed mass transfer changes by −2.1×10⁻⁵ kg on average, and sampled hydraulic work by −5.67×10⁻⁴ J. These are comparisons of archived outputs; they do not replace an independent energy-boundary audit or establish new energy closure.
 
-选取的归档能量项也呈现相同模式。第 4 阶段 SMA 到流体的热量项平均变化为 +0.00669 J（配对差值 RMSE 为 0.207 J）；记录的系统能量残差平均变化为 −0.0436 J（差值 RMSE 为 0.0734 J）。采样有符号质量传递平均变化为 −2.1×10⁻⁵ kg，采样液压功平均变化为 −5.67×10⁻⁴ J。这些是归档输出对照，不能替代独立的能量边界审计，也不能证明新的能量闭合结论。
+选取的归档能量项也呈现相同模式。冷却阶段 SMA 到流体的热量项平均变化为 +0.00669 J（配对差值 RMSE 为 0.207 J）；记录的系统能量残差平均变化为 −0.0436 J（差值 RMSE 为 0.0734 J）。采样有符号质量传递平均变化为 −2.1×10⁻⁵ kg，采样液压功平均变化为 −5.67×10⁻⁴ J。这些是归档输出对照，不能替代独立的能量边界审计，也不能证明新的能量闭合结论。
 
 ## Why the outputs differ / 差异来源
 

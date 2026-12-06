@@ -12,11 +12,11 @@ The sealed historical state snapshot preserves 118 stage transitions and explici
 - authority between recorded stage-start state and requested defaults
 - transition ownership for heat-rejection stage→3, cooling stage→5 and cooling stage→next-cycle stage 1
 
-- 第 4 阶段传入下一循环的状态归属
+- 冷却阶段传入下一循环的状态归属
 - 隐藏管路、侧路和流体储能归属
 - 非活动占位字段的使用规则
 - 记录阶段起点状态与请求默认值之间的优先级
-- 第 2→3、第 4→5 和第 4→下一循环第 1 阶段的转移归属
+- 放热阶段→第 3 阶段、冷却阶段→第 5 阶段以及冷却阶段→下一循环第 1 阶段的转移归属
 
 The blank-manifest audit is [audit.json](../evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json). It reports the observed transition structure while keeping the autonomous restart claim closed.
 

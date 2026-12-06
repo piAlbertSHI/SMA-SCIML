@@ -85,7 +85,7 @@ The original FNO2D fit used raw-unit entry temperatures, so its **3.518 ± 0.271
 
 ![Temperature-field model comparison / 温度场模型对照](../assets/operator_comparison.png)
 
-| Model / 模型 | S2 SMA (K) | S2 fluid / 流体 (K) | S4 SMA (K) | S4 fluid / 流体 (K) |
+| Model / 模型 | Heat-rejection-stage SMA (K) | Heat-rejection-stage fluid / 放热阶段流体 (K) | Cooling-stage SMA (K) | Cooling-stage fluid / 冷却阶段流体 (K) |
 |---|---:|---:|---:|---:|
 | DeepONet, three-seed mean / 三种子均值 | 0.570 | 0.826 | 0.603 | 0.572 |
 | Spatial Fourier, three-seed mean / 三种子均值 | 0.753 | 1.598 | **0.415** | 0.833 |

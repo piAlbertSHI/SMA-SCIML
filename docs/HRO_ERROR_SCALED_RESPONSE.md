@@ -101,7 +101,7 @@ python -m examples.risk_limited_report --output demo-output-response
 
 Load a listed checkpoint with `RiskLimitedRelaxationOperator.load`; each is self-contained. The recommendation preserves all three fixed seeds and does not select a best test seed. Field accuracy must remain distinct from state accuracy.
 
-扩充入口接受 NPZ，包含一维 Unicode 数组 `case_ids[N]` 和数值数组 `initial[N,515]`、`control[N,9]`、`states[N,5C-1,515]`、`fields[N,2C,2,50,101]`。N 为工况数，C 为该批共同循环数。在每个循环内，场按第二、冷却阶段排列，通道依次为 SMA、流体。控制量依次为半径 m、厚度 m、压力 Pa、冲洗比、换热时长 s、两种材料标识、加载温度 K 和卸载温度 K。以 JSON 字符串列表选择至少三个独立拟合工况。[控制量定义](../SciML/models/v12/learning_historical_rollout.py)
+扩充入口接受 NPZ，包含一维 Unicode 数组 `case_ids[N]` 和数值数组 `initial[N,515]`、`control[N,9]`、`states[N,5C-1,515]`、`fields[N,2C,2,50,101]`。N 为工况数，C 为该批共同循环数。在每个循环内，场按放热阶段、冷却阶段排列，通道依次为 SMA、流体。控制量依次为半径 m、厚度 m、压力 Pa、冲洗比、换热时长 s、两种材料标识、加载温度 K 和卸载温度 K。以 JSON 字符串列表选择至少三个独立拟合工况。[控制量定义](../SciML/models/v12/learning_historical_rollout.py)
 
 ```bash
 python -m examples.fit_risk_limited_readout --dataset aligned_cases.npz --fit-ids training_ids.json --reference evidence/local_studies/sma_stage_readout/formal/s20261121/model.pt --output run-output-response-expanded

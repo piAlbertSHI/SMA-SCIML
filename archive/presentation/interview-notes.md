@@ -231,7 +231,7 @@ POD/Ridge 对照只用相同的 `26×51` 粗监督网格，每个温度场取 4 
 
 未来场 RMSE，单位 K；排除入口首帧，在 13 个测试工况上统计：
 
-| 模型 | S2 SMA | S2 HTF | S4 SMA | S4 HTF |
+| 模型 | Heat-rejection-stage SMA | Heat-rejection-stage HTF | Cooling-stage SMA | Cooling-stage HTF |
 |---|---:|---:|---:|---:|
 | DeepONet | 0.570 | 0.826 | 0.603 | 0.572 |
 | Fourier | 0.753 | 1.598 | 0.415 | 0.833 |
