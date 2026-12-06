@@ -15,7 +15,7 @@ The historical Cycle 3 · Cooling stage cohort contains one Parameter 1 and one 
 opens that cohort for diagnosis after the matched internal screen. It does not
 recompute selection, train a checkpoint, or call a physical solver. The
 checkpoint and data hashes, objective definitions, and replay checks are in
-`evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`.
+the [archived localization evidence](../evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/).
 
 ## Historical error windows
 
@@ -102,7 +102,8 @@ transfer evidence.
 
 ## Exact replay
 
-`examples/audit_hro_c3s4_htf_gradient_localization.py` reproduces all nine
+[The HTF gradient-localization script](../examples/audit_hro_c3s4_htf_gradient_localization.py)
+reproduces all nine
 checkpoint analyses exactly. Verification reports nine checkpoint replays,
 zero training calls, zero solver calls, no selection recomputation, and no
 candidate promotion. The historical cohort is retained as a diagnostic
@@ -119,7 +120,7 @@ fixed by the decoder gate. Parameter 1 versus Parameter 2 future cosine was zero
 their expert parameter blocks do not overlap. The expert screen therefore
 removes direct cross-material coupling but leaves the fit-to-third-cycle
 conflict unresolved. The exact replay is recorded in
-`evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`.
+the [archived expert-adapter evidence](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/).
 
 ## Transition and persistent-memory sensitivity
 
@@ -157,7 +158,7 @@ physically valid restart policy.
 
 The authoritative protocol, checkpoint hashes, per-seed gradient groups,
 per-material reset scores, exact-replay checks, and verification record are in
-`evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/`.
+the [persistent-memory audit evidence](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/).
 Earlier audit iterations are retained as provenance; only the verified r4
 record is bound into the current readiness matrix.
 
@@ -176,7 +177,7 @@ record is bound into the current readiness matrix.
 历史 `Cycle 3 · Cooling stage` 队列包含一个 Parameter 1 工况和一个 Parameter 2 工况。匹配内部筛选完成后，本审计
 打开该队列用于诊断，不重新计算筛选、不训练检查点、不调用物理求解器。检查点、数据
 哈希、目标定义和回放证据位于
-`evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`。
+[归档定位证据](../evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/)。
 
 ## 历史误差窗口
 
@@ -244,7 +245,7 @@ HTF RMSE 降低 **5.85%**，Parameter 2 降低 **5.86%**，均统计三个种子
 
 ## 精确回放
 
-`examples/audit_hro_c3s4_htf_gradient_localization.py` 可以逐点复现九个检查点分析。
+[HTF 梯度定位脚本](../examples/audit_hro_c3s4_htf_gradient_localization.py)可以逐点复现九个检查点分析。
 验证结果为九个检查点回放、0 次训练、0 次物理求解、未重算筛选且无候选晋级。历史
 队列作为诊断边界保存，内部验证集仍是候选筛选边界。
 
@@ -255,7 +256,7 @@ HTF RMSE 降低 **5.85%**，Parameter 2 降低 **5.86%**，均统计三个种子
 早段外侧与 future 分别为 **−0.530** 和 **−0.492**。由于解码器门控固定时间零帧，入口目标仍为 null 梯度。
 Parameter 1 与 Parameter 2 future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
 但拟合目标与第三循环目标的冲突仍未解决。精确回放记录在
-`evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/`。
+[归档材料专家证据](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/)。
 
 ## 转移与持续记忆敏感性
 
@@ -285,5 +286,5 @@ cooling stage 前清零时入口帧保持不变，因为解码器对初始场施
 重启策略。
 
 权威协议、检查点哈希、逐种子梯度分组、逐材料清零评分、精确回放检查和验证记录位于
-`evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/`。更早的审计轮次作为
+[持续记忆审计证据](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261130_r4/)。更早的审计轮次作为
 过程记录保留；当前 readiness 矩阵只绑定通过验证的 r4 记录。

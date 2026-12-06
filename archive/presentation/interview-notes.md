@@ -83,8 +83,11 @@ UQ  集成分歧与 conformal 校准
 
 ```text
 [radius_m, thickness_m, pressure_Pa, flush_volume_target_ratio,
- exchange_duration_s, material_recA, material_recAs]
+ exchange_duration_s, parameter_1, parameter_2]
 ```
+
+The public labels are **Parameter 1** and **Parameter 2**. The archived
+machine-readable material keys remain unchanged only for exact replay.
 
 WP2 的五个目标是：
 
@@ -243,13 +246,13 @@ POD/Ridge 对照只用相同的 `26×51` 粗监督网格，每个温度场取 4 
 WP3 只有 51 点径向状态，而 cooling stage 的 101 点入口场含有方向性奇分量。简单镜像的 cooling stage 入口最大误差为 3.3559 K。实现中传递的是**预测**的 heat-rejection stage 末端反对称分量，而不是真实未来场：
 
 ```text
-memory = 0.5 * (predicted_stage2_end - reverse(predicted_stage2_end))
-stage4_initial = mirror(predicted_B4_radial) + memory
+memory = 0.5 * (predicted_heat_rejection_end - reverse(predicted_heat_rejection_end))
+cooling_stage_initial = mirror(predicted_cooling_entry_radial) + memory
 ```
 
 固定首 seed 的 cooling stage 结果：
 
-| 级联方式 | S4 SMA | S4 HTF |
+| 级联方式 | Cooling-stage SMA | Cooling-stage HTF |
 |---|---:|---:|
 | 仅径向镜像 | 1.6966 | 1.3590 |
 | 加预测空间记忆 | **0.5927** | **0.6105** |

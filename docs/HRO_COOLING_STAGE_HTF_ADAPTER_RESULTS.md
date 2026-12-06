@@ -52,16 +52,16 @@ material-conditioned stage heads to `CoordinateDecoder`. The default remains
 disabled, so existing checkpoints and the public benchmark path retain their
 original architecture. The implementation is in
 [`SciML/models/v13/hierarchical_operator.py`](../SciML/models/v13/hierarchical_operator.py).
-The screen scripts are
-[`hro_htf_stage4_frozen_adapter_screen.py`](../examples/hro_htf_stage4_frozen_adapter_screen.py)
-and
-[`hro_htf_stage4_material_adapter_screen.py`](../examples/hro_htf_stage4_material_adapter_screen.py).
+The screen scripts are the
+[frozen cooling-stage adapter screen](../examples/hro_htf_stage4_frozen_adapter_screen.py)
+and the
+[material-conditioned cooling-stage adapter screen](../examples/hro_htf_stage4_material_adapter_screen.py).
 
 新增可选配置 `decoder_material_fluid_stage_residual_head`，在 `CoordinateDecoder` 中加入两个
 零初始化的材料条件阶段头。默认配置保持关闭，因此既有 checkpoint 和公共基准路径的架构不变。
 实现位于 [`hierarchical_operator.py`](../SciML/models/v13/hierarchical_operator.py)，筛选脚本见
-[`hro_htf_stage4_frozen_adapter_screen.py`](../examples/hro_htf_stage4_frozen_adapter_screen.py)
-和 [`hro_htf_stage4_material_adapter_screen.py`](../examples/hro_htf_stage4_material_adapter_screen.py)。
+[冻结冷却阶段适配器筛选](../examples/hro_htf_stage4_frozen_adapter_screen.py)
+和 [材料条件冷却阶段适配器筛选](../examples/hro_htf_stage4_material_adapter_screen.py)。
 
 ## Reproducibility and decision / 可复核性与决策
 
@@ -153,12 +153,12 @@ and `r4` preserve the two repair failures. The corrected replay is recorded in
 校正后的回放记录在 `r5`，下面的决策只使用 `r5` 结果。
 
 The first future-protection launch exited before training because the wrapper
-referenced a source-path constant from the wrong module. The failed directory
-`hro_htf_stage4_material_future_protected_20261129_r1` is preserved. After
-repair, `r2` completed six fresh branches and passed six checkpoint replays.
+referenced a source-path constant from the wrong module. The failed run is
+preserved under its historical evidence key. After repair, `r2` completed six
+fresh branches and passed six checkpoint replays.
 
-第一次 future 保护启动在训练前因包装脚本引用错误模块的来源路径常量而退出，失败目录
-`hro_htf_stage4_material_future_protected_20261129_r1` 已保留。修复后 `r2` 完成 6 个新分支并通过 6 个 checkpoint 回放。
+第一次 future 保护启动在训练前因包装脚本引用错误模块的来源路径常量而退出，失败运行
+已按历史证据键保留。修复后 `r2` 完成 6 个新分支并通过 6 个 checkpoint 回放。
 
 Evidence: [corrected gradient alignment results](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json), [future-protected screen summary](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json), and [future-protected protocol](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/protocol.json).
 

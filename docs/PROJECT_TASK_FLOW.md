@@ -319,7 +319,7 @@ Fresh training calls allowed: 0
 Physical solver calls allowed: 0
 Calibration/test data allowed: none.
 Completion gate: bind upstream hashes and the design protocol; recompute all four fixed strengths; report overall, protected-region, stage, channel and Parameter 1/Parameter 2 metrics; exact entry error 0 K; fixed-strength list unchanged; zero training/solver calls; no automatic promotion.
-Verification record: evidence/local_studies/operator_readout_prescreen_20261203_r1/verification.json; generation and --verify-only passed. Strength 1.00 gives the largest protected-region reduction on the reused OOF labels, while all strengths preserve the exact entry gate and the HTF/stage-4 guards; no strength is selected or promoted.
+Verification record: evidence/local_studies/operator_readout_prescreen_20261203_r1/verification.json; generation and --verify-only passed. Strength 1.00 gives the largest protected-region reduction on the reused OOF labels, while all strengths preserve the exact entry gate and the HTF/cooling-stage guards; no strength is selected or promoted.
 Local commit: `3894d14` contains the report, audit script, evidence bundle and task-flow update; no GitHub push.
 Next dependent task: P2-OPERATOR-READOUT-INDEPENDENT-VALIDATION (blocked input).
 ```
