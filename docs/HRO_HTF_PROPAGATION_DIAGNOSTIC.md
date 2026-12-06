@@ -1,8 +1,8 @@
 # HRO HTF propagation diagnostic / HRO HTF 误差传播诊断
 
-The selected late-profile checkpoint was audited on the two existing third-cycle cases and three seeds. The diagnostic relates c3s4 HTF field error to the HTF2/HTF4 state errors and the memory block. It is descriptive over six seed–material rows.
+The selected late-profile checkpoint was audited on the two existing third-cycle cases and three seeds. The diagnostic relates Cycle 3 · Cooling stage HTF field error to the HTF2/HTF4 state errors and the memory block. It is descriptive over six seed–material rows.
 
-对选定后期方案在已有两个第三循环工况和 3 个种子上进行审计。诊断比较 c3s4 HTF 场误差与 HTF2/HTF4 状态误差及记忆块误差，样本为 6 个种子—材料行，属于描述性分析。
+对选定后期方案在已有两个第三循环工况和 3 个种子上进行审计。诊断比较 Cycle 3 · Cooling stage HTF 场误差与 HTF2/HTF4 状态误差及记忆块误差，样本为 6 个种子—材料行，属于描述性分析。
 
 ## Pooled co-variation / 合并共变
 
@@ -30,9 +30,9 @@ A read-only audit of the selected fluid-separated ensemble and the protected-sta
 
 只读审计发现原时间—径向脚本在计算后段 RMSE 时合并了存储的两个场通道（SMA 和 HTF）。历史数值 Parameter 1 **1.028 降至 0.998 K**、Parameter 2 **1.879 降至 1.718 K** 均保留为双通道汇总值，不应解释为 HTF 单通道误差。对应峰值径向误差 **1.720 变为 1.756 K**（Parameter 1）和 **2.312 降至 2.100 K**（Parameter 2）也使用相同的双通道口径。
 
-A follow-up stage audit explicitly selects channel index 1 from the stored `[SMA, HTF]` order before computing the profile. For the fixed c3s4 test case of each material, the three-checkpoint ensemble's HTF-only late-time RMSE changes from **0.492 to 0.390 K** for Parameter 1 (**−20.8%**) and from **0.938 to 1.057 K** for Parameter 2 (**+12.7%**) when moving from the protected-state control to the fluid-separated ensemble. The maximum time-profile error is at normalized time **0.041** and the maximum radial-profile error at **0.98** for both cases. Thus, the material responses differ: the Parameter 1 reduction does not transfer to Parameter 2. These are two fixed historical test cases, one per material, not independent material-generalization evidence.
+A follow-up stage audit explicitly selects channel index 1 from the stored `[SMA, HTF]` order before computing the profile. For the fixed Cycle 3 · Cooling stage test case of each material, the three-checkpoint ensemble's HTF-only late-time RMSE changes from **0.492 to 0.390 K** for Parameter 1 (**−20.8%**) and from **0.938 to 1.057 K** for Parameter 2 (**+12.7%**) when moving from the protected-state control to the fluid-separated ensemble. The maximum time-profile error is at normalized time **0.041** and the maximum radial-profile error at **0.98** for both cases. Thus, the material responses differ: the Parameter 1 reduction does not transfer to Parameter 2. These are two fixed historical test cases, one per material, not independent material-generalization evidence.
 
-后续阶段审计在计算误差剖面前，明确从 `[SMA, HTF]` 存储顺序中选取通道索引 1。对每种材料各自固定的 c3s4 测试工况，三检查点集成从状态保护对照切换至流体分离集成后，HTF 单通道后段 RMSE 在 Parameter 1 中由 **0.492 降至 0.390 K**（**−20.8%**），在 Parameter 2 中由 **0.938 升至 1.057 K**（**+12.7%**）。两种材料的最大时间剖面误差都在归一化时间 **0.041**，最大径向剖面误差都在 **0.98**。因此材料响应并不一致，Parameter 1 的下降没有转移到 Parameter 2。这是两个固定历史测试工况（每种材料一个）的结果，不构成独立材料泛化证据。
+后续阶段审计在计算误差剖面前，明确从 `[SMA, HTF]` 存储顺序中选取通道索引 1。对每种材料各自固定的 Cycle 3 · Cooling stage 测试工况，三检查点集成从状态保护对照切换至流体分离集成后，HTF 单通道后段 RMSE 在 Parameter 1 中由 **0.492 降至 0.390 K**（**−20.8%**），在 Parameter 2 中由 **0.938 升至 1.057 K**（**+12.7%**）。两种材料的最大时间剖面误差都在归一化时间 **0.041**，最大径向剖面误差都在 **0.98**。因此材料响应并不一致，Parameter 1 的下降没有转移到 Parameter 2。这是两个固定历史测试工况（每种材料一个）的结果，不构成独立材料泛化证据。
 
 The historical two-channel profiles are in [hro_ensemble_htf_propagation_20261125_r1/summary.json](../evidence/local_studies/hro_ensemble_htf_propagation_20261125_r1/summary.json), and the HTF-only stage profiles are in [hro_htf_stage_propagation_20261126_r2/summary.json](../evidence/local_studies/hro_htf_stage_propagation_20261126_r2/summary.json). The latter was replayed exactly with zero training and solver calls. Neither audit establishes causal memory attribution, energy closure, or independent material/grid generalization.
 

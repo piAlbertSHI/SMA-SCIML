@@ -6,7 +6,7 @@ The project has two related data contracts. The archived 63-case HDF5 contains e
 
 ## Archived evidence / 归档证据
 
-- `v12-learning-existing63-20260910` contains 63 cases and 63 first cycles. Every cycle has stage-2 and stage-4 exchange records.
+- `v12-learning-existing63-20260910` contains 63 cases and 63 first cycles. Every cycle has heat-rejection stage and cooling stage exchange records.
 - Each exchange stage contains 50-point local time, realized mass-flow and pressure-command trajectories, inlet and outlet HTF temperatures, and a `50 × 101` internal HTF temperature field.
 - Stored performance terms include `Qcool_J`, `W1_J`, `Wunload_recovered_J`, stage pump work, total work and COP. The identity `Wtotal_for_COP = W1 + Wunload_recovered + Wpump` holds with a maximum residual of `0 J` across the archive. The pump stage-sum identity has a maximum residual of `2.17 × 10⁻¹⁹ J`.
 - The archive contains aggregate SMA-state and internal-fluid energy terms and several residual fields. The three system-residual fields are numerically identical in this export, so their independence has not been established.

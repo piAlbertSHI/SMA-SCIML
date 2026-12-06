@@ -25,9 +25,9 @@ The single-seed screen passed state, entry, material-field and late-SMA gates. T
 
 单种子筛选通过状态、入口、材料场和 SMA 后段门禁。在完成同预算确认前，该结果仅作为研究候选。三种子确认、200 次更新精确回放和固定第三循环选择后审计已经完成，结果见[确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)。
 
-A preliminary single-seed replay on the four sealed historical cases gives c3s4 HTF field RMSE **1.181 K** versus **1.195 K** for the matched control. c3s4 SMA field RMSE is **1.583 K** versus **1.577 K** for the control. This is descriptive post-selection evidence from one seed and does not replace the pending confirmation.
+A preliminary single-seed replay on the four sealed historical cases gives Cycle 3 · Cooling stage HTF field RMSE **1.181 K** versus **1.195 K** for the matched control. Cycle 3 · Cooling stage SMA field RMSE is **1.583 K** versus **1.577 K** for the control. This is descriptive post-selection evidence from one seed and does not replace the pending confirmation.
 
-对 4 个封存历史工况进行的单种子初步回放得到 c3s4 HTF 场 RMSE **1.181 K**，对照为 **1.195 K**。c3s4 SMA 场 RMSE 为 **1.583 K**，对照为 **1.577 K**。该结果属于单种子选择后描述性证据，不能替代待完成的确认。
+对 4 个封存历史工况进行的单种子初步回放得到 Cycle 3 · Cooling stage HTF 场 RMSE **1.181 K**，对照为 **1.195 K**。Cycle 3 · Cooling stage SMA 场 RMSE 为 **1.583 K**，对照为 **1.577 K**。该结果属于单种子选择后描述性证据，不能替代待完成的确认。
 
 The improvement is consistent with the diagnosed error pattern. A residual that is inactive at entry can target late fluid propagation while leaving the hard initial-value construction intact. The current evidence does not establish long-horizon or unseen-material behavior.
 

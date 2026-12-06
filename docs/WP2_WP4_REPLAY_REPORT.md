@@ -113,7 +113,7 @@ WP4 对 SMA 和 HTF 场使用秩为 4 的 POD 表示，并使用共享系数 MLP
 网络包含 **8,424 个可训练参数**。推理使用固定的 50×101 阶段网格，并遵循
 checkpoint 中记录的循环不变策略。
 
-| Test field RMSE / 测试场 RMSE | Stage 2 / 阶段 2 | Stage 4 / 阶段 4 |
+| Test field RMSE / 测试场 RMSE | Heat-rejection stage / 放热阶段 | Cooling stage / 冷却阶段 |
 |---|---:|---:|
 | SMA | 0.1655 K | 0.1484 K |
 | HTF | 0.1289 K | 0.1164 K |

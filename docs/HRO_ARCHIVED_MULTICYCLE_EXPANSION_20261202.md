@@ -30,37 +30,37 @@ RMSE changes below are expanded minus reference, relative to the eight-case refe
 
 | Evaluation / 评估项 | SMA RMSE | HTF RMSE |
 |---|---:|---:|
-| Stage 2, cycle 1 / 第二阶段，第一循环 | −12.24% | −2.65% |
-| Stage 2, cycle 2 / 第二阶段，第二循环 | −0.64% | −2.00% |
-| Stage 2, cycle 3 / 第二阶段，第三循环 | −7.08% | −2.87% |
-| Stage 4, cycle 1 / 第四阶段，第一循环 | +5.23% | −2.32% |
-| Stage 4, cycle 2 / 第四阶段，第二循环 | +2.55% | −3.47% |
-| **Stage 4, cycle 3 / 第四阶段，第三循环** | **+5.77%** | **−3.87%** |
+| Heat-rejection stage, cycle 1 / 放热阶段，第一循环 | −12.24% | −2.65% |
+| Heat-rejection stage, cycle 2 / 放热阶段，第二循环 | −0.64% | −2.00% |
+| Heat-rejection stage, cycle 3 / 放热阶段，第三循环 | −7.08% | −2.87% |
+| Cooling stage, cycle 1 / 冷却阶段，第一循环 | +5.23% | −2.32% |
+| Cooling stage, cycle 2 / 冷却阶段，第二循环 | +2.55% | −3.47% |
+| **Cooling stage, cycle 3 / 冷却阶段，第三循环** | **+5.77%** | **−3.87%** |
 
-The third-cycle Stage-4 pooled SMA RMSE rose from **1.401 to 1.482 K**; none of the three seeds improved. HTF RMSE fell from **0.962 to 0.925 K**, with improvement in all three seeds. The cycle-by-stage pattern is consistent: all three Stage-2 SMA blocks improved to varying degrees, while all three Stage-4 SMA block means increased; HTF RMSE decreased in all six blocks.
+The third-cycle Cooling stage pooled SMA RMSE rose from **1.401 to 1.482 K**; none of the three seeds improved. HTF RMSE fell from **0.962 to 0.925 K**, with improvement in all three seeds. The cycle-by-stage pattern is consistent: all three Heat-rejection stage SMA blocks improved to varying degrees, while all three Cooling stage SMA block means increased; HTF RMSE decreased in all six blocks.
 
-第三循环第四阶段的合并 SMA RMSE 从 **1.401 K 升至 1.482 K**，三个种子均退步；HTF RMSE 从 **0.962 K 降至 0.925 K**，三个种子均改善。分阶段结果显示相同取舍：三个第二阶段 SMA 块的均值均下降（幅度不同），三个第四阶段 SMA 块的均值均升高；六个块的 HTF RMSE 均下降。
+第三循环·冷却阶段的合并 SMA RMSE 从 **1.401 K 升至 1.482 K**，三个种子均退步；HTF RMSE 从 **0.962 K 降至 0.925 K**，三个种子均改善。分阶段结果显示相同取舍：三个放热阶段 SMA 块的均值均下降（幅度不同），三个冷却阶段 SMA 块的均值均升高；六个块的 HTF RMSE 均下降。
 
-| Reserved group / 封存参数组 | Stage-4 SMA, all future / SMA 全时段 | SMA late (`t_norm > 0.6`) / SMA 后段 | SMA middle radial band / SMA 中间径向带 | Stage-4 HTF, all future / HTF 全时段 | HTF middle time / HTF 中段 |
+| Reserved group / 封存参数组 | Cooling stage SMA, all future / SMA 全时段 | SMA late (`t_norm > 0.6`) / SMA 后段 | SMA middle radial band / SMA 中间径向带 | Cooling stage HTF, all future / HTF 全时段 | HTF middle time / HTF 中段 |
 |---|---:|---:|---:|---:|---:|
 | Parameter 1 | −1.72% | −3.45% | −0.56% | +1.46% | +18.62% |
 | Parameter 2 | +6.59% | +10.02% | +19.23% | −4.39% | −9.25% |
 
-The regional breakdown localizes the main SMA regression to the single **Parameter 2** holdout: its Stage-4 SMA RMSE increased **19.23%** in the middle radial band and **10.02%** during the late-time window, although its inner and outer radial-band errors decreased. Its HTF error decreased by **4.39%** overall and across each of the three radial bands. Parameter 1 showed a small all-future SMA improvement and a small HTF regression. These one-case-per-group patterns are descriptive and do not establish a general parameter-group effect.
+The regional breakdown localizes the main SMA regression to the single **Parameter 2** holdout: its Cooling stage SMA RMSE increased **19.23%** in the middle radial band and **10.02%** during the late-time window, although its inner and outer radial-band errors decreased. Its HTF error decreased by **4.39%** overall and across each of the three radial bands. Parameter 1 showed a small all-future SMA improvement and a small HTF regression. These one-case-per-group patterns are descriptive and do not establish a general parameter-group effect.
 
-分区结果将主要 SMA 退步定位到唯一的 **Parameter 2** 封存工况：第四阶段 SMA 在中间径向带 RMSE 增加 **19.23%**，在后段时间窗增加 **10.02%**；其内侧和外侧径向带误差则下降。该工况 HTF 总误差下降 **4.39%**，三个径向带均下降。Parameter 1 的 SMA 全时段误差小幅改善，HTF 则小幅退步。每组只有一个封存工况，因此这些模式仅用于定位，不足以证明一般性的参数组效应。
+分区结果将主要 SMA 退步定位到唯一的 **Parameter 2** 封存工况：冷却阶段 SMA 在中间径向带 RMSE 增加 **19.23%**，在后段时间窗增加 **10.02%**；其内侧和外侧径向带误差则下降。该工况 HTF 总误差下降 **4.39%**，三个径向带均下降。Parameter 1 的 SMA 全时段误差小幅改善，HTF 则小幅退步。每组只有一个封存工况，因此这些模式仅用于定位，不足以证明一般性的参数组效应。
 
-![Third-cycle Stage-4 prediction errors for both reserved Parameter groups and both training cohorts](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_error_maps.png)
+![Third-cycle Cooling stage prediction errors for both reserved Parameter groups and both training cohorts](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_error_maps.png)
 
-The state-block comparison also contains trade-offs. At c3s4, mean RMSE decreased for the SMA temperature, phase fraction, HTF4, flexural displacement and recurrent-memory blocks, while it increased for HTF2, side-state and radial-displacement blocks. These state results are reported in the full `summary.json`; the field improvement must not be read as improvement of every coupled state.
+The state-block comparison also contains trade-offs. At Cycle 3 · Cooling stage, mean RMSE decreased for the SMA temperature, phase fraction, HTF4, flexural displacement and recurrent-memory blocks, while it increased for HTF2, side-state and radial-displacement blocks. These state results are reported in the full `summary.json`; the field improvement must not be read as improvement of every coupled state.
 
-状态块对照也存在取舍。c3s4 的 SMA 温度、相分数、HTF4、挠度和循环记忆块均值 RMSE 下降；HTF2、侧状态和径向位移块 RMSE 上升。完整数值见 `summary.json`；场预测改善不能解释为所有耦合状态都改善。
+状态块对照也存在取舍。Cycle 3 · Cooling stage 的 SMA 温度、相分数、HTF4、挠度和循环记忆块均值 RMSE 下降；HTF2、侧状态和径向位移块 RMSE 上升。完整数值见 `summary.json`；场预测改善不能解释为所有耦合状态都改善。
 
 ## Low-rate continuation diagnostics / 低学习率续训诊断
 
-Three follow-ups started independently from the verified ten-case, 200-update checkpoints. Each used the same three seeds, 50 additional updates at a fixed `3e-5` learning rate, and the same two-cycle fit cohort. The evaluations reuse the two previously inspected c3s4 cases and are post-hoc diagnostics only. Negative percentages mean lower RMSE than the ten-case, 200-update reference.
+Three follow-ups started independently from the verified ten-case, 200-update checkpoints. Each used the same three seeds, 50 additional updates at a fixed `3e-5` learning rate, and the same two-cycle fit cohort. The evaluations reuse the two previously inspected Cycle 3 · Cooling stage cases and are post-hoc diagnostics only. Negative percentages mean lower RMSE than the ten-case, 200-update reference.
 
-三个后续分支均从已核验的 10 工况、200 次更新检查点独立续接。每个分支使用相同三个种子、固定学习率 `3e-5` 再更新 50 次，并使用相同两循环拟合队列。评价复用此前已检查的两个 c3s4 工况，只能作为事后诊断。负百分比表示相对 10 工况、200 次更新基准的 RMSE 下降。
+三个后续分支均从已核验的 10 工况、200 次更新检查点独立续接。每个分支使用相同三个种子、固定学习率 `3e-5` 再更新 50 次，并使用相同两循环拟合队列。评价复用此前已检查的两个 Cycle 3 · Cooling stage 工况，只能作为事后诊断。负百分比表示相对 10 工况、200 次更新基准的 RMSE 下降。
 
 | Continuation / 续训分支 | Parameter 1 future SMA change, seeds 21/22/23 / Parameter 1 后续 SMA 变化，种子 21/22/23 | Parameter 2 late SMA change, seeds 21/22/23 / Parameter 2 后段 SMA 变化，种子 21/22/23 | Parameter 2 late middle-radial SMA change / Parameter 2 后段中间径向带 SMA 变化 | State and entry gates / 状态与入口门禁 | Result / 结果 |
 |---|---:|---:|---:|---|---|
@@ -72,9 +72,9 @@ All three branches kept the HTF future-field guard. Parameter 2 late middle-radi
 
 三个分支均通过 HTF 后续场保护门禁。前两个分支的 Parameter 2 后段中间径向带 SMA 三种子均改善，但分层采样与仅解码器分支未通过 Parameter 2 后段 SMA 的全种子门禁。仅解码器分支更新了 **3,106,989 个参数中的 102,018 个**；其保存状态输出与硬初始场相对基准逐元素完全相同。这将剩余权衡隔离到未来场预测，但不能确定唯一的物理原因。种子 20261122 的 SMA 退步在随机、分层及仅解码器续训中反复出现，因此单纯的抽样平衡不足以解释该现象。
 
-The decoder-only run's first internal replay attempt failed because its verifier changed `requires_grad` flags before inference. An independent audit reran inference with the original saved-model settings and confirmed exact state and field replay for all three checkpoints, with matching artifact hashes. The diagnosis and corrected verification are retained beside the run; no training was repeated. Across the three branches, **none passed all seven preregistered scientific gates**, and no candidate was promoted. Because these same two c3s4 cases have now been reused across several screens, further tuning against them is deferred until an independent multicycle evaluation cohort is available.
+The decoder-only run's first internal replay attempt failed because its verifier changed `requires_grad` flags before inference. An independent audit reran inference with the original saved-model settings and confirmed exact state and field replay for all three checkpoints, with matching artifact hashes. The diagnosis and corrected verification are retained beside the run; no training was repeated. Across the three branches, **none passed all seven preregistered scientific gates**, and no candidate was promoted. Because these same two Cycle 3 · Cooling stage cases have now been reused across several screens, further tuning against them is deferred until an independent multicycle evaluation cohort is available.
 
-仅解码器运行的首次内部回放校验失败，原因是校验器在推理前更改了 `requires_grad` 标志。独立审计按原始保存模型的推理设置重新计算，确认三个检查点的状态与温度场均精确回放，产物哈希一致。诊断与修正后的核验记录保存在运行目录；没有重跑训练。三个续训分支均未通过预登记的七项科学门禁，因此没有晋级模型。由于这两个 c3s4 工况已在多轮筛选中重复使用，在获得独立多循环评价队列前，不再依据它们继续调参。
+仅解码器运行的首次内部回放校验失败，原因是校验器在推理前更改了 `requires_grad` 标志。独立审计按原始保存模型的推理设置重新计算，确认三个检查点的状态与温度场均精确回放，产物哈希一致。诊断与修正后的核验记录保存在运行目录；没有重跑训练。三个续训分支均未通过预登记的七项科学门禁，因此没有晋级模型。由于这两个 Cycle 3 · Cooling stage 工况已在多轮筛选中重复使用，在获得独立多循环评价队列前，不再依据它们继续调参。
 
 ## Audit and evidence boundary / 审核与证据边界
 

@@ -1,8 +1,8 @@
 # HRO third-cycle temporal error / HRO 第三循环时间误差
 
-The post-selection audit resolves c3s4 field error along normalized stage time. It compares the protected-state checkpoint with the formal reference on the existing two-case third-cycle cohort. The comparison is diagnostic and was performed after selection.
+The post-selection audit resolves Cycle 3 · Cooling stage field error along normalized stage time. It compares the protected-state checkpoint with the formal reference on the existing two-case third-cycle cohort. The comparison is diagnostic and was performed after selection.
 
-选择后审计沿归一化阶段时间拆解 c3s4 场误差。它在已有两个第三循环工况上比较状态保护检查点和形式参考，属于选择后的诊断分析。
+选择后审计沿归一化阶段时间拆解 Cycle 3 · Cooling stage 场误差。它在已有两个第三循环工况上比较状态保护检查点和形式参考，属于选择后的诊断分析。
 
 ## Findings / 发现
 
@@ -13,9 +13,9 @@ The post-selection audit resolves c3s4 field error along normalized stage time. 
 | Parameter 2 SMA | 2.272 | 2.639 | 0.959 | Late-cycle error improves materially |
 | Parameter 2 HTF | 2.594 | 2.816 | 0.041 | Early entrance spike improves, late error remains elevated |
 
-The protected checkpoint shifts the error pattern rather than removing it. Parameter 2 SMA benefits most at late stage-4 time. HTF improvements concentrate at the early entrance spike, while Parameter 1 SMA and the later HTF plateau remain open.
+The protected checkpoint shifts the error pattern rather than removing it. Parameter 2 SMA benefits most at late cooling stage time. HTF improvements concentrate at the early entrance spike, while Parameter 1 SMA and the later HTF plateau remain open.
 
-状态保护检查点改变了误差分布，但没有消除误差。Parameter 2 SMA 在第四阶段后段收益最大。HTF 的改善集中在早期入口尖峰，Parameter 1 SMA 和后段 HTF 平台仍然开放。
+状态保护检查点改变了误差分布，但没有消除误差。Parameter 2 SMA 在冷却阶段后段收益最大。HTF 的改善集中在早期入口尖峰，Parameter 1 SMA 和后段 HTF 平台仍然开放。
 
 ## Implication for the next experiment / 对下一实验的含义
 

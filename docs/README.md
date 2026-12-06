@@ -33,6 +33,8 @@ SMA-SCIML 提供面向弹热制冷科学机器学习的方法、基准与软件�
 | Fluid-conditioned thermal response / 流体条件热响应 | [Architecture, fixed evaluation and remaining regression / 架构、固定评估与剩余退步](HRO_COUPLED_THERMAL_RESPONSE.md) |
 | Error-scaled thermal response / 误差收缩热响应 | [Current local model, segment results and extension interface / 当前本地模型、逐段结果与扩充接口](HRO_ERROR_SCALED_RESPONSE.md) |
 | Operator research and compatible physics / 算子研究与兼容物理模型 | [Design and data expansion / 设计与数据扩充](HRO_RESEARCH_DESIGN.md) |
+| HRO-General cross-PDE operator research / HRO-General 跨 PDE 算子研究 | [Architecture and protocol / 架构与协议](HRO_GENERAL_OPERATOR_ONE_PAGE_20261204.md), [matched screen / 匹配筛选](HRO_GENERAL_ARCHITECTURE_SCREEN_20261205.md) |
+| HRO-General pilot reports / HRO-General 试验报告 | [Diffusion-sorption](HRO_GENERAL_OPERATOR_DIFF_SORP_PILOT_20261204.md), [Darcy](HRO_GENERAL_OPERATOR_DARCY_PILOT_20261204.md), [shallow water](HRO_GENERAL_OPERATOR_SHALLOW_WATER_PILOT_20261204.md), [sampling transfer](HRO_GENERAL_OPERATOR_DARCY_SAMPLING_VIEW_20261205.md) |
 | Model families and settings / 模型家族与设置 | [Model catalogue / 模型目录](MODELS.md) |
 | Two-dimensional space-time FNO branch / 二维时空 FNO 分支 | [Architecture and contract verification / 架构与契约验证](FNO2D_RESEARCH_BRANCH.md) |
 | Case-grouped operator comparison / 工况分组算子对照 | [MLP, DeepONet, Fourier features, POD/Ridge and FNO2D / MLP、DeepONet、Fourier 特征、POD/Ridge 与 FNO2D](OPERATOR_CASE_GROUPED_PARITY_20261201.md) |

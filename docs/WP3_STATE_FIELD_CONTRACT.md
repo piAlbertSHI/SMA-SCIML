@@ -21,17 +21,17 @@ The evaluation fields are held out by field key within cases used for state trai
 
 ## Input boundary findings / 输入边界结果
 
-Requested controls and recorded controls agree exactly. The input-contract audit finds a recorded stage-4 initialization difference in all 63 cases. The largest HTF stage-4 request/record initial difference is **0.016588 K**. Stage-3 and stage-4 mechanical and phase starts also contain nonzero gaps. The request-only sensitivity is a diagnostic of initialization authority, not a retrained causal model. / 请求控制量与记录控制量完全一致。输入契约审计发现 63 个工况的记录阶段 4 初始条件都存在差异，HTF 阶段 4 最大请求/记录初始差为 **0.016588 K**。阶段 3 和阶段 4 的力学、相分数起点也存在非零差异。仅请求输入的敏感性属于初态权限诊断，不是重新训练后的因果模型。 [Input contract source / 输入契约来源](../evidence/archive/wp3-input-contract-r1/summary.json)
+Requested controls and recorded controls agree exactly. The input-contract audit finds a recorded cooling stage initialization difference in all 63 cases. The largest HTF cooling stage request/record initial difference is **0.016588 K**. Stage-3 and cooling stage mechanical and phase starts also contain nonzero gaps. The request-only sensitivity is a diagnostic of initialization authority, not a retrained causal model. / 请求控制量与记录控制量完全一致。输入契约审计发现 63 个工况的记录冷却阶段初始条件都存在差异，HTF 冷却阶段最大请求/记录初始差为 **0.016588 K**。阶段 3 和冷却阶段的力学、相分数起点也存在非零差异。仅请求输入的敏感性属于初态权限诊断，不是重新训练后的因果模型。 [Input contract source / 输入契约来源](../evidence/archive/wp3-input-contract-r1/summary.json)
 
 Several archived fields are declared inactive or unavailable for a stage transition. Uniform inactive-fluid values are initialization placeholders. Hidden storage ownership and explicit restart maps remain open. / 部分阶段的字段被声明为不活动或不可用，统一的非活动流体值只是初始化占位。隐藏储能归属和显式重启映射仍未闭合。
 
 ## Interface-gap distribution / 接口差异分布
 
-The 63-case distribution audit shows that the stage-4 path-pipe inlet discrepancy is systematic. All 63 cases have a nonzero gap, with RMSE **0.010648 K** and maximum **0.016588 K**. The hot-sink and hot-buffer starts are nonzero in all cases with RMSE **0.007106 K**. These values describe the recorded/request interface mismatch. They are diagnostic bounds for the input contract and are not formal model-error lower bounds.
+The 63-case distribution audit shows that the cooling stage path-pipe inlet discrepancy is systematic. All 63 cases have a nonzero gap, with RMSE **0.010648 K** and maximum **0.016588 K**. The hot-sink and hot-buffer starts are nonzero in all cases with RMSE **0.007106 K**. These values describe the recorded/request interface mismatch. They are diagnostic bounds for the input contract and are not formal model-error lower bounds.
 
-63 例分布审计显示，阶段 4 管路入口差异具有系统性。63 个工况全部存在非零差异，RMSE 为 **0.010648 K**，最大值为 **0.016588 K**。热汇和热缓冲起点在全部工况中均非零，RMSE 为 **0.007106 K**。这些数值描述记录/请求接口差异，是输入契约的诊断边界，不是形式化的模型误差下界。
+63 例分布审计显示，冷却阶段管路入口差异具有系统性。63 个工况全部存在非零差异，RMSE 为 **0.010648 K**，最大值为 **0.016588 K**。热汇和热缓冲起点在全部工况中均非零，RMSE 为 **0.007106 K**。这些数值描述记录/请求接口差异，是输入契约的诊断边界，不是形式化的模型误差下界。
 
-| Stage-4 interface field / 阶段 4 接口字段 | Nonzero cases / 非零工况 | RMSE K | Maximum K |
+| Cooling stage interface field / 冷却阶段接口字段 | Nonzero cases / 非零工况 | RMSE K | Maximum K |
 |---|---:|---:|---:|
 | Path-pipe inlet / 管路入口 | 63 / 63 | 0.010648 | 0.016588 |
 | Hot sink / 热汇 | 63 / 63 | 0.007106 | 0.009651 |

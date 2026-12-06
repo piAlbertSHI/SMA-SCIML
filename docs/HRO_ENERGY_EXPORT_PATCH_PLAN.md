@@ -49,12 +49,12 @@ It binds the current source pair and the archived dataset to these hashes:
 | archived `fields.h5` | `4d9979f58e44cff4…` | none of the 9 required semantic fields is stored |
 
 The required set is `Q_environment_J`, the internal-fluid method and sign convention, the signed mass-flow
-direction, the two stage-2 SMA port probes, the two stage-4 SMA port probes, and `pipe_energy_carryover_model`.
+direction, the two heat-rejection stage SMA port probes, the two cooling stage SMA port probes, and `pipe_energy_carryover_model`.
 The hook also exposes seven adjacent diagnostics (stage-specific environment and internal-fluid terms, carryover
 energy and temperature), which are recorded in the matrix as recommended additions.
 
-必需字段包括 `Q_environment_J`、内部流体方法和符号约定、有符号质量流量方向、两个阶段 2 SMA 端口探针、
-两个阶段 4 SMA 端口探针以及 `pipe_energy_carryover_model`。hook 还提供 7 个相邻诊断字段（分阶段环境热、
+必需字段包括 `Q_environment_J`、内部流体方法和符号约定、有符号质量流量方向、两个放热阶段 SMA 端口探针、
+两个冷却阶段 SMA 端口探针以及 `pipe_energy_carryover_model`。hook 还提供 7 个相邻诊断字段（分阶段环境热、
 内部流体项、管路承接能量和承接温度），矩阵中将其列为推荐的同步补充项。
 
 The source locations are concrete: the exporter builds the exchange record in `exchange_artifact` around lines
@@ -78,10 +78,10 @@ sourced signed residual or authorize an autonomous field-to-COP claim.
 The follow-up [raw replay audit](../evidence/local_studies/wp4_raw_replay_availability_20261202_r1/audit.json)
 checked every source path recorded by the 63-case archive. All **63/63** case-request files remain present and
 match their recorded SHA-256 values. The corresponding compact `sciml_case_v11.mat` artifacts, `run_result.mat`
-files, and stage-2/stage-4 exchange checkpoints are present in **0/63** cases. The eight declared provenance input
+files, and heat-rejection stage/cooling stage exchange checkpoints are present in **0/63** cases. The eight declared provenance input
 roots remain available, but they contain no matching replay bundle for this corpus.
 
-后续[原始输出审计](../evidence/local_studies/wp4_raw_replay_availability_20261202_r1/audit.json)逐项核对了 63 工况归档记录的源路径。**63/63** 个工况请求文件仍存在且 SHA-256 与记录一致；对应的紧凑 `sciml_case_v11.mat`、`run_result.mat` 及阶段 2/4 换热检查点在 **0/63** 个工况中存在。八个 provenance 输入根均仍可访问，但其中没有该数据集可用于回放的完整文件包。
+后续[原始输出审计](../evidence/local_studies/wp4_raw_replay_availability_20261202_r1/audit.json)逐项核对了 63 工况归档记录的源路径。**63/63** 个工况请求文件仍存在且 SHA-256 与记录一致；对应的紧凑 `sciml_case_v11.mat`、`run_result.mat` 及放热阶段/4 换热检查点在 **0/63** 个工况中存在。八个 provenance 输入根均仍可访问，但其中没有该数据集可用于回放的完整文件包。
 
 Accordingly, the archived HDF5 cannot reconstruct the omitted semantics from its existing values. A real-case export
 check requires either recovery of the original output bundle or a separately authorized physical case run. The

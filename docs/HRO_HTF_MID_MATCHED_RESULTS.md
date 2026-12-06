@@ -11,7 +11,7 @@ This screen tested whether an all-radius mid-time HTF auxiliary objective could 
 | Source / 来源 | `composite_projection_010` from the existing-data composite run |
 | Seeds / 种子 | 20261121, 20261122, 20261123 |
 | Branches / 分支 | Matched continuation control and `matched_mid_htf_projection_002` |
-| Auxiliary target / 辅助目标 | `c2s4`, HTF, all materials, normalized time 0.20–0.60, full radius |
+| Auxiliary target / 辅助目标 | `Cycle 2 · Cooling stage`, HTF, all materials, normalized time 0.20–0.60, full radius |
 | Strength / 强度 | 0.02 for the candidate and 0 for the matched control |
 | Updates / 更新 | 120 per branch, six branches in total |
 | Protected objectives / 保护目标 | Base joint loss and entry-field loss |

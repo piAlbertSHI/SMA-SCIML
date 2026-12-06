@@ -1,6 +1,6 @@
-# c3s4 HTF gradient and parameter localization
+# Cycle 3 · Cooling stage HTF gradient and parameter localization
 
-This checkpoint-only audit examines the historical three-cycle `c3s4` HTF
+This checkpoint-only audit examines the historical three-cycle `Cycle 3 · Cooling stage` HTF
 future and entry objectives at nine saved HRO checkpoints. The three groups are
 the `composite_projection_010` source, its matched ordinary continuation, and
 the matched early-outer HTF continuation. The audit uses autograd for local
@@ -11,7 +11,7 @@ The archived cases represent **Material Parameter Set 1** and **Material
 Parameter Set 2**; the report and figures use the short labels Parameter 1 and
 Parameter 2.
 
-The historical c3s4 cohort contains one Parameter 1 and one Parameter 2 case. The audit
+The historical Cycle 3 · Cooling stage cohort contains one Parameter 1 and one Parameter 2 case. The audit
 opens that cohort for diagnosis after the matched internal screen. It does not
 recompute selection, train a checkpoint, or call a physical solver. The
 checkpoint and data hashes, objective definitions, and replay checks are in
@@ -20,7 +20,7 @@ checkpoint and data hashes, objective definitions, and replay checks are in
 ## Historical error windows
 
 The values below are RMSE after the model's HTF field normalization. They are
-diagnostic values across the two fixed c3s4 cases. The matched control provides
+diagnostic values across the two fixed Cycle 3 · Cooling stage cases. The matched control provides
 the correct continuation reference for the early-outer branch.
 
 | Checkpoint group | HTF future | HTF entry | Early outer | Mid all-radius | Late all-radius |
@@ -43,12 +43,12 @@ values indicate a local trade-off between the two objectives.
 
 | Relation | Composite source | Matched control | Early-outer branch |
 |---|---:|---:|---:|
-| Fit joint vs c3s4 future | 0.073 | 0.103 | 0.163 |
-| Fit joint vs c3s4 entry | 0.427 | 0.388 | 0.483 |
-| c3s4 entry vs future | 0.110 | 0.125 | 0.169 |
-| c3s4 early outer vs future | **−0.728** | **−0.735** | **−0.199** |
-| c3s4 mid vs future | **0.929** | **0.925** | **0.921** |
-| c3s4 Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
+| Fit joint vs Cycle 3 · Cooling stage future | 0.073 | 0.103 | 0.163 |
+| Fit joint vs Cycle 3 · Cooling stage entry | 0.427 | 0.388 | 0.483 |
+| Cycle 3 · Cooling stage entry vs future | 0.110 | 0.125 | 0.169 |
+| Cycle 3 · Cooling stage early outer vs future | **−0.728** | **−0.735** | **−0.199** |
+| Cycle 3 · Cooling stage mid vs future | **0.929** | **0.925** | **0.921** |
+| Cycle 3 · Cooling stage Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
 
 The early-outer objective is locally opposed to the complete future objective
 at the source and control checkpoints for all three seeds. The mid-time HTF
@@ -83,7 +83,7 @@ auxiliary objectives; none passed every protected gate. The continuation
 reference therefore remains unchanged.
 
 A separate post-selection audit of the Parameter-routed HTF readout found a
-**5.85%** lower c3s4 future HTF RMSE for Parameter 1 and a **5.86%** reduction
+**5.85%** lower Cycle 3 · Cooling stage future HTF RMSE for Parameter 1 and a **5.86%** reduction
 for Parameter 2, each on one historical condition across three seeds. The
 entry and protected outputs remained invariant to numerical precision. These
 two cases had already been opened for post-selection diagnostics, and the
@@ -110,9 +110,9 @@ boundary, while internal validation remains the selection boundary.
 
 ## Material-expert extension
 
-The later material-expert stage-4 screen was audited on the same c3s4 cohort
+The later material-expert cooling stage screen was audited on the same Cycle 3 · Cooling stage cohort
 with only the two disjoint expert heads left trainable. Across three seeds,
-fit-joint versus c3s4-future cosines were **−0.755** and **−0.748** for scales
+fit-joint versus Cycle 3 · Cooling stage-future cosines were **−0.755** and **−0.748** for scales
 0.10 and 0.20. Early-outer versus future cosines were **−0.530** and **−0.492**.
 The entry objective remained a null gradient because the time-zero frame is
 fixed by the decoder gate. Parameter 1 versus Parameter 2 future cosine was zero because
@@ -123,7 +123,7 @@ conflict unresolved. The exact replay is recorded in
 
 ## Transition and persistent-memory sensitivity
 
-A follow-up audit decomposed the c3s4 HTF objectives over the recurrence,
+A follow-up audit decomposed the Cycle 3 · Cooling stage HTF objectives over the recurrence,
 memory projection, memory FiLM, and each of the five transition heads. It then
 replayed the same three checkpoints and two historical three-cycle cases while
 zeroing the incoming memory at selected cycle-3 transitions. All 36 controlled
@@ -142,13 +142,13 @@ early-outer trade-off in the recurrent state path as well as the decoder.
 |---|---:|---:|---:|---:|
 | Cycle 3, stage 5 restart | +3.48% | +1.56% | +5.11% | +3.87% |
 | Cycle 3, stage 1 | +6.99% | +3.73% | +10.57% | +9.01% |
-| Cycle 3, stage 2 | +13.21% | +8.04% | +20.27% | +18.42% |
+| Cycle 3, heat-rejection stage | +13.21% | +8.04% | +20.27% | +18.42% |
 | Cycle 3, stage 3 | +17.39% | +14.71% | +27.86% | +31.61% |
-| Cycle 3, stage 4 | +22.58% | +28.73% | +39.90% | +57.91% |
+| Cycle 3, cooling stage | +22.58% | +28.73% | +39.90% | +57.91% |
 
 Changes are relative RMSE differences from persistent-memory replay, averaged
 over three seeds for each material's single historical case. Clearing memory at
-stage 4 leaves the entry frame unchanged because the decoder enforces its
+cooling stage leaves the entry frame unchanged because the decoder enforces its
 initial field, while Parameter 2 late HTF error rises by **57.91%**. The increasing
 stage-wise sensitivity shows that later transition context materially affects
 the decoded field. It does not prove the same response on new designs or unseen
@@ -163,9 +163,9 @@ record is bound into the current readiness matrix.
 
 ---
 
-# c3s4 HTF 梯度与参数定位
+# Cycle 3 · Cooling stage HTF 梯度与参数定位
 
-本审计在九个已保存 HRO 检查点上分析历史三循环 `c3s4` 的 HTF future 与入口
+本审计在九个已保存 HRO 检查点上分析历史三循环 `Cycle 3 · Cooling stage` 的 HTF future 与入口
 目标。三个检查点组分别为 `composite_projection_010` 来源、匹配的普通续训和匹配
 的早段外侧 HTF 续训。审计只用 autograd 测量局部梯度，并把参数变化相对于复合
 来源检查点进行定位。
@@ -173,14 +173,14 @@ record is bound into the current readiness matrix.
 归档工况对应 **Material Parameter Set 1** 和 **Material Parameter Set 2**；报告和图表中
 分别简写为 Parameter 1 与 Parameter 2。
 
-历史 `c3s4` 队列包含一个 Parameter 1 工况和一个 Parameter 2 工况。匹配内部筛选完成后，本审计
+历史 `Cycle 3 · Cooling stage` 队列包含一个 Parameter 1 工况和一个 Parameter 2 工况。匹配内部筛选完成后，本审计
 打开该队列用于诊断，不重新计算筛选、不训练检查点、不调用物理求解器。检查点、数据
 哈希、目标定义和回放证据位于
 `evidence/local_studies/hro_c3s4_htf_gradient_localization_20261128_r1/`。
 
 ## 历史误差窗口
 
-下表为经过模型 HTF 场归一化后的 RMSE，覆盖两个固定 `c3s4` 工况。匹配普通续训
+下表为经过模型 HTF 场归一化后的 RMSE，覆盖两个固定 `Cycle 3 · Cooling stage` 工况。匹配普通续训
 作为早段外侧分支的正确续训对照。
 
 | 检查点组 | HTF future | HTF 入口 | 早段外侧 | 中段全半径 | 后段全半径 |
@@ -200,12 +200,12 @@ record is bound into the current readiness matrix.
 
 | 关系 | 复合来源 | 匹配普通续训 | 早段外侧分支 |
 |---|---:|---:|---:|
-| 拟合联合目标 vs c3s4 future | 0.073 | 0.103 | 0.163 |
-| 拟合联合目标 vs c3s4 入口 | 0.427 | 0.388 | 0.483 |
-| c3s4 入口 vs future | 0.110 | 0.125 | 0.169 |
-| c3s4 早段外侧 vs future | **−0.728** | **−0.735** | **−0.199** |
-| c3s4 中段 vs future | **0.929** | **0.925** | **0.921** |
-| c3s4 Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
+| 拟合联合目标 vs Cycle 3 · Cooling stage future | 0.073 | 0.103 | 0.163 |
+| 拟合联合目标 vs Cycle 3 · Cooling stage 入口 | 0.427 | 0.388 | 0.483 |
+| Cycle 3 · Cooling stage 入口 vs future | 0.110 | 0.125 | 0.169 |
+| Cycle 3 · Cooling stage 早段外侧 vs future | **−0.728** | **−0.735** | **−0.199** |
+| Cycle 3 · Cooling stage 中段 vs future | **0.929** | **0.925** | **0.921** |
+| Cycle 3 · Cooling stage Parameter 1 future vs Parameter 2 future | 0.787 | 0.798 | 0.798 |
 
 在来源和普通续训检查点上，早段外侧目标与完整 future 目标对三个种子均呈局部反向。
 中段 HTF 目标与完整 future 目标高度一致。早段外侧分支使一个种子的局部对齐改变，
@@ -230,7 +230,7 @@ record is bound into the current readiness matrix.
 分别加入边界保护、参数组权重或解码器/转移辅助目标，仍无候选通过全部保护门。因此继续
 使用原有续训参考模型。
 
-另一个选择后的参数路由 HTF 审计显示，在两个历史工况上，Parameter 1 的 c3s4 future
+另一个选择后的参数路由 HTF 审计显示，在两个历史工况上，Parameter 1 的 Cycle 3 · Cooling stage future
 HTF RMSE 降低 **5.85%**，Parameter 2 降低 **5.86%**，均统计三个种子。入口和受保护
 输出在数值精度内保持不变。但这两个工况此前已用于选择后的诊断；对应的按工况交叉验证
 未通过总体门槛（Parameter 1 有 3/5 折改善，Parameter 2 有 4/5 折改善，且每组均有
@@ -250,8 +250,8 @@ HTF RMSE 降低 **5.85%**，Parameter 2 降低 **5.86%**，均统计三个种子
 
 ## 材料专家扩展
 
-随后在相同 c3s4 队列上审计材料专家阶段 4 筛选，只保留两个互不重叠的专家头可训练。
-三个种子下，强度 0.10 和 0.20 的拟合联合目标与 c3s4 future 平均余弦分别为 **−0.755** 和 **−0.748**，
+随后在相同 Cycle 3 · Cooling stage 队列上审计材料专家冷却阶段筛选，只保留两个互不重叠的专家头可训练。
+三个种子下，强度 0.10 和 0.20 的拟合联合目标与 Cycle 3 · Cooling stage future 平均余弦分别为 **−0.755** 和 **−0.748**，
 早段外侧与 future 分别为 **−0.530** 和 **−0.492**。由于解码器门控固定时间零帧，入口目标仍为 null 梯度。
 Parameter 1 与 Parameter 2 future 的余弦为 0，因为两组专家参数块没有重叠。材料专家筛选消除了直接跨材料耦合，
 但拟合目标与第三循环目标的冲突仍未解决。精确回放记录在
@@ -259,7 +259,7 @@ Parameter 1 与 Parameter 2 future 的余弦为 0，因为两组专家参数块�
 
 ## 转移与持续记忆敏感性
 
-后续审计把 c3s4 HTF 目标梯度分解到循环单元、记忆投影、记忆 FiLM 和五个独立转移头，
+后续审计把 Cycle 3 · Cooling stage HTF 目标梯度分解到循环单元、记忆投影、记忆 FiLM 和五个独立转移头，
 并在相同的三个检查点、两个历史三循环工况上，于 cycle 3 的指定转移前将输入记忆置零。
 验证阶段重新计算全部 36 组受控回放，持续记忆路径与标准模型 forward 逐点完全一致。
 没有训练或改动任何检查点。
@@ -274,12 +274,12 @@ HTF 误差对齐；`memory_projection` 上的平均余弦分别为 **0.994** 和
 |---|---:|---:|---:|---:|
 | cycle 3，stage 5 重启前 | +3.48% | +1.56% | +5.11% | +3.87% |
 | cycle 3，stage 1 前 | +6.99% | +3.73% | +10.57% | +9.01% |
-| cycle 3，stage 2 前 | +13.21% | +8.04% | +20.27% | +18.42% |
+| cycle 3，heat-rejection stage 前 | +13.21% | +8.04% | +20.27% | +18.42% |
 | cycle 3，stage 3 前 | +17.39% | +14.71% | +27.86% | +31.61% |
-| cycle 3，stage 4 前 | +22.58% | +28.73% | +39.90% | +57.91% |
+| cycle 3，cooling stage 前 | +22.58% | +28.73% | +39.90% | +57.91% |
 
 变化量是每种材料各自单个历史工况上的三种子平均相对 RMSE 差异，基准为持续记忆回放。
-stage 4 前清零时入口帧保持不变，因为解码器对初始场施加硬约束；但 Parameter 2 后段 HTF
+cooling stage 前清零时入口帧保持不变，因为解码器对初始场施加硬约束；但 Parameter 2 后段 HTF
 误差增加 **57.91%**。逐阶段增长的敏感性说明后续转移上下文会实质影响解码场。该结果
 不能证明模型在新设计或未见材料上有相同响应；清零记忆是推理消融，也不是物理有效的
 重启策略。

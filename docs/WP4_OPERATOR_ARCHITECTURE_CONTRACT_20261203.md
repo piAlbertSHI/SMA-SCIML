@@ -8,7 +8,7 @@ The saved WP4 operator candidates share a valid field interface. The audit check
 |---|---|
 | Prediction tensor | `(74, 2, 50, 101)` for every family and candidate |
 | Field channels | Two channels: SMA and HTF |
-| Stage coverage | 37 records at stage 2 and 37 at stage 4 |
+| Stage coverage | 37 records at heat-rejection stage and 37 at cooling stage |
 | Parameter groups | 31 Parameter 1 cases and 6 Parameter 2 cases |
 | Case grouping | 37 unique cases, exactly two stage records per case |
 | Entry condition | Maximum absolute error at local time zero: 0 K for all six prediction sets |
@@ -25,13 +25,13 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 
 ## 中文
 
-已保存的 WP4 算子候选共享一个有效的场预测接口。本次审计使用 74 条对齐的训练角色 OOF 场记录（37 个工况 × 阶段 2 和阶段 4），核对了四个已验证模型族和两个固定等权集成候选。
+已保存的 WP4 算子候选共享一个有效的场预测接口。本次审计使用 74 条对齐的训练角色 OOF 场记录（37 个工况 × 放热阶段和冷却阶段），核对了四个已验证模型族和两个固定等权集成候选。
 
 | 契约 | 结果 |
 |---|---|
 | 预测张量 | 所有模型和候选均为 `(74, 2, 50, 101)` |
 | 场通道 | 两个通道：SMA、HTF |
-| 阶段覆盖 | 阶段 2 有 37 条，阶段 4 有 37 条 |
+| 阶段覆盖 | 放热阶段有 37 条，冷却阶段有 37 条 |
 | 参数组 | 31 个 Parameter 1 工况、6 个 Parameter 2 工况 |
 | 工况分组 | 37 个唯一工况，每个工况恰有两条阶段记录 |
 | 入口条件 | 所有六个预测集合在局部时间零点的最大绝对误差均为 0 K |

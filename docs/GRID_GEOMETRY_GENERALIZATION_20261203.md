@@ -29,10 +29,10 @@ decoder, not independent mesh transfer.
 The two saved HRO candidates were replayed on the archived 101-point grid, a
 uniform 51-point grid and a nonuniform 51-point grid. The record contains 120
 case-stage rows. Future RMSE changes relative to the 101-point query were below
-1% in aggregate for both candidates. The two fixed third-cycle stage-4 cases
+1% in aggregate for both candidates. The two fixed third-cycle cooling stage cases
 remain heterogeneous:
 
-| Candidate | Query grid | Parameter 1 c3s4 RMSE | Parameter 2 c3s4 RMSE |
+| Candidate | Query grid | Parameter 1 Cycle 3 · Cooling stage RMSE | Parameter 2 Cycle 3 · Cooling stage RMSE |
 |---|---|---:|---:|
 | Protected state control | uniform 51 | 1.100 K | 1.496 K |
 | Protected state control | nonuniform 51 | 1.025 K | 1.392 K |

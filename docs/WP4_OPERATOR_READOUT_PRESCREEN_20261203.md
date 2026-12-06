@@ -4,15 +4,15 @@
 
 ### Purpose and scope
 
-This deterministic sensitivity audit applies a frozen spatial-temporal readout to the saved four-family equal-weight operator mean. Inside the declared stage-2 SMA region (`t10–49`, `r20–79`), the primary prediction is blended toward the saved Fourier-feature operator family mean at four fixed strengths: **0.25, 0.50, 0.75 and 1.00**. HTF and all other regions are unchanged. The audit uses the same 37 training-role conditions, 74 stage records and 50 × 101 grid already bound by the upstream OOF audit.
+This deterministic sensitivity audit applies a frozen spatial-temporal readout to the saved four-family equal-weight operator mean. Inside the declared heat-rejection stage SMA region (`t10–49`, `r20–79`), the primary prediction is blended toward the saved Fourier-feature operator family mean at four fixed strengths: **0.25, 0.50, 0.75 and 1.00**. HTF and all other regions are unchanged. The audit uses the same 37 training-role conditions, 74 stage records and 50 × 101 grid already bound by the upstream OOF audit.
 
 No model was retrained, no readout weight was fitted, no case routing was performed, no calibration or test field was read, and no physical solver was called. Because all strengths reuse the same OOF labels, this is a sensitivity result rather than independent model selection.
 
 ### Results
 
-The unmodified four-family mean has **0.425 K** full-field RMSE, **0.439 K** SMA RMSE and **0.411 K** HTF RMSE. In the protected stage-2 SMA region its RMSE is **0.402 K**. The Fourier-feature fallback is **0.255 K** in that region.
+The unmodified four-family mean has **0.425 K** full-field RMSE, **0.439 K** SMA RMSE and **0.411 K** HTF RMSE. In the protected heat-rejection stage SMA region its RMSE is **0.402 K**. The Fourier-feature fallback is **0.255 K** in that region.
 
-| Readout strength | Full field RMSE (K) | SMA RMSE (K) | HTF RMSE (K) | Protected stage-2 SMA RMSE (K) | Change in protected RMSE | Entry error (K) |
+| Readout strength | Full field RMSE (K) | SMA RMSE (K) | HTF RMSE (K) | Protected heat-rejection stage SMA RMSE (K) | Change in protected RMSE | Entry error (K) |
 |---:|---:|---:|---:|---:|---:|---:|
 | 0.00, primary reference | 0.425 | 0.439 | 0.411 | 0.402 | — | 0 |
 | 0.25 | 0.420 | 0.428 | 0.411 | 0.350 | −12.9% | 0 |
@@ -20,7 +20,7 @@ The unmodified four-family mean has **0.425 K** full-field RMSE, **0.439 K** SMA
 | 0.75 | 0.413 | 0.415 | 0.411 | 0.272 | −32.3% | 0 |
 | 1.00 | **0.412** | **0.412** | 0.411 | **0.255** | **−36.6%** | 0 |
 
-The fixed readout leaves HTF unchanged because the mask acts only on SMA. Stage-4 SMA is also unchanged. All four strengths pass the pre-screen guard fields on these reused labels: full-field RMSE stays within the 1% limit, HTF does not worsen, stage-4 SMA does not worsen, and the exact entry field remains preserved.
+The fixed readout leaves HTF unchanged because the mask acts only on SMA. Cooling stage SMA is also unchanged. All four strengths pass the pre-screen guard fields on these reused labels: full-field RMSE stays within the 1% limit, HTF does not worsen, cooling stage SMA does not worsen, and the exact entry field remains preserved.
 
 The largest sensitivity effect is strength **1.00**, which reduces the protected-region SMA RMSE by 36.6% relative to the four-family mean. Its protected-region RMSE is **0.219 K** for Parameter 1 and **0.391 K** for Parameter 2. The Parameter 2 value is based on six recorded conditions and remains a within-cohort diagnostic, not an unseen-parameter result.
 
@@ -41,15 +41,15 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 
 ### 目的与范围
 
-本次确定性敏感性审计在已保存的四算子等权均值上应用冻结的时空读出。仅在声明的阶段 2 SMA 区域（`t10–49`、`r20–79`）内，将主预测向已保存的 Fourier 特征算子集成均值进行混合，固定强度为 **0.25、0.50、0.75 和 1.00**。HTF 以及其他区域保持不变。本次使用上游 OOF 审计已经绑定的 37 个训练角色工况、74 条阶段记录和 50 × 101 网格。
+本次确定性敏感性审计在已保存的四算子等权均值上应用冻结的时空读出。仅在声明的放热阶段 SMA 区域（`t10–49`、`r20–79`）内，将主预测向已保存的 Fourier 特征算子集成均值进行混合，固定强度为 **0.25、0.50、0.75 和 1.00**。HTF 以及其他区域保持不变。本次使用上游 OOF 审计已经绑定的 37 个训练角色工况、74 条阶段记录和 50 × 101 网格。
 
 本次没有重新训练模型，没有拟合读出权重，没有进行工况路由，没有读取校准集或测试集场，也没有调用物理求解器。由于所有强度都复用同一批 OOF 标签，这只是敏感性结果，不能视为独立模型选择。
 
 ### 结果
 
-未加读出的四算子均值全场 RMSE 为 **0.425 K**，SMA RMSE 为 **0.439 K**，HTF RMSE 为 **0.411 K**。在受保护的阶段 2 SMA 区域内，其 RMSE 为 **0.402 K**；Fourier 特征算子回退预测在该区域为 **0.255 K**。
+未加读出的四算子均值全场 RMSE 为 **0.425 K**，SMA RMSE 为 **0.439 K**，HTF RMSE 为 **0.411 K**。在受保护的放热阶段 SMA 区域内，其 RMSE 为 **0.402 K**；Fourier 特征算子回退预测在该区域为 **0.255 K**。
 
-| 读出强度 | 全场 RMSE (K) | SMA RMSE (K) | HTF RMSE (K) | 受保护阶段 2 SMA RMSE (K) | 受保护区域变化 | 入口误差 (K) |
+| 读出强度 | 全场 RMSE (K) | SMA RMSE (K) | HTF RMSE (K) | 受保护放热阶段 SMA RMSE (K) | 受保护区域变化 | 入口误差 (K) |
 |---:|---:|---:|---:|---:|---:|---:|
 | 0.00，主预测参考 | 0.425 | 0.439 | 0.411 | 0.402 | — | 0 |
 | 0.25 | 0.420 | 0.428 | 0.411 | 0.350 | −12.9% | 0 |
@@ -57,7 +57,7 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 | 0.75 | 0.413 | 0.415 | 0.411 | 0.272 | −32.3% | 0 |
 | 1.00 | **0.412** | **0.412** | 0.411 | **0.255** | **−36.6%** | 0 |
 
-由于读出掩膜只作用于 SMA，四个强度的 HTF 结果完全不变；阶段 4 SMA 也保持不变。在这批复用的 OOF 标签上，四个强度都通过预筛保护项：全场 RMSE 未超过 1% 上限，HTF 没有退步，阶段 4 SMA 没有退步，入口场仍严格保持不变。
+由于读出掩膜只作用于 SMA，四个强度的 HTF 结果完全不变；冷却阶段 SMA 也保持不变。在这批复用的 OOF 标签上，四个强度都通过预筛保护项：全场 RMSE 未超过 1% 上限，HTF 没有退步，冷却阶段 SMA 没有退步，入口场仍严格保持不变。
 
 强度 **1.00** 的敏感性效果最大，相比四算子均值使受保护区域 SMA RMSE 降低 36.6%。其中 Parameter 1 的受保护区域 RMSE 为 **0.219 K**，Parameter 2 为 **0.391 K**。Parameter 2 只有 6 个已记录工况，因此仍然只是组内诊断，不能解释为未见参数集结果。
 

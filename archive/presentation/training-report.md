@@ -30,9 +30,9 @@ The initial state uses the observed first mechanical frame plus declared thermal
 
 ## Third-cycle primary results / 第三循环主要结果
 
-Cycle3/stage4; RMSE in K. Pool the two three-cycle cases within each seed, then take arithmetic mean and sample SD across three seeds. Seed SD does not measure uncertainty over independent physical cases.
+Cycle3/cooling stage; RMSE in K. Pool the two three-cycle cases within each seed, then take arithmetic mean and sample SD across three seeds. Seed SD does not measure uncertainty over independent physical cases.
 
-第三循环第四阶段，单位K；每个种子先汇总两个三循环工况，再求三种子算术均值和样本标准差。种子标准差不等于独立物理工况的不确定性区间。
+第三循环·冷却阶段，单位K；每个种子先汇总两个三循环工况，再求三种子算术均值和样本标准差。种子标准差不等于独立物理工况的不确定性区间。
 
 | Model / 模型 | SMA state / 状态 | SMA future field / 未来场 | Fluid future field / 流体未来场 |
 |---|---:|---:|---:|

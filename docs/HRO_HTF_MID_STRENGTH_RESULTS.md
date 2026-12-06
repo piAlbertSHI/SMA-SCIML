@@ -5,7 +5,7 @@ mid-time HTF projection strength from **0.02** to **0.05** produces a useful
 dose-response. The control and candidate started from the same
 `composite_projection_010` checkpoint, optimizer state, random state and
 sampling sequence for each of three seeds. The auxiliary target was the
-`c2s4` HTF field over normalized time **0.20–0.60** and the full radial domain.
+`Cycle 2 · Cooling stage` HTF field over normalized time **0.20–0.60** and the full radial domain.
 The screen used six existing fitting cases, two internal validation cases,
 120 updates per branch and zero physical-solver calls.
 
@@ -68,7 +68,7 @@ public-facing default.
 固定预算续训检验将受保护的中段 HTF 投影强度从 **0.02** 提高到 **0.05**
 是否能形成有用的剂量响应。控制分支和候选分支在三种子上分别从同一个
 `composite_projection_010` 检查点、优化器状态、随机状态和采样序列开始。辅助目标为
-`c2s4` 的 HTF 场，归一化时间为 **0.20–0.60**，覆盖全部径向位置。实验使用现有六个
+`Cycle 2 · Cooling stage` 的 HTF 场，归一化时间为 **0.20–0.60**，覆盖全部径向位置。实验使用现有六个
 拟合工况、两个内部验证工况，每个分支追加 120 次更新，物理求解器调用为 0。
 
 ## 内部验证

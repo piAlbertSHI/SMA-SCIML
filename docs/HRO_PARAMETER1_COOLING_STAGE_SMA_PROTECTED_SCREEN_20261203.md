@@ -1,15 +1,15 @@
-# Parameter 1 Stage-4 SMA Protected Screen (2026-12-03)
+# Parameter 1 Cooling stage SMA Protected Screen (2026-12-03)
 
 ## Purpose / 目的
 
 This screen tested whether a small late-stage SMA auxiliary objective for
-**Parameter 1** could reduce the known c2s4 late-time error without reopening
+**Parameter 1** could reduce the known Cycle 2 · Cooling stage late-time error without reopening
 entry, state, future-field, or **Parameter 2** protection gates. It reused the
 existing composite continuation checkpoint and archived fields. No physical
 simulation was run.
 
-本轮筛选检验针对 **Parameter 1** 的阶段 4 SMA 后段辅助目标，能否降低已知的
-c2s4 后段误差，同时不重新打开入口、状态、后续场和 **Parameter 2** 保护门。
+本轮筛选检验针对 **Parameter 1** 的冷却阶段 SMA 后段辅助目标，能否降低已知的
+Cycle 2 · Cooling stage 后段误差，同时不重新打开入口、状态、后续场和 **Parameter 2** 保护门。
 实验复用已有复合续接检查点和归档场数据，未运行新的物理仿真。
 
 ## Protocol / 协议

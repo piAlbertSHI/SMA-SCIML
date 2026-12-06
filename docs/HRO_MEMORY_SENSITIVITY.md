@@ -4,7 +4,7 @@ This is an inference-only ablation of the three archived formal HRO checkpoints.
 
 本研究只对三个正式 HRO 检查点做推理消融。对照路径在每个阶段前将 GRU 记忆输入重置为零，与持久记忆路径比较。神经权重、归一化、仿射先验、测试工况和评价网格均保持不变，没有训练或物理仿真。
 
-## Cycle-3/stage-4 results / 第三循环第四阶段结果
+## Cycle 3 · Cooling stage results / 第三循环·冷却阶段结果
 
 Values are pooled over the two historical three-cycle cases within each seed, then averaged across the three fixed seeds. Field errors exclude the stage-entry frame.
 

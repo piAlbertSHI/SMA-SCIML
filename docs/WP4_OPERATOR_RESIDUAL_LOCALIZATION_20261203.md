@@ -12,22 +12,22 @@ The four-family mean reduces the pooled full-field RMSE from **0.4393 K** to **0
 
 | Region | Change in RMSE versus Fourier-feature family mean | Interpretation |
 |---|---:|---|
-| HTF, stage 4, inner radius `r00_19` | **−0.289 K (−64.1%)** | Strongest spatial gain |
-| HTF, stage 2, outer radius `r80_100` | **−0.266 K (−51.9%)** | Strong outer-band gain |
-| HTF, stage 2, late time `t40_49` | **−0.146 K (−39.6%)** | Late-time gain |
-| HTF, stage 4, late time `t40_49` | **−0.147 K (−48.3%)** | Late-time gain |
-| SMA, stage 2, `Parameter 2` cases | **+0.193 K (+41.9%)** | Main group-level regression |
-| SMA, stage 2, radial band `r40_59` | **+0.152 K (+63.8%)** | Largest radial regression |
-| SMA, stage 2, radial band `r60_79` | **+0.120 K (+44.2%)** | Mid-to-outer regression |
-| SMA, stage 2, late time `t40_49` | **+0.089 K (+23.3%)** | Late-time SMA regression |
+| HTF, cooling stage, inner radius `r00_19` | **−0.289 K (−64.1%)** | Strongest spatial gain |
+| HTF, heat-rejection stage, outer radius `r80_100` | **−0.266 K (−51.9%)** | Strong outer-band gain |
+| HTF, heat-rejection stage, late time `t40_49` | **−0.146 K (−39.6%)** | Late-time gain |
+| HTF, cooling stage, late time `t40_49` | **−0.147 K (−48.3%)** | Late-time gain |
+| SMA, heat-rejection stage, `Parameter 2` cases | **+0.193 K (+41.9%)** | Main group-level regression |
+| SMA, heat-rejection stage, radial band `r40_59` | **+0.152 K (+63.8%)** | Largest radial regression |
+| SMA, heat-rejection stage, radial band `r60_79` | **+0.120 K (+44.2%)** | Mid-to-outer regression |
+| SMA, heat-rejection stage, late time `t40_49` | **+0.089 K (+23.3%)** | Late-time SMA regression |
 
-The time profiles make the mechanism clearer. SMA stage 2 improves during the first ten time indices (**−8.2%**) and then worsens from `t10_19` through `t30_39`, with the largest increase at `t40_49`. HTF improves after the entrance window, especially from `t20_29` onward in both stages. At stage 4, SMA is nearly unchanged in the last time bin (**−0.2%**) even though its middle-radius bands remain worse.
+The time profiles make the mechanism clearer. SMA heat-rejection stage improves during the first ten time indices (**−8.2%**) and then worsens from `t10_19` through `t30_39`, with the largest increase at `t40_49`. HTF improves after the entrance window, especially from `t20_29` onward in both stages. At cooling stage, SMA is nearly unchanged in the last time bin (**−0.2%**) even though its middle-radius bands remain worse.
 
-The group split is also asymmetric. For Parameter 1, the four-family mean improves SMA at both stages (−1.8% and −5.4%) and HTF at both stages (−11.8% and −24.7%). For Parameter 2, stage-2 SMA worsens by **41.9%**, stage-4 SMA by **5.0%**, and stage-2 HTF by **6.3%**; stage-4 HTF is nearly unchanged (−0.8%). Parameter 2 has six conditions, so this is a localization result, not evidence of transfer behavior.
+The group split is also asymmetric. For Parameter 1, the four-family mean improves SMA at both stages (−1.8% and −5.4%) and HTF at both stages (−11.8% and −24.7%). For Parameter 2, heat-rejection stage SMA worsens by **41.9%**, cooling stage SMA by **5.0%**, and heat-rejection stage HTF by **6.3%**; cooling stage HTF is nearly unchanged (−0.8%). Parameter 2 has six conditions, so this is a localization result, not evidence of transfer behavior.
 
 ### Interpretation and next action
 
-The ensemble gain is concentrated in HTF, particularly the late-time region and two radial extremes. The SMA cost is concentrated in stage 2, Parameter 2, and the middle-to-outer radial bands. This pattern supports a targeted future readout experiment that protects the SMA stage-2 middle-radius residual while retaining the four-family HTF correction. It does not justify fitting a routed weight or promoting the ensemble from these reused OOF labels.
+The ensemble gain is concentrated in HTF, particularly the late-time region and two radial extremes. The SMA cost is concentrated in heat-rejection stage, Parameter 2, and the middle-to-outer radial bands. This pattern supports a targeted future readout experiment that protects the SMA heat-rejection stage middle-radius residual while retaining the four-family HTF correction. It does not justify fitting a routed weight or promoting the ensemble from these reused OOF labels.
 
 ### Evidence and reproduction
 
@@ -49,22 +49,22 @@ New training calls: **0**. New physical-solver calls: **0**. Calibration/test fi
 
 | 区域 | 相对 Fourier 特征算子集成均值的 RMSE 变化 | 解释 |
 |---|---:|---|
-| HTF，阶段 4，内侧 `r00_19` | **−0.289 K（−64.1%）** | 最强空间收益 |
-| HTF，阶段 2，外侧 `r80_100` | **−0.266 K（−51.9%）** | 外侧带明显改善 |
-| HTF，阶段 2，后段 `t40_49` | **−0.146 K（−39.6%）** | 后期收益 |
-| HTF，阶段 4，后段 `t40_49` | **−0.147 K（−48.3%）** | 后期收益 |
-| SMA，阶段 2，Parameter 2 工况 | **+0.193 K（+41.9%）** | 主要分组退步 |
-| SMA，阶段 2，径向带 `r40_59` | **+0.152 K（+63.8%）** | 最大径向退步 |
-| SMA，阶段 2，径向带 `r60_79` | **+0.120 K（+44.2%）** | 中外侧退步 |
-| SMA，阶段 2，后段 `t40_49` | **+0.089 K（+23.3%）** | 后期 SMA 退步 |
+| HTF，冷却阶段，内侧 `r00_19` | **−0.289 K（−64.1%）** | 最强空间收益 |
+| HTF，放热阶段，外侧 `r80_100` | **−0.266 K（−51.9%）** | 外侧带明显改善 |
+| HTF，放热阶段，后段 `t40_49` | **−0.146 K（−39.6%）** | 后期收益 |
+| HTF，冷却阶段，后段 `t40_49` | **−0.147 K（−48.3%）** | 后期收益 |
+| SMA，放热阶段，Parameter 2 工况 | **+0.193 K（+41.9%）** | 主要分组退步 |
+| SMA，放热阶段，径向带 `r40_59` | **+0.152 K（+63.8%）** | 最大径向退步 |
+| SMA，放热阶段，径向带 `r60_79` | **+0.120 K（+44.2%）** | 中外侧退步 |
+| SMA，放热阶段，后段 `t40_49` | **+0.089 K（+23.3%）** | 后期 SMA 退步 |
 
-时间剖面显示了更清楚的模式。阶段 2 的 SMA 在前 10 个时间点有所改善（**−8.2%**），之后从 `t10_19` 到 `t30_39` 持续退步，最大增幅出现在 `t40_49`。HTF 在入口窗口后开始改善，两个阶段从 `t20_29` 往后最明显。阶段 4 的 SMA 在最后时间段基本不变（**−0.2%**），但其中部径向带仍然较差。
+时间剖面显示了更清楚的模式。放热阶段的 SMA 在前 10 个时间点有所改善（**−8.2%**），之后从 `t10_19` 到 `t30_39` 持续退步，最大增幅出现在 `t40_49`。HTF 在入口窗口后开始改善，两个阶段从 `t20_29` 往后最明显。冷却阶段的 SMA 在最后时间段基本不变（**−0.2%**），但其中部径向带仍然较差。
 
-分组结果同样不对称。对 Parameter 1，四算子均值在两个阶段都改善 SMA（−1.8%、−5.4%）和 HTF（−11.8%、−24.7%）。对 Parameter 2，阶段 2 SMA 退步 **41.9%**，阶段 4 SMA 退步 **5.0%**，阶段 2 HTF 退步 **6.3%**；阶段 4 HTF 基本不变（−0.8%）。Parameter 2 只有 6 个工况，因此这只是误差定位结果，不能作为迁移能力证据。
+分组结果同样不对称。对 Parameter 1，四算子均值在两个阶段都改善 SMA（−1.8%、−5.4%）和 HTF（−11.8%、−24.7%）。对 Parameter 2，放热阶段 SMA 退步 **41.9%**，冷却阶段 SMA 退步 **5.0%**，放热阶段 HTF 退步 **6.3%**；冷却阶段 HTF 基本不变（−0.8%）。Parameter 2 只有 6 个工况，因此这只是误差定位结果，不能作为迁移能力证据。
 
 ### 解释与下一步
 
-集成收益主要集中在 HTF，尤其是后段时间和两个径向极端区域。SMA 代价集中在阶段 2、Parameter 2 以及中部到外部径向带。这个模式支持后续开展定向读出实验：保护阶段 2 SMA 中部径向残差，同时保留四算子均值的 HTF 修正。由于当前结果复用了相同的 OOF 标签，不能据此拟合路由权重或晋级集成模型。
+集成收益主要集中在 HTF，尤其是后段时间和两个径向极端区域。SMA 代价集中在放热阶段、Parameter 2 以及中部到外部径向带。这个模式支持后续开展定向读出实验：保护放热阶段 SMA 中部径向残差，同时保留四算子均值的 HTF 修正。由于当前结果复用了相同的 OOF 标签，不能据此拟合路由权重或晋级集成模型。
 
 ### 证据与复现
 

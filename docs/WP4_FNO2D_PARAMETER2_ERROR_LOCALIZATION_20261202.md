@@ -10,10 +10,10 @@ The largest FNO2D error is isolated to one of the six Parameter 2 conditions in 
 
 | Stage and field | FNO2D (K) | Dense field MLP (K) | Fourier-feature operator (K) | DeepONet (K) |
 |---|---:|---:|---:|---:|
-| Stage 2 · SMA strip | 3.220 ± 1.182 | 0.981 ± 0.054 | 0.765 ± 0.054 | 1.067 ± 0.091 |
-| Stage 2 · HTF | 2.398 ± 0.244 | 0.548 ± 0.010 | 0.745 ± 0.049 | 1.434 ± 0.141 |
-| Stage 4 · SMA strip | 3.342 ± 0.277 | 1.373 ± 0.030 | 1.450 ± 0.082 | 1.514 ± 0.083 |
-| Stage 4 · HTF | 2.237 ± 0.149 | 0.358 ± 0.019 | 0.807 ± 0.013 | 1.323 ± 0.191 |
+| Heat-rejection stage · SMA strip | 3.220 ± 1.182 | 0.981 ± 0.054 | 0.765 ± 0.054 | 1.067 ± 0.091 |
+| Heat-rejection stage · HTF | 2.398 ± 0.244 | 0.548 ± 0.010 | 0.745 ± 0.049 | 1.434 ± 0.141 |
+| Cooling stage · SMA strip | 3.342 ± 0.277 | 1.373 ± 0.030 | 1.450 ± 0.082 | 1.514 ± 0.083 |
+| Cooling stage · HTF | 2.237 ± 0.149 | 0.358 ± 0.019 | 0.807 ± 0.013 | 1.323 ± 0.191 |
 
 The entry field is imposed exactly by the model gate: maximum absolute entry error is **0 K** for every model and seed on this condition. The deterioration therefore appears after the observed stage-entry boundary.
 
@@ -25,12 +25,12 @@ Time bins exclude the exact entry frame. The first bin covers normalized time 0.
 
 | Stage and field | First-bin RMSE / bias (K) | Last-bin RMSE / bias (K) | Post-entry pattern |
 |---|---:|---:|---|
-| Stage 2 · SMA strip | 1.79 / +1.48 | 4.30 / +3.89 | Error and overprediction rise toward the end. |
-| Stage 2 · HTF | 4.63 / −3.93 | 0.73 / +0.57 | Large early underprediction recovers and changes sign. |
-| Stage 4 · SMA strip | 1.58 / −1.34 | 4.57 / −4.27 | Error and underprediction rise toward the end. |
-| Stage 4 · HTF | 4.17 / +3.47 | 0.40 / +0.13 | Large early overprediction decays through the stage. |
+| Heat-rejection stage · SMA strip | 1.79 / +1.48 | 4.30 / +3.89 | Error and overprediction rise toward the end. |
+| Heat-rejection stage · HTF | 4.63 / −3.93 | 0.73 / +0.57 | Large early underprediction recovers and changes sign. |
+| Cooling stage · SMA strip | 1.58 / −1.34 | 4.57 / −4.27 | Error and underprediction rise toward the end. |
+| Cooling stage · HTF | 4.17 / +3.47 | 0.40 / +0.13 | Large early overprediction decays through the stage. |
 
-The spatial bins use normalized spatial coordinates and exclude the exact entry frame; they are not interpreted as radial positions. The largest FNO2D spatial-bin RMSE is **4.27 K** at 0.41–0.60 for Stage 2 SMA strip, **4.47 K** at 0.21–0.40 for Stage 4 SMA strip, and **3.35 K** at 0.81–1.00 for Stage 4 HTF. Stage 2 HTF is highest in the first two bins (3.11 and 3.10 K). The worst 10% of post-entry space-time cells account for **65.7%** and **63.3%** of squared HTF error in Stages 2 and 4, respectively; the corresponding SMA shares are **28.5%** and **27.8%**.
+The spatial bins use normalized spatial coordinates and exclude the exact entry frame; they are not interpreted as radial positions. The largest FNO2D spatial-bin RMSE is **4.27 K** at 0.41–0.60 for Heat-rejection stage SMA strip, **4.47 K** at 0.21–0.40 for Cooling stage SMA strip, and **3.35 K** at 0.81–1.00 for Cooling stage HTF. Heat-rejection stage HTF is highest in the first two bins (3.11 and 3.10 K). The worst 10% of post-entry space-time cells account for **65.7%** and **63.3%** of squared HTF error in Stages 2 and 4, respectively; the corresponding SMA shares are **28.5%** and **27.8%**.
 
 ### Static-input range check
 
@@ -66,10 +66,10 @@ FNO2D 的最大误差集中在 37 个训练角色工况中的一个 Parameter 2 
 
 | 阶段与场 | FNO2D (K) | 稠密场 MLP (K) | Fourier 特征算子 (K) | DeepONet (K) |
 |---|---:|---:|---:|---:|
-| Stage 2 · SMA strip | 3.220 ± 1.182 | 0.981 ± 0.054 | 0.765 ± 0.054 | 1.067 ± 0.091 |
-| Stage 2 · HTF | 2.398 ± 0.244 | 0.548 ± 0.010 | 0.745 ± 0.049 | 1.434 ± 0.141 |
-| Stage 4 · SMA strip | 3.342 ± 0.277 | 1.373 ± 0.030 | 1.450 ± 0.082 | 1.514 ± 0.083 |
-| Stage 4 · HTF | 2.237 ± 0.149 | 0.358 ± 0.019 | 0.807 ± 0.013 | 1.323 ± 0.191 |
+| Heat-rejection stage · SMA strip | 3.220 ± 1.182 | 0.981 ± 0.054 | 0.765 ± 0.054 | 1.067 ± 0.091 |
+| Heat-rejection stage · HTF | 2.398 ± 0.244 | 0.548 ± 0.010 | 0.745 ± 0.049 | 1.434 ± 0.141 |
+| Cooling stage · SMA strip | 3.342 ± 0.277 | 1.373 ± 0.030 | 1.450 ± 0.082 | 1.514 ± 0.083 |
+| Cooling stage · HTF | 2.237 ± 0.149 | 0.358 ± 0.019 | 0.807 ± 0.013 | 1.323 ± 0.191 |
 
 模型门控严格保留观测到的阶段入口场：该工况下所有模型和种子的入口最大绝对误差均为 **0 K**。因此，误差退步出现在入口边界之后。
 
@@ -81,12 +81,12 @@ FNO2D 的最大误差集中在 37 个训练角色工况中的一个 Parameter 2 
 
 | 阶段与场 | 第一时间箱 RMSE / 偏差 (K) | 最后时间箱 RMSE / 偏差 (K) | 入口后的变化 |
 |---|---:|---:|---|
-| Stage 2 · SMA strip | 1.79 / +1.48 | 4.30 / +3.89 | 误差与高估随时间推移增大。 |
-| Stage 2 · HTF | 4.63 / −3.93 | 0.73 / +0.57 | 早段明显低估，随后恢复并反向。 |
-| Stage 4 · SMA strip | 1.58 / −1.34 | 4.57 / −4.27 | 误差与低估随时间推移增大。 |
-| Stage 4 · HTF | 4.17 / +3.47 | 0.40 / +0.13 | 早段明显高估，随后逐步衰减。 |
+| Heat-rejection stage · SMA strip | 1.79 / +1.48 | 4.30 / +3.89 | 误差与高估随时间推移增大。 |
+| Heat-rejection stage · HTF | 4.63 / −3.93 | 0.73 / +0.57 | 早段明显低估，随后恢复并反向。 |
+| Cooling stage · SMA strip | 1.58 / −1.34 | 4.57 / −4.27 | 误差与低估随时间推移增大。 |
+| Cooling stage · HTF | 4.17 / +3.47 | 0.40 / +0.13 | 早段明显高估，随后逐步衰减。 |
 
-空间分箱采用归一化空间坐标并排除精确入口帧，不能据此称为径向位置。FNO2D 最大空间分箱 RMSE 分别为：Stage 2 SMA strip 在 0.41–0.60 区间 **4.27 K**，Stage 4 SMA strip 在 0.21–0.40 区间 **4.47 K**，Stage 4 HTF 在 0.81–1.00 区间 **3.35 K**。Stage 2 HTF 在前两个空间箱最高，分别为 3.11 和 3.10 K。入口后时空网格中误差最大的 10% 区域分别贡献 Stage 2 和 Stage 4 HTF 平方误差的 **65.7%** 和 **63.3%**；SMA 对应占比为 **28.5%** 和 **27.8%**。
+空间分箱采用归一化空间坐标并排除精确入口帧，不能据此称为径向位置。FNO2D 最大空间分箱 RMSE 分别为：Heat-rejection stage SMA strip 在 0.41–0.60 区间 **4.27 K**，Cooling stage SMA strip 在 0.21–0.40 区间 **4.47 K**，Cooling stage HTF 在 0.81–1.00 区间 **3.35 K**。Heat-rejection stage HTF 在前两个空间箱最高，分别为 3.11 和 3.10 K。入口后时空网格中误差最大的 10% 区域分别贡献 Heat-rejection stage 和 Cooling stage HTF 平方误差的 **65.7%** 和 **63.3%**；SMA 对应占比为 **28.5%** 和 **27.8%**。
 
 ### 静态输入范围核查
 

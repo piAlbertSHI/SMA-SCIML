@@ -4,7 +4,7 @@ This audit compares the selected protected-state checkpoint with the formal HRO 
 
 该审计在已有两个第三循环工况上比较状态保护检查点和形式 HRO 参考。状态保护检查点使用 6 个工况拟合，形式参考使用归档的 8 工况协议。因此该比较用于误差诊断，不构成只改变架构的严格消融。
 
-## c3s4 material split / c3s4 材料分组
+## Cycle 3 · Cooling stage material split / Cycle 3 · Cooling stage 材料分组
 
 | Material / 材料 | Checkpoint / 检查点 | SMA state K | HTF2 state K | SMA field K | HTF field K |
 |---|---|---:|---:|---:|---:|
@@ -19,9 +19,9 @@ The protected checkpoint improves Parameter 2 SMA state and field error relative
 
 ## Stage pattern / 阶段模式
 
-The internal validation field RMSE for the selected checkpoint is **0.820 K** at c1s2, **0.629 K** at c1s4, **0.652 K** at c2s2 and **0.643 K** at c2s4. The post-selection third-cycle audit remains the difficult boundary, especially for Parameter 2 HTF and the Parameter 1 HTF comparison.
+The internal validation field RMSE for the selected checkpoint is **0.820 K** at Cycle 1 · Heat-rejection stage, **0.629 K** at Cycle 1 · Cooling stage, **0.652 K** at Cycle 2 · Heat-rejection stage and **0.643 K** at Cycle 2 · Cooling stage. The post-selection third-cycle audit remains the difficult boundary, especially for Parameter 2 HTF and the Parameter 1 HTF comparison.
 
-选定检查点在内部验证上的场 RMSE 为 c1s2 **0.820 K**、c1s4 **0.629 K**、c2s2 **0.652 K**、c2s4 **0.643 K**。选择后的第三循环审计仍是困难边界，尤其集中在 Parameter 2 HTF 以及 Parameter 1 的 HTF 对照。
+选定检查点在内部验证上的场 RMSE 为 Cycle 1 · Heat-rejection stage **0.820 K**、Cycle 1 · Cooling stage **0.629 K**、Cycle 2 · Heat-rejection stage **0.652 K**、Cycle 2 · Cooling stage **0.643 K**。选择后的第三循环审计仍是困难边界，尤其集中在 Parameter 2 HTF 以及 Parameter 1 的 HTF 对照。
 
 ## Next low-cost diagnostic / 下一步低成本诊断
 

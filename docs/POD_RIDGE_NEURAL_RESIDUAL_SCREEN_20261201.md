@@ -48,11 +48,11 @@ To test whether the reference corrector was oversized, a second run reduced FNO2
 
 The 12-fit follow-up took **13.7 minutes**. Its independent replay checked every checkpoint and recomputed the pooled out-of-fold metrics; the maximum prediction difference was **3.41 × 10⁻¹³ K**. No physical solver or official test labels were used.
 
-A descriptive localization of those same out-of-fold predictions shows that the channel-level change is time-dependent. Over normalized time **0.0–0.2** after entry, HTF RMSE fell from **3.07 to 2.70 K** (−12.0%) and SMA RMSE changed from **1.31 to 1.29 K** (−1.5%). Over **0.6–1.0**, HTF RMSE rose from **0.54 to 0.85 K** (+56.5%) and SMA RMSE from **1.75 to 1.94 K** (+11.0%). The late HTF increase appeared in both report-facing parameter groups; Parameter 1 also had a late SMA increase (**0.89 to 1.43 K**). By archived stage, the HTF correction improved both Stage 2 cycle blocks (−15.9% and −9.1%) and worsened both Stage 4 blocks (+8.7% and +10.9%). These are post hoc descriptions of the same eight-case cohort, not independent validation. They point to late-time, stage-dependent correction as the next WP4 hypothesis to test, while further uniform capacity reduction has no measured support.
+A descriptive localization of those same out-of-fold predictions shows that the channel-level change is time-dependent. Over normalized time **0.0–0.2** after entry, HTF RMSE fell from **3.07 to 2.70 K** (−12.0%) and SMA RMSE changed from **1.31 to 1.29 K** (−1.5%). Over **0.6–1.0**, HTF RMSE rose from **0.54 to 0.85 K** (+56.5%) and SMA RMSE from **1.75 to 1.94 K** (+11.0%). The late HTF increase appeared in both report-facing parameter groups; Parameter 1 also had a late SMA increase (**0.89 to 1.43 K**). By archived stage, the HTF correction improved both Heat-rejection stage cycle blocks (−15.9% and −9.1%) and worsened both Cooling stage blocks (+8.7% and +10.9%). These are post hoc descriptions of the same eight-case cohort, not independent validation. They point to late-time, stage-dependent correction as the next WP4 hypothesis to test, while further uniform capacity reduction has no measured support.
 
-### Late Stage-4 radial diagnosis
+### Late Cooling stage radial diagnosis
 
-A verify-only replay localized the late HTF error to radial nodes 75–100 in Stage 4. For **Parameter 2**, the mean outer-band RMSE over normalized time 0.6–1.0 was **1.490 K** for POD/Ridge in cycle 1 and **1.503 K** in cycle 2. The compact FNO2D, late-weighted FNO2D and fold-local learned gate remained between **1.836 and 2.053 K** across the two cycles:
+A verify-only replay localized the late HTF error to radial nodes 75–100 in Cooling stage. For **Parameter 2**, the mean outer-band RMSE over normalized time 0.6–1.0 was **1.490 K** for POD/Ridge in cycle 1 and **1.503 K** in cycle 2. The compact FNO2D, late-weighted FNO2D and fold-local learned gate remained between **1.836 and 2.053 K** across the two cycles:
 
 | Predictor | Cycle 1 RMSE (K) | Cycle 1 correction alignment α | Cycle 2 RMSE (K) | Cycle 2 correction alignment α |
 |---|---:|---:|---:|---:|
@@ -133,11 +133,11 @@ Parameter 1 和 Parameter 2 是两个归档参数组的报告用名称。该小�
 
 这次 12 拟合后续筛选耗时 **13.7 分钟**。独立回放检查了全部检查点并重新计算折外汇总指标，最大预测差值为 **3.41 × 10⁻¹³ K**。没有运行物理求解器，也没有读取正式测试标签。
 
-对同一组折外预测进行的误差定位表明，通道误差变化依赖时间段。入口后的归一化时间 **0.0–0.2** 内，HTF RMSE 从 **3.07 降至 2.70 K**（−12.0%），SMA 从 **1.31 变为 1.29 K**（−1.5%）。后段 **0.6–1.0** 内，HTF RMSE 从 **0.54 升至 0.85 K**（+56.5%），SMA 从 **1.75 升至 1.94 K**（+11.0%）。HTF 后段增加出现在两个报告用参数组；Parameter 1 的 SMA 后段误差也由 **0.89 升至 1.43 K**。按归档阶段，HTF 校正改善了两个 Stage 2 循环块（−15.9% 和 −9.1%），但使两个 Stage 4 块退步（+8.7% 和 +10.9%）。这些结果是同一 8 工况队列上的事后描述，不是独立验证。它们为下一步 WP4 提供了“后期、分阶段校正”的待验证假设；当前没有证据支持继续统一缩小模型规模。
+对同一组折外预测进行的误差定位表明，通道误差变化依赖时间段。入口后的归一化时间 **0.0–0.2** 内，HTF RMSE 从 **3.07 降至 2.70 K**（−12.0%），SMA 从 **1.31 变为 1.29 K**（−1.5%）。后段 **0.6–1.0** 内，HTF RMSE 从 **0.54 升至 0.85 K**（+56.5%），SMA 从 **1.75 升至 1.94 K**（+11.0%）。HTF 后段增加出现在两个报告用参数组；Parameter 1 的 SMA 后段误差也由 **0.89 升至 1.43 K**。按归档阶段，HTF 校正改善了两个 Heat-rejection stage 循环块（−15.9% 和 −9.1%），但使两个 Cooling stage 块退步（+8.7% 和 +10.9%）。这些结果是同一 8 工况队列上的事后描述，不是独立验证。它们为下一步 WP4 提供了“后期、分阶段校正”的待验证假设；当前没有证据支持继续统一缩小模型规模。
 
-### 阶段 4 后段径向诊断
+### 冷却阶段后段径向诊断
 
-只核验回放将 HTF 后段误差定位在第四阶段径向节点 75–100。对 **Parameter 2**，归一化时间 0.6–1.0 的外侧带 RMSE 在第一循环为 POD/Ridge **1.490 K**，第二循环为 **1.503 K**。紧凑 FNO2D、后段加权 FNO2D 和折内学习门控在两个循环上的误差仍为 **1.836–2.053 K**：
+只核验回放将 HTF 后段误差定位在冷却阶段径向节点 75–100。对 **Parameter 2**，归一化时间 0.6–1.0 的外侧带 RMSE 在第一循环为 POD/Ridge **1.490 K**，第二循环为 **1.503 K**。紧凑 FNO2D、后段加权 FNO2D 和折内学习门控在两个循环上的误差仍为 **1.836–2.053 K**：
 
 | 预测器 | 第一循环 RMSE (K) | 第一循环校正方向 α | 第二循环 RMSE (K) | 第二循环校正方向 α |
 |---|---:|---:|---:|---:|

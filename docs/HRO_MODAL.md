@@ -49,9 +49,9 @@ The total is state + field + 0.01 × gradient. Formal training then refits on al
 
 ## Results / 结果
 
-Cycle 3, stage 4; pooled RMSE over two cases per seed, then mean ± sample SD across three seeds. Future fields exclude time zero. Seed SD does not quantify uncertainty over independent cases.
+Cycle 3, cooling stage; pooled RMSE over two cases per seed, then mean ± sample SD across three seeds. Future fields exclude time zero. Seed SD does not quantify uncertainty over independent cases.
 
-第三循环第四阶段：每个种子汇总两个工况的 RMSE，再计算三种子均值 ± 样本标准差。未来场排除初始时刻；种子标准差不代表独立工况之间的不确定性。
+第三循环·冷却阶段：每个种子汇总两个工况的 RMSE，再计算三种子均值 ± 样本标准差。未来场排除初始时刻；种子标准差不代表独立工况之间的不确定性。
 
 | Model / 模型 | SMA state K / 状态 | SMA field K / 场 | Fluid field K / 流体场 |
 |---|---:|---:|---:|

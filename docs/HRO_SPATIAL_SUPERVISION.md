@@ -41,9 +41,9 @@ An optional entry-time weight now emphasizes early nonzero field times with a no
 
 ## Third-cycle results / 第三循环结果
 
-The primary endpoint is cycle 3, stage 4. Field errors omit the exact stage-entry frame. The reference is a three-seed result. Candidate rows are one-seed 200-update diagnostic runs and are reported without a standard deviation.
+The primary endpoint is cycle 3, cooling stage. Field errors omit the exact stage-entry frame. The reference is a three-seed result. Candidate rows are one-seed 200-update diagnostic runs and are reported without a standard deviation.
 
-主指标为第三循环第四阶段。场误差排除精确的阶段入口帧。参考结果来自三个种子。候选行为单种子、每种子 200 次更新的诊断运行，没有报告标准差。
+主指标为第三循环·冷却阶段。场误差排除精确的阶段入口帧。参考结果来自三个种子。候选行为单种子、每种子 200 次更新的诊断运行，没有报告标准差。
 
 | Objective / 目标 | SMA state RMSE K | HTF2 state RMSE K | HTF4 state RMSE K | SMA field RMSE K | HTF field RMSE K |
 |---|---:|---:|---:|---:|---:|

@@ -12,7 +12,7 @@ HRO 面向具有阶段切换的弹热耦合动力学，以显式物理状态和�
 | Spatial compression / 空间压缩 | Separate radial and axial encoders, followed by latent cross-attention, preserve the distinction between mechanical and transport coordinates. / 分离径向与轴向编码，再进行潜变量交叉注意力，保留力学和输运坐标的区别。 |
 | Explicit recurrent state / 显式循环记忆 | GRU memory persists through four physical stages and the mechanical restart. / GRU 记忆跨四个物理阶段及力学重启持续传递。 |
 | Modal field representation / 模态场表示 | Time-conditioned attention predicts coefficients of a constant, linear and cosine basis. Initial temperatures remain exact; full-grid supervision constrains spatial derivatives. / 时间条件注意力预测常数、线性及余弦基系数；严格保持初始温度，以全空间网格监督约束导数。 |
-| Two-phase optimization / 双阶段优化 | Joint trajectory training followed by cached autonomous decoder refinement. The second phase cannot change state predictions because every non-decoder tensor is frozen and audited. / 完整轨迹联合训练后，缓存自主轨迹并专项优化解码器；第二阶段冻结并核验全部非解码器张量，因此不能改变状态预测。 |
+| Two-phase optimization / 双阶段优化 | Joint trajectory training followed by cached autonomous decoder refinement. The second phase cannot change state predictions because every non-decoder tensor is frozen and audited. / 完整轨迹联合训练后，缓存自主轨迹并专项优化解码器；放热阶段冻结并核验全部非解码器张量，因此不能改变状态预测。 |
 
 The field correction uses 24 basis functions rather than an independent nonlinear spatial query. This reduces coordinate-attention work from one query per space–time point to one query per time, followed by a matrix contraction. It is not an alias-free CNO implementation, a physical boundary condition, or a stability proof.
 
@@ -34,9 +34,9 @@ These papers inform design choices; their reported improvements cannot be transf
 
 ## State–field semantics / 状态与场的语义
 
-An audit on all eight training cases finds exact agreement between fluid end fields and their stored state variables, but the reconstructed SMA end field differs from the stored strip field by up to **4.8795 K**. The explicit SMA state includes a radial projection and composite stage semantics; stage 2 also includes mechanical re-equilibration. Therefore HRO does not impose a blanket equality between the decoded field endpoint and the reconstructed state. Initial-field reconstruction is independently exact to floating-point tolerance.
+An audit on all eight training cases finds exact agreement between fluid end fields and their stored state variables, but the reconstructed SMA end field differs from the stored strip field by up to **4.8795 K**. The explicit SMA state includes a radial projection and composite stage semantics; heat-rejection stage also includes mechanical re-equilibration. Therefore HRO does not impose a blanket equality between the decoded field endpoint and the reconstructed state. Initial-field reconstruction is independently exact to floating-point tolerance.
 
-八个训练工况的审查显示，流体末场与相应状态变量完全一致，但由 SMA 末状态重建的场与保存的条带温度场最多相差 **4.8795 K**。显式 SMA 状态包含径向投影及复合阶段语义，第二阶段还包含力学再平衡。因此，HRO 不对全部场强制施加末端状态相等约束；初始场重建已独立验证至浮点精度。
+八个训练工况的审查显示，流体末场与相应状态变量完全一致，但由 SMA 末状态重建的场与保存的条带温度场最多相差 **4.8795 K**。显式 SMA 状态包含径向投影及复合阶段语义，放热阶段还包含力学再平衡。因此，HRO 不对全部场强制施加末端状态相等约束；初始场重建已独立验证至浮点精度。
 
 Resolving the SMA projection semantics, auditing energy fluxes and separating exchange endpoints from mechanically equilibrated states are prerequisites for a physically meaningful consistency loss. Simply setting an endpoint mismatch to zero would teach an incorrect identity.
 

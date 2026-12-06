@@ -28,10 +28,10 @@ The comparison uses the same internal validation split and the same four-case se
 |---|---:|---:|---:|
 | Internal combined future-field RMSE / 内部合并后续场 RMSE | 0.838 K | **0.789 K** | **−5.9%** |
 | Internal late SMA RMSE / 内部后段 SMA RMSE | 0.996 K | **0.888 K** | **−10.9%** |
-| Sealed c3s4 SMA field RMSE / 封存第三循环第四阶段 SMA 场 RMSE | 1.609 K | **1.563 K** | **−2.9%** |
-| Sealed c3s4 HTF field RMSE / 封存第三循环第四阶段 HTF 场 RMSE | 0.873 K | **0.852 K** | **−2.4%** |
-| Sealed c3s4 SMA state RMSE / 封存第三循环第四阶段 SMA 状态 RMSE | 1.195 K | **1.159 K** | **−3.0%** |
-| Sealed c3s4 HTF4 state RMSE / 封存第三循环第四阶段 HTF4 状态 RMSE | 0.402 K | **0.370 K** | **−8.0%** |
+| Sealed Cycle 3 · Cooling stage SMA field RMSE / 封存第三循环·冷却阶段 SMA 场 RMSE | 1.609 K | **1.563 K** | **−2.9%** |
+| Sealed Cycle 3 · Cooling stage HTF field RMSE / 封存第三循环·冷却阶段 HTF 场 RMSE | 0.873 K | **0.852 K** | **−2.4%** |
+| Sealed Cycle 3 · Cooling stage SMA state RMSE / 封存第三循环·冷却阶段 SMA 状态 RMSE | 1.195 K | **1.159 K** | **−3.0%** |
+| Sealed Cycle 3 · Cooling stage HTF4 state RMSE / 封存第三循环·冷却阶段 HTF4 状态 RMSE | 0.402 K | **0.370 K** | **−8.0%** |
 
 The internal gate records maximum state-block regression of **1.10%**, no entry-field regression and no material-wise future-field regression. The three-member internal dispersion is **0.335 K** for future SMA fields and **0.201 K** for future HTF fields. These values describe member disagreement and are not calibrated predictive intervals.
 
@@ -45,10 +45,10 @@ The fixed third-cycle audit contains one Parameter 1 and one Parameter 2 case. T
 
 | Material / 材料 | Metric / 指标 | Control / 对照 | Fluid-separated ensemble / 流体分离集成 |
 |---|---|---:|---:|
-| Parameter 1 | c3s4 SMA field RMSE / SMA 场 RMSE | 1.386 K | 1.418 K |
-| Parameter 1 | c3s4 HTF field RMSE / HTF 场 RMSE | 0.614 K | **0.537 K** |
-| Parameter 2 | c3s4 SMA field RMSE / SMA 场 RMSE | 1.805 K | **1.696 K** |
-| Parameter 2 | c3s4 HTF field RMSE / HTF 场 RMSE | 1.071 K | 1.078 K |
+| Parameter 1 | Cycle 3 · Cooling stage SMA field RMSE / SMA 场 RMSE | 1.386 K | 1.418 K |
+| Parameter 1 | Cycle 3 · Cooling stage HTF field RMSE / HTF 场 RMSE | 0.614 K | **0.537 K** |
+| Parameter 2 | Cycle 3 · Cooling stage SMA field RMSE / SMA 场 RMSE | 1.805 K | **1.696 K** |
+| Parameter 2 | Cycle 3 · Cooling stage HTF field RMSE / HTF 场 RMSE | 1.071 K | 1.078 K |
 
 The material-stratified machine-readable audit is [available here](../evidence/local_studies/hro_fluid_head_ensemble_materials_20261125_r1/summary.json).
 

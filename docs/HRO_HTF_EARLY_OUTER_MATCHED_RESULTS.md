@@ -14,7 +14,7 @@ and no historical test case was opened.
 | Branch | Strength | Role |
 |---|---:|---|
 | `matched_continuation_control` | 0.00 | ordinary matched continuation |
-| `matched_early_outer_htf_projection_005` | 0.05 | protected `c2s4` HTF auxiliary objective, time `1/49..0.20`, radius `0.80..1.00` |
+| `matched_early_outer_htf_projection_005` | 0.05 | protected `Cycle 2 · Cooling stage` HTF auxiliary objective, time `1/49..0.20`, radius `0.80..1.00` |
 
 The candidate had to satisfy all of the following on the two internal
 validation cases, seed by seed: state-block regression no greater than 5%,
@@ -78,7 +78,7 @@ evidence; large checkpoint files are intentionally kept outside the Git commit.
 | 分支 | 强度 | 作用 |
 |---|---:|---|
 | `matched_continuation_control` | 0.00 | 匹配的普通续训对照 |
-| `matched_early_outer_htf_projection_005` | 0.05 | `c2s4` HTF 辅助目标，时间 `1/49..0.20`、半径 `0.80..1.00`，受保护梯度更新 |
+| `matched_early_outer_htf_projection_005` | 0.05 | `Cycle 2 · Cooling stage` HTF 辅助目标，时间 `1/49..0.20`、半径 `0.80..1.00`，受保护梯度更新 |
 
 候选必须在两个内部验证工况上逐种子满足：状态块退步不超过 5%；Parameter 1 和
 Parameter 2 的 SMA/HTF 入口不退步；Parameter 1/Parameter 2 future 场不退步；中段 HTF 的全半径

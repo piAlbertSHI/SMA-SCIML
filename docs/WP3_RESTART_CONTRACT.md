@@ -6,11 +6,11 @@ The sealed historical state snapshot preserves 118 stage transitions and explici
 
 ## Required ownership declarations / 必需归属声明
 
-- owner of the state passed from stage 4 into the next cycle
+- owner of the state passed from cooling stage into the next cycle
 - owner of hidden path, side and fluid storage
 - policy for inactive placeholder fields
 - authority between recorded stage-start state and requested defaults
-- transition ownership for stage 2→3, stage 4→5 and stage 4→next-cycle stage 1
+- transition ownership for heat-rejection stage→3, cooling stage→5 and cooling stage→next-cycle stage 1
 
 - 第 4 阶段传入下一循环的状态归属
 - 隐藏管路、侧路和流体储能归属
@@ -22,7 +22,7 @@ The blank-manifest audit is [audit.json](../evidence/local_studies/wp3_restart_c
 
 空白 manifest 审计见 [audit.json](../evidence/local_studies/wp3_restart_contract_20261124_r2/audit.json)。该审计记录现有转移结构，并保持自主重启结论关闭。
 
-The explicit transition audit [audit.json](../evidence/local_studies/wp3_transition_semantics_20261124/audit.json) verifies 26 stage-2→3 pairs, 14 stage-4→5 pairs and 14 stage-4→next-cycle-stage-1 pairs with zero absolute difference. It also verifies that inactive state blocks remain unchanged under the declared stage masks. This closes array alignment and explicit-state ownership for the observed archive, while physical storage semantics and the separate learned hidden vector remain open.
+The explicit transition audit [audit.json](../evidence/local_studies/wp3_transition_semantics_20261124/audit.json) verifies 26 heat-rejection stage→3 pairs, 14 cooling stage→5 pairs and 14 cooling stage→next-cycle-stage-1 pairs with zero absolute difference. It also verifies that inactive state blocks remain unchanged under the declared stage masks. This closes array alignment and explicit-state ownership for the observed archive, while physical storage semantics and the separate learned hidden vector remain open.
 
 显式转移审计 [audit.json](../evidence/local_studies/wp3_transition_semantics_20261124/audit.json) 验证了 26 对第 2→3 阶段、14 对第 4→5 阶段和 14 对第 4→下一循环第 1 阶段的转移，绝对差异均为零。审计还验证非活动状态块在声明的阶段掩码下保持不变。该结果闭合了现有归档中的数组对齐和显式状态归属，但物理储能语义以及独立的学习型隐状态仍然开放。
 

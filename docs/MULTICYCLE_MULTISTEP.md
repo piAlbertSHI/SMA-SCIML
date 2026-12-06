@@ -6,9 +6,9 @@
 
 ## Main result / 主要结果
 
-Third-cycle stage-4 RMSE, **mean ± sample SD over three seeds**. Each seed's RMSE pools the same two held-out three-cycle cases; fields omit the initial frame. Lower is better. These are numerical test errors, not physical performance gains or confidence intervals.
+Third-cycle cooling stage RMSE, **mean ± sample SD over three seeds**. Each seed's RMSE pools the same two held-out three-cycle cases; fields omit the initial frame. Lower is better. These are numerical test errors, not physical performance gains or confidence intervals.
 
-第三循环第四阶段 RMSE，**三个随机种子的均值 ± 样本标准差**。每个种子先合并相同两个三循环测试工况计算 RMSE，温度场排除初始帧。数值越低越好；这不是实体性能增益，也不是置信区间。
+第三循环·冷却阶段 RMSE，**三个随机种子的均值 ± 样本标准差**。每个种子先合并相同两个三循环测试工况计算 RMSE，温度场排除初始帧。数值越低越好；这不是实体性能增益，也不是置信区间。
 
 | Model / 模型 | SMA boundary / 状态 (K) | SMA future field / 温度场 (K) | Fluid future field / 流体场 (K) |
 |---|---:|---:|---:|

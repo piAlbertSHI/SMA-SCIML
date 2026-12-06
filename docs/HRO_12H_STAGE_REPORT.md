@@ -31,8 +31,8 @@ This report closes the extended local development stage that followed the first 
 
 ### Error and boundary analysis
 
-- Post-selection c3s4 audit gave SMA field RMSE **1.523 K** and HTF field RMSE **0.817 K**.
-- Material-stage decomposition shows Parameter 2 SMA benefits most at c3s4, while Parameter 1 HTF and later HTF plateaus remain difficult.
+- Post-selection Cycle 3 · Cooling stage audit gave SMA field RMSE **1.523 K** and HTF field RMSE **0.817 K**.
+- Material-stage decomposition shows Parameter 2 SMA benefits most at Cycle 3 · Cooling stage, while Parameter 1 HTF and later HTF plateaus remain difficult.
 - Temporal decomposition shows Parameter 2 SMA error peaking late and HTF error peaking near the entrance spike.
 - Strong material-conditioned HTF weights improved Parameter 2 HTF by 4–5% but reopened state and field gates.
 - Refined material weights preserved state safety but produced less than 0.5% Parameter 2 HTF improvement while worsening combined field and entry scores. The branch was rejected.
@@ -61,14 +61,14 @@ The protected-state checkpoint is promoted as the current research checkpoint fo
 | Material transfer audit / 材料迁移审计 | [HRO_MATERIAL_TRANSFER_AUDIT.md](HRO_MATERIAL_TRANSFER_AUDIT.md) |
 | Operator material stratification / 算子材料分层 | [OPERATOR_MATERIAL_STRATIFIED_AUDIT.md](OPERATOR_MATERIAL_STRATIFIED_AUDIT.md) |
 | Boundary-protected HTF continuation / 边界保护 HTF 续训 | [HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md](HRO_HTF_MID_BOUNDARY_PROTECTED_RESULTS.md) |
-| Parameter 2-entry-protected HTF continuation / Parameter 2 入口保护 HTF 续训 | [HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md) |
-| Parameter 2-entry weight screen / Parameter 2 入口权重筛选 | [HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md) |
+| Parameter 2-entry-protected HTF continuation / Parameter 2 入口保护 HTF 续训 | [HRO_HTF_MID_PARAMETER2_ENTRY_PROTECTED_RESULTS.md](HRO_HTF_MID_PARAMETER2_ENTRY_PROTECTED_RESULTS.md) |
+| Parameter 2-entry weight screen / Parameter 2 入口权重筛选 | [HRO_HTF_MID_PARAMETER2_ENTRY_WEIGHTED_RESULTS.md](HRO_HTF_MID_PARAMETER2_ENTRY_WEIGHTED_RESULTS.md) |
 | Material-stratified HTF screens / 材料分层 HTF 筛选 | [HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md) |
-| Stage-4 HTF adapter screens / 阶段 4 HTF 适配器筛选 | [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) |
-| Stage-4 adapter gradient alignment / 阶段 4 适配器梯度对齐 | [results.json](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json) |
+| Cooling stage HTF adapter screens / 冷却阶段 HTF 适配器筛选 | [HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md) |
+| Cooling stage adapter gradient alignment / 冷却阶段适配器梯度对齐 | [results.json](../evidence/local_studies/hro_htf_stage4_adapter_gradient_alignment_20261129_r5/results.json) |
 | Future-protected adapter screen / future 保护适配器筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_future_protected_20261129_r2/summary.json) |
-| Material-expert stage-4 screen / 材料专家阶段 4 筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
-| c3s4 expert-head gradient audit / c3s4 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
+| Material-expert cooling stage screen / 材料专家冷却阶段筛选 | [summary.json](../evidence/local_studies/hro_htf_stage4_material_expert_adapter_20261129_r1/summary.json) |
+| Cycle 3 · Cooling stage expert-head gradient audit / Cycle 3 · Cooling stage 专家头梯度审计 | [results.json](../evidence/local_studies/hro_c3s4_expert_adapter_gradient_20261129_r1/results.json) |
 | Early-outer time-gate audit / 早段外侧时间门控审计 | [results.json](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json) |
 | Current readiness / 当前就绪审计 | [readiness.json](../evidence/local_studies/project_readiness_20261130_r129/readiness.json) |
 | Trade-off figure / 权衡图 | [protected_state_tradeoff.svg](../assets/hro_protected_state/protected_state_tradeoff.svg) |
@@ -93,7 +93,7 @@ The stage contains separate local commits for the plan, protected-state objectiv
 
 ## Continuation after the stage report / 阶段报告后的继续推进
 
-The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection c3s4 audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but Parameter 1 combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
+The late-time follow-up was completed after this report was first written. The SMA-only late profile passed its internal gates and three-seed confirmation. It reduced the internal late-SMA error by **8.7%**. The post-selection Cycle 3 · Cooling stage audit gave **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. It is retained as a specialized research checkpoint, while the public all-channel default remains the protected-state reference. A later three-seed re-screen of global late-time weights lowered late SMA error by **5.7%** and **10.2%**, but Parameter 1 combined future-field RMSE increased for both candidates. The material-stratified gate therefore rejected both candidates.
 
 ## Time-gated HTF residual confirmation / 时间门控 HTF 残差确认
 
@@ -102,8 +102,8 @@ confirmation with the protected-state Reference HRO. Internal combined
 future-field RMSE changed from **0.6936 K** to **0.6887 K**. HTF future-field
 RMSE improved from **0.7186 K** to **0.7115 K**, while SMA future-field RMSE
 improved from **0.6686 K** to **0.6660 K**. The four-case post-selection replay
-then gave c3s4 HTF field RMSE **0.8108 K** versus **0.8170 K** for Reference HRO,
-but c3s4 SMA field RMSE **1.5366 K** versus **1.5233 K**. The HTF gain is
+then gave Cycle 3 · Cooling stage HTF field RMSE **0.8108 K** versus **0.8170 K** for Reference HRO,
+but Cycle 3 · Cooling stage SMA field RMSE **1.5366 K** versus **1.5233 K**. The HTF gain is
 consistent across seeds, while the SMA change is mixed and worsens in the mean.
 The branch remains a research-only HTF propagation study and does not replace
 the state-priority public default.
@@ -111,17 +111,17 @@ the state-priority public default.
 选定的时间门控 HTF 残差已与状态保护 Reference HRO 完成同预算三种子、每种子 200 次更新的确认。
 内部合并后续场 RMSE 从 **0.6936 K** 变为 **0.6887 K**。HTF 后续场 RMSE 从 **0.7186 K** 降至
 **0.7115 K**，SMA 后续场 RMSE 从 **0.6686 K** 降至 **0.6660 K**。随后在 4 个工况上的选择后回放中，
-第三循环第四阶段 HTF 场 RMSE 为 **0.8108 K**，Reference HRO 为 **0.8170 K**；SMA 场 RMSE 为
+第三循环·冷却阶段 HTF 场 RMSE 为 **0.8108 K**，Reference HRO 为 **0.8170 K**；SMA 场 RMSE 为
 **1.5366 K**，Reference HRO 为 **1.5233 K**。HTF 收益逐种子一致，SMA 变化方向不一致且均值退步。
 因此该分支保留为 HTF 传播研究，不替换状态优先公共默认方案。
 
 详细记录见[时间门控 HTF 残差确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)。
 
-## Stage-4 frozen HTF readout follow-up / 阶段 4 冻结 HTF 读出后续
+## Cooling stage frozen HTF readout follow-up / 冷却阶段冻结 HTF 读出后续
 
-The next low-cost follow-up isolated a zero-initialized stage-4 fluid residual
+The next low-cost follow-up isolated a zero-initialized cooling stage fluid residual
 head while freezing the state and transition dynamics. The shared adapter reduced
-internal c2s4 mid-time HTF error by **32.43%** and **33.32%** at scales 0.10 and
+internal Cycle 2 · Cooling stage mid-time HTF error by **32.43%** and **33.32%** at scales 0.10 and
 0.20, but failed the material-future and seed-wise mid-time gates. A
 material-conditioned two-head adapter reduced the same metric by **32.67%** and
 **33.58%**. State and entry remained safe, yet the material-future gate failed
@@ -129,17 +129,17 @@ for individual material–seed pairs, so no branch was promoted. Six branches pe
 screen used 120 updates, zero physical-solver calls and exact checkpoint replay.
 The architecture is optional and disabled by default.
 
-下一项低成本后续把辅助更新限制到零初始化的阶段 4 流体残差头，同时冻结状态和转移动力学。共享适配器在
-强度 0.10 和 0.20 下使 c2s4 中段 HTF 内部误差分别降低 **32.43%** 和 **33.32%**，但没有通过
+下一项低成本后续把辅助更新限制到零初始化的冷却阶段流体残差头，同时冻结状态和转移动力学。共享适配器在
+强度 0.10 和 0.20 下使 Cycle 2 · Cooling stage 中段 HTF 内部误差分别降低 **32.43%** 和 **33.32%**，但没有通过
 逐材料 future 和逐种子中段门禁。材料条件双头适配器使同一指标降低 **32.67%** 和 **33.58%**。
 状态和入口保持安全，但个别材料—种子组合出现 future 退步，因此没有分支晋级。每项筛选均为 6 个分支、
 每支 120 次更新、0 次物理求解器调用，并完成 checkpoint 精确回放。新增架构为可选项，默认关闭。
 
-See [HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md) for the protocol, material-wise diagnostics and preserved failed-run evidence.
+See [HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md) for the protocol, material-wise diagnostics and preserved failed-run evidence.
 
-详见[HRO_HTF_STAGE4_ADAPTER_RESULTS.md](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)，其中记录协议、逐材料诊断和保留的失败运行证据。
+详见[HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md)，其中记录协议、逐材料诊断和保留的失败运行证据。
 
-The corrected gradient audit freezes every parameter except the stage-4
+The corrected gradient audit freezes every parameter except the cooling stage
 material-conditioned decoder head. Mean future-versus-Parameter 2-mid cosine values
 are **0.387** and **0.472** for adapter scales 0.10 and 0.20. The entry
 objective has a null gradient in this head. Parameter 1-versus-Parameter 2-mid cosine values
@@ -149,32 +149,32 @@ future-protected branches failed material-future and seed-wise mid-time gates.
 The readout adapter remains a diagnostic extension and the public default is
 unchanged.
 
-校正后的梯度审计冻结除阶段 4 材料条件解码头之外的所有参数。适配器强度 0.10 和 0.20 下 future 与 Parameter 2 中段的平均余弦
+校正后的梯度审计冻结除冷却阶段材料条件解码头之外的所有参数。适配器强度 0.10 和 0.20 下 future 与 Parameter 2 中段的平均余弦
 分别为 **0.387** 和 **0.472**，入口目标在该头上为 null 梯度，Parameter 1 与 Parameter 2 中段余弦分别为 **−0.455** 和 **−0.183**。
 加入材料平衡 future 项后，内部中段 HTF 误差分别降低 **34.40%** 和 **34.27%**，但两个 future 保护分支均未通过逐材料
 future 和逐种子中段门禁。该读出适配器继续作为诊断扩展，公共默认不变。
 
-随后对材料专家阶段 4 解码头进行了同预算筛选。每种材料使用独立的零初始化专家头，六个分支只训练两个专家头，内部中段 HTF
-代理下降 **35.87%/34.67%**，但逐材料 future 和逐种子中段门禁仍失败。选择后 c3s4 梯度审计显示拟合联合目标与 future 的平均余弦为
+随后对材料专家冷却阶段解码头进行了同预算筛选。每种材料使用独立的零初始化专家头，六个分支只训练两个专家头，内部中段 HTF
+代理下降 **35.87%/34.67%**，但逐材料 future 和逐种子中段门禁仍失败。选择后 Cycle 3 · Cooling stage 梯度审计显示拟合联合目标与 future 的平均余弦为
 **−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，而 Parameter 1 与 Parameter 2 future 梯度因参数块完全分离而为 0。材料分离解决了
 直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该结构保留为可选诊断扩展，不改变默认模型。
 
-The subsequent material-expert stage-4 screen used one independent zero-
+The subsequent material-expert cooling stage screen used one independent zero-
 initialized decoder head per material. Six branches trained only the two
 expert heads and reduced the internal mid-time HTF proxy by **35.87%/34.67%**,
 but still failed the material-future and seed-wise mid-time gates. The
-post-selection c3s4 audit measured fit-joint versus future cosines of
+post-selection Cycle 3 · Cooling stage audit measured fit-joint versus future cosines of
 **−0.755/−0.748** and early-outer versus future cosines of **−0.530/−0.492**.
 The Parameter 1-versus-Parameter 2 future cosine was zero because the parameter blocks are
 disjoint. Material separation removes direct cross-material coupling without
 resolving the fit-to-third-cycle conflict. The architecture remains an
 optional diagnostic extension and does not change the default model.
 
-阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 c3s4 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 Parameter 1 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 Parameter 1 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
+阶段报告形成后继续完成了后期时间权重实验。SMA-only 后期方案通过内部门禁和三种子确认，内部后期 SMA 误差降低 **8.7%**。选择后 Cycle 3 · Cooling stage 审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。该方案保留为专项研究检查点，公共全通道默认仍使用状态保护参考。随后对全局后期权重进行三种子复筛，后期 SMA 误差降低 **5.7%** 和 **10.2%**，但 Parameter 1 综合未来场误差对两个候选均上升，材料分层门拒绝这两种候选。针对 Parameter 1 的材料平衡权重修复筛选又出现 5.28%–6.67% 的最大状态回归，且后期 SMA 误差上升 3.4%–11.6%，因此继续保留为负面结果。
 
-The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with c3s4 HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
+The HTF propagation diagnostic found pooled correlations of **0.968** for HTF2 state error and **0.934** for HTF4 state error with Cycle 3 · Cooling stage HTF field error. Memory correlation changes sign by material, so no causal memory claim is made.
 
-HTF 传播诊断发现 c3s4 HTF 场误差与 HTF2、HTF4 状态误差的合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性按材料变号，因此不作记忆因果归因。
+HTF 传播诊断发现 Cycle 3 · Cooling stage HTF 场误差与 HTF2、HTF4 状态误差的合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性按材料变号，因此不作记忆因果归因。
 
 The subsequent sealed post-selection audit replays all three selected late-time checkpoints on the four historical test cases. The fixed third-cycle cohort remains at **1.516 K** SMA field RMSE and **0.827 K** HTF field RMSE. The Parameter 2 HTF case remains the limiting material condition, so the late-time profile is retained as a specialized research checkpoint and the public state-protected reference is unchanged.
 
@@ -197,28 +197,28 @@ The saved fluid-separated HRO ensemble was then rolled forward for 12 model-only
 After the original stage report, a protected continuation combined late HTF
 supervision with terminal Parameter 2 SMA supervision. The strength-0.10 candidate
 passed the registered state, entry, material and three-seed gates. Its
-post-selection third-cycle SMA field RMSE decreased by **7.68%** on c3s2 and
-**2.43%** on c3s4, while the corresponding HTF changes were **−0.11%** and
+post-selection third-cycle SMA field RMSE decreased by **7.68%** on Cycle 3 · Heat-rejection stage and
+**2.43%** on Cycle 3 · Cooling stage, while the corresponding HTF changes were **−0.11%** and
 **−0.18%**. A twelve-cycle model-only rollout remained finite and reproduced
 exactly after a cycle-6 restart. The candidate remains a local research
 checkpoint.
 
 原阶段报告之后，完成了受保护的复合续训，将后段 HTF 监督与末端 Parameter 2 SMA
 监督结合。强度 0.10 候选通过状态、入口、材料和三种子门禁。选择后第三循环
-SMA 场 RMSE 在 c3s2、c3s4 分别降低 **7.68%** 和 **2.43%**，对应 HTF 变化为
+SMA 场 RMSE 在 Cycle 3 · Heat-rejection stage、Cycle 3 · Cooling stage 分别降低 **7.68%** 和 **2.43%**，对应 HTF 变化为
 **−0.11%** 和 **−0.18%**。十二循环模型内推演保持有限，并在第六循环重启后
 精确复现。该候选继续作为本地研究检查点。
 
 A terminal-memory replay corrected the cumulative-average ambiguity in the
 earlier long-horizon summary. With the actual four-state first cycle and
-five-state later-cycle layout, terminal stage-4 memory grows from **5.25** to
+five-state later-cycle layout, terminal cooling stage memory grows from **5.25** to
 **7.75** over twelve cycles, a **47.7%** increase across the three seeds. The
 terminal norm is monotone for every seed and the cycle-6 restart remains exact.
 This is a model-only stability risk signal, so no default checkpoint promotion
 or physical long-horizon claim follows.
 
 终端记忆回放修正了此前长时摘要中的累计平均歧义。按照首循环 4 个状态、后续循环
-5 个状态的实际布局，三种子在十二循环中 stage-4 终端记忆范数从 **5.25** 增至
+5 个状态的实际布局，三种子在十二循环中 cooling stage 终端记忆范数从 **5.25** 增至
 **7.75**，增长 **47.7%**。每个种子的终端范数均单调不减，第六循环重启仍逐点一致。
 这只是模型内稳定性风险信号，不触发默认 checkpoint 晋级，也不能形成物理长时精度结论。
 
@@ -283,7 +283,7 @@ future HTF 改善 **0.31%**，但中段 HTF 全径向误差增加 **0.46%**，�
 **1.33%**。状态、入口和材料门禁保持安全，中段逐种子门禁仍失败。该分支保留为诊断
 检查点，默认参考不变。完整记录见[HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
 
-A stage-4 transition-local screen then restricted the auxiliary gradient to
+A cooling stage transition-local screen then restricted the auxiliary gradient to
 `transitions.4`. HTF entry improved **0.16%** and future HTF changed by **+0.001%**,
 while all-radius and outer-radius mid-time HTF changed by **+0.05%** and
 **+0.18%**. The largest mean state change was **0.09%**, yet seed-wise entry
@@ -312,40 +312,40 @@ checkpoint 回放均逐点一致，并通过独立学习完整性审计。该过
 为未见材料泛化或论文级结论。
 
 The current project readiness matrix contains **95** reconciled evidence records
-and **9** open scientific or release boundaries. The latest c3s4 memory-reset
+and **9** open scientific or release boundaries. The latest Cycle 3 · Cooling stage memory-reset
 audit found increasing late-HTF sensitivity as memory was removed closer to
-stage 4; exact persistent replay passed on three seeds and two historical cases.
+cooling stage; exact persistent replay passed on three seeds and two historical cases.
 The energy contract, unseen material and grid coverage, independent long-horizon
 truth, and public-release review remain open.
 
 当前项目就绪矩阵包含 **95** 条已核对证据，仍有 **9** 项科学或发布边界开放。最新
-c3s4 记忆清零审计发现，越接近 stage 4 清除记忆，后段 HTF 对记忆越敏感；三个种子、
+Cycle 3 · Cooling stage 记忆清零审计发现，越接近 cooling stage 清除记忆，后段 HTF 对记忆越敏感；三个种子、
 两个历史工况上的持续记忆回放均精确通过。能量契约、未见材料与网格覆盖、独立长时
 真值和公开发布审查仍未闭合。
 
-## Parameter-labeled stage-4 SMA adapter / 参数命名的阶段 4 SMA 适配器
+## Parameter-labeled cooling stage SMA adapter / 参数命名的冷却阶段 SMA 适配器
 
 The next low-cost continuation replaced internal material labels in the
 report-facing layer with **Parameter 1** and **Parameter 2**.  A zero-
-initialized stage-4 SMA expert readout was then trained only for Parameter 1;
-the shared state transition, memory, HTF readout, stage-2 readout and
+initialized cooling stage SMA expert readout was then trained only for Parameter 1;
+the shared state transition, memory, HTF readout, heat-rejection stage readout and
 Parameter 2 readout were frozen.  A late-target plus early/mid source-distillation
 loss was screened with two scales, three seeds and 120 updates per branch.
 
 下一轮低成本续训将报告层的内部材料标签统一改为 **Parameter 1**、**Parameter 2**。
-随后仅训练 Parameter 1 的零初始化阶段 4 SMA 专家读出头，冻结共享状态转移、记忆、
-HTF 读出、阶段 2 读出和 Parameter 2 读出。使用“后段目标 + 早中段源模型蒸馏锚点”
+随后仅训练 Parameter 1 的零初始化冷却阶段 SMA 专家读出头，冻结共享状态转移、记忆、
+HTF 读出、放热阶段读出和 Parameter 2 读出。使用“后段目标 + 早中段源模型蒸馏锚点”
 损失，测试两个尺度、三个种子、每支 120 次更新。
 
 The scale-0.10 candidate passed all registered internal gates.  Parameter 1
-late stage-4 SMA RMSE decreased from **0.5325 K** to **0.4238 K** (**20.4%**),
+late cooling stage SMA RMSE decreased from **0.5325 K** to **0.4238 K** (**20.4%**),
 while Parameter 2, both HTF channels, entry fields and all state blocks were
 unchanged to replay precision.  Six checkpoints were replayed exactly and no
 physical solver was called.  The selected branch is registered as a local
 research candidate, not as a replacement for the default checkpoint, because
 independent material/grid, energy closure and long-horizon truth remain open.
 
-强度 0.10 候选通过全部已登记的内部门禁。Parameter 1 阶段 4 SMA 后段 RMSE 从
+强度 0.10 候选通过全部已登记的内部门禁。Parameter 1 冷却阶段 SMA 后段 RMSE 从
 **0.5325 K** 降至 **0.4238 K**（**20.4%**），Parameter 2、两个 HTF 通道、入口场和
 所有状态块均保持到回放精度不变。六个检查点全部精确回放，物理求解器调用为 0。
 该分支登记为本地研究候选，不替换默认检查点，因为独立材料/网格、能量闭合和长时真值
@@ -354,9 +354,9 @@ independent material/grid, energy closure and long-horizon truth remain open.
 
 ## Third-cycle continuation comparison / 第三循环续接对照
 
-The sealed historical replay now separates the ordinary continuation from the selected composite checkpoint by parameter group, stage, normalized time and radius. Across the four third-cycle field rows and both channels, the arithmetic mean of the non-entry time-radius RMSE windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**). The Parameter 2 mean change is **−3.35%**, while the Parameter 1 mean change is only **−0.06%** because local regressions offset local gains. The largest localized regression is Parameter 1 c3s4 SMA at late time and middle radius (**+12.27%**); the largest improvement is Parameter 2 c3s2 SMA at late time and center radius (**−14.14%**). This confirms a targeted late-SMA benefit with a remaining Parameter 1 trade-off, so the composite checkpoint remains a research continuation and the protected-state reference remains the default.
+The sealed historical replay now separates the ordinary continuation from the selected composite checkpoint by parameter group, stage, normalized time and radius. Across the four third-cycle field rows and both channels, the arithmetic mean of the non-entry time-radius RMSE windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**). The Parameter 2 mean change is **−3.35%**, while the Parameter 1 mean change is only **−0.06%** because local regressions offset local gains. The largest localized regression is Parameter 1 Cycle 3 · Cooling stage SMA at late time and middle radius (**+12.27%**); the largest improvement is Parameter 2 Cycle 3 · Heat-rejection stage SMA at late time and center radius (**−14.14%**). This confirms a targeted late-SMA benefit with a remaining Parameter 1 trade-off, so the composite checkpoint remains a research continuation and the protected-state reference remains the default.
 
-第三循环封存历史回放现已按参数组、阶段、归一化时间和径向位置，将普通续接与复合检查点分开比较。四个第三循环场记录、两个通道合并后，非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）。Parameter 2 平均变化为 **−3.35%**，Parameter 1 平均变化仅为 **−0.06%**，因为局部收益与局部退步相互抵消。最大局部退步是 Parameter 1 的 c3s4 SMA 后段中间径向区域（**+12.27%**）；最大改善是 Parameter 2 的 c3s2 SMA 后段中心径向区域（**−14.14%**）。该结果确认了有针对性的 SMA 后段收益，同时保留 Parameter 1 取舍，因此复合检查点继续作为研究续接方案，状态保护参考继续作为默认方案。
+第三循环封存历史回放现已按参数组、阶段、归一化时间和径向位置，将普通续接与复合检查点分开比较。四个第三循环场记录、两个通道合并后，非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）。Parameter 2 平均变化为 **−3.35%**，Parameter 1 平均变化仅为 **−0.06%**，因为局部收益与局部退步相互抵消。最大局部退步是 Parameter 1 的 Cycle 3 · Cooling stage SMA 后段中间径向区域（**+12.27%**）；最大改善是 Parameter 2 的 Cycle 3 · Heat-rejection stage SMA 后段中心径向区域（**−14.14%**）。该结果确认了有针对性的 SMA 后段收益，同时保留 Parameter 1 取舍，因此复合检查点继续作为研究续接方案，状态保护参考继续作为默认方案。
 
 The machine-readable evidence and exact replay command are recorded in [HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [hro_third_cycle_continuation_20261203_r2/summary.json](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json). No new training or physical-solver call was made.
 
@@ -364,7 +364,7 @@ The machine-readable evidence and exact replay command are recorded in [HRO_THIR
 
 ## Protected Parameter 1 late-SMA screen / 受保护的 Parameter 1 后段 SMA 筛选
 
-The resumed low-cost screen tested a Parameter 1 c2s4 late-SMA auxiliary
+The resumed low-cost screen tested a Parameter 1 Cycle 2 · Cooling stage late-SMA auxiliary
 objective at strengths **0.02** and **0.05**, with three seeds and 120
 continuation updates per branch. The late-SMA proxy decreased by **6.72%** and
 **11.66%**, respectively. Both candidates nevertheless failed the registered
@@ -375,21 +375,21 @@ case was opened and the physical solver was called **0** times. The branches
 are retained as negative controls; the state-protected reference remains the
 default checkpoint.
 
-本次恢复的低成本筛选测试了 Parameter 1 c2s4 后段 SMA 辅助目标，强度为 **0.02** 和
+本次恢复的低成本筛选测试了 Parameter 1 Cycle 2 · Cooling stage 后段 SMA 辅助目标，强度为 **0.02** 和
 **0.05**，三个种子、每支 120 次续接更新。后段 SMA 代理分别下降 **6.72%** 和
 **11.66%**。但两个候选均未通过登记的逐种子入口门、材料后续场门和 Parameter 2
 后段 SMA 保护门。更强分支使 Parameter 2 后段 SMA 代理增加 **0.97%**，HTF 后续场
 误差增加 **0.17%**。9 个检查点全部精确重放，未打开封存测试工况，物理求解器调用为
 **0**。两个分支作为负面对照保留，状态保护参考继续是默认检查点。
 
-See the [bilingual screen report](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+See the [bilingual screen report](HRO_PARAMETER1_COOLING_STAGE_SMA_PROTECTED_SCREEN_20261203.md)
 and [machine-readable summary](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json).
 
-详见[双语筛选报告](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)和[机器可读摘要](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
+详见[双语筛选报告](HRO_PARAMETER1_COOLING_STAGE_SMA_PROTECTED_SCREEN_20261203.md)和[机器可读摘要](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
 
-## Current-source c3s4 transition-memory audit / 当前源代码 c3s4 转移—记忆审计
+## Current-source Cycle 3 · Cooling stage transition-memory audit / 当前源代码 Cycle 3 · Cooling stage 转移—记忆审计
 
-The earlier c3s4 memory replay stopped because its protocol was bound to an
+The earlier Cycle 3 · Cooling stage memory replay stopped because its protocol was bound to an
 older `hierarchical_operator.py` hash. The repair reused the same three saved
 checkpoints, two archived three-cycle cases and six memory-reset modes; it did
 not retrain or call the physical solver. The current-source r5 verify-only run
@@ -398,7 +398,7 @@ Persistent replay was exact: the maximum state and field differences were both
 **0**. The complete protocol, results, audit and verification record are in
 [the r5 evidence bundle](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json).
 
-早先的 c3s4 记忆回放因协议绑定了旧版
+早先的 Cycle 3 · Cooling stage 记忆回放因协议绑定了旧版
 `hierarchical_operator.py` 哈希而停止。修复时复用原有的三个检查点、两个归档三循环工况和六种记忆清零模式，
 没有重新训练，也没有调用物理求解器。当前源代码的 r5 只读核验重放了 **3 个检查点**、**36 次受控回放**和
 **3 行梯度记录**。持续记忆回放完全一致：状态和场的最大差值均为 **0**。完整协议、结果、审计和核验记录见
@@ -408,8 +408,8 @@ Across the three seeds, the early-outer HTF objective was strongly opposed to
 the future objective in the memory path (mean gradient cosine **−0.97** for
 memory projection and **−0.78** for memory FiLM), while the mid and late HTF
 objectives were aligned with future error (memory-projection cosines **+0.99**
-and **+0.98**). Moving the reset closer to the stage-4 readout increased the
-HTF future error for both report-facing parameter groups: a stage-4 reset
+and **+0.98**). Moving the reset closer to the cooling stage readout increased the
+HTF future error for both report-facing parameter groups: a cooling stage reset
 raised it by **22.6%** for Parameter 1 and **28.7%** for Parameter 2, and late
 HTF error by **39.9%** and **57.9%**, respectively. The SMA future metric
 improved under these artificial resets, so the result identifies a memory
@@ -418,7 +418,7 @@ the default, and the reset results remain diagnostic evidence.
 
 在三个种子上，早段外侧 HTF 目标与 future 目标在记忆路径上明显相反（memory projection 平均梯度余弦为
 **−0.97**，memory FiLM 为 **−0.78**），而中段和后段 HTF 目标与 future 误差同向（memory projection 余弦分别为
-**+0.99** 和 **+0.98**）。将清零位置移近阶段 4 读出后，两个对外参数组的 HTF future 误差都增加：阶段 4 清零使
+**+0.99** 和 **+0.98**）。将清零位置移近冷却阶段读出后，两个对外参数组的 HTF future 误差都增加：冷却阶段清零使
 Parameter 1、Parameter 2 分别增加 **22.6%**、**28.7%**，后段 HTF 误差分别增加 **39.9%**、**57.9%**。
 人工清零同时降低了 SMA future 指标，因此该结果揭示的是记忆取舍，而不是因果修复。状态保护参考继续作为默认方案，
 清零结果只保留为诊断证据。
@@ -428,11 +428,11 @@ audit. It does not close independent material or grid transfer, the physical
 energy contract, or long-horizon physical accuracy. The separate 12-cycle
 ensemble and terminal-memory checks remain numerical-stability evidence only:
 all three members stayed finite and phase-bounded, the cycle-6 restart was
-exact, and mean terminal stage-4 memory grew from **5.25** to **7.75**.
+exact, and mean terminal cooling stage memory grew from **5.25** to **7.75**.
 
 这一步闭合了第三循环传播审计的源代码哈希核验缺口，但没有闭合独立材料/网格迁移、物理能量契约或长时物理精度。
 独立的 12 循环集成与终端记忆检查仍只属于数值稳定性证据：三个成员始终有限且相分数有界，第六循环重启精确一致，
-阶段 4 终端记忆均值从 **5.25** 增至 **7.75**。
+冷却阶段终端记忆均值从 **5.25** 增至 **7.75**。
 
 ## Longer-horizon physical-data boundary / 更长循环物理数据边界
 

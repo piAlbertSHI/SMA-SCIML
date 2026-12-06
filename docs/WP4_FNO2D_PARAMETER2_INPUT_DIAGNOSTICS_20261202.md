@@ -12,9 +12,9 @@ These analyses were motivated by a condition selected after inspecting its OOF e
 
 The worst-error condition (anonymized fingerprint `4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4`, fold 6) has pressure **1.642 MPa**, above its fold-training range of **0.724–1.289 MPa** and **4.21** training-fold standard deviations above the mean. The other five static controls are within that fold's training ranges.
 
-All eight stage-specific causal side-state values for this condition are also within their fold-training ranges at both Stage 2 and Stage 4. Their largest absolute standardized value is **1.425**. This weakens the specific hypothesis that side-state range extrapolation explains this condition's large OOF error, but does not rule out interactions or other architectural and data causes.
+All eight stage-specific causal side-state values for this condition are also within their fold-training ranges at both Heat-rejection stage and Cooling stage. Their largest absolute standardized value is **1.425**. This weakens the specific hypothesis that side-state range extrapolation explains this condition's large OOF error, but does not rule out interactions or other architectural and data causes.
 
-A different Parameter 2 condition (fingerprint prefix `5ad78c01`, fold 2) has two Stage 4 side-state values outside its fold-training ranges: `cold_buffer_temp_in` and `simscape_cold_sink_pipe_T_state_in_K`, both at **3.25** fold-training standard deviations. Its three-seed FNO2D OOF full-field RMSE is **0.797 K**, far below the worst condition. Across the six Parameter 2 cases, these are the only side-state values outside a training range. This small, selected cohort cannot establish that either pressure or side-state extrapolation causes the observed errors.
+A different Parameter 2 condition (fingerprint prefix `5ad78c01`, fold 2) has two Cooling stage side-state values outside its fold-training ranges: `cold_buffer_temp_in` and `simscape_cold_sink_pipe_T_state_in_K`, both at **3.25** fold-training standard deviations. Its three-seed FNO2D OOF full-field RMSE is **0.797 K**, far below the worst condition. Across the six Parameter 2 cases, these are the only side-state values outside a training range. This small, selected cohort cannot establish that either pressure or side-state extrapolation causes the observed errors.
 
 ### Paired log-pressure screen
 
@@ -67,9 +67,9 @@ python -m examples.screen_fno2d_log_pressure_transform --verify-only
 
 误差最大的工况（匿名指纹 `4c365b258e742f9abe46e83e68f7e46017d046b17c88831a2f4860757a274fb4`，第 6 折）压力为 **1.642 MPa**，高于所在折训练范围 **0.724–1.289 MPa**，也高于训练折均值 **4.21 个标准差**。另外五个静态控制量均位于该折训练范围内。
 
-该工况在 Stage 2 和 Stage 4 的八项因果侧状态值也都位于对应训练折范围内，最大绝对标准化值为 **1.425**。这使“该工况因侧状态输入范围外推而产生大 OOF 误差”的解释缺少直接支持，但无法排除特征交互、其他架构因素或数据因素。
+该工况在 Heat-rejection stage 和 Cooling stage 的八项因果侧状态值也都位于对应训练折范围内，最大绝对标准化值为 **1.425**。这使“该工况因侧状态输入范围外推而产生大 OOF 误差”的解释缺少直接支持，但无法排除特征交互、其他架构因素或数据因素。
 
-另一个 Parameter 2 工况（指纹前缀 `5ad78c01`，第 2 折）在 Stage 4 有两项侧状态超出训练折范围：`cold_buffer_temp_in` 和 `simscape_cold_sink_pipe_T_state_in_K`，二者均高出训练折均值 **3.25 个标准差**。该工况三个种子合并的 FNO2D OOF 全场 RMSE 为 **0.797 K**，远低于误差最大的工况。在六个 Parameter 2 工况中，只有上述两项侧状态值超出训练范围。这个规模很小且经过事后筛选的队列，不能证明压力或侧状态外推会导致观测误差。
+另一个 Parameter 2 工况（指纹前缀 `5ad78c01`，第 2 折）在 Cooling stage 有两项侧状态超出训练折范围：`cold_buffer_temp_in` 和 `simscape_cold_sink_pipe_T_state_in_K`，二者均高出训练折均值 **3.25 个标准差**。该工况三个种子合并的 FNO2D OOF 全场 RMSE 为 **0.797 K**，远低于误差最大的工况。在六个 Parameter 2 工况中，只有上述两项侧状态值超出训练范围。这个规模很小且经过事后筛选的队列，不能证明压力或侧状态外推会导致观测误差。
 
 ### 配对对数压力筛查
 

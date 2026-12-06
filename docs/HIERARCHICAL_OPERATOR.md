@@ -69,7 +69,7 @@ For exchange stages 2 and 4, the decoder receives the latent context and the **p
 
 $$\widehat T_f(x,\tau)=T_{f,0}^{\mathrm{interp}}(x)+s_f(1-e^{-4\tau})\,D_f(x,\tau;\widetilde Z_j),\qquad f\in\{\mathrm{SMA},\mathrm{fluid}\}.$$
 
-换热阶段 2、4 的解码器从**预测入口状态**重构初始场：镜像径向 SMA 温度加方向记忆，流体温度采用对应路径。τ=0 时输出严格等于插值初场。输入支持 [0,1] 内非均匀坐标，超过 1,024 个查询时分块执行；坐标可查询并不等于已通过新网格泛化验证。
+换热放热阶段、4 的解码器从**预测入口状态**重构初始场：镜像径向 SMA 温度加方向记忆，流体温度采用对应路径。τ=0 时输出严格等于插值初场。输入支持 [0,1] 内非均匀坐标，超过 1,024 个查询时分块执行；坐标可查询并不等于已通过新网格泛化验证。
 
 The field and state branches share encoders and recurrent context and are jointly differentiable. The decoded field is **not fed back into the explicit state**. Complete thermodynamic closure, end-of-stage mechanical re-equilibration consistency and PDE residual enforcement are not implemented. The historical side-state carry rules are retained.
 

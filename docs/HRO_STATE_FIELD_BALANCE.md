@@ -51,9 +51,9 @@ The selected candidate was retrained for 200 updates with all three seeds. Exact
 
 选定候选使用 3 个种子重新训练 200 次更新。精确回放通过，最大差异为 0。内部验证合并后续场 RMSE 为 **0.694 K**，SMA 入口为 **0.622 K**，HTF 入口为 **0.208 K**。
 
-The post-selection audit on the existing two-case third-cycle cohort produced c3s4 state RMSE of **1.088 K** for SMA, **0.184 K** for HTF2 and **0.305 K** for HTF4. Future-field RMSE was **1.523 K** for SMA and **0.817 K** for HTF. The audit is recorded after selection and does not change the candidate choice.
+The post-selection audit on the existing two-case third-cycle cohort produced Cycle 3 · Cooling stage state RMSE of **1.088 K** for SMA, **0.184 K** for HTF2 and **0.305 K** for HTF4. Future-field RMSE was **1.523 K** for SMA and **0.817 K** for HTF. The audit is recorded after selection and does not change the candidate choice.
 
-在已有两个第三循环工况上的选择后审计得到 c3s4 状态 RMSE。SMA 为 **1.088 K**，HTF2 为 **0.184 K**，HTF4 为 **0.305 K**。后续场 RMSE 为 SMA **1.523 K**、HTF **0.817 K**。该审计在候选选择后进行，不改变候选选择。
+在已有两个第三循环工况上的选择后审计得到 Cycle 3 · Cooling stage 状态 RMSE。SMA 为 **1.088 K**，HTF2 为 **0.184 K**，HTF4 为 **0.305 K**。后续场 RMSE 为 SMA **1.523 K**、HTF **0.817 K**。该审计在候选选择后进行，不改变候选选择。
 
 The candidate is retained as the protected-state research checkpoint. The public benchmark default remains the state-priority reference until the HTF trade-off, energy contract and independent-material boundaries are resolved.
 

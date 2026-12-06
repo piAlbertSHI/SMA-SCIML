@@ -1,7 +1,7 @@
 # Boundary-protected mid-time HTF screen / 边界保护中段 HTF 筛选
 
 This continuation kept the stronger mid-time HTF projection strength at
-**0.05** and added an explicit protected objective for the `c2s4` HTF field in
+**0.05** and added an explicit protected objective for the `Cycle 2 · Cooling stage` HTF field in
 normalized time **1/49–0.20** and radius **0.80–1.00**. The control and
 candidate used the same archived checkpoints, optimizer states, random states,
 sampling sequence, three seeds and 120-update budget. The screen used only the
@@ -55,7 +55,7 @@ reference remains unchanged, and the historical test cohort was not opened.
 
 # 边界保护中段 HTF 筛选
 
-该续训保持中段 HTF 投影强度 **0.05**，并把 `c2s4` HTF 在归一化时间
+该续训保持中段 HTF 投影强度 **0.05**，并把 `Cycle 2 · Cooling stage` HTF 在归一化时间
 **1/49–0.20**、半径 **0.80–1.00** 的目标加入受保护梯度集合。控制分支和候选分支在
 三种子上使用相同的归档检查点、优化器状态、随机状态、采样序列和每分支 120 次更新。
 筛选只使用现有拟合与验证数据，没有物理求解器调用。

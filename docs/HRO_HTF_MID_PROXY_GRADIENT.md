@@ -1,8 +1,8 @@
-# c2s4 mid-time HTF proxy gradient audit
+# Cycle 2 · Cooling stage mid-time HTF proxy gradient audit
 
 This read-only audit evaluates the proposed training proxy before any new
 continuation. It uses the six fitting cases and the three saved
-`composite_projection_010` checkpoints. The objective is HTF on `c2s4`, all
+`composite_projection_010` checkpoints. The objective is HTF on `Cycle 2 · Cooling stage`, all
 radii, normalized time `0.20–0.60`. The audit computes local gradient cosines
 against the joint, entry, material, complete-future, and early-outer
 objectives. No validation or historical test score is used.
@@ -37,10 +37,10 @@ no validation scores, no historical test access, and no candidate promotion.
 
 ---
 
-# c2s4 中段 HTF 代理梯度审计
+# Cycle 2 · Cooling stage 中段 HTF 代理梯度审计
 
 本只读审计在启动新一轮续训前检查候选训练代理。数据为六个拟合工况和三个已保存的
-`composite_projection_010` 检查点。目标为 `c2s4` 的 HTF、全半径、归一化时间
+`composite_projection_010` 检查点。目标为 `Cycle 2 · Cooling stage` 的 HTF、全半径、归一化时间
 `0.20–0.60`。审计比较该目标与联合、入口、材料、完整 future 和早段外侧目标的
 局部梯度余弦。没有使用验证集或历史测试分数。
 

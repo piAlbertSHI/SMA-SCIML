@@ -44,7 +44,7 @@ made zero solver calls.
 
 选择后审计在 4 个归档测试工况上回放两个检查点，其中包含 2 个三循环工况。审计没有新增训练，也没有调用物理求解器。
 
-| c3s4 field RMSE / 第三循环第四阶段场 RMSE | Reference HRO | Time-gated HTF residual | Change / 变化 |
+| Cycle 3 · Cooling stage field RMSE / 第三循环·冷却阶段场 RMSE | Reference HRO | Time-gated HTF residual | Change / 变化 |
 |---|---:|---:|---:|
 | SMA field / SMA 场 | 1.5233 K | 1.5366 K | +0.87% |
 | HTF field / HTF 场 | 0.8170 K | **0.8108 K** | **−0.76%** |

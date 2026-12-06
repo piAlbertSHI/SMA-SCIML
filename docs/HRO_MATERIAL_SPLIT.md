@@ -4,7 +4,7 @@ This audit replays the three archived formal HRO checkpoints and the matched res
 
 本审计回放三个正式 HRO 检查点及匹配的残差级联单步预测，并按材料配置拆分四个历史测试工况，其中 Parameter 1 两例、Parameter 2 两例。没有更新权重，也没有运行物理仿真。
 
-## Cycle-3/stage-4 results / 第三循环第四阶段结果
+## Cycle 3 · Cooling stage results / 第三循环·冷却阶段结果
 
 Metrics are pooled within each seed over the two cases in a material group, then averaged across the three fixed seeds. Field errors omit the stage-entry frame.
 

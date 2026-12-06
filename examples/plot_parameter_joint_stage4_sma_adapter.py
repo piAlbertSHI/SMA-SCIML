@@ -24,7 +24,7 @@ JOINT_CANDIDATE = "s{seed}/model.pt"
 
 
 def run(output: Path | None = None) -> Path:
-    output = Path(output or ROOT / "assets/research_v1/parameter_joint_stage4_sma_adapter_error_map.png").resolve()
+    output = Path(output or ROOT / "assets/research_v1/parameter_joint_cooling_stage_sma_adapter_error_map.png").resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     arrays, all_ids, _ = training_data()
     validation = _case_subset(arrays, all_ids, VALIDATION_CASE_IDS)

@@ -1,8 +1,8 @@
 # Parameter 2 transition-residual screen / Parameter 2 转移残差筛选
 
-The HTF stage audit and two objective-weight screens suggested a causal stage-4 residual. A new HRO head was implemented with zero initialization, a material feature gate and an HTF4-only state correction at stage 4. The control path does not instantiate the head. The candidate path requires explicit two-component material features and preserves exact checkpoint serialization.
+The HTF stage audit and two objective-weight screens suggested a causal cooling stage residual. A new HRO head was implemented with zero initialization, a material feature gate and an HTF4-only state correction at cooling stage. The control path does not instantiate the head. The candidate path requires explicit two-component material features and preserves exact checkpoint serialization.
 
-HTF 分阶段审计和两轮目标函数权重筛选指向了 stage-4 因果残差。该项 HRO 实现包含一个零初始化、带材料特征门控、只在 stage 4 修正 HTF4 状态的残差头。对照路径不实例化该头。候选路径要求显式的双分量材料特征，并保持检查点精确序列化。
+HTF 分阶段审计和两轮目标函数权重筛选指向了 cooling stage 因果残差。该项 HRO 实现包含一个零初始化、带材料特征门控、只在 cooling stage 修正 HTF4 状态的残差头。对照路径不实例化该头。候选路径要求显式的双分量材料特征，并保持检查点精确序列化。
 
 The fixed-budget screen used the selected fluid decoder, the same six fit cases and two validation cases, one seed and 80 updates. It made no physical solver calls.
 

@@ -5,7 +5,7 @@
 | Project / 项目 | **SMA-SCIML** | 面向弹热制冷的科学机器学习 |
 | Joint state/field model / 联合状态与场模型 | **Hierarchical Recurrent Operator (HRO)** | **分层循环算子** |
 | Decoder variants / 解码器方案 | Coordinate HRO; modal HRO | 坐标 HRO；模态 HRO |
-| Stage-2 mean readout / 第二阶段均温读出 | HRO with error-scaled thermal response | 误差收缩热响应 HRO |
+| Heat-rejection stage mean readout / 放热阶段均温读出 | HRO with error-scaled thermal response | 误差收缩热响应 HRO |
 | Modal training / 模态训练 | Two-phase training: joint trajectory optimization and cached decoder refinement | 双阶段训练：轨迹联合优化与缓存解码器专项训练 |
 | State baseline / 状态基线 | Residual MLP state model | 残差 MLP 状态模型 |
 | State/field baseline / 状态与场基线 | Residual MLP + DeepONet; shortened to **residual cascade** in figures | 残差级联系统 |
@@ -14,6 +14,25 @@
 | Field references / 场参考 | Dense field MLP; DeepONet; Fourier-feature operator; space-time FNO2D; POD/Ridge | 稠密场 MLP；DeepONet；Fourier 特征算子；时空 FNO2D；POD/Ridge |
 | Scalar predictor / 标量预测器 | Performance surrogate ensemble | 性能代理集成 |
 | Data configurations / 数据配置 | **Parameter 1**; **Parameter 2** | 参数 1；参数 2 |
+
+Public stage labels / 对外阶段标签:
+
+| Historical identifier | Public English | 中文 |
+|---|---|---|
+| `stage 2`, `stage-2` | **Heat-rejection stage** | **放热阶段** |
+| `stage 4`, `stage-4` | **Cooling stage** or **Heat-absorption stage** | **冷却阶段**或**吸热阶段** |
+| `cycle 3, stage 4` | **Cycle 3 · Cooling stage** | **第三循环·冷却阶段** |
+| `cycle 3, stage 2` | **Cycle 3 · Heat-rejection stage** | **第三循环·放热阶段** |
+
+The labels above are the public vocabulary for figures, captions, tables,
+README text and maintained reports. Historical case keys such as `c3s4`,
+`recA`, `recAs`, and versioned implementation paths such as `v12` or `v13`
+remain only where exact replay, import compatibility or evidence provenance
+requires them. They are identifiers, not names for public model variants.
+
+上表是图、图注、表格、README 和维护报告的对外词汇。`c3s4`、`recA`、
+`recAs` 以及 `v12`、`v13` 等带版本的实现路径仅在精确回放、导入兼容或证据溯源
+确实需要时保留；它们是标识符，不是对外模型方案名称。
 
 Use the full method name at first mention and the defined acronym afterward. Figure legends may use “HRO” and “Residual cascade” when the caption defines both. Name training variants explicitly; do not substitute a development sequence number for a method. Software release versions remain appropriate in dependency specifications and immutable provenance.
 

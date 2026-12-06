@@ -4,7 +4,7 @@ This audit separates field error at the predicted stage-entry frame from future-
 
 本审计将预测阶段入口帧的场误差与后续场误差分开。它回放三个正式 HRO 检查点及匹配的残差级联单步预测，使用历史测试队列，没有训练或物理仿真。
 
-## Cycle-3/stage-4 results / 第三循环第四阶段结果
+## Cycle 3 · Cooling stage results / 第三循环·冷却阶段结果
 
 | Material / 材料 | Model / 模型 | SMA entry K | SMA future K | HTF entry K | HTF future K |
 |---|---|---:|---:|---:|---:|
@@ -13,9 +13,9 @@ This audit separates field error at the predicted stage-entry frame from future-
 | Parameter 2 | HRO | 1.460 | **1.739** | 1.176 | **0.988** |
 | Parameter 2 | Residual cascade one-step / 残差级联单步 | 1.105 | 2.375 | 0.953 | 1.226 |
 
-The HRO field decoder starts from a predicted state-derived entry field. The entry error is already of order 1 K in the third cycle, while the archived stage-4 request/record path-pipe discrepancy is at most **0.016588 K**. This separates the dominant prediction error propagation from the smaller raw interface mismatch.
+The HRO field decoder starts from a predicted state-derived entry field. The entry error is already of order 1 K in the third cycle, while the archived cooling stage request/record path-pipe discrepancy is at most **0.016588 K**. This separates the dominant prediction error propagation from the smaller raw interface mismatch.
 
-HRO 场解码器从预测状态重建的入口场开始。第三循环入口误差已经达到 1 K 量级，而归档阶段 4 记录/请求管路差异最大只有 **0.016588 K**。这说明主要误差来自预测状态传播与入口场重建，原始接口差异相对较小。
+HRO 场解码器从预测状态重建的入口场开始。第三循环入口误差已经达到 1 K 量级，而归档冷却阶段记录/请求管路差异最大只有 **0.016588 K**。这说明主要误差来自预测状态传播与入口场重建，原始接口差异相对较小。
 
 The entry value is a consistency diagnostic rather than a formal lower bound on model error. The archived field and state semantics include stage-specific projection and restart conventions, so a future consistency loss must respect those semantics.
 

@@ -12,19 +12,19 @@ Use **Parameter 1**, **Parameter 2**, and, only when supported by new independen
 
 | Readout | Training and validation | Result | Decision |
 |---|---|---|---|
-| Parameter-conditioned stage-4 SMA residual heads | Three seeds; 120 updates per branch; state and transition backbone frozen; internal validation | Both parameter-specific heads improved the late-SMA proxy for every seed. The shared state and both group-specific SMA heads were exactly preserved in the merged readout. | Passed the registered internal screen; remains a local candidate. |
-| Parameter-conditioned stage-4 HTF time-gated heads | Three seeds; 120 updates; only the stage-4 HTF residual decoder head trained; `t²` gate and 0.25 residual scale | Parameter 1 passed its internal screen. Parameter 2 did not improve late HTF consistently; the combined routed candidate failed. | No promotion. |
+| Parameter-conditioned cooling stage SMA residual heads | Three seeds; 120 updates per branch; state and transition backbone frozen; internal validation | Both parameter-specific heads improved the late-SMA proxy for every seed. The shared state and both group-specific SMA heads were exactly preserved in the merged readout. | Passed the registered internal screen; remains a local candidate. |
+| Parameter-conditioned cooling stage HTF time-gated heads | Three seeds; 120 updates; only the cooling stage HTF residual decoder head trained; `t²` gate and 0.25 residual scale | Parameter 1 passed its internal screen. Parameter 2 did not improve late HTF consistently; the combined routed candidate failed. | No promotion. |
 | HTF adapter leave-one-condition-out audit | Five condition folds per group; four fit conditions and one held-out condition per fold; three seeds per fold | Parameter 1: late HTF RMSE −2.73%, 3/5 improved folds. Parameter 2: −23.15%, 4/5 improved folds. | Overall gate failed. The worst held-out late-HTF regressions were +81.9% and +116.3%, one in each group. |
-| Selected routed HTF head on historical c3s4 | One historical three-cycle case per group; three seeds; post-selection diagnostic | Future HTF RMSE changed from 0.6112 to 0.5755 K for Parameter 1 (−5.85%) and 1.0714 to 1.0087 K for Parameter 2 (−5.86%). Protected fields were invariant to numerical precision. | Descriptive only. These cases had already been opened, and the independent condition-level gate failed. |
-| Joint parameter-conditioned SMA readout on historical c3s4 | One historical three-cycle case per group; three seeds; post-selection diagnostic | SMA RMSE changed from 1.5318 to 1.4967 K for Parameter 1 (−2.29%) and 1.7405 to 1.6386 K for Parameter 2 (−5.86%). HTF RMSE was exactly unchanged. | Descriptive only; no default-model promotion. |
+| Selected routed HTF head on historical Cycle 3 · Cooling stage | One historical three-cycle case per group; three seeds; post-selection diagnostic | Future HTF RMSE changed from 0.6112 to 0.5755 K for Parameter 1 (−5.85%) and 1.0714 to 1.0087 K for Parameter 2 (−5.86%). Protected fields were invariant to numerical precision. | Descriptive only. These cases had already been opened, and the independent condition-level gate failed. |
+| Joint parameter-conditioned SMA readout on historical Cycle 3 · Cooling stage | One historical three-cycle case per group; three seeds; post-selection diagnostic | SMA RMSE changed from 1.5318 to 1.4967 K for Parameter 1 (−2.29%) and 1.7405 to 1.6386 K for Parameter 2 (−5.86%). HTF RMSE was exactly unchanged. | Descriptive only; no default-model promotion. |
 
 For the leave-one-condition-out adapter audit, the fold is the held-out **condition**, not an individual seed. Three seed results are pooled within each condition before counting folds; at least two of three seeds must improve within each passing fold. The overall gate requires at least four improved late-HTF and future-HTF condition folds in each Parameter group, non-regressive future-field scores, and exact preservation of the registered state, SMA, entry, and protected HTF outputs. The corrected audit replayed all 30 saved branches and found no new training or solver calls.
 
-### Stage-4 SMA readout: held-out condition evaluation
+### Cooling stage SMA readout: held-out condition evaluation
 
-The next study trained a zero-initialized, two-expert residual decoder for the cycle-2, stage-4 SMA field. The selected expert was routed by the **Parameter 1** or **Parameter 2** label; the state backbone and other field outputs stayed frozen. Each leave-one-condition-out fold fit four conditions and held one out, with three seeds and 120 AdamW updates per branch (learning rate `3e-4`, weight decay `1e-4`, gradient clipping `1.0`). The residual scale was `0.1`; late-time SMA supervision was combined with source-model distillation before normalized time `0.60` at weight `0.5`. The ten archived two-cycle conditions were used; there was no fresh backbone training or physical solver call. Total wall time was 36.5 minutes.
+The next study trained a zero-initialized, two-expert residual decoder for the cycle-2, cooling stage SMA field. The selected expert was routed by the **Parameter 1** or **Parameter 2** label; the state backbone and other field outputs stayed frozen. Each leave-one-condition-out fold fit four conditions and held one out, with three seeds and 120 AdamW updates per branch (learning rate `3e-4`, weight decay `1e-4`, gradient clipping `1.0`). The residual scale was `0.1`; late-time SMA supervision was combined with source-model distillation before normalized time `0.60` at weight `0.5`. The ten archived two-cycle conditions were used; there was no fresh backbone training or physical solver call. Total wall time was 36.5 minutes.
 
-| Parameter group | Cycle-2 late SMA RMSE, reference → candidate | Pooled change | Late-SMA folds improved / seed-stable | Cycle-1 full SMA | Cycle-2 full SMA | Cycle-2 full field | Group gate |
+| Parameter group | Cycle 2 late SMA RMSE, reference → candidate | Pooled change | Late-SMA folds improved / seed-stable | Cycle 1 full SMA | Cycle 2 full SMA | Cycle 2 full field | Group gate |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Parameter 1 | 0.8244 → 0.6693 K | −18.82% | 3/5 · 3/5 | +0.13% · 2/5 non-regressive | −15.02% · 3/5 | −10.51% · 3/5 | Fail |
 | Parameter 2 | 1.5576 → 1.1930 K | −23.41% | 4/5 · 4/5 | −3.71% · 4/5 non-regressive | −11.71% · 4/5 | −6.12% · 4/5 | Pass |
@@ -33,7 +33,7 @@ The changes compare candidate and reference RMSE; negative values indicate lower
 
 The largest regressions localize to three held-out conditions:
 
-| Parameter group / fold | Radius | Wall thickness | Peak pressure | Flush-volume target ratio | Cycle-2 late SMA | Cycle-2 full SMA | Cycle-1 full SMA | Cycle-2 full field | Late-SMA seeds improved |
+| Parameter group / fold | Radius | Wall thickness | Peak pressure | Flush-volume target ratio | Cycle 2 late SMA | Cycle 2 full SMA | Cycle 1 full SMA | Cycle 2 full field | Late-SMA seeds improved |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Parameter 1 / 4 | 32 mm | 160 µm | 0.882 MPa | 0.961 | +58.9% | +26.0% | +46.0% | +14.1% | 0/3 |
 | Parameter 1 / 5 | 40 mm | 200 µm | 0.897 MPa | 0.971 | +21.9% | +5.0% | +47.0% | +1.9% | 0/3 |
@@ -95,7 +95,7 @@ Further tuning on these same five-condition folds would convert them into develo
 - [Parameter-conditioned SMA readout screen](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
 - [SMA held-out condition study and replay evidence](../evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1/summary.json)
 - [SMA condition CV figure source](../examples/plot_hro_parameter_sma_condition_cv.py)
-- [Historical c3s4 SMA readout replay](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
+- [Historical Cycle 3 · Cooling stage SMA readout replay](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
 - [Archived cohort compatibility audit](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)
 
 ## 中文
@@ -110,17 +110,17 @@ Further tuning on these same five-condition folds would convert them into develo
 
 | 读出方案 | 训练和验证 | 结果 | 判断 |
 |---|---|---|---|
-| 参数条件阶段 4 SMA 残差读出头 | 三种子；每分支 120 次更新；冻结状态和转移骨干；内部验证 | 两个参数组的专属读出头均在每个种子上改善 SMA 后段代理指标；合并读出中的共享状态和两个参数组专属 SMA 头均精确保留。 | 通过预设内部筛选，仍是本地候选。 |
-| 参数条件阶段 4 HTF 时间门读出头 | 三种子；120 次更新；只训练阶段 4 HTF 残差解码头；时间门为 `t²`，残差尺度为 0.25 | Parameter 1 通过内部筛选；Parameter 2 的后段 HTF 未能稳定改善；合并路由候选未通过。 | 不晋级。 |
+| 参数条件冷却阶段 SMA 残差读出头 | 三种子；每分支 120 次更新；冻结状态和转移骨干；内部验证 | 两个参数组的专属读出头均在每个种子上改善 SMA 后段代理指标；合并读出中的共享状态和两个参数组专属 SMA 头均精确保留。 | 通过预设内部筛选，仍是本地候选。 |
+| 参数条件冷却阶段 HTF 时间门读出头 | 三种子；120 次更新；只训练冷却阶段 HTF 残差解码头；时间门为 `t²`，残差尺度为 0.25 | Parameter 1 通过内部筛选；Parameter 2 的后段 HTF 未能稳定改善；合并路由候选未通过。 | 不晋级。 |
 | HTF 适配器留一工况交叉验证 | 每组 5 个工况折；每折 4 个拟合工况、1 个留出工况；每折三个种子 | Parameter 1：后段 HTF RMSE 降低 2.73%，5 折中改善 3 折。Parameter 2：降低 23.15%，改善 4/5 折。 | 总门槛未通过。每组各有一个严重留出退步，后段 HTF 分别增加 81.9% 和 116.3%。 |
-| 已选 HTF 路由头在历史 c3s4 上的回放 | 每组一个历史三循环工况；三个种子；选择后的诊断 | Parameter 1 future HTF RMSE 从 0.6112 降至 0.5755 K（5.85%）；Parameter 2 从 1.0714 降至 1.0087 K（5.86%）。受保护场在数值精度内保持不变。 | 仅作描述性结果。两个工况此前已打开，独立的按工况门槛未通过。 |
-| 联合参数条件 SMA 读出头在历史 c3s4 上的回放 | 每组一个历史三循环工况；三个种子；选择后的诊断 | Parameter 1 SMA RMSE 从 1.5318 降至 1.4967 K（2.29%）；Parameter 2 从 1.7405 降至 1.6386 K（5.86%）。HTF RMSE 精确不变。 | 仅作描述性结果，不替换默认模型。 |
+| 已选 HTF 路由头在历史 Cycle 3 · Cooling stage 上的回放 | 每组一个历史三循环工况；三个种子；选择后的诊断 | Parameter 1 future HTF RMSE 从 0.6112 降至 0.5755 K（5.85%）；Parameter 2 从 1.0714 降至 1.0087 K（5.86%）。受保护场在数值精度内保持不变。 | 仅作描述性结果。两个工况此前已打开，独立的按工况门槛未通过。 |
+| 联合参数条件 SMA 读出头在历史 Cycle 3 · Cooling stage 上的回放 | 每组一个历史三循环工况；三个种子；选择后的诊断 | Parameter 1 SMA RMSE 从 1.5318 降至 1.4967 K（2.29%）；Parameter 2 从 1.7405 降至 1.6386 K（5.86%）。HTF RMSE 精确不变。 | 仅作描述性结果，不替换默认模型。 |
 
 HTF 留一工况审计中的一折指一个留出**工况**，不是单个随机种子。每个工况先汇总三个种子的结果再统计折数；每个通过的工况折至少要有三个种子中的两个改善。总门槛要求每个 Parameter 组的后段 HTF 和 future HTF 至少各有四个工况折改善、future 场不退步，并精确保留登记的状态、SMA、入口和受保护 HTF 输出。修正后的审计重放了全部 30 个保存分支，没有新增训练或物理求解调用。
 
-### 阶段 4 SMA 读出头：留出工况评估
+### 冷却阶段 SMA 读出头：留出工况评估
 
-后续研究训练了一个零初始化的双专家残差解码头，用于第二循环第四阶段的 SMA 场。模型按 **Parameter 1** 或 **Parameter 2** 标签路由到对应专家；状态骨干和其他温度场输出保持冻结。每个留一工况折使用 4 个工况拟合、1 个工况留出，每个分支使用 3 个种子和 120 次 AdamW 更新（学习率 `3e-4`、权重衰减 `1e-4`、梯度裁剪阈值 `1.0`）。残差尺度为 `0.1`；归一化时间 `0.60` 之前加入权重为 `0.5` 的源模型蒸馏项，后段加强 SMA 监督。本研究仅使用归档中的 10 个两循环工况，没有重新训练骨干，也没有调用物理求解器；总运行时间为 36.5 分钟。
+后续研究训练了一个零初始化的双专家残差解码头，用于第二循环冷却阶段的 SMA 场。模型按 **Parameter 1** 或 **Parameter 2** 标签路由到对应专家；状态骨干和其他温度场输出保持冻结。每个留一工况折使用 4 个工况拟合、1 个工况留出，每个分支使用 3 个种子和 120 次 AdamW 更新（学习率 `3e-4`、权重衰减 `1e-4`、梯度裁剪阈值 `1.0`）。残差尺度为 `0.1`；归一化时间 `0.60` 之前加入权重为 `0.5` 的源模型蒸馏项，后段加强 SMA 监督。本研究仅使用归档中的 10 个两循环工况，没有重新训练骨干，也没有调用物理求解器；总运行时间为 36.5 分钟。
 
 | 参数组 | 第二循环后段 SMA RMSE，参考 → 候选 | 汇总变化 | 后段 SMA 改善折 / 种子稳定折 | 第一循环全段 SMA | 第二循环全段 SMA | 第二循环全场 | 组内门槛 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -193,5 +193,5 @@ Parameter 2 第 1 折的影响范围更广。第一循环归一化时间 `0.60` 
 - [参数条件 SMA 读出筛选](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
 - [SMA 留出工况训练与回放证据](../evidence/local_studies/hro_parameter_sma_condition_cv_20261201_r1/summary.json)
 - [SMA 留出工况图表脚本](../examples/plot_hro_parameter_sma_condition_cv.py)
-- [历史 c3s4 SMA 读出回放](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
+- [历史 Cycle 3 · Cooling stage SMA 读出回放](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)
 - [归档工况兼容性审计](../evidence/local_studies/hro_archived_multicycle_expansion_20261130_r1/audit.json)

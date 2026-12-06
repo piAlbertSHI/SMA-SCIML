@@ -15,8 +15,8 @@ The project studies pressure-driven NiTi elastocaloric cooling through a connect
 
 本项目面向压力驱动 NiTi 弹热制冷，构建性能代理、阶段状态推进、温度场算子与设计决策模块。项目的技术价值在于将明确的物理状态表示、公平的模型对照和跨模块误差诊断结合起来，回答模型为什么有效、误差从哪里产生，以及如何继续改进。
 
-**Benchmark / 基准设置:** 63 complete simulation cases; 37 train / 13 calibration / 13 test; stage-2 and stage-4 SMA/fluid fields; 26 × 51 supervision and 50 × 101 evaluation grids. The test set has informed model development.  
-63 个完整仿真工况，按 37/13/13 切分；预测第二、第四阶段的 SMA/流体温度场；监督网格为 26×51，评价网格为 50×101。该测试集已用于模型开发。
+**Benchmark / 基准设置:** 63 complete simulation cases; 37 train / 13 calibration / 13 test; heat-rejection stage and cooling stage SMA/fluid fields; 26 × 51 supervision and 50 × 101 evaluation grids. The test set has informed model development.
+63 个完整仿真工况，按 37/13/13 切分；预测第二、冷却阶段的 SMA/流体温度场；监督网格为 26×51，评价网格为 50×101。该测试集已用于模型开发。
 
 <a id="architecture"></a>
 
@@ -91,27 +91,27 @@ The original FNO2D fit used raw-unit entry temperatures, so its **3.518 ± 0.271
 | Spatial Fourier, three-seed mean / 三种子均值 | 0.753 | 1.598 | **0.415** | 0.833 |
 | POD/Ridge, deterministic / 确定性模型 | **0.501** | **0.300** | 0.438 | **0.258** |
 
-**Finding.** POD/Ridge leads in three of four future-field RMSE metrics; Fourier leads for stage-4 SMA temperature. DeepONet supplies coordinate queries and an exact initial-condition construction, but its additional flexibility does not yet establish an accuracy advantage over the low-rank baseline. This comparison motivates studying data efficiency and representation rather than assuming that a larger neural model is preferable.
+**Finding.** POD/Ridge leads in three of four future-field RMSE metrics; Fourier leads for cooling stage SMA temperature. DeepONet supplies coordinate queries and an exact initial-condition construction, but its additional flexibility does not yet establish an accuracy advantage over the low-rank baseline. This comparison motivates studying data efficiency and representation rather than assuming that a larger neural model is preferable.
 
-**发现。** POD/Ridge 在四项未来温度场 RMSE 中有三项领先，Fourier 在第四阶段 SMA 温度上领先。DeepONet 提供坐标查询和硬初值构造，但当前灵活性尚未转化为相对低秩基线的精度优势。因此后续重点是数据效率与表示方法，而非预设更大的神经网络一定更好。
+**发现。** POD/Ridge 在四项未来温度场 RMSE 中有三项领先，Fourier 在冷却阶段 SMA 温度上领先。DeepONet 提供坐标查询和硬初值构造，但当前灵活性尚未转化为相对低秩基线的精度优势。因此后续重点是数据效率与表示方法，而非预设更大的神经网络一定更好。
 
 ![Reference, predicted and error fields / 参考场、预测场与误差](../assets/field_replay.png)
 
-The example uses the first stage-4 test case in the fixed corpus order. Its saved DeepONet predicts both fields from observed entry conditions, with RMSE **0.6281 K (SMA)** and **0.4891 K (fluid)**. Reference/prediction panels share a temperature scale within each channel; errors use a separate scale. This single-case visualization complements the aggregate comparison and is not an autonomous full-cycle demonstration.
+The example uses the first cooling stage test case in the fixed corpus order. Its saved DeepONet predicts both fields from observed entry conditions, with RMSE **0.6281 K (SMA)** and **0.4891 K (fluid)**. Reference/prediction panels share a temperature scale within each channel; errors use a separate scale. This single-case visualization complements the aggregate comparison and is not an autonomous full-cycle demonstration.
 
-示例固定选择原数据顺序中的首个第四阶段测试样本。已保存的 DeepONet 以真实入口条件预测两类温度场，RMSE 分别为 **0.6281 K（SMA）**和 **0.4891 K（流体）**。各通道的真值/预测共享温度色标，误差采用独立色标。该单例图用于解释模型输出，与全测试集评价互补，其输入条件也区别于自主完整循环。
+示例固定选择原数据顺序中的首个冷却阶段测试样本。已保存的 DeepONet 以真实入口条件预测两类温度场，RMSE 分别为 **0.6281 K（SMA）**和 **0.4891 K（流体）**。各通道的真值/预测共享温度色标，误差采用独立色标。该单例图用于解释模型输出，与全测试集评价互补，其输入条件也区别于自主完整循环。
 
 ## 4. Directional memory: diagnosing an interface failure / 方向记忆：定位并修复接口误差
 
 ![Directional-memory transfer / 方向记忆传递](../assets/memory_repair.png)
 
-**Problem → mechanism → result.** A 51-point radial state collapsed the antisymmetric component of a 101-point temperature field. Reconstructing the next stage by mirroring therefore lost the direction of the earlier heat exchange. The repair carries the odd spatial component of the **predicted stage-2 endpoint** into stage 4, without reading the future true field or retraining the operator.
+**Problem → mechanism → result.** A 51-point radial state collapsed the antisymmetric component of a 101-point temperature field. Reconstructing the next stage by mirroring therefore lost the direction of the earlier heat exchange. The repair carries the odd spatial component of the **predicted heat-rejection stage endpoint** into cooling stage, without reading the future true field or retraining the operator.
 
-**问题 → 机制 → 结果。** 51 点径向状态压缩掉了 101 点温度场的反对称分量，镜像恢复下一阶段入口时便丢失了前一换热过程的方向信息。修复方案将**预测的第二阶段末场**奇分量传入第四阶段，不读取未来真实场，也不重训场算子。
+**问题 → 机制 → 结果。** 51 点径向状态压缩掉了 101 点温度场的反对称分量，镜像恢复下一阶段入口时便丢失了前一换热过程的方向信息。修复方案将**预测的放热阶段末场**奇分量传入冷却阶段，不读取未来真实场，也不重训场算子。
 
-With fixed weights and seed, stage-4 SMA-field RMSE decreases from **1.6966 K to 0.5927 K (65.1%)**. The result identifies an interface representation failure rather than a lack of network capacity. It provides a concrete starting point for studying memory, latent-state design and error accumulation in coupled scientific models.
+With fixed weights and seed, cooling stage SMA-field RMSE decreases from **1.6966 K to 0.5927 K (65.1%)**. The result identifies an interface representation failure rather than a lack of network capacity. It provides a concrete starting point for studying memory, latent-state design and error accumulation in coupled scientific models.
 
-固定权重与种子后，第四阶段 SMA 场 RMSE 从 **1.6966 K 降至 0.5927 K，下降 65.1%**。这将误差定位到状态接口的信息损失，为后续研究记忆机制、隐状态设计和耦合模型误差积累提供了明确起点。
+固定权重与种子后，冷却阶段 SMA 场 RMSE 从 **1.6966 K 降至 0.5927 K，下降 65.1%**。这将误差定位到状态接口的信息损失，为后续研究记忆机制、隐状态设计和耦合模型误差积累提供了明确起点。
 
 ## 5. Uncertainty, active sampling and design / 不确定性、主动选样与设计
 

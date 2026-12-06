@@ -35,7 +35,7 @@ HRO, DeepONet, and the graph operator use point/mesh inputs and shared point que
 
 ## Application and release boundary
 
-SMA remains the primary application and demonstration. Reuse existing SMA data only; make no physical-solver calls. The 30/100-cycle display communicates rollout behavior and is not accuracy evidence beyond labeled cycles. Keep benchmark datasets, checkpoints, and raw predictions in local run bundles; preserve reviewed summaries and figures as evidence. Do not edit the arXiv draft or publish to GitHub in this phase.
+SMA remains the primary application and demonstration. Reuse existing SMA data only; make no physical-solver calls. The 30/100-cycle display communicates rollout behavior and is not accuracy evidence beyond labeled cycles. Keep benchmark datasets, checkpoints, and raw predictions in local run bundles; publish only reviewed summaries, code, tests and selected figures. Do not edit the arXiv draft.
 
 ## Data and compute status
 
@@ -59,7 +59,7 @@ The compact cross-task summary is archived at
 The Darcy result is summarized in `HRO_GENERAL_OPERATOR_DARCY_PILOT_20261204.md`,
 the diffusion-sorption result in `HRO_GENERAL_OPERATOR_DIFF_SORP_PILOT_20261204.md`,
 and the shallow-water result in `HRO_GENERAL_OPERATOR_SHALLOW_WATER_PILOT_20261204.md`.
-The pilots made zero physical-solver calls and did not edit arXiv or GitHub.
+The pilots made zero physical-solver calls and did not edit arXiv. Reviewed code and summaries are now included in the public repository; raw run bundles remain local.
 The Darcy sampling-transfer view is also complete in
 `HRO_GENERAL_OPERATOR_DARCY_SAMPLING_VIEW_20261205.md`: relative L2 is
 0.4021 / 0.2454 / 0.4259 / 0.5401 for HRO / FNO / DeepONet / graph. The

@@ -34,21 +34,21 @@ The selected profile was confirmed with three seeds and 200 updates.
 
 ## Strict post-selection audit / 严格选择后审计
 
-The existing two-case c3s4 audit produced SMA field RMSE **1.516 K** and HTF field RMSE **0.827 K**. The preceding protected-state checkpoint produced **1.523 K** and **0.817 K**. The formal reference produced **1.600 K** and **0.775 K**.
+The existing two-case Cycle 3 · Cooling stage audit produced SMA field RMSE **1.516 K** and HTF field RMSE **0.827 K**. The preceding protected-state checkpoint produced **1.523 K** and **0.817 K**. The formal reference produced **1.600 K** and **0.775 K**.
 
-在已有两个 c3s4 工况上的审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。前一状态保护检查点为 **1.523 K** 和 **0.817 K**。形式参考为 **1.600 K** 和 **0.775 K**。
+在已有两个 Cycle 3 · Cooling stage 工况上的审计得到 SMA 场 RMSE **1.516 K**、HTF 场 RMSE **0.827 K**。前一状态保护检查点为 **1.523 K** 和 **0.817 K**。形式参考为 **1.600 K** 和 **0.775 K**。
 
 The SMA-late objective passes the internal and confirmation gates. The HTF value is about **0.010 K** higher than the preceding protected-state checkpoint. The late profile is retained as a specialized research checkpoint. The public all-channel default remains the protected-state reference.
 
 SMA 后段目标通过了内部和确认门禁。HTF 相对于前一状态保护检查点高约 **0.010 K**。后期方案保留为专项研究检查点，公共全通道默认继续使用状态保护参考。
 
-The sealed four-case post-selection audit keeps the same decision boundary. On the two fixed third-cycle cases, the selected profile gives c3s4 SMA field RMSE **1.516 K** and HTF field RMSE **0.827 K** across three seeds. The Parameter 1 case averages **1.439 K** SMA and **0.573 K** HTF, while the Parameter 2 case averages **1.576 K** SMA and **1.018 K** HTF. The Parameter 2 HTF spread is the dominant remaining third-cycle field error. These scores are reported after selection and were not used to promote the profile to the public default.
+The sealed four-case post-selection audit keeps the same decision boundary. On the two fixed third-cycle cases, the selected profile gives Cycle 3 · Cooling stage SMA field RMSE **1.516 K** and HTF field RMSE **0.827 K** across three seeds. The Parameter 1 case averages **1.439 K** SMA and **0.573 K** HTF, while the Parameter 2 case averages **1.576 K** SMA and **1.018 K** HTF. The Parameter 2 HTF spread is the dominant remaining third-cycle field error. These scores are reported after selection and were not used to promote the profile to the public default.
 
-选择后四工况审计保持同一决策边界。在两个固定第三循环工况上，选定方案的 c3s4 SMA 场 RMSE 为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**，统计 3 个种子。Parameter 1 工况平均为 **1.439 K** SMA 和 **0.573 K** HTF，Parameter 2 工况平均为 **1.576 K** SMA 和 **1.018 K** HTF。Parameter 2 的 HTF 离散度仍是第三循环场误差的主要来源。这些结果在候选选择后计算，没有用于将该方案提升为公共默认。
+选择后四工况审计保持同一决策边界。在两个固定第三循环工况上，选定方案的 Cycle 3 · Cooling stage SMA 场 RMSE 为 **1.516 K**，HTF 场 RMSE 为 **0.827 K**，统计 3 个种子。Parameter 1 工况平均为 **1.439 K** SMA 和 **0.573 K** HTF，Parameter 2 工况平均为 **1.576 K** SMA 和 **1.018 K** HTF。Parameter 2 的 HTF 离散度仍是第三循环场误差的主要来源。这些结果在候选选择后计算，没有用于将该方案提升为公共默认。
 
-The HTF propagation diagnostic finds strong descriptive co-variation between c3s4 HTF field error and HTF2/HTF4 state errors across the six seed–material rows. The pooled correlations are **0.968** for HTF2 and **0.934** for HTF4. Memory correlation is material-dependent and reverses sign between Parameter 1 and Parameter 2, so memory is retained as a diagnostic variable rather than a causal explanation.
+The HTF propagation diagnostic finds strong descriptive co-variation between Cycle 3 · Cooling stage HTF field error and HTF2/HTF4 state errors across the six seed–material rows. The pooled correlations are **0.968** for HTF2 and **0.934** for HTF4. Memory correlation is material-dependent and reverses sign between Parameter 1 and Parameter 2, so memory is retained as a diagnostic variable rather than a causal explanation.
 
-HTF 传播诊断显示，在 6 个种子—材料行上，c3s4 HTF 场误差与 HTF2/HTF4 状态误差存在较强描述性共变。合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性随材料改变符号，因此记忆只作为诊断变量保留，不能作为因果解释。
+HTF 传播诊断显示，在 6 个种子—材料行上，Cycle 3 · Cooling stage HTF 场误差与 HTF2/HTF4 状态误差存在较强描述性共变。合并相关系数分别为 **0.968** 和 **0.934**。记忆相关性随材料改变符号，因此记忆只作为诊断变量保留，不能作为因果解释。
 
 ## Late-time profile re-screen / 后期时间权重复筛
 
@@ -100,9 +100,9 @@ The four exploratory replays are bound in [hro_temporal_staged_late_screen_20261
 
 ## HTF-only late profile follow-up / HTF 专项后段复试
 
-A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its c3s4 field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF c3s4 state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.
+A low-cost follow-up applied `late_time_weight = 0.10` only to the HTF channel, combined with fluid-weighted supervision `[1, 2]`, entry weighting and spatial jitter. It used the same six-case fit split, three seeds and 120 updates per seed. The candidate replayed exactly, but its Cycle 3 · Cooling stage field RMSE rose from **1.600 to 1.841 K** for SMA and from **0.775 to 0.928 K** for HTF. The HTF Cycle 3 · Cooling stage state block also regressed by **12.7%**. The candidate is rejected and the protected-state reference remains the public all-channel default.
 
-一次低成本复试将 `late_time_weight = 0.10` 只作用于 HTF 通道，同时使用流体权重 `[1, 2]`、入口权重和空间抖动。复试使用相同的 6 工况拟合划分、3 个种子和每种子 120 次更新。候选检查点精确回放，但 c3s4 SMA 场 RMSE 从 **1.600 K** 增至 **1.841 K**，HTF 从 **0.775 K** 增至 **0.928 K**。HTF c3s4 状态块也退步 **12.7%**。该候选被拒绝，公共全通道默认继续使用状态保护参考。
+一次低成本复试将 `late_time_weight = 0.10` 只作用于 HTF 通道，同时使用流体权重 `[1, 2]`、入口权重和空间抖动。复试使用相同的 6 工况拟合划分、3 个种子和每种子 120 次更新。候选检查点精确回放，但 Cycle 3 · Cooling stage SMA 场 RMSE 从 **1.600 K** 增至 **1.841 K**，HTF 从 **0.775 K** 增至 **0.928 K**。HTF Cycle 3 · Cooling stage 状态块也退步 **12.7%**。该候选被拒绝，公共全通道默认继续使用状态保护参考。
 
 ## Material-conditional time-gate screen / 材料条件时间门筛选
 

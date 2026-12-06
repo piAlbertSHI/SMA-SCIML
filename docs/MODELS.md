@@ -18,9 +18,9 @@ The protected-state HRO continuation adds normalized state-block weights, late-t
 
 HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM 阶段头及联合坐标场解码，约 **311 万可训练参数**。固定训练配置为三种子各200次更新，第三循环 SMA 状态/场 RMSE 为 **1.120/1.600 K**；早期循环及部分状态量退步。下表继续保留已有参考模型记录。
 
-**[Fluid-separated HRO ensemble / 流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md):** the decoder keeps the shared SMA path and adds one fluid-temperature head. Three fixed-seed checkpoints are averaged at inference. On the sealed c3s4 cohort, ensemble SMA/HTF field RMSE is **1.563/0.852 K**, compared with **1.609/0.873 K** for the protected-state control. It is retained as a research checkpoint and does not change the public benchmark default.
+**[Fluid-separated HRO ensemble / 流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md):** the decoder keeps the shared SMA path and adds one fluid-temperature head. Three fixed-seed checkpoints are averaged at inference. On the sealed Cycle 3 · Cooling stage cohort, ensemble SMA/HTF field RMSE is **1.563/0.852 K**, compared with **1.609/0.873 K** for the protected-state control. It is retained as a research checkpoint and does not change the public benchmark default.
 
-**[流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md)：** 解码器保留共享 SMA 路径，并增加一个流体温度头。推理时对三个固定种子检查点取均值。在封存 c3s4 工况上，集成 SMA／HTF 场 RMSE 为 **1.563／0.852 K**，状态保护对照为 **1.609／0.873 K**。该配置作为研究检查点保留，不改变公共基准默认方案。
+**[流体分离 HRO 集成](HRO_FLUID_HEAD_ENSEMBLE.md)：** 解码器保留共享 SMA 路径，并增加一个流体温度头。推理时对三个固定种子检查点取均值。在封存 Cycle 3 · Cooling stage 工况上，集成 SMA／HTF 场 RMSE 为 **1.563／0.852 K**，状态保护对照为 **1.609／0.873 K**。该配置作为研究检查点保留，不改变公共基准默认方案。
 
 **Optional material-conditioned HRO / 可选材料条件 HRO：** the implementation adds a two-component material indicator through a learned FiLM projection while keeping the default checkpoint interface unchanged. The fixed 6/2 screen rejected the branch after **10.0%** maximum state regression and **2.5%** late-SMA regression. It remains an architecture experiment for future physically grounded material descriptors. [Material transfer audit](HRO_MATERIAL_TRANSFER_AUDIT.md)
 
@@ -47,7 +47,7 @@ HRO 采用双路空间 CNN、潜变量交叉注意力、GRU 记忆、五个 FiLM
 | UQ | 同7特征 → 6目标（增加Wtotal） | 5×[7→32 SiLU→32 SiLU→6]；每成员1,510参数 | 同训练数据，不bootstrap；300更新AdamW .002/1e-4；13例conformal校准 |
 | 主动学习 | 已揭示标签 → 候选分数 | 每轮3个6输出MLP，200更新 | 12→17→22；random/uncertainty/composite×3seeds；最终22模型用于设计 |
 
-DeepONet 的输出为 `T0_interp + s*(1-exp(-4*tau))*N`，严格承接入口初值。真实模型没有完整 PDE 残差，不能称为 PINN。输入221维=两场去均值202+均温2+stage2+material2+控制5+side8。
+DeepONet 的输出为 `T0_interp + s*(1-exp(-4*tau))*N`，严格承接入口初值。真实模型没有完整 PDE 残差，不能称为 PINN。输入221维=两场去均值202+均温2+heat-rejection stage+material2+控制5+side8。
 
 场监督为26个时刻×51位置，评价为50×101原生导出网格；新坐标查询不等于已有新求解器网格真值。状态模型先给入口边界，再由场模型解码；方向记忆单向传递，不是全系统端到端可微耦合。
 
@@ -67,9 +67,9 @@ A compact FNO2D residual follow-up reduced the corrector to width 8, 4 temporal 
 
 紧凑 FNO2D 残差后续筛选将校正器缩小为宽度 8、4 个时间模态、6 个空间模态和 2 个频谱块，共 6,546 个参数。在相同划分和更新预算下，全场 RMSE 为 **1.705 ± 0.063 K**，POD/Ridge 为 **1.685 K**；SMA 误差上升而 HTF 误差下降。较小模型降低了种子间波动，但没有改善汇总全场误差，因此不予晋级。双语报告含协议及回放证据链接。
 
-Saved-prediction localization found that compact FNO2D reduced early post-entry HTF error by **12.0%**, but increased late HTF error by **56.5%** and late SMA error by **11.0%**. HTF improved in the two Stage 2 blocks and regressed in both Stage 4 blocks. The late-time, stage-dependent pattern is now the targeted WP4 follow-up hypothesis.
+Saved-prediction localization found that compact FNO2D reduced early post-entry HTF error by **12.0%**, but increased late HTF error by **56.5%** and late SMA error by **11.0%**. HTF improved in the two Heat-rejection stage blocks and regressed in both Cooling stage blocks. The late-time, stage-dependent pattern is now the targeted WP4 follow-up hypothesis.
 
-存档预测的误差定位显示，紧凑 FNO2D 将入口后早段 HTF 误差降低 **12.0%**，但使后段 HTF 误差增加 **56.5%**、SMA 误差增加 **11.0%**。HTF 在两个 Stage 2 块改善，在两个 Stage 4 块退步。后期、分阶段校正是当前 WP4 的待验证方向。
+存档预测的误差定位显示，紧凑 FNO2D 将入口后早段 HTF 误差降低 **12.0%**，但使后段 HTF 误差增加 **56.5%**、SMA 误差增加 **11.0%**。HTF 在两个 Heat-rejection stage 块改善，在两个 Cooling stage 块退步。后期、分阶段校正是当前 WP4 的待验证方向。
 
 多样性选样方法保持原网络、三个种子和 12→17→22 预算，增加“0.5 复合分数 + 0.5 最近输入距离排名”的贪心批次策略。输入尺度仅由已揭示训练样本拟合，选点不读取未揭示标签。四策略 × 三种子已全部运行，协议和结果见 [多样性实验](ACQUISITION_DIVERSITY.md)。
 

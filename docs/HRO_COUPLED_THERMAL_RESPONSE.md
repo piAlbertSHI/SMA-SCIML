@@ -2,11 +2,11 @@
 
 这份报告保留未采用的固定混合方案。后续通过逐段验证的配置见[误差收缩热响应 HRO](HRO_ERROR_SCALED_RESPONSE.md)。
 
-**固定候选降低了主要 SMA 均温偏差，但尚未替换已验证基线。** 它通过两组内部验证，将历史开发基准的整体 SMA 场 RMSE 从 **0.900 降至 0.816 K（9.3%）**，并保留第三循环第四阶段结果。然而，一个换热段的三种子平均 RMSE 从 0.141 增至 0.161 K，未通过预先记录的逐段门限。全部结果及失败证据均保留，未根据历史测试继续调整该候选参数。
+**固定候选降低了主要 SMA 均温偏差，但尚未替换已验证基线。** 它通过两组内部验证，将历史开发基准的整体 SMA 场 RMSE 从 **0.900 降至 0.816 K（9.3%）**，并保留第三循环·冷却阶段结果。然而，一个换热段的三种子平均 RMSE 从 0.141 增至 0.161 K，未通过预先记录的逐段门限。全部结果及失败证据均保留，未根据历史测试继续调整该候选参数。
 
 ## 结构与训练
 
-保留约 311 万参数的模态 HRO、共享残差读出和第二阶段空间读出。增加 **fluid-conditioned thermal relaxation readout（流体条件热松弛读出）**，使用 HRO 自主预测的流体均温轨迹驱动 SMA 均温：
+保留约 311 万参数的模态 HRO、共享残差读出和放热阶段空间读出。增加 **fluid-conditioned thermal relaxation readout（流体条件热松弛读出）**，使用 HRO 自主预测的流体均温轨迹驱动 SMA 均温：
 
 $$\frac{d m}{d\tau}=\lambda(u)\,[\bar T_f(\tau)-m(\tau)],\qquad m(0)=\bar T_s(0),$$
 
@@ -18,12 +18,12 @@ $$\lambda(u)=\theta\,\frac{t_{ex}}{2.4\,\mathrm{s}}\,\frac{0.20\,\mathrm{mm}}{h}
 |---|---|
 | 输入 | 自主预测的入口 SMA 均温、完整 50 点流体均温轨迹、几何与时长 |
 | 拟合参数 | 每个冻结主干仅拟合一个正参数 θ |
-| 拟合样本 | 内部划分 6 工况 × 2 循环；最终 8 工况 × 2 循环，均只取第二阶段 |
+| 拟合样本 | 内部划分 6 工况 × 2 循环；最终 8 工况 × 2 循环，均只取放热阶段 |
 | 目标 | 未来 49 个时刻的 SMA 均温 MSE，不使用历史测试标签拟合 |
 | 数值求解 | 对 log θ 有界标量优化，θ 范围 0.001–1000；命中边界即拒绝 |
 | 三种子最终参数 | 1.57170、1.56469、1.57898；不是三个独立数据集 |
 | 输出融合 | 原 SMA 场加 **0.5 ×（响应均温 − 原读出均温）**，空间均匀修正 |
-| 固定路径 | 初始场、空间差分、第四阶段、流体场与传播状态保持；修正不反馈循环状态 |
+| 固定路径 | 初始场、空间差分、冷却阶段、流体场与传播状态保持；修正不反馈循环状态 |
 
 完整流体轨迹由同一次自主预测产生，不是未来观测。原生网格上的修正按时间插值到查询点，其定义不依赖请求哪些空间位置。当前只支持既有恒定热物性、既有场定义的数据契约，不能据此声称任意材料、分辨率或更长循环的泛化。
 
@@ -37,7 +37,7 @@ $$\lambda(u)=\theta\,\frac{t_{ex}}{2.4\,\mathrm{s}}\,\frac{0.20\,\mathrm{mm}}{h}
 
 ## 验证结果与未通过项
 
-完全替换均温时，第二内部划分有一段过度修正。随后只检验固定半幅修正，未扫描混合系数。两组内部验证均要求第二阶段平均 RMSE 严格下降、每个验证段不退步：
+完全替换均温时，第二内部划分有一段过度修正。随后只检验固定半幅修正，未扫描混合系数。两组内部验证均要求放热阶段平均 RMSE 严格下降、每个验证段不退步：
 
 | 内部划分 | 固定基线 / K | 半幅热响应 / K |
 |---|---:|---:|
@@ -49,16 +49,16 @@ $$\lambda(u)=\theta\,\frac{t_{ex}}{2.4\,\mathrm{s}}\,\frac{0.20\,\mathrm{mm}}{h}
 | 指标 | 固定基线 / K | 固定候选 / K |
 |---|---:|---:|
 | 全部 20 个测试换热段 | 0.89992 ± 0.07542 | **0.81635 ± 0.05816** |
-| A，第 1 循环、第二阶段 | 0.99025 | **0.70979** |
-| A，第 2 循环、第二阶段 | 0.96799 | **0.71265** |
-| A，第 3 循环、第二阶段 | 0.33092 | **0.29484** |
-| B，第 1 循环、第二阶段 | 1.55203 | **1.32703** |
-| B，第 2 循环、第二阶段（最差段） | 1.89909 | **1.59345** |
-| B，第 3 循环、第二阶段 | 1.01227 | **0.94921** |
-| 第三循环第四阶段，两工况合并 | 1.17562 ± 0.16483 | **完全相同** |
-| 数据编号 02，第 2 循环、第二阶段 | **0.14136** | 0.16076 |
+| A，第 1 循环、放热阶段 | 0.99025 | **0.70979** |
+| A，第 2 循环、放热阶段 | 0.96799 | **0.71265** |
+| A，第 3 循环、放热阶段 | 0.33092 | **0.29484** |
+| B，第 1 循环、放热阶段 | 1.55203 | **1.32703** |
+| B，第 2 循环、放热阶段（最差段） | 1.89909 | **1.59345** |
+| B，第 3 循环、放热阶段 | 1.01227 | **0.94921** |
+| 第三循环·冷却阶段，两工况合并 | 1.17562 ± 0.16483 | **完全相同** |
+| 数据编号 02，第 2 循环、放热阶段 | **0.14136** | 0.16076 |
 
-± 为样本种子标准差，不是独立工况的置信区间。最差种子的整体 RMSE 从 0.95312 降至 0.85795 K。20 段中，9 段的三种子平均误差下降，10 个第四阶段完全不变，1 段退步。六个单种子段退步，最大增加 **0.11656 K**，位于 B 第三循环第二阶段的首个种子；该段的三种子均值仍改善。不能将“第三循环第四阶段保持”扩大成“所有第三循环单种子均不退步”。
+± 为样本种子标准差，不是独立工况的置信区间。最差种子的整体 RMSE 从 0.95312 降至 0.85795 K。20 段中，9 段的三种子平均误差下降，10 个冷却阶段完全不变，1 段退步。六个单种子段退步，最大增加 **0.11656 K**，位于 B 第三循环·放热阶段的首个种子；该段的三种子均值仍改善。不能将“第三循环·冷却阶段保持”扩大成“所有第三循环单种子均不退步”。
 
 ![主要收益与未通过段的温度场误差](../assets/sma_relaxation_readout/response_fields.png)
 
@@ -86,6 +86,6 @@ python -m examples.relaxation_report --output demo-output-relaxation
 
 ## English summary
 
-A fluid-conditioned thermal relaxation readout adds one fitted positive response rate to each frozen HRO backbone. Volume scaling is motivated by the hash-verified solver's equal-mass SMA nodes and shared pipe layout. Exact integration with piecewise-linear predicted fluid temperature supplies a stable mean response; a fixed half blend preserves spatial differences, initial fields, state recurrence, fluid predictions and stage 4.
+A fluid-conditioned thermal relaxation readout adds one fitted positive response rate to each frozen HRO backbone. Volume scaling is motivated by the hash-verified solver's equal-mass SMA nodes and shared pipe layout. Exact integration with piecewise-linear predicted fluid temperature supplies a stable mean response; a fixed half blend preserves spatial differences, initial fields, state recurrence, fluid predictions and cooling stage.
 
-The fixed candidate passes both internal segment gates and lowers overall historical SMA-field RMSE from **0.900 to 0.816 K**. Case A's first two stage-2 errors decrease to **0.710 and 0.713 K**; third-cycle stage-4 output remains exact. However, one segment mean increases from **0.141 to 0.161 K**, and six individual seed-segments regress. The candidate is therefore **not promoted**. All results are retained, 81 tests pass, and three checkpoints replay exactly. The repeatedly examined historical benchmark is not independent confirmation. No physical simulation or neural backbone training was performed.
+The fixed candidate passes both internal segment gates and lowers overall historical SMA-field RMSE from **0.900 to 0.816 K**. Case A's first two heat-rejection stage errors decrease to **0.710 and 0.713 K**; third-cycle cooling stage output remains exact. However, one segment mean increases from **0.141 to 0.161 K**, and six individual seed-segments regress. The candidate is therefore **not promoted**. All results are retained, 81 tests pass, and three checkpoints replay exactly. The repeatedly examined historical benchmark is not independent confirmation. No physical simulation or neural backbone training was performed.

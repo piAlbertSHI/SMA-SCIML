@@ -8,9 +8,9 @@ This showcase rolls the existing three-seed HRO composite checkpoints through **
 
 ## Model / 模型
 
-The rollout uses the same `HierarchicalStateOperator` described in [HRO architecture](HRO_MODAL.md). Each cycle applies the learned restart transition followed by the four stage transitions. The field panels show the stage-4 decoder output for one fixed case at cycles 1, 3, 12, 30 and 100.
+The rollout uses the same `HierarchicalStateOperator` described in [HRO architecture](HRO_MODAL.md). Each cycle applies the learned restart transition followed by the four stage transitions. The field panels show the cooling stage decoder output for one fixed case at cycles 1, 3, 12, 30 and 100.
 
-推演使用[HRO 架构](HRO_MODAL.md)中描述的 `HierarchicalStateOperator`。每个循环先执行学习到的重启转移，再执行四个阶段转移。场图展示一个固定工况在第 1、3、12、30 和 100 循环的阶段 4 解码结果。
+推演使用[HRO 架构](HRO_MODAL.md)中描述的 `HierarchicalStateOperator`。每个循环先执行学习到的重启转移，再执行四个阶段转移。场图展示一个固定工况在第 1、3、12、30 和 100 循环的冷却阶段解码结果。
 
 ## Results / 结果
 
@@ -27,7 +27,7 @@ All three members remain finite through cycle 100, and the observed phase range 
 
 ![Projection metrics / 推演指标](../assets/hro_long_horizon/hro_long_horizon_projection.png)
 
-![Stage-4 field atlas / 阶段 4 场图集](../assets/hro_long_horizon/hro_long_horizon_field_atlas.png)
+![Cooling stage field atlas / 冷却阶段场图集](../assets/hro_long_horizon/hro_long_horizon_field_atlas.png)
 
 ## Evidence boundary / 证据边界
 

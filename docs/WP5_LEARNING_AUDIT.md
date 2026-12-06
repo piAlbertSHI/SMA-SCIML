@@ -47,9 +47,9 @@ The 60-fit interval evidence is [summary.json](../evidence/local_studies/wp5_ide
 
 ## Local thermal held-tail audit / 局部热响应尾段审计
 
-The archived reduced local thermal inverse was audited over six stages with eight sparse SMA observations used for fitting and the final ten time points held out. The effective PINN rate and the classical piecewise-linear ODE rate differ by at most **0.038%**. The neural tail RMSE is lower in **4 of 6** stages, with mean tail RMSE **0.00425 K** versus **0.00522 K** for the classical fit. The two classical wins occur in stage 2, while all three stage-4 cases improve under the neural reduced model. This supports conditional tail reconstruction for the archived forcing and leaves SMA parameter identification open.
+The archived reduced local thermal inverse was audited over six stages with eight sparse SMA observations used for fitting and the final ten time points held out. The effective PINN rate and the classical piecewise-linear ODE rate differ by at most **0.038%**. The neural tail RMSE is lower in **4 of 6** stages, with mean tail RMSE **0.00425 K** versus **0.00522 K** for the classical fit. The two classical wins occur in heat-rejection stage, while all three cooling stage cases improve under the neural reduced model. This supports conditional tail reconstruction for the archived forcing and leaves SMA parameter identification open.
 
-归档的局部热响应逆模型在 6 个换热阶段上完成尾段审计。每条曲线使用 8 个稀疏 SMA 温度点拟合，并将最后 10 个时间点留作尾段评价。PINN 有效响应率与经典分段线性 ODE 响应率的最大相对差为 **0.038%**。神经模型在 **6 个阶段中的 4 个**取得更低尾段 RMSE，平均尾段 RMSE 为 **0.00425 K**，经典拟合为 **0.00522 K**。经典方法胜出的 2 个阶段均为 stage 2，3 个 stage 4 工况均由神经简化模型改善。该结果支持在已观测 HTF forcing 下的条件尾段重构，但不闭合 SMA 参数辨识。
+归档的局部热响应逆模型在 6 个换热阶段上完成尾段审计。每条曲线使用 8 个稀疏 SMA 温度点拟合，并将最后 10 个时间点留作尾段评价。PINN 有效响应率与经典分段线性 ODE 响应率的最大相对差为 **0.038%**。神经模型在 **6 个阶段中的 4 个**取得更低尾段 RMSE，平均尾段 RMSE 为 **0.00425 K**，经典拟合为 **0.00522 K**。经典方法胜出的 2 个阶段均为 heat-rejection stage，3 个 cooling stage 工况均由神经简化模型改善。该结果支持在已观测 HTF forcing 下的条件尾段重构，但不闭合 SMA 参数辨识。
 
 The read-only evidence is [audit.json](../evidence/local_studies/wp5_local_thermal_tail_20261126/audit.json). No training or solver call was made by this audit.
 

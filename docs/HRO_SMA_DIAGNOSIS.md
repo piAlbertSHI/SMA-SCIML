@@ -1,12 +1,12 @@
 # HRO: SMA 温度场误差诊断与条件残差读出
 
-**结论：第三循环的主要退步出现在温度演化读出，而不是入口状态变差。** 在退步工况 A 中，模态 HRO 的后半段温度预测偏冷，与入口偏差同向叠加。保留循环主干，在 SMA 输出端增加由物理输入驱动的低秩残差读出后，两个三循环工况的第四阶段误差均下降。这里使用已有数值数据，未调用物理求解器。
+**结论：第三循环的主要退步出现在温度演化读出，而不是入口状态变差。** 在退步工况 A 中，模态 HRO 的后半段温度预测偏冷，与入口偏差同向叠加。保留循环主干，在 SMA 输出端增加由物理输入驱动的低秩残差读出后，两个三循环工况的冷却阶段误差均下降。这里使用已有数值数据，未调用物理求解器。
 
 ## 1. 退步发生在哪里
 
 三组固定随机种子的平均 RMSE，单位 K；场误差均排除初始时刻。
 
-| 第三循环、第四阶段 | 坐标 HRO | 模态 HRO | 模态 HRO + 条件残差读出 |
+| 第三循环、冷却阶段 | 坐标 HRO | 模态 HRO | 模态 HRO + 条件残差读出 |
 |---|---:|---:|---:|
 | 工况 A | 1.440 | 1.684 | **1.232** |
 | 工况 B | 1.739 | 1.567 | **1.116** |
@@ -51,7 +51,7 @@
 
 | 部分 | 设置 |
 |---|---|
-| 输入 | 自主预测的入口 SMA 温度 101 点、流体温度 101 点、半径、厚度、冲洗比、换热时长、阶段 2/4 独热编码，共 208 维 |
+| 输入 | 自主预测的入口 SMA 温度 101 点、流体温度 101 点、半径、厚度、冲洗比、换热时长、放热阶段/4 独热编码，共 208 维 |
 | 学习目标 | 训练工况数值 SMA 场减去 HRO 自主预测场；初始时刻残差强制为零 |
 | 低秩表示 | 对训练残差的 50 × 101 网格做 POD，固定秩 12 |
 | 条件回归 | 标准化物理输入 → 12 个模态系数；Ridge 正则系数固定为 1，含截距共 2,508 个回归系数 |
@@ -63,7 +63,7 @@
 
 首先尝试四种低成本神经解码器微调：绝对温度继续训练、温度增量训练、真实/自主入口配对训练及配对增量训练。它们均未通过内部验证，予以保留而未采用。直接用 POD/Ridge 替代 SMA 场的两个方案也未通过；只有对 HRO 残差建模的方案通过。
 
-| 六工况拟合、两工况验证 | 验证 SMA 均值 RMSE / K | 第二循环第四阶段 / K |
+| 六工况拟合、两工况验证 | 验证 SMA 均值 RMSE / K | 第二循环冷却阶段 / K |
 |---|---:|---:|
 | 第一划分：主干 → 残差读出 | 0.970 → **0.934** | 0.708 → **0.672** |
 | 第二划分：主干 → 残差读出 | 0.787 → **0.759** | 0.642 → **0.568** |
@@ -72,7 +72,7 @@
 
 ## 4. 尚未解决的误差与验证边界
 
-20 个测试换热段中，16 段改善，4 段退步，均位于第二阶段：
+20 个测试换热段中，16 段改善，4 段退步，均位于放热阶段：
 
 | 工况、循环 | 模态 HRO / K | 增加残差读出后 / K | 增量 / K |
 |---|---:|---:|---:|
@@ -108,4 +108,4 @@ python -m unittest SciML.tests.test_selective_sma SciML.tests.test_thermal_reado
 
 ## English summary
 
-The regressed third-cycle case has a slightly better entry state but a colder predicted thermal evolution, particularly near the edges and late in the exchange. Entry and evolution errors reinforce each other. A frozen modal HRO with a conditional rank-12 POD/Ridge residual readout reduces third-cycle stage-4 SMA RMSE from **1.627 to 1.176 K** across three seeds. Both three-cycle cases improve; four of twenty exchange segments regress slightly, with a maximum increase of **0.046 K**. State, fluid and initial-field outputs remain exactly unchanged. Selection uses two internal training-case splits; the historical test set has already informed diagnosis and is not an untouched external evaluation. No additional physical simulations were performed. This study is retained locally pending further model development.
+The regressed third-cycle case has a slightly better entry state but a colder predicted thermal evolution, particularly near the edges and late in the exchange. Entry and evolution errors reinforce each other. A frozen modal HRO with a conditional rank-12 POD/Ridge residual readout reduces third-cycle cooling stage SMA RMSE from **1.627 to 1.176 K** across three seeds. Both three-cycle cases improve; four of twenty exchange segments regress slightly, with a maximum increase of **0.046 K**. State, fluid and initial-field outputs remain exactly unchanged. Selection uses two internal training-case splits; the historical test set has already informed diagnosis and is not an untouched external evaluation. No additional physical simulations were performed. This study is retained locally pending further model development.

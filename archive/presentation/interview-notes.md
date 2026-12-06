@@ -55,7 +55,7 @@ UQ  集成分歧与 conformal 校准
 | 标量输入 | `63×7` | 半径、厚度、压力、目标冲洗比、换热时长、2 个材料 one-hot |
 | 标量目标 | `63×5` 或 `63×6` | WP2 为 5 个；UQ/主动学习增加 `Wtotal` 为第 6 个 |
 | 阶段状态 | `252×426` | 63 个工况 × 4 个阶段接口；426 是可用特征维度 |
-| 场样本 | `126×2×50×101` | 每个工况的 stage2/stage4，两类温度场、50 个时间点、101 个空间点 |
+| 场样本 | `126×2×50×101` | 每个工况的 heat-rejection stage/cooling stage，两类温度场、50 个时间点、101 个空间点 |
 | 历史多循环 | 12 个独立版本工况 | 8 train / 4 test，包含两循环和三循环案例，和当前 63 例分开 |
 
 重要边界：当前 63 例的半径和厚度成对变化，保持 `R/t=200`；不能从它证明任意独立厚径比外推。当前结果也不是实验验证，不是新的 220/Confirm50/Temporal12 论文级矩阵。
@@ -134,8 +134,8 @@ u                  51  m
 w                  51  m
 SMA temperature    51  K
 xi                 51  dimensionless
-HTF stage 2       101  K
-HTF stage 4       101  K
+HTF heat-rejection stage  101  K
+HTF cooling stage         101  K
 side states          8  K
 total              414
 ```
@@ -175,7 +175,7 @@ z_next = admissibility_projection(z_current + scatter(delta_z_active))
 | B3→B4 | 0.2739 | 0.1411 |
 | B4→B5 | 0.1260 | 0.0802 |
 
-这里最重要的工程发现不是一个 RMSE，而是输入契约：旧实现把未来 stage4 HTF 初态放入输入，替换为请求声明初态后，旧模型第一阶段测试误差从 0.1089 K 变成 3.2538 K。修复方法是重建 request-only 初态并重新训练，而不是只换测试输入。
+这里最重要的工程发现不是一个 RMSE，而是输入契约：旧实现把未来 cooling stage HTF 初态放入输入，替换为请求声明初态后，旧模型第一阶段测试误差从 0.1089 K 变成 3.2538 K。修复方法是重建 request-only 初态并重新训练，而不是只换测试输入。
 
 另一个真实 bug 是近零位移残差采用 1 作为 fallback；对于米单位，这相当于允许网络产生 1 m 量级修正。修复为 RMS≤`1e-10` 时关闭该通道残差，并保留失败源码快照。
 
@@ -240,14 +240,14 @@ POD/Ridge 对照只用相同的 `26×51` 粗监督网格，每个温度场取 4 
 
 ### 6.5 空间记忆修复
 
-WP3 只有 51 点径向状态，而 stage4 的 101 点入口场含有方向性奇分量。简单镜像的 stage4 入口最大误差为 3.3559 K。实现中传递的是**预测**的 stage2 末端反对称分量，而不是真实未来场：
+WP3 只有 51 点径向状态，而 cooling stage 的 101 点入口场含有方向性奇分量。简单镜像的 cooling stage 入口最大误差为 3.3559 K。实现中传递的是**预测**的 heat-rejection stage 末端反对称分量，而不是真实未来场：
 
 ```text
 memory = 0.5 * (predicted_stage2_end - reverse(predicted_stage2_end))
 stage4_initial = mirror(predicted_B4_radial) + memory
 ```
 
-固定首 seed 的 stage4 结果：
+固定首 seed 的 cooling stage 结果：
 
 | 级联方式 | S4 SMA | S4 HTF |
 |---|---:|---:|
@@ -266,7 +266,7 @@ stage4_initial = mirror(predicted_B4_radial) + memory
 
 ### 7.2 结构化 OOD
 
-使用同类标量网络，在 geometry、material、protocol 和 combined 四种分组上做 3 seeds 的留组实验。材料专用模型只见 recA 时，7 个 recAs 工况被明确拒绝；但材料 one-hot 在训练中没有变化，数据梯度为零，所以这不是“网络学会了未知材料物理”。专用材料模型的冷量 RMSE 从域内约 0.403 J 增到 recAs 约 3.484 J，检测能力和预测准确性必须分开报告。
+使用同类标量网络，在 geometry、material、protocol 和 combined 四种分组上做 3 seeds 的留组实验。材料专用模型只见 Parameter 1 时，7 个 Parameter 2 工况被明确拒绝；但材料 one-hot 在训练中没有变化，数据梯度为零，所以这不是“网络学会了未知材料物理”。专用材料模型的冷量 RMSE 从域内约 0.403 J 增到 Parameter 2 约 3.484 J，检测能力和预测准确性必须分开报告。
 
 ### 7.3 历史多循环补充
 
@@ -287,7 +287,7 @@ loss 是 `10×data_loss + 1×PDE_loss`。三组预设初始化/噪声下，识�
 
 ### 8.2 已有项目曲线的局部简化反演
 
-对 3 个已有工况、stage2/stage4 各一条曲线，输入完整 HTF forcing，但只给 8 个 SMA 温度点；网络为 `1→24→24→1` Tanh，识别的是有效响应率 `k`，不是直接声称真实换热系数 `h`。局部模型在 `tau∈[0,1]` 上使用 128 个等距物理配点，loss 权重为 data/ODE=`10/1`，与制造 PINN 一样使用 float64 和 Adam 梯度裁剪 10。神经和精确 piecewise-linear forcing 的经典基线在 6 条曲线上接近；例如 case1 stage2 的 neural/classical held-tail RMSE 为 0.000679/0.000536 K。这里的结论是“局部有效模型可辨识且基线必须修好”，不是神经网络全面胜出。
+对 3 个已有工况、heat-rejection stage/cooling stage 各一条曲线，输入完整 HTF forcing，但只给 8 个 SMA 温度点；网络为 `1→24→24→1` Tanh，识别的是有效响应率 `k`，不是直接声称真实换热系数 `h`。局部模型在 `tau∈[0,1]` 上使用 128 个等距物理配点，loss 权重为 data/ODE=`10/1`，与制造 PINN 一样使用 float64 和 Adam 梯度裁剪 10。神经和精确 piecewise-linear forcing 的经典基线在 6 条曲线上接近；例如 case1 heat-rejection stage 的 neural/classical held-tail RMSE 为 0.000679/0.000536 K。这里的结论是“局部有效模型可辨识且基线必须修好”，不是神经网络全面胜出。
 
 ## 9. WP6：不确定性、主动学习和设计
 
@@ -346,7 +346,7 @@ composite 采用三个等权百分位成分：
 
 ### 难点一：未来信息泄漏
 
-阶段 4 的真实初始 HTF 场不能作为从循环请求开始的输入。问题通过“输入替换实验 + 重建初态 + 重新训练”确认，而不是凭直觉判断。
+冷却阶段的真实初始 HTF 场不能作为从循环请求开始的输入。问题通过“输入替换实验 + 重建初态 + 重新训练”确认，而不是凭直觉判断。
 
 ### 难点二：状态接口不是数组拼接
 
@@ -354,7 +354,7 @@ composite 采用三个等权百分位成分：
 
 ### 难点三：空间方向记忆
 
-51 点径向状态无法唯一恢复 101 点方向场。用 stage2 预测末端的反对称分量补到 stage4 的镜像入口，才把级联的 stage4 SMA RMSE 从 1.6966 降到 0.5927 K。
+51 点径向状态无法唯一恢复 101 点方向场。用 heat-rejection stage 预测末端的反对称分量补到 cooling stage 的镜像入口，才把级联的 cooling stage SMA RMSE 从 1.6966 降到 0.5927 K。
 
 ### 难点四：物理损失不等于物理真值
 

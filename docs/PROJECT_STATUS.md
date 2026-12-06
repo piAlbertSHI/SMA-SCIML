@@ -10,9 +10,9 @@ WP2 当前源级失败关联边界也已完成核验。静态失败归档包含 
 
 The current WP2 failure-linkage boundary audit is complete. The static archive contains 270 events: all 256 physical-design events join consistently to the static scalar corpus, while 14 events belong to a separate solver-validation scope. The current 63-case full-cycle scalar snapshot still has no bound failure-label column. Its 54 physics-valid and 9 invalid cases (3 physical-validity negatives, 3 execution-domain failures and 3 completed non-exportable negatives) remain separate. The current scalar snapshot has zero case-ID overlap with the static failure archive and zero exact or canonical-signature overlap with the 12-case HRO state-field snapshot. Static risk labels therefore cannot be transferred to the current scalar snapshot or used as an HRO failure predictor. See the [WP2 failure-linkage boundary audit](../evidence/local_studies/wp2_failure_linkage_boundary_20261203_r1/verification.json).
 
-WP4 隔离区脚本随后完成修正：审计现在同时报告所有同名目录中的精确请求哈希，而不是只报告合并隔离区。修正版在 63 个工况、314 个同名目录上复核得到 **63** 个精确匹配，全部位于声明 provenance 目录；provenance 外为 **0**，合并隔离区为 **0/43**。原始 artifact、`run_result.mat`、阶段 2/4 检查点和请求记录输出目录仍为 **0**。由于审计脚本在证据生成后继续做了输出指针修正，r1/r2 作为历史快照保留；按最终脚本重新生成并通过严格复核的结果保存在 [r3 复核证据](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json)。
+WP4 隔离区脚本随后完成修正：审计现在同时报告所有同名目录中的精确请求哈希，而不是只报告合并隔离区。修正版在 63 个工况、314 个同名目录上复核得到 **63** 个精确匹配，全部位于声明 provenance 目录；provenance 外为 **0**，合并隔离区为 **0/43**。原始 artifact、`run_result.mat`、放热阶段/4 检查点和请求记录输出目录仍为 **0**。由于审计脚本在证据生成后继续做了输出指针修正，r1/r2 作为历史快照保留；按最终脚本重新生成并通过严格复核的结果保存在 [r3 复核证据](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json)。
 
-P0 第三循环传播审计的源代码哈希缺口也已修复。当前源代码 r5 只读回放复用了 3 个 HRO 检查点、2 个归档三循环工况和 6 种记忆清零模式，共 36 次受控回放；3 行梯度记录和持续记忆回放均通过，状态与场最大差值为 **0**，新增训练和物理求解器调用均为 **0**。梯度定位显示早段外侧 HTF 与 future 在记忆路径上相反，而中后段 HTF 与 future 同向；阶段 4 人工清零使 Parameter 1/2 的后段 HTF 误差分别上升 **39.9%/57.9%**，因此该结果支持保留状态保护参考，不支持把清零当作修复。详见 [r5 核验记录](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json)。
+P0 第三循环传播审计的源代码哈希缺口也已修复。当前源代码 r5 只读回放复用了 3 个 HRO 检查点、2 个归档三循环工况和 6 种记忆清零模式，共 36 次受控回放；3 行梯度记录和持续记忆回放均通过，状态与场最大差值为 **0**，新增训练和物理求解器调用均为 **0**。梯度定位显示早段外侧 HTF 与 future 在记忆路径上相反，而中后段 HTF 与 future 同向；冷却阶段人工清零使 Parameter 1/2 的后段 HTF 误差分别上升 **39.9%/57.9%**，因此该结果支持保留状态保护参考，不支持把清零当作修复。详见 [r5 核验记录](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json)。
 
 The source-hash gap in the P0 third-cycle propagation audit is now closed. The
 current-source r5 verify-only replay reused 3 HRO checkpoints, 2 archived
@@ -20,7 +20,7 @@ three-cycle cases and 6 memory-reset modes for 36 controlled rollouts. All 3
 gradient rows and persistent replays passed with maximum state and field
 differences of **0**; fresh training and solver calls were **0**. The gradient
 diagnostic shows an early-outer HTF/future conflict in the memory path and
-alignment for mid and late HTF. Artificial stage-4 resets increased late HTF
+alignment for mid and late HTF. Artificial cooling stage resets increased late HTF
 error by **39.9%/57.9%** for Parameter 1/2, so the protected-state reference
 remains the default and reset deltas remain diagnostic. See the [r5
 verification record](../evidence/local_studies/hro_c3s4_transition_memory_audit_20261203_r5/verification.json).
@@ -43,17 +43,17 @@ The latest WP3–WP4 continuation audit passed exact learned-runtime restart ser
 
 The current-data-only material boundary audit binds the 63-case single-cycle index and split to the hash-linked 12-case historical expansion. It confirms exactly two categorical groups: current Parameter 1/Parameter 2 counts are **56/7**, the current test split contains Parameter 1 only, and the historical expansion contains **6/6** cases with one three-cycle case per group. No categorical Parameter 3 exists in the available data; continuous geometry and operating variation are not relabeled as a new group. The audit made zero training and solver calls and is recorded in [the material boundary evidence](../evidence/local_studies/material_generalization_boundary_20261203_r1/verification.json).
 
-The WP4 quarantine audit was then corrected to count exact request hashes across every same-case directory. On the 63-case archive and 314 scanned directories, all **63** exact matches are confined to the declared provenance roots; the count outside provenance is **0** and the merge-quarantine count is **0/43**. The compact source artifact, `run_result.mat`, stage-2/stage-4 checkpoints and request-recorded output directories remain absent. Because the audit script's output pointer was refined after the earlier evidence was generated, the 2026-12-03 r1/r2 directories are retained as historical snapshots; the current strict replay is recorded in [the 2026-12-03 r3 evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json).
+The WP4 quarantine audit was then corrected to count exact request hashes across every same-case directory. On the 63-case archive and 314 scanned directories, all **63** exact matches are confined to the declared provenance roots; the count outside provenance is **0** and the merge-quarantine count is **0/43**. The compact source artifact, `run_result.mat`, heat-rejection stage/cooling stage checkpoints and request-recorded output directories remain absent. Because the audit script's output pointer was refined after the earlier evidence was generated, the 2026-12-03 r1/r2 directories are retained as historical snapshots; the current strict replay is recorded in [the 2026-12-03 r3 evidence](../evidence/local_studies/wp4_quarantine_candidate_scan_20261203_r3/verification.json).
 
 WP4's larger training-role operator screen then used the frozen 37/13/13 condition split without reading calibration or test field arrays. Six-fold OOF comparison across 37 training conditions found **0.457 ± 0.011 K** for the Fourier-feature operator, **0.478 ± 0.008 K** for the dense field MLP, **0.708 ± 0.050 K** for DeepONet and **1.153 K** for POD/Ridge. The MLP led on HTF and Parameter 2; the Fourier-feature operator led on aggregate field error, SMA and Parameter 1. All 54 neural checkpoints and six POD/Ridge folds passed independent replay, with maximum difference **5.68 × 10⁻¹⁴ K**. The 37-case cohort has only six Parameter 2 cases and does not test unseen-group transfer. The matched six-fold FNO2D continuation is complete; its result is summarized below. See the [WP4 training-role comparison](WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md) and [verification record](../evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/verification.json).
 
 WP4 扩大训练角色内的算子对照后，沿用冻结的 37/13/13 工况划分，未读取校准或测试场数组。对 37 个训练工况进行六折 OOF 比较，Fourier 特征算子、稠密场 MLP、DeepONet 和 POD/Ridge 的全场 RMSE 依次为 **0.457 ± 0.011 K**、**0.478 ± 0.008 K**、**0.708 ± 0.050 K** 和 **1.153 K**。MLP 在 HTF 与 Parameter 2 上领先；Fourier 特征算子在合并全场、SMA 和 Parameter 1 上领先。54 个神经检查点和 6 折 POD/Ridge 均通过独立回放，最大差值为 **5.68 × 10⁻¹⁴ K**。队列中仅有 6 个 Parameter 2 工况，不能据此判断对未见参数组的迁移。同折六折 FNO2D 对照也已完成，结果摘要见下文。详见[WP4 训练角色内对照](WP4_TRAINING_ROLE_OPERATOR_CV_20261202.md)及[复核记录](../evidence/local_studies/operator_training_cohort_case_cv_20261202_r1/verification.json)。
 
-The matched FNO2D used the same 37 training conditions and six case-grouped folds, with three seeds and 150 updates per fit (18 fits; 139.3 minutes). Its pooled full-field RMSE was **0.684 ± 0.077 K**, above the Fourier-feature operator (**0.457 ± 0.011 K**) and dense field MLP (**0.478 ± 0.008 K**), and slightly below DeepONet (**0.708 ± 0.050 K**). The main weakness was Parameter 2: one held-out condition reached **2.875 ± 0.315 K**, versus **0.987 ± 0.018 K** for the Fourier-feature operator and **0.905 ± 0.016 K** for the MLP. All 18 checkpoints replayed exactly; calibration and test fields remained unread, and no solver was called. Saved-OOF localization found opposite late-stage SMA biases and an early HTF error that decays after entry. A follow-up range audit found that the worst condition's pressure input was **1.642 MPa**, above its fold-training range of **0.724–1.289 MPa** and **4.21** fold-training standard deviations above the mean; its other five static controls and eight Stage 2/4 side-state inputs were within range. A paired, one-seed `ln(pressure / 1 MPa)` screen across the same folds increased full-field RMSE by **1.39%** and SMA RMSE by **2.71%**, while HTF was essentially unchanged. This post-hoc screen does not support the pressure transform or establish a causal explanation. FNO2D remains a research candidate and is not promoted. See the [bilingual result and architecture report](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md), [Parameter 2 error localization](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md), and [input diagnostics and transform screen](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md).
+The matched FNO2D used the same 37 training conditions and six case-grouped folds, with three seeds and 150 updates per fit (18 fits; 139.3 minutes). Its pooled full-field RMSE was **0.684 ± 0.077 K**, above the Fourier-feature operator (**0.457 ± 0.011 K**) and dense field MLP (**0.478 ± 0.008 K**), and slightly below DeepONet (**0.708 ± 0.050 K**). The main weakness was Parameter 2: one held-out condition reached **2.875 ± 0.315 K**, versus **0.987 ± 0.018 K** for the Fourier-feature operator and **0.905 ± 0.016 K** for the MLP. All 18 checkpoints replayed exactly; calibration and test fields remained unread, and no solver was called. Saved-OOF localization found opposite late-stage SMA biases and an early HTF error that decays after entry. A follow-up range audit found that the worst condition's pressure input was **1.642 MPa**, above its fold-training range of **0.724–1.289 MPa** and **4.21** fold-training standard deviations above the mean; its other five static controls and eight Heat-rejection/cooling stages side-state inputs were within range. A paired, one-seed `ln(pressure / 1 MPa)` screen across the same folds increased full-field RMSE by **1.39%** and SMA RMSE by **2.71%**, while HTF was essentially unchanged. This post-hoc screen does not support the pressure transform or establish a causal explanation. FNO2D remains a research candidate and is not promoted. See the [bilingual result and architecture report](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md), [Parameter 2 error localization](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md), and [input diagnostics and transform screen](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md).
 
 A checkpoint-only fit-gap audit recomputed training predictions for all 18 FNO2D fits. Mean full-field RMSE was **0.559 K** on fold-training records and **0.628 K** on held-out records. The main exception was fold 6: the held-out Parameter 2 condition scored **2.875 K**, versus **0.714 K** across the five Parameter 2 training cases in that fold. Its pressure was above the fold's training support. All checkpoint replays were exact; the audit made no training or solver calls. This is descriptive evidence and does not show that longer training would fix an out-of-range condition. See the [bilingual fit-gap audit](WP4_FNO2D_TRAINING_FIT_GAP_20261202.md).
 
-同折 FNO2D 使用相同的 37 个训练工况和六折工况分组，每折训练三个种子、每次更新 150 次（共 18 次拟合，耗时 139.3 分钟）。合并全场 RMSE 为 **0.684 ± 0.077 K**，高于 Fourier 特征算子（**0.457 ± 0.011 K**）和稠密场 MLP（**0.478 ± 0.008 K**），略低于 DeepONet（**0.708 ± 0.050 K**）。主要弱点出现在 Parameter 2：一个留出工况误差为 **2.875 ± 0.315 K**，而 Fourier 特征算子和 MLP 在同一工况上分别为 **0.987 ± 0.018 K** 和 **0.905 ± 0.016 K**。18 个检查点均精确回放；校准与测试场保持封存，物理求解器调用为零。存档 OOF 定位发现两个 SMA 阶段的后段偏差方向相反，HTF 入口后早段误差则逐步衰减。后续范围审计发现最差工况的压力为 **1.642 MPa**，高于该折训练范围 **0.724–1.289 MPa**，并高于折内均值 **4.21 个标准差**；其余五个静态控制量及 Stage 2、Stage 4 的八项侧状态输入均在范围内。相同折分的单种子配对 `ln(pressure / 1 MPa)` 筛查使全场 RMSE 上升 **1.39%**、SMA RMSE 上升 **2.71%**，HTF 基本不变。该事后筛查不支持压力变换，也不能给出因果解释。FNO2D 保留为研究候选，不晋级为默认模型。详见[双语结果与架构报告](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md)、[Parameter 2 误差定位](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md)及[输入诊断与变换筛查](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md)。
+同折 FNO2D 使用相同的 37 个训练工况和六折工况分组，每折训练三个种子、每次更新 150 次（共 18 次拟合，耗时 139.3 分钟）。合并全场 RMSE 为 **0.684 ± 0.077 K**，高于 Fourier 特征算子（**0.457 ± 0.011 K**）和稠密场 MLP（**0.478 ± 0.008 K**），略低于 DeepONet（**0.708 ± 0.050 K**）。主要弱点出现在 Parameter 2：一个留出工况误差为 **2.875 ± 0.315 K**，而 Fourier 特征算子和 MLP 在同一工况上分别为 **0.987 ± 0.018 K** 和 **0.905 ± 0.016 K**。18 个检查点均精确回放；校准与测试场保持封存，物理求解器调用为零。存档 OOF 定位发现两个 SMA 阶段的后段偏差方向相反，HTF 入口后早段误差则逐步衰减。后续范围审计发现最差工况的压力为 **1.642 MPa**，高于该折训练范围 **0.724–1.289 MPa**，并高于折内均值 **4.21 个标准差**；其余五个静态控制量及 Heat-rejection stage、Cooling stage 的八项侧状态输入均在范围内。相同折分的单种子配对 `ln(pressure / 1 MPa)` 筛查使全场 RMSE 上升 **1.39%**、SMA RMSE 上升 **2.71%**，HTF 基本不变。该事后筛查不支持压力变换，也不能给出因果解释。FNO2D 保留为研究候选，不晋级为默认模型。详见[双语结果与架构报告](WP4_FNO2D_TRAINING_ROLE_CV_20261202.md)、[Parameter 2 误差定位](WP4_FNO2D_PARAMETER2_ERROR_LOCALIZATION_20261202.md)及[输入诊断与变换筛查](WP4_FNO2D_PARAMETER2_INPUT_DIAGNOSTICS_20261202.md)。
 
 只读检查点拟合差距审计对全部 18 个 FNO2D 拟合重新计算了训练记录预测。折内训练记录的全场 RMSE 均值为 **0.559 K**，留出记录为 **0.628 K**。主要例外是第 6 折：留出的 Parameter 2 工况误差为 **2.875 K**，而该折五个 Parameter 2 训练工况的均值为 **0.714 K**；该工况压力超出了该折训练范围。所有检查点回放均精确一致；审计没有新增训练或求解器调用。这是描述性结果，不能证明延长训练会改善输入超出范围的工况。详见[双语拟合差距审计](WP4_FNO2D_TRAINING_FIT_GAP_20261202.md)。
 
@@ -65,9 +65,9 @@ A read-only support-response join then combined the verified six-case Parameter 
 
 随后将已核验的 6 个 Parameter 2 工况输入范围审计与三种子压力筛查进行只读合并。只有 **4c365b25** 超出折内压力范围（**1.642 MPa**，对比 **0.724–1.289 MPa**），同时也是原始 FNO2D 误差最大的工况（**2.875 K**）。6 个工况的关联结果属于描述性证据并受这一个点主导：压力支持超出量与原始 FNO2D 误差的 Spearman 系数为 **+0.65**，与对数压力配对变化的系数为 **−0.65**。但范围内的 **10329572** 工况仍退步 **10.09%**，因此压力支持诊断不能把对数变换确立为普适修复。详见[压力支持范围响应审计](WP4_FNO2D_PRESSURE_SUPPORT_RESPONSE_20261203.md)。
 
-The corrected archived HRO expansion fit the same 3.11M-parameter architecture on nested 8-case and 10-case cohorts, then evaluated three paired seeds on the two reserved three-cycle cases. At cycle 3, stage 4, pooled SMA RMSE increased **5.77%** with all three seeds worse, while HTF RMSE decreased **3.87%** with all three seeds better. The regression localized primarily to the single Parameter 2 holdout, its middle radial band and late-time SMA field. Exact checkpoint, score and figure replay passed; the six fits used zero physical-solver calls and about 9.8 CPU minutes. This is a two-case archived sensitivity result, not parameter-transfer evidence or a model promotion. See the [bilingual expansion report](HRO_ARCHIVED_MULTICYCLE_EXPANSION_20261202.md) and [localized evidence](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_localization.json).
+The corrected archived HRO expansion fit the same 3.11M-parameter architecture on nested 8-case and 10-case cohorts, then evaluated three paired seeds on the two reserved three-cycle cases. At cycle 3, cooling stage, pooled SMA RMSE increased **5.77%** with all three seeds worse, while HTF RMSE decreased **3.87%** with all three seeds better. The regression localized primarily to the single Parameter 2 holdout, its middle radial band and late-time SMA field. Exact checkpoint, score and figure replay passed; the six fits used zero physical-solver calls and about 9.8 CPU minutes. This is a two-case archived sensitivity result, not parameter-transfer evidence or a model promotion. See the [bilingual expansion report](HRO_ARCHIVED_MULTICYCLE_EXPANSION_20261202.md) and [localized evidence](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_localization.json).
 
-修正后的归档 HRO 扩展对照使用嵌套的 8 工况和 10 工况队列拟合同一个 311 万参数架构，并在两个封存三循环工况上评估三个配对种子。第三循环第四阶段中，合并 SMA RMSE 上升 **5.77%**，三个种子均退步；HTF RMSE 下降 **3.87%**，三个种子均改善。退步主要定位在唯一的 Parameter 2 留出工况、中间径向带和后段 SMA 场。检查点、分数和图均精确回放通过；六次拟合没有物理求解器调用，CPU 时间约 9.8 分钟。这是仅含两个留出工况的归档数据敏感性结果，不构成参数迁移证据，也未晋级模型。详见[双语扩展报告](HRO_ARCHIVED_MULTICYCLE_EXPANSION_20261202.md)和[定位证据](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_localization.json)。
+修正后的归档 HRO 扩展对照使用嵌套的 8 工况和 10 工况队列拟合同一个 311 万参数架构，并在两个封存三循环工况上评估三个配对种子。第三循环·冷却阶段中，合并 SMA RMSE 上升 **5.77%**，三个种子均退步；HTF RMSE 下降 **3.87%**，三个种子均改善。退步主要定位在唯一的 Parameter 2 留出工况、中间径向带和后段 SMA 场。检查点、分数和图均精确回放通过；六次拟合没有物理求解器调用，CPU 时间约 9.8 分钟。这是仅含两个留出工况的归档数据敏感性结果，不构成参数迁移证据，也未晋级模型。详见[双语扩展报告](HRO_ARCHIVED_MULTICYCLE_EXPANSION_20261202.md)和[定位证据](../evidence/local_studies/hro_archived_multicycle_expansion_20261202_r2/c3s4_localization.json)。
 
 Three low-rate continuation diagnostics then compared random case batches, equal Parameter-group exposure and decoder-only updates, with three seeds and 50 additional updates per branch. All three retained the HTF future-field guard; the branches passed **4/7, 3/7 and 4/7** scientific gates, respectively, and none was promoted. Balanced exposure failed the entry, state and Parameter 1 protections and did not remove the seed-sensitive SMA regressions. Decoder-only updates preserved state and entry predictions exactly but still failed the all-seed SMA targets. These are post-hoc diagnostics on the reused two-case cohort, so further tuning against those cases is deferred. The raw random-batch summary contains one non-standard `Infinity` for a relative phase-fraction change from a zero baseline; its source is preserved and a hash-linked strict-JSON derivative records that undefined value as `null`. See the [continuation analysis](HRO_ARCHIVED_MULTICYCLE_EXPANSION_20261202.md) and [derivative record](../evidence/local_studies/hro_archived_multicycle_case_exposure_20261202_r2/summary_rfc8259.json).
 
@@ -91,13 +91,13 @@ A compact FNO2D follow-up reduced the residual corrector from 93,650 to 6,546 pa
 
 紧凑 FNO2D 后续筛选将残差校正器参数量从 93,650 降至 6,546。在匹配的四折、三个种子上，全场 RMSE 为 **1.705 ± 0.063 K**；种子间波动降低，但仍未优于 POD/Ridge（**1.685 K**）。SMA 误差上升、HTF 误差下降，且 8 个留出工况中的 6 个仍差于基底。12 个检查点均通过独立回放，最大差值 **3.41e-13 K**；未调用物理求解器或读取正式测试标签。该单纯缩减模型规模的方案不晋级，详见[双语报告](POD_RIDGE_NEURAL_RESIDUAL_SCREEN_20261201.md)。
 
-Localization of the saved compact-FNO2D predictions shows a clear late-time trade-off: over normalized time 0.6–1.0, HTF RMSE increased **56.5%** and SMA RMSE increased **11.0%** against POD/Ridge, while early-post-entry HTF RMSE decreased **12.0%**. HTF improved in both archived Stage 2 cycle blocks and regressed in both Stage 4 blocks. This identifies late-time, stage-dependent correction as the next WP4 hypothesis; it remains descriptive evidence from the same eight-case cohort. The localization output was independently recomputed from saved OOF predictions with no training or solver calls.
+Localization of the saved compact-FNO2D predictions shows a clear late-time trade-off: over normalized time 0.6–1.0, HTF RMSE increased **56.5%** and SMA RMSE increased **11.0%** against POD/Ridge, while early-post-entry HTF RMSE decreased **12.0%**. HTF improved in both archived Heat-rejection stage cycle blocks and regressed in both Cooling stage blocks. This identifies late-time, stage-dependent correction as the next WP4 hypothesis; it remains descriptive evidence from the same eight-case cohort. The localization output was independently recomputed from saved OOF predictions with no training or solver calls.
 
-对紧凑 FNO2D 存档预测的定位显示明显的后期误差权衡：归一化时间 0.6–1.0 内，HTF 与 SMA RMSE 相对 POD/Ridge 分别增加 **56.5%**、**11.0%**，而入口后早段 HTF RMSE 降低 **12.0%**。HTF 在两个归档 Stage 2 循环块均改善，在两个 Stage 4 块均退步。这将“后期、分阶段校正”确定为下一项 WP4 待验证假设；当前证据仍是同一 8 工况队列上的描述性分析。误差定位已从存档折外预测独立重算，没有训练或求解器调用。
+对紧凑 FNO2D 存档预测的定位显示明显的后期误差权衡：归一化时间 0.6–1.0 内，HTF 与 SMA RMSE 相对 POD/Ridge 分别增加 **56.5%**、**11.0%**，而入口后早段 HTF RMSE 降低 **12.0%**。HTF 在两个归档 Heat-rejection stage 循环块均改善，在两个 Cooling stage 块均退步。这将“后期、分阶段校正”确定为下一项 WP4 待验证假设；当前证据仍是同一 8 工况队列上的描述性分析。误差定位已从存档折外预测独立重算，没有训练或求解器调用。
 
-A radial replay of the same saved predictions found that Parameter 2 outer-band late Stage-4 HTF RMSE remained **1.836–2.053 K** across the compact, weighted and learned-gate FNO2D correctors, versus **1.490–1.503 K** for POD/Ridge. Their residual directions were anti-aligned with the correction needed to remove the POD/Ridge error. This strengthens the case for retaining POD/Ridge as the regional reference; it does not validate a learned regional gate. The 36-record audit used no training, solver or official test-label access. See the [radial report](POD_RIDGE_NEURAL_RESIDUAL_SCREEN_20261201.md) and [verified evidence](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json).
+A radial replay of the same saved predictions found that Parameter 2 outer-band late Cooling stage HTF RMSE remained **1.836–2.053 K** across the compact, weighted and learned-gate FNO2D correctors, versus **1.490–1.503 K** for POD/Ridge. Their residual directions were anti-aligned with the correction needed to remove the POD/Ridge error. This strengthens the case for retaining POD/Ridge as the regional reference; it does not validate a learned regional gate. The 36-record audit used no training, solver or official test-label access. See the [radial report](POD_RIDGE_NEURAL_RESIDUAL_SCREEN_20261201.md) and [verified evidence](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json).
 
-对同一批保存预测所做的径向回放发现，Parameter 2 第四阶段后段外侧区域的 HTF RMSE 在紧凑、加权及学习门控 FNO2D 下仍为 **1.836–2.053 K**，高于 POD/Ridge 的 **1.490–1.503 K**。残差方向与抵消 POD/Ridge 误差所需的校正方向相反。因此该区域继续保留 POD/Ridge 作为参考；这不等于已验证可学习的区域门控。36 条记录的审计没有新增训练、求解器或正式测试标签访问。详见[径向诊断报告](POD_RIDGE_NEURAL_RESIDUAL_SCREEN_20261201.md)与[核验证据](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json)。
+对同一批保存预测所做的径向回放发现，Parameter 2 冷却阶段后段外侧区域的 HTF RMSE 在紧凑、加权及学习门控 FNO2D 下仍为 **1.836–2.053 K**，高于 POD/Ridge 的 **1.490–1.503 K**。残差方向与抵消 POD/Ridge 误差所需的校正方向相反。因此该区域继续保留 POD/Ridge 作为参考；这不等于已验证可学习的区域门控。36 条记录的审计没有新增训练、求解器或正式测试标签访问。详见[径向诊断报告](POD_RIDGE_NEURAL_RESIDUAL_SCREEN_20261201.md)与[核验证据](../evidence/local_studies/pod_ridge_late_htf_radial_diagnostic_20261201_r2/verification.json)。
 
 A fold-local support-distance audit of the existing SMA readout CV found that two of its three regressed conditions were the farthest from their fitting conditions within their Parameter Set. The remaining failed condition had the smallest distance and lay within every feature's training range, while a second-farthest condition improved in all seeds. Thus this score cannot serve as a standalone rejection rule. No model or solver was run; the existing folds remain internal diagnostics. See the [Parameter-set audit](HRO_PARAMETER_SET_READOUT_AUDIT_20261201.md) and [support-distance verification](../evidence/local_studies/hro_parameter_sma_support_distance_20261201_r1/verification.json).
 
@@ -114,8 +114,8 @@ The latest strict matrix is [readiness.json](../evidence/local_studies/project_r
 The historical WP2, WP3 and WP4 summaries and legacy `.pt` weights are retained. The [archive-component audit](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json) records their legacy format boundary. A current WP2–WP4 replay was recovered from the adjacent archived dataset and passed the integrity audit with exact checkpoint round-trips. The [recovery record](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json) records one existing-data training run, 63 cases with a 37/13/13 split and zero physical-solver calls. The [technical replay report](WP2_WP4_REPLAY_REPORT.md) records the architecture, parameter counts and same-split metrics.
 
 The latest low-cost HRO follow-up targeted the third-cycle HTF entrance spike with a
-`c2s4` early-time, outer-radial proxy. The selected 0.05 continuation improved the
-targeted historical `c3s4` window by 22.89%, but increased full `c3s4` HTF future
+`Cycle 2 · Cooling stage` early-time, outer-radial proxy. The selected 0.05 continuation improved the
+targeted historical `Cycle 3 · Cooling stage` window by 22.89%, but increased full `Cycle 3 · Cooling stage` HTF future
 RMSE by 2.43% and entry RMSE by 3.44%; it remains a diagnostic branch and was not
 promoted. See [the early-outer HTF result](HRO_HTF_EARLY_OUTER_RESULTS.md).
 
@@ -127,7 +127,7 @@ candidate failed the per-material and per-seed gates and was rejected without
 opening the historical test cohort. See
 [the matched-control report](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md).
 
-The subsequent checkpoint-only c3s4 HTF gradient audit found a mean cosine of
+The subsequent checkpoint-only Cycle 3 · Cooling stage HTF gradient audit found a mean cosine of
 **−0.728** between the early-outer and complete-future objectives at the
 composite source, while the mid-time objective aligned at **0.929**. Relative
 to matched ordinary continuation, the early-outer branch lowered historical
@@ -135,10 +135,10 @@ early-outer normalized RMSE by **15.31%** and raised future, entry, and mid-time
 RMSE by **7.98%**, **4.61%**, and **24.57%**. Parameter movement was centered
 on the transition and memory paths. This evidence supports a future matched
 screen using an all-radius mid-time HTF proxy. The diagnostic report is
-[HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md).
+[HRO_COOLING_STAGE_HTF_GRADIENT_LOCALIZATION.md](HRO_COOLING_STAGE_HTF_GRADIENT_LOCALIZATION.md).
 
 A fitting-split proxy audit then measured mean cosine **0.680** between the
-proposed `c2s4` mid-time HTF objective and complete future HTF across all three
+proposed `Cycle 2 · Cooling stage` mid-time HTF objective and complete future HTF across all three
 seeds. The entry cosine was weak and mixed at **−0.046**, so the prepared
 screen protects the entry objective. The early-outer and mid-time objectives
 were opposed for all seeds. See
@@ -176,14 +176,14 @@ combined future field error by **0.23%**, with HTF4 state error improving
 **0.47%**. The aggregate entry and early-outer conditions passed, but one seed
 regressed in Parameter 2 HTF entry and another in Parameter 2 mid-time HTF. The branch is
 retained as a diagnostic checkpoint and the default remains unchanged. See
-[the Parameter 2-entry report](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md).
+[the Parameter 2-entry report](HRO_HTF_MID_PARAMETER2_ENTRY_PROTECTED_RESULTS.md).
 
 A weight-2 Parameter 2-entry continuation was also screened. Its aggregate metrics
 matched the weight-1 branch to floating-point roundoff and the same seed-wise
 gate failed. The active-set protection is direction-based in this setting, so
 scalar weight scaling did not change the projected update. The branch is
 retained as a negative diagnostic and the default remains unchanged. See [the
-weight-screen report](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md).
+weight-screen report](HRO_HTF_MID_PARAMETER2_ENTRY_WEIGHTED_RESULTS.md).
 
 Material-stratified batches were then tested at strengths 0.05 and 0.02, with
 one Parameter 1 and one Parameter 2 fitting case in every update. The light branch reduced
@@ -195,8 +195,8 @@ report](HRO_HTF_MATERIAL_STRATIFIED_RESULTS.md).
 
 当前 WP2–WP4 归档与低成本模型证据已在[就绪审计](../evidence/local_studies/wp2_wp4_readiness_20261123_r2/readiness.json)中统一核对。审计保留四项开放边界，包括未见材料/独立泛化、端口级能量闭合、绑定失败标签以及已确认的状态优先空间方案中的 HTF 场取舍。
 
-最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `c2s4` 早段外侧径向
-代理目标。获选 0.05 分支使历史 `c3s4` 目标窗口下降 22.89%，但完整 `c3s4`
+最新低成本 HRO 后续筛选针对第三循环 HTF 入口尖峰，使用 `Cycle 2 · Cooling stage` 早段外侧径向
+代理目标。获选 0.05 分支使历史 `Cycle 3 · Cooling stage` 目标窗口下降 22.89%，但完整 `Cycle 3 · Cooling stage`
 HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断分支保留，
 没有升级为默认模型。详见[早段外侧 HTF 结果](HRO_HTF_EARLY_OUTER_RESULTS.md)。
 
@@ -205,14 +205,14 @@ HTF future RMSE 上升 2.43%、入口 RMSE 上升 3.44%，因此仍作为诊断�
 分别增加 53.60% 和 77.03%，HTF 入口增加 12.14%。候选未通过逐材料、逐种子门禁，
 没有打开历史测试集即被拒绝。详见[匹配对照报告](HRO_HTF_EARLY_OUTER_MATCHED_RESULTS.md)。
 
-随后进行的 c3s4 HTF 检查点梯度审计显示，复合来源处早段外侧目标与完整 future
+随后进行的 Cycle 3 · Cooling stage HTF 检查点梯度审计显示，复合来源处早段外侧目标与完整 future
 目标的平均余弦为 **−0.728**，而中段目标与 future 的平均余弦为 **0.929**。
 相对于匹配普通续训，早段外侧分支使历史早段外侧归一化 RMSE 下降 **15.31%**，
 但 future、入口和中段 RMSE 分别上升 **7.98%**、**4.61%** 和 **24.57%**。
 参数变化集中在状态转移和记忆路径。下一轮匹配筛选应优先采用全半径中段 HTF
-代理目标。详见[HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md](HRO_C3S4_HTF_GRADIENT_LOCALIZATION.md)。
+代理目标。详见[HRO_COOLING_STAGE_HTF_GRADIENT_LOCALIZATION.md](HRO_COOLING_STAGE_HTF_GRADIENT_LOCALIZATION.md)。
 
-随后在拟合集上审计拟议的 `c2s4` 中段全半径 HTF 代理。它与完整 future HTF 的三种子
+随后在拟合集上审计拟议的 `Cycle 2 · Cooling stage` 中段全半径 HTF 代理。它与完整 future HTF 的三种子
 平均余弦为 **0.680**，与入口目标的余弦为 **−0.046**，因此下一轮继续保护入口目标。
 早段外侧和中段目标在三个种子上均为反向。详见[HRO_HTF_MID_PROXY_GRADIENT.md](HRO_HTF_MID_PROXY_GRADIENT.md)。
 
@@ -240,11 +240,11 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 随后在相同强度的续训中加入 Parameter 2 HTF 入口保护。候选使 Parameter 2 HTF 入口、中段 HTF 和综合未来场
 分别改善 **0.32%**、**3.37%** 和 **0.23%**，HTF4 状态误差改善 **0.47%**。整体入口和早段外侧
 条件通过，但一个种子的 Parameter 2 HTF 入口、另一个种子的 Parameter 2 中段 HTF 仍有退步。该分支保留为
-诊断检查点，默认模型不变。详见[Parameter 2 入口保护结果](HRO_HTF_MID_RECAS_ENTRY_PROTECTED_RESULTS.md)。
+诊断检查点，默认模型不变。详见[Parameter 2 入口保护结果](HRO_HTF_MID_PARAMETER2_ENTRY_PROTECTED_RESULTS.md)。
 
 随后筛选了 Parameter 2 入口保护权重 2.0。其整体指标与权重 1.0 分支只有浮点舍入级差异，逐种子门禁
 仍然失败。当前主动集保护在这一配置中由梯度方向决定，单纯缩放权重没有改变投影更新。该分支
-保留为负面诊断，默认模型不变。详见[Parameter 2 入口权重结果](HRO_HTF_MID_RECAS_ENTRY_WEIGHT2_RESULTS.md)。
+保留为负面诊断，默认模型不变。详见[Parameter 2 入口权重结果](HRO_HTF_MID_PARAMETER2_ENTRY_WEIGHTED_RESULTS.md)。
 
 随后使用材料分层批次测试强度 0.05 和 0.02，每次更新固定包含一个 Parameter 1 和一个 Parameter 2 拟合工况。
 低强度分支把综合未来场退步降到 **0.01%**，并使 Parameter 2 入口误差改善 **0.31%**，但一个 Parameter 2
@@ -259,29 +259,29 @@ RMSE 分别降低 **9.92%** 和 **11.71%**，综合未来场变化为 **−0.09%
 误差增加 **0.05%**、外侧误差增加 **0.18%**，并触发逐种子入口和材料场门禁失败。详情见
 [HTF 中段候选定位](HRO_HTF_MID_CANDIDATE_LOCALIZATION.md)。
 
-随后完成的阶段 4 冻结流体读出筛选把辅助更新限制在零初始化的阶段 4 流体残差头。共享读出头在强度
+随后完成的冷却阶段冻结流体读出筛选把辅助更新限制在零初始化的冷却阶段流体残差头。共享读出头在强度
 0.10 和 0.20 下使内部 HTF 中段误差分别降低 **32.43%** 和 **33.32%**，但材料条件未来场和
 逐种子中段门禁失败。材料条件读出头将中段误差分别降低 **32.67%** 和 **33.58%**，状态和入口
 保持安全，但逐材料 future HTF 仍有种子退步，严格门禁没有通过。六个分支各使用 120 次更新，
 物理求解器调用为 0，所有 checkpoint 回放通过，未打开封存测试集。该架构作为诊断扩展保留，
-保护状态参考和公共默认均不变。详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
+保护状态参考和公共默认均不变。详见[冷却阶段 HTF 适配器结果](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md)。
 
-随后进行的校正阶段 4 适配器梯度审计冻结了除阶段 4 材料条件解码头之外的所有参数。future 与 Parameter 2 中段目标平均余弦为
+随后进行的校正冷却阶段适配器梯度审计冻结了除冷却阶段材料条件解码头之外的所有参数。future 与 Parameter 2 中段目标平均余弦为
 **0.387/0.472**，入口目标在该头上为 null 梯度，Parameter 1 与 Parameter 2 中段方向为 **−0.455/−0.183**。加入材料平衡 future 项的
-两项 6 分支筛选使内部中段误差下降 **34.40%/34.27%**，但逐材料 future 和逐种子中段门禁仍失败。因此阶段 4 读出适配器
-仍没有晋级，保护状态参考继续作为公共默认。详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
+两项 6 分支筛选使内部中段误差下降 **34.40%/34.27%**，但逐材料 future 和逐种子中段门禁仍失败。因此冷却阶段读出适配器
+仍没有晋级，保护状态参考继续作为公共默认。详见[冷却阶段 HTF 适配器结果](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md)。
 
-随后增加材料专家阶段 4 解码头，为 Parameter 1 和 Parameter 2 使用互不共享的零初始化读出参数。6 个分支、3 个种子、每支 120 次更新只训练专家头，
+随后增加材料专家冷却阶段解码头，为 Parameter 1 和 Parameter 2 使用互不共享的零初始化读出参数。6 个分支、3 个种子、每支 120 次更新只训练专家头，
 内部中段 HTF 代理下降 **35.87%/34.67%**，状态和入口保持数值精度范围内不变，但逐材料 future 和逐种子中段门禁仍失败。
-选择后 c3s4 审计显示拟合联合目标与 future 平均余弦为 **−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，Parameter 1 与 Parameter 2
+选择后 Cycle 3 · Cooling stage 审计显示拟合联合目标与 future 平均余弦为 **−0.755/−0.748**，早段外侧与 future 为 **−0.530/−0.492**，Parameter 1 与 Parameter 2
 future 梯度因参数块分离而为 0。材料分离消除了直接跨材料耦合，却没有解决拟合目标与第三循环 future 的冲突。该架构保留为诊断扩展，保护状态参考和公共默认不变。
-详见[阶段 4 HTF 适配器结果](HRO_HTF_STAGE4_ADAPTER_RESULTS.md)。
+详见[冷却阶段 HTF 适配器结果](HRO_COOLING_STAGE_HTF_ADAPTER_RESULTS.md)。
 
 对早段外侧分支又进行了预测空间时间斜坡审计，强制入口时刻修正为 0。5×5 幅度—斜坡网格中没有组合同时满足逐材料、逐种子 future 不退步和局部早段改善，最佳聚合 future 下降约 **0.72%** 但中段误差增加 **4.98%**。因此简单后处理门控不进入模型默认，下一步若继续应转向可训练的转移感知门控，并预先登记相同严格门禁。详见[时间门控审计](../evidence/local_studies/hro_htf_early_outer_time_gate_20261130_r1/results.json)。
 
 WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)。
 
-最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261203_r131/readiness.json)。当前矩阵整合 **104** 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。新增的当前源级能量契约矩阵[核验记录](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/verification.json)绑定迁移后的 63 工况归档、126 个换热阶段，记录 8 项开放边界，并确认必需轨迹有限、训练调用为 0、求解器调用为 0。hook 到 exporter 的能量审计、隔离区扫描、FNO2D 拟合差距与压力支持响应审计、三种子压力坐标筛查、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、阶段 4 读出适配器、材料专家阶段 4 筛选、Parameter 1/Parameter 2 联合 SMA 读出、三循环选择后审计、Parameter 1 后段径向筛选、c3s4 专家头梯度与记忆敏感性审计、早段外侧时间门控审计、HTF 时间门控残差三种子确认及留出回放和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
+最新严格矩阵见 [readiness.json](../evidence/local_studies/project_readiness_20261203_r131/readiness.json)。当前矩阵整合 **104** 条证据记录，该审查没有新增物理求解器调用，仍保留 9 项科学或发布边界。新增的当前源级能量契约矩阵[核验记录](../evidence/local_studies/hro_energy_contract_matrix_20261203_r3/verification.json)绑定迁移后的 63 工况归档、126 个换热阶段，记录 8 项开放边界，并确认必需轨迹有限、训练调用为 0、求解器调用为 0。hook 到 exporter 的能量审计、隔离区扫描、FNO2D 拟合差距与压力支持响应审计、三种子压力坐标筛查、严格语义 manifest 门禁、复合候选终端记忆剖面、FNO2D 分辨率诊断、HTF 中段定位、冷却阶段读出适配器、材料专家冷却阶段筛选、Parameter 1/Parameter 2 联合 SMA 读出、三循环选择后审计、Parameter 1 后段径向筛选、Cycle 3 · Cooling stage 专家头梯度与记忆敏感性审计、早段外侧时间门控审计、HTF 时间门控残差三种子确认及留出回放和当前/历史发布扫描均已纳入，但独立能量闭合仍未解决。
 
 历史 WP2、WP3 和 WP4 摘要及旧版 `.pt` 权重仍被保留。[归档组件审计](../evidence/local_studies/wp2_wp4_archive_components_20261127_r1/audit.json)明确记录了旧版格式边界。当前 WP2–WP4 回放已从相邻归档数据集恢复，并通过完整性审计，所有 checkpoint 回放逐点一致。[恢复记录](../evidence/local_studies/wp2_wp4_replay_recovery_20261127_r2/replay.json)记录了一次既有数据训练、63 个工况的 37/13/13 划分和 0 次物理求解器调用。[技术回放报告](WP2_WP4_REPLAY_REPORT.md)记录模型架构、参数规模和同一划分下的指标。
 
@@ -303,7 +303,7 @@ WP0–WP6 的严格审查见[项目就绪矩阵](PROJECT_READINESS_20261124.md)�
 | **WP0 求解器基线** | 历史冻结提交 `67ee636` 有指定配置下的 1–3 循环、严格分段和精确重启记录。已恢复 HRO 历史参数及关键实现的哈希。 | 任何后续数据要绑定选定物理版本、配置与输出契约。未受哈希记录的依赖和实际运行环境仍需兼容性核对。长循环、亚循环滞回、独立 FE 或实验属于后续研究。[历史实现审查](HRO_RESEARCH_DESIGN.md) |
 | **WP1 数据与切分** | 最早的加载档案有 3,840 条标量记录、20 条算子检查点及 270 条失败事件。当前单循环 63 个独立工况，按工况分为 37/13/13。历史多循环 12 例，8 例两循环拟合，4 例开发评价，其中 2 例三循环。加载基准已从历史全场档案提取 200 个不同的单循环工况，并锁定 140/30/30 划分。 | 扩展工作沿用工况级隔离和版本来源记录，分别评价加载、失败事件、完整单循环和多循环。留出工况从预训练和后处理拟合中同时排除。已核验的四个完整循环归档均为固定 $R/t=200$。 [档案核验](../evidence/project_corpus_audit_20261121.json) · [数据说明](DATA_CARD.md) |
 | **WP2 标量代理与可靠性** | 静态设计规律子任务已核验四种切分、1,176 条原始指标和 392 条聚合指标。几何留出对潜热、加载功和应力退化最大，材料留出下热功比和无效设计排序较弱。63 例完整循环快照的 37/13/13 切分、五个归档目标和辅助 $W_{total,COP}$ 恒等关系均已核验；失败标签对账为 54 个有效、9 个无效工况。训练角色内 29 个有效 OOF 工况的等样本量记录替换比较中，汇总五个目标有三项误差升高、两项降低；逐工况归因显示 Parameter 1 五项目标的组均值 MSE 均升高，Parameter 2 结果混合且仅 4 例。直接 COP 输出与 $Q_{cool}/W_{total,COP}$ 后处理的低成本对照已核验，后处理在两种训练策略的汇总 OOF 上均退步。训练期恒等约束又完成 48 次拟合：恒等残差下降 **28.7%–70.3%**，但 COP RMSE 增加 **2.5%–20.6%**，因此没有候选晋升，直接五目标输出仍是参考。新增掩码回归—来源状态多任务筛选完成 **60 次拟合、180 个网络**；共享分类头未优于掩码回归控制组，状态 OOF 平均精确率 **0.358/0.317**，低于独立 Logistic 的 **0.404**，因此不晋升。[标量可靠性审计](WP2_SCALAR_RELIABILITY.md) · [多任务筛选报告](WP2_FAILURE_AWARE_MULTITASK_20261202.md) · [多任务证据](../evidence/local_studies/wp2_failure_aware_multitask_20261202_r1/summary.json) · [完整循环契约](../evidence/local_studies/wp2_full_cycle_scalar_20261123/audit.json) · [逐工况归因证据](../evidence/local_studies/wp2_matched_row_case_attribution_20261202_r1/summary.json) · [COP 后处理证据](../evidence/local_studies/wp2_cop_ratio_postprocessing_20261202_r2/summary.json) · [训练期恒等约束证据](../evidence/local_studies/wp2_cop_identity_loss_20261202_r1/summary.json) | 静态设计规律与完整循环性能继续分开评价。完整循环的独立失败标签可靠性、独立端口能量项和新设计确认仍未闭合；现有 OOF 分析不能证明新设计或跨参数组泛化。没有依据晋升任一训练记录策略，也不应将有一个无效测试工况参与的早期 COP RMSE **0.0627 / 0.0192** 当作当前有效性能结论。共享来源状态多任务低成本筛选未改善现有基线，来源标签仍混合多种记录状态，不应作为已校准的新设计失效判定。[失败风险审计](WP2_FAILURE_RISK_THRESHOLD_AUDIT.md) · [能量契约](WP4_FIELD_ENERGY_CONTRACT.md) · [外推对照](<../SciML/docs/learning_closed_loop_report/07B_结构化外推与可信边界.md>) |
-| **WP3 混合状态空间** | 四复合阶段从允许的初态自主推进。历史支线加入方向记忆和重启接口，状态维度扩至 515。已核验 118 个状态转移、32 段训练场、20 段场接口评价和未来标签扰动不变性。63 例接口分布已进一步核对，阶段 4 管路入口差异在全部工况非零，RMSE **0.010648 K**、最大 **0.016588 K**。第三循环 HRO 阶段 4 预测入口场误差已达到 SMA **1.374–1.460 K**、HTF **0.938–1.176 K**。只推理记忆重置使第三循环 SMA 场 RMSE 从 **1.600** 降至 **1.414 K**，但 HTF 场从 **0.775** 升至 **0.909 K**。 | 需要显式阶段重启映射、隐藏储能归属和独立端口能量契约。阶段 4 记录/请求差异应作为输入契约诊断单独报告，不能直接当作模型误差。入口场误差应在保留阶段语义的前提下单独优化。记忆路径应在同预算、分通道目标下重训确认。扩大可用于第三循环开发的独立历史工况，分状态块分析相分数、流体、重启以及误差传播。[状态—场审计](WP3_STATE_FIELD_CONTRACT.md) · [接口差异分布](../evidence/local_studies/wp3_interface_gaps_20261123/audit.json) · [入口一致性](HRO_FIELD_ENTRY_CONSISTENCY.md) · [记忆敏感性](HRO_MEMORY_SENSITIVITY.md) · [多步对照](MULTICYCLE_MULTISTEP.md) · [状态与场语义](HRO_RESEARCH_DESIGN.md) |
+| **WP3 混合状态空间** | 四复合阶段从允许的初态自主推进。历史支线加入方向记忆和重启接口，状态维度扩至 515。已核验 118 个状态转移、32 段训练场、20 段场接口评价和未来标签扰动不变性。63 例接口分布已进一步核对，冷却阶段管路入口差异在全部工况非零，RMSE **0.010648 K**、最大 **0.016588 K**。第三循环 HRO 冷却阶段预测入口场误差已达到 SMA **1.374–1.460 K**、HTF **0.938–1.176 K**。只推理记忆重置使第三循环 SMA 场 RMSE 从 **1.600** 降至 **1.414 K**，但 HTF 场从 **0.775** 升至 **0.909 K**。 | 需要显式阶段重启映射、隐藏储能归属和独立端口能量契约。冷却阶段记录/请求差异应作为输入契约诊断单独报告，不能直接当作模型误差。入口场误差应在保留阶段语义的前提下单独优化。记忆路径应在同预算、分通道目标下重训确认。扩大可用于第三循环开发的独立历史工况，分状态块分析相分数、流体、重启以及误差传播。[状态—场审计](WP3_STATE_FIELD_CONTRACT.md) · [接口差异分布](../evidence/local_studies/wp3_interface_gaps_20261123/audit.json) · [入口一致性](HRO_FIELD_ENTRY_CONSISTENCY.md) · [记忆敏感性](HRO_MEMORY_SENSITIVITY.md) · [多步对照](MULTICYCLE_MULTISTEP.md) · [状态与场语义](HRO_RESEARCH_DESIGN.md) |
 | **WP5 PINN 与参数反演** | 制造热方程现有噪声/位置敏感性筛查 12 次拟合，另有 60 次五种子描述性区间实验；从项目数据 3 工况 6 阶段重算的留出末段中，神经降阶节点模型 4/6 胜经典基线，平均 RMSE **0.00425/0.00522 K**。这些区间是优化器/噪声经验离散，项目数据率是观测 HTF 驱动下的局部有效率。 | 现有结果及其解释边界已完成归档；它不等于 SMA 参数可辨识性或完整材料标定。若后续取得目标材料参数的独立观测，可再开展可辨识参数化、实测噪声/测点敏感性及冻结末段验证。[反演方法记录](<../SciML/docs/learning_closed_loop_report/08_WP5_PINN逆问题.md>) |
 | **WP6 不确定性** | 五成员集成与 13 工况校准已有结果。名义 90% 的六目标同时区间在记录的 13 个测试工况全覆盖，95% 的同一方法所需秩为 14，当前校准数无法给出有限区间。Parameter 1→Parameter 2 转移仍是描述性结果；HRO 原始集成 spread 的两倍覆盖率仅为状态 **0.222**、场 **0.535**，两案例校准后的 HRO conformal 在四个历史案例上为状态 **0.862**、场 **0.884**，且外半径带明显欠覆盖。独立校准、接受预测风险和 aleatoric 分解仍未建立。[WP6 证据就绪度](WP6_EVIDENCE_READINESS_20261203.md) · [核验记录](../evidence/local_studies/wp6_evidence_readiness_20261203_r6/verification.json) | 增加独立案例校准覆盖，分别报告区间宽度、覆盖率和接受预测后的风险。HRO 的经验误差收缩尺度保持为读出参数，与正式区间校准分开。无独立重复观测时保留噪声来源不可辨识的边界。历史 r1 manifest 中缺失/不匹配的二进制与哈希已记录，未在本轮原地修复。 |
 | **WP6 主动学习与逆设计** | 归档池两轮揭示标签，预算 12→17→22，比较随机、不确定性与复合策略；9 个固定预算回放均揭示 22 个工况，校准工况未被查询，测试指标未用于采集，零物理求解器调用。复合策略改善部分标量目标但不存在普遍优越性。设计审计回放的归一化超体积增益为 **0.00725**，工程安全仍未认证。[WP6 证据就绪度](WP6_EVIDENCE_READINESS_20261203.md) · [多样性实验](ACQUISITION_DIVERSITY.md) · [候选回查](<../SciML/docs/learning_closed_loop_report/11_WP6_设计候选与归档回查.md>) | 先固定用途、主目标及支持域，补充独立校准与接受预测风险。工程约束的适用限值、未见候选的冻结求解器回验和安全判断需要后续证据。原稿的安全 Bayesian 优化与 MPC 尚属研究扩展。 |
@@ -317,10 +317,10 @@ The existing FNO2D resolution record changes future full-field RMSE by **−0.22
 ### Latest low-cost HRO update / 最新低成本 HRO 更新
 
 The report-facing material labels are now **Parameter 1** and **Parameter 2**;
-archived case keys remain audit-only.  A zero-initialized stage-4 SMA expert
+archived case keys remain audit-only.  A zero-initialized cooling stage SMA expert
 readout was screened for Parameter 1 with early/mid source distillation.  The
 scale-0.10 branch passed the fixed-split, three-seed gates and reduced the
-Parameter 1 late stage-4 SMA RMSE by **20.4%** (0.5325→0.4238 K).  State,
+Parameter 1 late cooling stage SMA RMSE by **20.4%** (0.5325→0.4238 K).  State,
 entry, HTF and Parameter 2 outputs were unchanged to replay precision.  This
 is a local research candidate, not a default-model or public-release decision;
 independent material/grid, energy-contract and long-horizon evidence remain
@@ -328,67 +328,67 @@ open.  See [the adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.
 and the [complete evidence summary](../evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json).
 
 最新低成本 HRO 更新已将对外材料命名统一为 **Parameter 1**、**Parameter 2**，旧数据键只用于审计。
-针对 Parameter 1 增加零初始化阶段 4 SMA 专家读出头，并用早中段源模型蒸馏进行筛选。
-强度 0.10 分支通过固定划分、三种子门禁，使 Parameter 1 阶段 4 SMA 后段 RMSE 降低
+针对 Parameter 1 增加零初始化冷却阶段 SMA 专家读出头，并用早中段源模型蒸馏进行筛选。
+强度 0.10 分支通过固定划分、三种子门禁，使 Parameter 1 冷却阶段 SMA 后段 RMSE 降低
 **20.4%**（0.5325→0.4238 K）；状态、入口、HTF 与 Parameter 2 输出保持回放精度不变。
 该分支只是本地研究候选，不改变默认模型或公开发布结论；独立材料/网格、能量契约和长时证据仍未闭合。
 详见[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)与[完整证据包](../evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
 The same parameter-specific readout screen was then run for Parameter 2.  The
-scale-0.10 branch reduced late stage-4 SMA RMSE by **38.0%**
+scale-0.10 branch reduced late cooling stage SMA RMSE by **38.0%**
 (1.3922→0.8630 K) and reduced Parameter 2 future-field RMSE by **5.3%**.
 Parameter 1, HTF, state and entry outputs remained unchanged to replay
 precision. Both scales passed the fixed-split, three-seed gates, and the
 selected branch is recorded as a local research candidate alongside the
 Parameter 1 candidate. See the [Parameter 2 evidence summary](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json).
 
-随后对 Parameter 2 运行了相同的参数专属读出筛选。强度 0.10 分支使阶段 4 SMA 后段 RMSE 降低 **38.0%**（1.3922→0.8630 K），并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两个强度均通过固定划分、三种子门禁，选定分支与 Parameter 1 候选一并登记为本地研究候选。详见[Parameter 2 证据摘要](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
+随后对 Parameter 2 运行了相同的参数专属读出筛选。强度 0.10 分支使冷却阶段 SMA 后段 RMSE 降低 **38.0%**（1.3922→0.8630 K），并使 Parameter 2 future 场 RMSE 降低 **5.3%**。Parameter 1、HTF、状态和入口输出在精确回放精度内保持不变。两个强度均通过固定划分、三种子门禁，选定分支与 Parameter 1 候选一并登记为本地研究候选。详见[Parameter 2 证据摘要](../evidence/local_studies/hro_parameter2_stage4_sma_distilled_adapter_20261130_r1/summary.json)。
 
 The time-gated HTF residual then completed a matched three-seed, 200-update
 confirmation. On the fixed internal validation split, combined future-field
 RMSE improved from **0.6936 K** for the protected-state Reference HRO to
 **0.6887 K**, with HTF future-field RMSE improving from **0.7186 K** to
-**0.7115 K**. The four-case post-selection replay improved c3s4 HTF field
-RMSE by **0.76%** but worsened c3s4 SMA field RMSE by **0.87%**. It remains a
+**0.7115 K**. The four-case post-selection replay improved Cycle 3 · Cooling stage HTF field
+RMSE by **0.76%** but worsened Cycle 3 · Cooling stage SMA field RMSE by **0.87%**. It remains a
 research branch for HTF propagation and is not promoted as the public default.
 See [the confirmation report](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)
 and [the held-out audit](../evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json).
 
 随后，时间门控 HTF 残差完成了同预算三种子、每种子 200 次更新的确认。在固定内部验证划分上，
 合并后续场 RMSE 从状态保护 Reference HRO 的 **0.6936 K** 降至 **0.6887 K**，HTF 后续场 RMSE
-从 **0.7186 K** 降至 **0.7115 K**。四工况选择后回放中，第三循环第四阶段 HTF 场 RMSE 改善
+从 **0.7186 K** 降至 **0.7115 K**。四工况选择后回放中，第三循环·冷却阶段 HTF 场 RMSE 改善
 **0.76%**，SMA 场 RMSE 退步 **0.87%**。该分支保留为 HTF 传播研究，不晋级为公共默认方案。
 详见[确认报告](HRO_TIME_GATED_RESIDUAL_CONFIRMATION_20261130.md)和[留出审计](../evidence/local_studies/hro_time_residual_confirmation_postselection_20261130_r1/summary.json)。
 
 The selected Parameter 1 and Parameter 2 experts were then merged into one
 joint readout checkpoint per seed.  Relative to the shared composite baseline,
-late stage-4 SMA RMSE improved by **20.4%** for Parameter 1 and **38.0%** for
+late cooling stage SMA RMSE improved by **20.4%** for Parameter 1 and **38.0%** for
 Parameter 2, with both gains present for all three seeds.  HTF, state and entry
 outputs matched the source candidates to replay precision.  The merge required
 exact shared-backbone equality and added zero training and solver calls.  It is
 recorded as a fixed-split internal candidate in the [joint evidence summary](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)
 and [adapter report](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md).
 
-随后将已选定的 Parameter 1 和 Parameter 2 专家头合并为每个种子一个联合读出检查点。相对共享复合基线，Parameter 1 和 Parameter 2 的阶段 4 SMA 后段 RMSE 分别改善 **20.4%** 和 **38.0%**，三个种子均成立。HTF、状态和入口输出与源候选在回放精度内一致。合并要求共享骨干逐项精确一致，新增训练和物理求解器调用均为 0。该结果作为固定划分的内部候选登记在[联合证据摘要](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)中。
+随后将已选定的 Parameter 1 和 Parameter 2 专家头合并为每个种子一个联合读出检查点。相对共享复合基线，Parameter 1 和 Parameter 2 的冷却阶段 SMA 后段 RMSE 分别改善 **20.4%** 和 **38.0%**，三个种子均成立。HTF、状态和入口输出与源候选在回放精度内一致。合并要求共享骨干逐项精确一致，新增训练和物理求解器调用均为 0。该结果作为固定划分的内部候选登记在[联合证据摘要](../evidence/local_studies/hro_parameter_joint_stage4_sma_adapter_20261130_r3/summary.json)和[适配器报告](HRO_PARAMETER_LABELING_AND_SMA_ADAPTER_20261130.md)中。
 
 A subsequent Parameter 1 radial-window screen lowered its internal late-SMA proxy by 11.7% and 17.4% at the two tested strengths, but both branches failed seed-wise entry and cross-parameter protection gates. They remain negative controls and were not merged into the joint checkpoint. The N-dimensional material-feature contract now has a unit-verified three-parameter path, while current scientific evidence remains limited to the two archived parameter sets.
 
 随后进行的 Parameter 1 径向窗口筛选在两个测试强度下使内部后段 SMA 代理误差分别下降 11.7% 和 17.4%，但两个分支都未通过逐种子入口和跨参数集保护门，因此保留为负面对照，没有合并到联合检查点。N 维材料特征接口现已通过三参数路径的单元契约测试，但当前科学证据仍仅覆盖两个归档参数集。
 
 As a post-selection historical check, the joint readout was replayed on the
-two archived three-cycle test cases.  Mean c3s4 SMA field RMSE decreased by
+two archived three-cycle test cases.  Mean Cycle 3 · Cooling stage SMA field RMSE decreased by
 **2.3%** for Parameter 1 and **5.9%** for Parameter 2.  The corresponding HTF
 field RMSE was unchanged to numerical precision.  Seed-wise direction was not
 uniform, so this remains diagnostic evidence rather than a new promotion gate.
 See the [three-cycle audit](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json).
 
-随后将联合读出放到归档的两个三循环测试工况上做选择后的历史核验。c3s4 SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**；对应 HTF 场 RMSE 在数值精度内保持不变。逐种子变化方向并不完全一致，因此该结果仍属于诊断证据，不新增晋级门。详见[三循环审计](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
+随后将联合读出放到归档的两个三循环测试工况上做选择后的历史核验。Cycle 3 · Cooling stage SMA 场 RMSE 的三种子均值中，Parameter 1 下降 **2.3%**，Parameter 2 下降 **5.9%**；对应 HTF 场 RMSE 在数值精度内保持不变。逐种子变化方向并不完全一致，因此该结果仍属于诊断证据，不新增晋级门。详见[三循环审计](../evidence/local_studies/hro_parameter_joint_three_cycle_audit_20261130_r3/summary.json)。
 
-A follow-up historical replay now separates the ordinary continuation and the selected composite checkpoint by parameter group, stage, normalized time and radius. The arithmetic mean over non-entry time-radius windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**); Parameter 2 improves **3.35%**, while Parameter 1 changes by only **−0.06%**. The largest localized regression is Parameter 1 c3s4 SMA at late time and middle radius (**+12.27%**), and the largest improvement is Parameter 2 c3s2 SMA at late time and center radius (**−14.14%**). The result supports a targeted continuation study, not a universal checkpoint replacement. The [bilingual report](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [verified evidence](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json) are now part of the local status record.
+A follow-up historical replay now separates the ordinary continuation and the selected composite checkpoint by parameter group, stage, normalized time and radius. The arithmetic mean over non-entry time-radius windows changes from **1.0907 K** to **1.0688 K** (**−2.01%**); Parameter 2 improves **3.35%**, while Parameter 1 changes by only **−0.06%**. The largest localized regression is Parameter 1 Cycle 3 · Cooling stage SMA at late time and middle radius (**+12.27%**), and the largest improvement is Parameter 2 Cycle 3 · Heat-rejection stage SMA at late time and center radius (**−14.14%**). The result supports a targeted continuation study, not a universal checkpoint replacement. The [bilingual report](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md) and [verified evidence](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json) are now part of the local status record.
 
-后续历史回放进一步按参数组、阶段、归一化时间和径向位置，分开比较普通续接与复合检查点。非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）；Parameter 2 改善 **3.35%**，Parameter 1 变化仅为 **−0.06%**。最大局部退步是 Parameter 1 的 c3s4 SMA 后段中间径向区域（**+12.27%**），最大改善是 Parameter 2 的 c3s2 SMA 后段中心径向区域（**−14.14%**）。该结果支持有针对性的续接研究，不支持用复合检查点全面替换默认方案。[双语报告](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)和[核验证据](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)已纳入本地状态记录。
+后续历史回放进一步按参数组、阶段、归一化时间和径向位置，分开比较普通续接与复合检查点。非入口时间—径向窗口 RMSE 的算术均值从 **1.0907 K** 变为 **1.0688 K**（**−2.01%**）；Parameter 2 改善 **3.35%**，Parameter 1 变化仅为 **−0.06%**。最大局部退步是 Parameter 1 的 Cycle 3 · Cooling stage SMA 后段中间径向区域（**+12.27%**），最大改善是 Parameter 2 的 Cycle 3 · Heat-rejection stage SMA 后段中心径向区域（**−14.14%**）。该结果支持有针对性的续接研究，不支持用复合检查点全面替换默认方案。[双语报告](HRO_THIRD_CYCLE_CONTINUATION_COMPARISON_20261203.md)和[核验证据](../evidence/local_studies/hro_third_cycle_continuation_20261203_r2/summary.json)已纳入本地状态记录。
 
-The next protected Parameter 1 stage-4 SMA screen tested auxiliary strengths
+The next protected Parameter 1 cooling stage SMA screen tested auxiliary strengths
 0.02 and 0.05 for 120 continuation updates across three seeds. The late-SMA
 proxy improved by **6.72%** and **11.66%**, but both branches failed the
 registered per-seed entry, material-future and Parameter 2 late-SMA protection
@@ -396,18 +396,18 @@ gates. The stronger branch also increased the Parameter 2 late-SMA proxy by
 **0.97%** and HTF future error by **0.17%**. All nine checkpoints replayed
 exactly, with zero physical-solver calls and no sealed test access. The result
 is retained as a negative control; the state-protected reference remains the
-default checkpoint. See the [bilingual screen report](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+default checkpoint. See the [bilingual screen report](HRO_PARAMETER1_COOLING_STAGE_SMA_PROTECTED_SCREEN_20261203.md)
 and [verified evidence](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json).
 
-下一轮 Parameter 1 阶段 4 SMA 保护筛选在三个种子上分别追加 120 次续接更新，
+下一轮 Parameter 1 冷却阶段 SMA 保护筛选在三个种子上分别追加 120 次续接更新，
 测试辅助强度 **0.02** 和 **0.05**。后段 SMA 代理分别改善 **6.72%** 和 **11.66%**，
 但两个分支均未通过登记的逐种子入口门、材料后续场门和 Parameter 2 后段 SMA 保护门。
 更强分支还使 Parameter 2 后段 SMA 代理增加 **0.97%**，HTF 后续场误差增加 **0.17%**。
 9 个检查点均精确重放，物理求解器调用为 0，也未打开封存测试工况。该结果作为负面对照
-保留，状态保护参考继续是默认检查点。详见[双语筛选报告](HRO_PARAMETER1_STAGE4_SMA_PROTECTED_SCREEN_20261203.md)
+保留，状态保护参考继续是默认检查点。详见[双语筛选报告](HRO_PARAMETER1_COOLING_STAGE_SMA_PROTECTED_SCREEN_20261203.md)
 和[核验证据](../evidence/local_studies/hro_parameter1_stage4_sma_protected_20261203_r1/summary.json)。
 
-原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了第二阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
+原始方案的热力学约束、滞回感知和多保真算子是长期目标。已做的制造热方程消融、硬初值、相分数投影和预测温度回放各覆盖一部分。真正的场到性能读出仍需独立端口温度、流量、机械功、储能和重启项。HRO 的现有热响应改善了放热阶段均温，完整状态—场末端耦合能否有效仍要单独验证。[能量信息审查](<../SciML/docs/learning_closed_loop_report/07A1_温度场到能量的读出契约.md>) · [物理损失消融](<../SciML/docs/learning_closed_loop_report/07A2_物理损失的实现与消融.md>)
 
 ## 两项现有数据核验
 
@@ -417,13 +417,13 @@ and [verified evidence](../evidence/local_studies/hro_parameter1_stage4_sma_prot
 
 **Fourier 网格敏感性。** 用三个原始种子回放 DeepONet 和 Fourier，并重建训练集四模态 POD/Ridge。在相同 13 个历史工况的 26 个换热段上，对 26、50、51、101、201 个空间查询点做比较。所有结果映回原生 101 点后与真值计算未来场误差，另用“原生预测插值往返”区分网格算子效应与插值效应。查询点首帧逐元素匹配，常量和正弦谱重建也通过数值检查。[跨网格结果](../evidence/operator_resolution_audit_20261121.json)
 
-| 101 点原生评价，RMSE / K | 第二阶段 SMA | 第二阶段 HTF | 第四阶段 SMA | 第四阶段 HTF |
+| 101 点原生评价，RMSE / K | 放热阶段 SMA | 放热阶段 HTF | 冷却阶段 SMA | 冷却阶段 HTF |
 |---|---:|---:|---:|---:|
 | DeepONet（三种子均值） | 0.570 | 0.826 | 0.603 | 0.572 |
 | 空间 Fourier（三种子均值） | 0.753 | 1.598 | **0.415** | 0.833 |
 | POD/Ridge（确定性） | **0.501** | **0.300** | 0.438 | **0.258** |
 
-将 Fourier 从 101 点改为 201 点时，第四阶段 SMA RMSE 为 0.415→0.423 K，第二阶段 HTF 为 1.598→1.599 K。26 点 Fourier 重新查询与原生输出插值控制的差异约为 0.138 K（各场未来部分汇总后取种子均值）。这次补齐了现有数值网格上的 C2 对照，新的物理网格真值仍缺。两项审查的物理仿真调用均为 0，跨网格计算约 4.86 秒，复用了保存的神经权重。
+将 Fourier 从 101 点改为 201 点时，冷却阶段 SMA RMSE 为 0.415→0.423 K，放热阶段 HTF 为 1.598→1.599 K。26 点 Fourier 重新查询与原生输出插值控制的差异约为 0.138 K（各场未来部分汇总后取种子均值）。这次补齐了现有数值网格上的 C2 对照，新的物理网格真值仍缺。两项审查的物理仿真调用均为 0，跨网格计算约 4.86 秒，复用了保存的神经权重。
 
 ## 扩展任务和依赖顺序
 
@@ -431,7 +431,7 @@ and [verified evidence](../evidence/local_studies/hro_parameter1_stage4_sma_prot
 
 | 扩展 | 当前状态 |
 |---|---|
-| C1 多步训练与第三循环漂移 | 已做匹配预算对照及 HRO 后续优化。[复合候选终端记忆审计](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json)按首循环 4 状态、后续循环 5 状态读取 stage-4 终端记忆。三种子保持有限、相分数有界并能在第 6 循环精确重启，终端记忆从 5.25 增至 7.75，增长比 **0.477 ± 0.052**。长期物理精度仍待独立真值。 |
+| C1 多步训练与第三循环漂移 | 已做匹配预算对照及 HRO 后续优化。[复合候选终端记忆审计](../evidence/local_studies/hro_composite_terminal_profile_20261127_r4/summary.json)按首循环 4 状态、后续循环 5 状态读取 cooling stage 终端记忆。三种子保持有限、相分数有界并能在第 6 循环精确重启，终端记忆从 5.25 增至 7.75，增长比 **0.477 ± 0.052**。长期物理精度仍待独立真值。 |
 | C2 Fourier 跨分辨率 | 已做五种查询网格在同一数值真值上的对照，并对 FNO2D 完成 51/101/201 点均匀网格诊断。独立求解网格与完整二维算子的物理迁移比较仍待做。 |
 | C3 主动选样多样性 | 已有三种子、四策略、相同预算的离线结果。下一步固定主目标后验证选样收益。 |
 | C4 材料迁移 | 已审计类别留出的退化。仍需比较仅类别、物性输入及少量适配，真正未见材料需要独立覆盖。 |

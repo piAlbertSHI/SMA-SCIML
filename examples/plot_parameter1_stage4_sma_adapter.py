@@ -16,8 +16,8 @@ from SciML.models.v13.hierarchical_operator import HierarchicalStateOperator
 
 
 DEFAULT_OUTPUTS = {
-    "1": ROOT / "assets/research_v1/parameter1_stage4_sma_adapter_error_map.png",
-    "2": ROOT / "assets/research_v1/parameter2_stage4_sma_adapter_error_map.png",
+    "1": ROOT / "assets/research_v1/parameter1_cooling_stage_sma_adapter_error_map.png",
+    "2": ROOT / "assets/research_v1/parameter2_cooling_stage_sma_adapter_error_map.png",
 }
 ADAPTER_ROOTS = {
     "1": ROOT / "evidence/local_studies/hro_parameter1_stage4_sma_distilled_adapter_20261130_r1",

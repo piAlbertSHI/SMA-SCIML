@@ -36,25 +36,25 @@ Ridge 加神经残差同时改善温度状态与相变量预测。第三阶段�
 
 ![Temperature-field model comparison](../assets/operator_comparison.png)
 
-DeepONet, spatial Fourier and POD/Ridge are compared under matched supervision. POD leads in three of four field metrics, while Fourier leads for stage-4 SMA temperature; the result makes model selection depend on measured performance.
+DeepONet, spatial Fourier and POD/Ridge are compared under matched supervision. POD leads in three of four field metrics, while Fourier leads for cooling stage SMA temperature; the result makes model selection depend on measured performance.
 
-DeepONet、空间 Fourier 与 POD/Ridge 使用相同监督进行比较。POD 在四项场指标中的三项领先，Fourier 在第四阶段 SMA 温度上领先，模型选择以实际对照结果为依据。
+DeepONet、空间 Fourier 与 POD/Ridge 使用相同监督进行比较。POD 在四项场指标中的三项领先，Fourier 在冷却阶段 SMA 温度上领先，模型选择以实际对照结果为依据。
 
 ### 04 · What the field model predicts / 温度场预测的实际输出
 
 ![Reference temperature fields, predictions and errors](../assets/field_replay.png)
 
-A fixed stage-4 test example shows reference fields, predicted fields and spatial error patterns. SMA/fluid RMSE is **0.6281 / 0.4891 K** for this example, conditioned on observed entry fields; aggregate performance is reported separately above.
+A fixed cooling stage test example shows reference fields, predicted fields and spatial error patterns. SMA/fluid RMSE is **0.6281 / 0.4891 K** for this example, conditioned on observed entry fields; aggregate performance is reported separately above.
 
-固定第四阶段测试样本展示数值场、预测场与空间误差。该样本的 SMA/流体 RMSE 为 **0.6281 / 0.4891 K**，使用已知入口场；全测试集结果见上一图。
+固定冷却阶段测试样本展示数值场、预测场与空间误差。该样本的 SMA/流体 RMSE 为 **0.6281 / 0.4891 K**，使用已知入口场；全测试集结果见上一图。
 
 ### 05 · Directional memory across stages / 跨阶段方向记忆
 
 ![Repairing lost spatial information](../assets/memory_repair.png)
 
-Carrying the odd component of the **predicted** earlier field lowers stage-4 SMA-field error by **65.1%** with fixed weights and seed. This isolates information loss at the state–field interface as a major source of cascade error.
+Carrying the odd component of the **predicted** earlier field lowers cooling stage SMA-field error by **65.1%** with fixed weights and seed. This isolates information loss at the state–field interface as a major source of cascade error.
 
-在权重与种子固定时，传递前一阶段**预测场**的奇分量，使第四阶段 SMA 场误差下降 **65.1%**，明确了状态—场接口的信息损失是级联误差的重要来源。
+在权重与种子固定时，传递前一阶段**预测场**的奇分量，使冷却阶段 SMA 场误差下降 **65.1%**，明确了状态—场接口的信息损失是级联误差的重要来源。
 
 ### 06 · Architecture ablations / 架构消融与初值一致性
 
@@ -108,7 +108,7 @@ In a manufactured four-stage heat equation, the full loss reduces unobserved-fie
 
 ![Three-cycle temperature-field prediction](../assets/research_v1/historical_rollout.png)
 
-An independent historical profile uses eight training and four test cases. The plotted cohort consists of the **same two three-cycle test cases** at all horizons; training uses cycles 1–2. Autonomous third-cycle stage-4 errors are **2.076 K (SMA)** and **0.989 K (fluid)**, motivating multi-step training.
+An independent historical profile uses eight training and four test cases. The plotted cohort consists of the **same two three-cycle test cases** at all horizons; training uses cycles 1–2. Autonomous third-cycle cooling stage errors are **2.076 K (SMA)** and **0.989 K (fluid)**, motivating multi-step training.
 
 独立历史版本使用八个训练、四个测试工况。图中各预测长度始终对应**相同的两个三循环测试工况**，训练仅使用第一、第二循环。自主第三循环末阶段误差为 **2.076 K（SMA）**和 **0.989 K（流体）**，为多步训练提供明确目标。
 
